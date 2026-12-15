@@ -67,6 +67,21 @@ select{font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);b
 footer{margin-top:auto;padding:8px 16px;border-top:1px solid var(--line);font-size:11px;line-height:1.5;color:var(--muted);text-align:left;background:var(--surface)}
 footer .copy{display:block;margin-bottom:2px}
 .flip{min-height:90px;display:flex;align-items:center;font-size:16px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13px;background:var(--bg);color:var(--text);margin:6px 6px 0 0}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.plgrp{margin:22px 0 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--gold)}
+.pl{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.pl.on{border-color:var(--accent)}
+.pl-h{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;padding:12px 16px;text-align:left;color:var(--text)}
+.pl-h:hover{background:var(--bg)}
+.pl-sig{flex:0 0 150px;font-weight:800;color:var(--accent);font-size:15px}
+.pl-nome{flex:1;min-width:0;font-weight:600}
+.pl-nome small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.pl-arrow{color:var(--muted);transition:transform .15s}
+.pl.on .pl-arrow{transform:rotate(90deg)}
+.pl-b{padding:4px 16px 16px 180px}
+.pl-b p{margin:0 0 10px}
+.pl-b ul{margin:4px 0 12px;padding-left:18px}
 @media (max-width:900px){
  .layout{grid-template-columns:1fr!important}
  header{position:static;padding:8px 12px}
@@ -91,6 +106,9 @@ footer .copy{display:block;margin-bottom:2px}
  h2{font-size:20px}
  button{min-height:40px}
  .kpi{grid-template-columns:1fr 1fr}
+ .pl-h{flex-wrap:wrap;gap:2px 10px}
+ .pl-sig{flex:1 0 100%}
+ .pl-b{padding:4px 16px 16px}
 }
 </style>
 </head>
@@ -156,9 +174,9 @@ const DATA = {
     { nome: "Oncologia Clínica", assuntos: [] },
     { nome: "Medicina Intensiva", assuntos: [] },
     { nome: "Medicina de Emergência", assuntos: [] },
-    { nome: "Psiquiatria para o Clínico", assuntos: [] },
-    { nome: "Medicina do Trabalho para o Clínico", assuntos: [] },
-    { nome: "Dermatologia para o Clínico", assuntos: [] },
+    { nome: "Psiquiatria", assuntos: [] },
+    { nome: "Medicina do Trabalho", assuntos: [] },
+    { nome: "Dermatologia", assuntos: [] },
     { nome: "Epidemiologia Clínica", assuntos: [] },
     { nome: "Fármacos", assuntos: [] },
     { nome: "Perícia Médica Administrativa", assuntos: [] },
@@ -166,7 +184,15 @@ const DATA = {
     { nome: "Geriatria", assuntos: [] },
     { nome: "Semiologia", assuntos: [] },
     { nome: "Nutrologia", assuntos: [] },
-    { nome: "Atenção Primária", assuntos: [] }
+    { nome: "Atenção Primária", assuntos: [] },
+    // Novas especialidades: sempre acrescentar no FIM da lista, para não mudar o histórico salvo dos usuários.
+    { nome: "Anestesiologia", assuntos: [] },
+    { nome: "Ginecologia e Obstetrícia", assuntos: [] },
+    { nome: "Pediatria", assuntos: [] },
+    { nome: "Ortopedia", assuntos: [] },
+    { nome: "Cirurgia", assuntos: [] },
+    { nome: "Medicina de Família e Comunidade", assuntos: [] },
+    { nome: "Preventiva", assuntos: [] }
   ],
   updates: [
     { tipo: "Diretriz nacional", titulo: "Exemplo: atualização de diretriz nacional de hipertensão", fonte: "SBC", data: "2026-10-01", spec: "Cardiologia", status: "curadoria automática, sem revisão humana", link: "#" },
@@ -175,7 +201,78 @@ const DATA = {
   ]
 };
 
-const PROFS = ['ENAMED', 'Residência (R+)', 'ENARE', 'Concursos', 'Título de especialista', 'Atualização profissional'];
+const PLANOS = [
+  { grupo: 'Graduação e revalidação', itens: [
+    { sigla: 'ENAMED', nome: 'Exame Nacional de Avaliação da Formação Médica', para: 'Estudantes de medicina na fase final do curso',
+      desc: 'Preparação para a prova nacional do INEP, com foco nas grandes áreas da formação médica geral e em raciocínio clínico.',
+      inclui: ['Questões das grandes áreas: Clínica Médica, Cirurgia, Pediatria, Ginecologia e Obstetrícia, Medicina de Família e Preventiva', 'Simulados montados por área, com gabarito comentado', 'Flashcards dos temas mais cobrados', 'Painel de desempenho e insights de erros'],
+      areas: ['Cardiologia', 'Cirurgia', 'Pediatria', 'Ginecologia e Obstetrícia', 'Medicina de Família e Comunidade', 'Preventiva', 'Ética e Resoluções do CFM'] },
+    { sigla: 'Revalida', nome: 'Revalidação de diplomas médicos obtidos no exterior', para: 'Médicos formados fora do Brasil',
+      desc: 'Treino para a etapa teórica do Revalida, com ênfase na realidade do SUS, nos protocolos nacionais e nas grandes áreas.',
+      inclui: ['Questões das grandes áreas com foco em protocolos do Ministério da Saúde', 'Simulados no formato da etapa teórica', 'Resumos de diretrizes brasileiras', 'Insights de erros por área'],
+      areas: ['Medicina de Família e Comunidade', 'Preventiva', 'Pediatria', 'Ginecologia e Obstetrícia', 'Cirurgia', 'Medicina de Emergência'] }
+  ]},
+  { grupo: 'Residência médica', itens: [
+    { sigla: 'R1 Acesso Direto', nome: 'Residência de acesso direto', para: 'Recém-formados e candidatos ao ENARE e a processos seletivos de instituições',
+      desc: 'Preparação para as provas de residência sem pré-requisito, que cobram as cinco grandes áreas em questões objetivas e casos clínicos.',
+      inclui: ['Questões por grande área e por assunto', 'Simulados com distribuição semelhante à das provas', 'Flashcards e resumos dos temas de maior incidência', 'Insights de erros e evolução do desempenho'],
+      areas: ['Cirurgia', 'Pediatria', 'Ginecologia e Obstetrícia', 'Medicina de Família e Comunidade', 'Preventiva', 'Cardiologia', 'Infectologia'] },
+    { sigla: 'R+ CLM', nome: 'Residência com pré-requisito em Clínica Médica', para: 'Residentes e egressos de Clínica Médica que buscam subespecialidade clínica',
+      desc: 'Prova de Clínica Médica em nível aprofundado, exigida para o acesso às subespecialidades clínicas.',
+      inclui: ['Questões aprofundadas de Clínica Médica por subespecialidade', 'Atualizações de diretrizes nacionais e internacionais', 'Simulados de Clínica Médica', 'Insights de erros por assunto'],
+      areas: ['Cardiologia', 'Endocrinologia e Metabologia', 'Nefrologia', 'Pneumologia', 'Gastroenterologia', 'Reumatologia', 'Hematologia', 'Oncologia Clínica', 'Geriatria'] },
+    { sigla: 'R+ CIR', nome: 'Residência com pré-requisito em Cirurgia', para: 'Residentes e egressos de Cirurgia Geral que buscam especialidade cirúrgica',
+      desc: 'Prova de Cirurgia Geral aprofundada, com trauma, perioperatório e urgências cirúrgicas.',
+      inclui: ['Questões de Cirurgia Geral, trauma e perioperatório', 'Simulados de Cirurgia', 'Flashcards de condutas cirúrgicas', 'Insights de erros por assunto'],
+      areas: ['Cirurgia', 'Medicina de Emergência', 'Medicina Intensiva', 'Gastroenterologia', 'Anestesiologia'] }
+  ]},
+  { grupo: 'Títulos de especialista', itens: [
+    { sigla: 'TECM', nome: 'Título de Especialista em Clínica Médica', para: 'Clínicos em prova de título',
+      desc: 'Revisão ampla de Clínica Médica, com ênfase em diretrizes atuais e em condutas da prática clínica.',
+      inclui: ['Questões de todas as subespecialidades clínicas', 'Guia de atualizações e diretrizes', 'Simulados no estilo da prova de título', 'Insights de erros'],
+      areas: ['Cardiologia', 'Endocrinologia e Metabologia', 'Nefrologia', 'Pneumologia', 'Infectologia', 'Reumatologia', 'Geriatria'] },
+    { sigla: 'TEME', nome: 'Título de Especialista em Medicina de Emergência', para: 'Emergencistas em prova de título',
+      desc: 'Foco em atendimento inicial, ressuscitação, trauma e emergências clínicas.',
+      inclui: ['Questões de emergências clínicas, cirúrgicas e trauma', 'Flashcards de doses e algoritmos', 'Simulados por tema', 'Atualizações de protocolos'],
+      areas: ['Medicina de Emergência', 'Medicina Intensiva', 'Cardiologia', 'Neurologia', 'Cirurgia', 'Fármacos'] },
+    { sigla: 'TEMI', nome: 'Título de Especialista em Medicina Intensiva', para: 'Intensivistas em prova de título',
+      desc: 'Foco em choque, ventilação mecânica, sepse, distúrbios metabólicos e cuidados de fim de vida.',
+      inclui: ['Questões de terapia intensiva por sistema', 'Flashcards de fórmulas, doses e escores', 'Simulados por tema', 'Atualizações de diretrizes'],
+      areas: ['Medicina Intensiva', 'Pneumologia', 'Nefrologia', 'Infectologia', 'Cardiologia', 'Fármacos'] },
+    { sigla: 'TEMFC', nome: 'Título de Especialista em Medicina de Família e Comunidade', para: 'Médicos de família em prova de título',
+      desc: 'Foco em cuidado centrado na pessoa, abordagem familiar e comunitária, rastreamento e prevenção.',
+      inclui: ['Questões de Atenção Primária e ferramentas da MFC', 'Protocolos do Ministério da Saúde', 'Simulados por tema', 'Insights de erros'],
+      areas: ['Medicina de Família e Comunidade', 'Atenção Primária', 'Preventiva', 'Pediatria', 'Ginecologia e Obstetrícia', 'Psiquiatria'] },
+    { sigla: 'TEGO', nome: 'Título de Especialista em Ginecologia e Obstetrícia', para: 'Ginecologistas e obstetras em prova de título',
+      desc: 'Revisão de ginecologia, obstetrícia e mastologia, com protocolos nacionais e internacionais.',
+      inclui: ['Questões de ginecologia e obstetrícia por assunto', 'Flashcards de condutas', 'Simulados por tema', 'Atualizações de diretrizes'],
+      areas: ['Ginecologia e Obstetrícia', 'Oncologia Clínica', 'Endocrinologia e Metabologia'] },
+    { sigla: 'TEP', nome: 'Título de Especialista em Pediatria', para: 'Pediatras em prova de título',
+      desc: 'Revisão de puericultura, neonatologia, emergências e doenças da infância.',
+      inclui: ['Questões de pediatria por assunto', 'Flashcards de doses e marcos do desenvolvimento', 'Simulados por tema', 'Atualizações de diretrizes'],
+      areas: ['Pediatria', 'Infectologia', 'Medicina de Emergência'] },
+    { sigla: 'TEA', nome: 'Título de Especialista em Anestesiologia', para: 'Anestesiologistas em prova de título',
+      desc: 'Revisão de farmacologia anestésica, fisiologia, via aérea e anestesia nas diferentes especialidades.',
+      inclui: ['Questões de anestesiologia por assunto', 'Flashcards de fármacos e doses', 'Simulados por tema', 'Atualizações de diretrizes'],
+      areas: ['Anestesiologia', 'Fármacos', 'Medicina Intensiva'] },
+    { sigla: 'TEOT', nome: 'Título de Especialista em Ortopedia e Traumatologia', para: 'Ortopedistas em prova de título',
+      desc: 'Revisão de trauma ortopédico, ortopedia pediátrica e afecções do aparelho locomotor.',
+      inclui: ['Questões de ortopedia e traumatologia por assunto', 'Flashcards de classificações', 'Simulados por tema', 'Atualizações de diretrizes'],
+      areas: ['Ortopedia', 'Cirurgia'] }
+  ]},
+  { grupo: 'Carreira e atualização', itens: [
+    { sigla: 'Concursos Médicos', nome: 'Concursos públicos para médicos', para: 'Candidatos a concursos municipais, estaduais, federais e militares',
+      desc: 'Preparação para os conhecimentos específicos e gerais cobrados em editais da área médica.',
+      inclui: ['Questões de conhecimentos específicos por especialidade', 'Legislação do SUS, ética médica e resoluções do CFM', 'Simulados montados conforme o edital', 'Insights de erros'],
+      areas: ['Preventiva', 'Ética e Resoluções do CFM', 'Perícia Médica Administrativa', 'Medicina do Trabalho', 'Epidemiologia Clínica', 'Atenção Primária'] },
+    { sigla: 'Atualização profissional', nome: 'Educação médica continuada', para: 'Médicos em atividade que querem se manter atualizados',
+      desc: 'Acompanhamento das novas diretrizes e dos principais artigos, com resumos objetivos e link para a fonte original.',
+      inclui: ['Guia de atualizações e diretrizes', 'Resumos por especialidade', 'Questões de revisão', 'Insights de erros'],
+      areas: [] }
+  ]}
+];
+const PROFS = PLANOS.flatMap(g => g.itens.map(p => p.sigla));
+const plId = s => 'pl-' + s.replace(/[^A-Za-z0-9]/g, '');
 function renderAuth() {
   const u = S.user, el = $('#auth');
   if (u) el.innerHTML = `<span><b>${esc(u.nome)}</b> <span class="badge" style="margin:0 0 0 4px">${esc(u.perfil)}</span></span> <button class="ghost" data-act="signout">Sair</button>`;
@@ -259,16 +356,19 @@ function renderMainD() {
   return h + d.map(u => `<div class="card"><span class="badge">${esc(u.tipo)}</span><b>${esc(u.titulo)}</b><div class="muted">${esc(u.fonte)} · ${esc(u.data)} · ${esc(u.spec)}</div><div class="muted">${esc(u.status)}</div><a href="${u.link}">Ver original</a></div>`).join('');
 }
 function renderMainH() {
-  const planos = [
-    { nome: 'ENAMED', para: 'Estudantes de medicina', itens: ['Questões por subespecialidade', 'Flashcards', 'Painel de desempenho'] },
-    { nome: 'Residência (R+)', para: 'Recém-formados em processo seletivo', itens: ['Questões por assunto', 'Flashcards', 'Insights de erros'] },
-    { nome: 'ENARE', para: 'Candidatos ao exame de residência', itens: ['Questões por assunto', 'Flashcards', 'Insights de erros'] },
-    { nome: 'Concursos', para: 'Candidatos a concursos públicos', itens: ['Questões por assunto', 'Flashcards', 'Insights de erros'] },
-    { nome: 'Título de especialista', para: 'Egressos de residência e médicos em prova de título', itens: ['Questões por assunto', 'Flashcards', 'Guia de Atualizações e Diretrizes'] },
-    { nome: 'Atualização profissional', para: 'Médicos experientes em reciclagem', itens: ['Guia de Atualizações e Diretrizes', 'Resumos por especialidade', 'Insights de erros'] }
-  ];
-  const cards = planos.map(p => `<div class="card" style="display:flex;flex-direction:column"><b style="color:var(--accent);font-size:17px">${esc(p.nome)}</b><div class="muted" style="margin-bottom:8px">${esc(p.para)}</div><ul style="padding-left:18px;margin:0 0 12px;flex:1">${p.itens.map(i => `<li>${esc(i)}</li>`).join('')}</ul><div class="muted" style="margin-bottom:8px">Valor a definir</div><button class="primary" data-act="assinar" data-v="${esc(p.nome)}">Assinar</button></div>`).join('');
-  return `<div class="card" style="padding:24px"><h2 style="font-size:24px">QdM: treino e atualização médica</h2><p>Questões por subespecialidade, flashcards, resumos e diretrizes, em um só lugar. Escolha o plano de acordo com o seu objetivo.</p></div><h3 style="font-size:18px;margin:18px 0 10px">Planos de assinatura</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px">${cards}</div><p class="muted" style="margin-top:14px">Os planos e valores serão definidos antes do lançamento. Esta versão é um protótipo, sem cobrança.</p>`;
+  const idx = PLANOS.flatMap(g => g.itens).map(p => `<button class="chip" data-act="plano" data-v="${esc(p.sigla)}">${esc(p.sigla)}</button>`).join('');
+  const linha = p => {
+    const on = ui.plano === p.sigla;
+    const areas = p.areas.map(n => ({ n, i: DATA.specs.findIndex(s => s.nome === n) })).filter(x => x.i >= 0);
+    let h = `<div class="pl${on ? ' on' : ''}" id="${plId(p.sigla)}"><button class="pl-h" data-act="plano" data-v="${esc(p.sigla)}" aria-expanded="${on}"><span class="pl-sig">${esc(p.sigla)}</span><span class="pl-nome">${esc(p.nome)}<small>${esc(p.para)}</small></span><span class="pl-arrow">&#9656;</span></button>`;
+    if (on) h += `<div class="pl-b"><p>${esc(p.desc)}</p><b>O que inclui</b><ul>${p.inclui.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` +
+      (areas.length ? `<b>Áreas em destaque</b><div style="margin:4px 0 12px">${areas.map(x => `<button class="chip" data-act="spec" data-v="${x.i}">${esc(x.n)}</button>`).join('')}</div>` : '') +
+      `<div class="row" style="align-items:center;justify-content:space-between"><span class="muted">Valor a definir</span><button class="primary" data-act="assinar" data-v="${esc(p.sigla)}">Assinar ${esc(p.sigla)}</button></div></div>`;
+    return h + '</div>';
+  };
+  return `<div class="card" style="padding:24px"><h2 style="font-size:24px">QdM: treino e atualização médica</h2><p>Questões por especialidade, flashcards, simulados, resumos e diretrizes, em um só lugar. Escolha a preparação de acordo com o seu objetivo.</p><div>${idx}</div></div>` +
+    PLANOS.map(g => `<div class="plgrp">${esc(g.grupo)}</div>` + g.itens.map(linha).join('')).join('') +
+    `<p class="muted" style="margin-top:14px">Os planos e valores serão definidos antes do lançamento. Esta versão é um protótipo, sem cobrança.</p>`;
 }
 function elig(si) { return itemsOf(si).filter(x => x.it.tipo !== 'fc').map(x => x.id); }
 function renderSimItem(sim, x, n) {
@@ -393,11 +493,10 @@ function renderDashOld() {
 function render() {
   renderAuth();
   renderNav();
-  $('#main').innerHTML = ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() :   $('#main').innerHTML = ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 's' ? renderMainS() : renderMainU();
+  $('#main').innerHTML = ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 's' ? renderMainS() : renderMainU();
   if (ui.tab === 'q' || ui.tab === 'f') renderDash();
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.v === ui.tab));
   $('#dash').parentElement.style.display = ui.tab === 'q' || ui.tab === 'f' ? '' : 'none';
-  $('#layout').style.gridTemplateColumns = (ui.tab === 'q' ? '' : '') || '';
   const L = ui.open.left ? '220px' : '56px', R = ui.open.right ? '250px' : '56px';
   $('#layout').style.gridTemplateColumns = ui.tab === 'q' || ui.tab === 'f' ? `${L} 1fr ${R}` : `${L} 1fr 0px`;
   $('#left').classList.toggle('collapsed', !ui.open.left);
@@ -416,6 +515,7 @@ document.body.addEventListener('click', e => {
   if (a === 'mright') document.body.classList.toggle('m-right');
   if (a === 'theme') { const d = document.documentElement; const cur = d.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); d.dataset.theme = cur === 'dark' ? 'light' : 'dark'; }
   if (a === 'assinar') { if (S.user) { S.user.perfil = v; ui.tab = 'q'; } else { ui.login = true; } }
+  if (a === 'plano') ui.plano = ui.plano === v ? null : v;
   if (a === 'simTotal') { ui.simTotal = +v; }
   if (a === 'simGen') {
     const itens = [];
@@ -441,6 +541,7 @@ document.body.addEventListener('click', e => {
     S.done[id] = { ans: it.tipo === 'mc' ? +v : +v, ok, spec: +id.split('-')[0], t: Date.now() };
   }
   save(); render();
+  if (a === 'plano' && ui.plano) { const el = document.getElementById(plId(ui.plano)); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
 });
 document.body.addEventListener('change', e => { if (e.target.id === 'f') $('#ulist').innerHTML = updList(e.target.value); if (e.target.dataset.sd !== undefined) { ui.simDist[+e.target.dataset.sd] = Math.max(0, +e.target.value || 0); render(); } });
 
