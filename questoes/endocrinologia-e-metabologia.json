@@ -1,0 +1,119 @@
+{
+  "especialidade": "Endocrinologia e Metabologia",
+  "questoes": [
+    {
+      "id": "ENDO-DM2-005",
+      "assunto": "Diabetes tipo 2",
+      "tipo": "mc",
+      "enunciado": "Em paciente com diabetes tipo 2 e doença aterosclerótica estabelecida, qual classe de fármaco tem benefício cardiovascular comprovado?",
+      "alternativas": [
+        "Sulfonilureia",
+        "Inibidor de SGLT2 ou agonista de GLP-1",
+        "Glinida",
+        "Acarbose",
+        "Pioglitazona isolada"
+      ],
+      "gabarito": "B",
+      "comentario": "Em pacientes com diabetes tipo 2 e doença aterosclerótica estabelecida, a escolha deve priorizar fármacos com benefício cardiovascular comprovado em estudos de desfecho. Inibidores de SGLT2 e agonistas de GLP-1 se destacam nesse papel, com proteção renal e cardiovascular em alguns perfis. Sulfonilureias, glinidas, acarbose e pioglitazona isolada não têm o mesmo perfil de benefício cardiovascular nesse contexto. A indicação exata depende de comorbidades, função renal e objetivos individuais, conforme a diretriz vigente.",
+      "fonte": "Diretriz de Diabetes (SBD)",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "ENDO-DM2-006",
+      "assunto": "Diabetes tipo 2",
+      "tipo": "ce",
+      "enunciado": "A metformina é, em geral, a primeira opção para o diabetes tipo 2 quando não há contraindicações e a função renal está preservada.",
+      "gabarito": "C",
+      "comentario": "A metformina é, de forma geral, a primeira linha no diabetes tipo 2, por eficácia, custo e perfil de segurança. A afirmação só vale na ausência de contraindicações, como insuficiência renal avançada, e com ajuste conforme a função renal. Quando a meta glicêmica não é atingida, ou há indicação específica, outras classes entram em combinação. Em pacientes com doença cardiovascular ou renal, a escolha de fármacos adicionais deve considerar os benefícios comprovados.",
+      "fonte": "Diretriz de Diabetes (SBD)",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "ENDO-DM2-007",
+      "assunto": "Diabetes tipo 2",
+      "tipo": "fc",
+      "frente": "Qual o critério de diagnóstico de diabetes pela glicemia de jejum?",
+      "verso": "Glicemia de jejum igual ou acima de 126 mg/dL, confirmada em outra ocasião.",
+      "fonte": "Diretriz de Diabetes (SBD)",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "ENDO-DM2-001",
+      "assunto": "Diabetes tipo 2",
+      "tipo": "mc",
+      "enunciado": "Qual exame reflete o controle glicêmico médio dos últimos dois a três meses?",
+      "alternativas": [
+        "Glicemia de jejum",
+        "Hemoglobina glicada (HbA1c)",
+        "Glicemia pós-prandial",
+        "Frutosamina",
+        "Peptídeo C"
+      ],
+      "gabarito": "B",
+      "comentario": "A HbA1c reflete a média glicêmica dos últimos dois a três meses, pois depende da vida média das hemácias. A glicemia capilar mostra apenas o momento da medida, e a frutosamina reflete um período mais curto, de cerca de duas a três semanas. O peptídeo C avalia a secreção endógena de insulina.",
+      "fonte": "Diretriz de Diabetes (SBD)",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "ENDO-DM2-002",
+      "assunto": "Diabetes tipo 2",
+      "tipo": "mc",
+      "enunciado": "Paciente com diabetes tipo 2 em uso de metformina evolui com TFG menor que 30 mL/min/1,73 m². Qual é a conduta adequada?",
+      "alternativas": [
+        "Manter a dose plena",
+        "Suspender a metformina",
+        "Dobrar a dose para melhor controle",
+        "Trocar por sulfonilureia em dose alta",
+        "Iniciar insulina somente se HbA1c acima de 12%"
+      ],
+      "gabarito": "B",
+      "comentario": "A metformina é contraindicada quando a TFG é menor que 30 mL/min/1,73 m², pelo risco de acidose lática. Nessa situação, deve ser suspensa, e a terapia passa a ser reajustada com outras classes, considerando a função renal e o risco de cada fármaco.",
+      "fonte": "Diretriz de Diabetes (SBD); KDIGO",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "ENDO-DM2-003",
+      "assunto": "Diabetes tipo 2",
+      "tipo": "mc",
+      "enunciado": "Qual é o principal efeito adverso das sulfonilureias?",
+      "alternativas": [
+        "Hipoglicemia",
+        "Hipopotassemia",
+        "Cetoacidose euglicêmica",
+        "Pancreatite isolada",
+        "Constipação intestinal"
+      ],
+      "gabarito": "A",
+      "comentario": "A hipoglicemia é o principal risco das sulfonilureias, sobretudo em idosos e em pacientes com doença renal, porque o fármaco estimula a secreção de insulina independentemente da glicemia. O ganho de peso também é um efeito comum e deve ser considerado na escolha.",
+      "fonte": "Diretriz de Diabetes (SBD)",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "ENDO-DM2-004",
+      "assunto": "Diabetes tipo 2",
+      "tipo": "ce",
+      "enunciado": "No teste oral de tolerância à glicose de 75 g, uma glicemia de duas horas igual ou superior a 200 mg/dL atende ao critério diagnóstico de diabetes.",
+      "gabarito": "C",
+      "comentario": "O critério diagnóstico de diabetes no teste oral de tolerância à glicose é a glicemia de duas horas igual ou superior a 200 mg/dL, confirmada em outra ocasião quando não há sintomas clássicos. O valor deve ser interpretado com os demais critérios e o contexto clínico.",
+      "fonte": "Diretriz de Diabetes (SBD)",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "ENDO-DM2-008",
+      "assunto": "Diabetes tipo 2",
+      "tipo": "fc",
+      "frente": "Qual é a meta de HbA1c geral para muitos adultos com diabetes tipo 2?",
+      "verso": "Em geral, menor que 7%, individualizando conforme risco e comorbidades.",
+      "fonte": "Diretriz de Diabetes (SBD)",
+      "revisor": null,
+      "data_revisao": null
+    }
+  ]
+}

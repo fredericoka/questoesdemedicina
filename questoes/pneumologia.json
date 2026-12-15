@@ -1,0 +1,109 @@
+{
+  "especialidade": "Pneumologia",
+  "questoes": [
+    {
+      "id": "PNEUMO-005",
+      "assunto": "Asma e DPOC",
+      "tipo": "mc",
+      "enunciado": "Qual é o principal fator de risco modificável para o desenvolvimento de DPOC?",
+      "alternativas": [
+        "Poluição urbana isolada",
+        "Tabagismo",
+        "Obesidade",
+        "Hipertensão arterial",
+        "Sedentarismo"
+      ],
+      "gabarito": "B",
+      "comentario": "O tabagismo é o principal fator de risco modificável para a DPOC, responsável pela maior parte dos casos nos países com alta prevalência de fumo. Poluição, exposição ocupacional e biomassa também contribuem, mas com peso menor no conjunto. Obesidade, hipertensão e sedentarismo não são fatores causais diretos da doença. Além de cessar o tabagismo, o manejo inclui broncodilatadores, vacinação, reabilitação pulmonar e acompanhamento da função pulmonar, conforme o GOLD.",
+      "fonte": "GOLD",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "PNEUMO-006",
+      "assunto": "Asma e DPOC",
+      "tipo": "ce",
+      "enunciado": "Na DPOC, relação VEF1/CVF pós-broncodilatador menor que 0,70 confirma obstrução persistente ao fluxo aéreo.",
+      "gabarito": "C",
+      "comentario": "A relação VEF1/CVF pós-broncodilatador abaixo de 0,70 é o critério espirométrico de obstrução persistente ao fluxo aéreo usado pelo GOLD. Quando associado a sintomas ou exposição a fatores de risco, confirma o diagnóstico de DPOC. A medida deve ser feita após broncodilatador, para evitar falsos positivos por reversibilidade. O critério tem limitações em idosos, pois tende a superdiagnosticar obstrução leve. Por isso, a interpretação deve considerar idade, sintomas e gravidade do VEF1 em conjunto.",
+      "fonte": "GOLD",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "PNEUMO-007",
+      "assunto": "Asma e DPOC",
+      "tipo": "fc",
+      "frente": "Qual é a classe de broncodilatador usada no alívio inicial da asma?",
+      "verso": "Beta-2 agonista de curta ação (SABA), inalatório.",
+      "fonte": "GINA",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "PNEUMO-001",
+      "assunto": "Asma e DPOC",
+      "tipo": "mc",
+      "enunciado": "Qual é o tratamento de manutenção preferido em asma para adultos, segundo a GINA?",
+      "alternativas": [
+        "Beta-2 agonista de curta ação isolado",
+        "Corticoide inalatório associado a beta-2 agonista de longa ação",
+        "Corticoide oral contínuo",
+        "Anticolinérgico isolado",
+        "Teofilina"
+      ],
+      "gabarito": "B",
+      "comentario": "A GINA recomenda que adultos com asma usem corticoide inalatório associado a um beta-2 agonista de longa ação, de preferência o formoterol, que também pode ser usado como alívio no mesmo inalador. O beta-2 de curta ação isolado não controla a inflamação das vias aéreas e não deve ser o único tratamento.",
+      "fonte": "GINA (Global Strategy for Asthma Management)",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "PNEUMO-002",
+      "assunto": "Asma e DPOC",
+      "tipo": "mc",
+      "enunciado": "Qual é o padrão espirométrico típico de distúrbio ventilatório obstrutivo?",
+      "alternativas": [
+        "VEF1/CVF reduzida",
+        "CVF reduzida com VEF1/CVF normal",
+        "CPT aumentada isolada",
+        "DLCO isolada reduzida",
+        "Pressão inspiratória máxima reduzida"
+      ],
+      "gabarito": "A",
+      "comentario": "No padrão obstrutivo, a relação VEF1/CVF está reduzida, porque o ar sai lentamente dos pulmões. O padrão restritivo costuma mostrar CVF reduzida com relação VEF1/CVF normal ou aumentada, o que diferencia os dois quadros.",
+      "fonte": "Diretriz de Espirometria (SBPT)",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "PNEUMO-003",
+      "assunto": "Asma e DPOC",
+      "tipo": "mc",
+      "enunciado": "Paciente com DPOC grave em exacerbação, com acidose respiratória e hipercapnia, sem contraindicações. Qual é a conduta indicada?",
+      "alternativas": [
+        "Alta hospitalar imediata",
+        "Ventilação não invasiva",
+        "Uso de sedativo para conforto",
+        "Oxigênio em alto fluxo sem monitorização",
+        "Apenas antibiótico"
+      ],
+      "gabarito": "B",
+      "comentario": "A ventilação não invasiva reduz a necessidade de intubação e a mortalidade em exacerbação da DPOC com acidose respiratória e hipercapnia. Ela deve ser associada a broncodilatadores, corticoide sistêmico e antibiótico, quando indicado, conforme o quadro clínico.",
+      "fonte": "GOLD (Global Strategy for COPD)",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "PNEUMO-004",
+      "assunto": "Asma e DPOC",
+      "tipo": "ce",
+      "enunciado": "Em pacientes com DPOC, a vacinação contra influenza é recomendada como medida de prevenção de exacerbações.",
+      "gabarito": "C",
+      "comentario": "A vacinação contra influenza está recomendada para pacientes com DPOC, por reduzir o risco de infecções respiratórias e de exacerbações. Outras vacinas, como a pneumocócica, também fazem parte da prevenção, conforme as diretrizes vigentes.",
+      "fonte": "GOLD (Global Strategy for COPD); Ministério da Saúde",
+      "revisor": null,
+      "data_revisao": null
+    }
+  ]
+}

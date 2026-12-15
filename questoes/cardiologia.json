@@ -1,0 +1,109 @@
+{
+  "especialidade": "Cardiologia",
+  "questoes": [
+    {
+      "id": "CARD-HAS-005",
+      "assunto": "Hipertensão arterial",
+      "tipo": "mc",
+      "enunciado": "Segundo a diretriz brasileira de hipertensão arterial (SBC, 2020), qual é a meta pressórica geral recomendada para a maioria dos adultos, quando tolerada?",
+      "alternativas": [
+        "<130 x 80 mmHg",
+        "<140 x 90 mmHg",
+        "<150 x 100 mmHg",
+        "<120 x 70 mmHg",
+        "<160 x 100 mmHg"
+      ],
+      "gabarito": "A",
+      "comentario": "Para a maioria dos adultos com hipertensão, a meta pressórica geral é inferior a 130 x 80 mmHg, desde que tolerada sem efeitos adversos importantes. A medida deve ser feita de forma padronizada, com técnica correta e, quando indicado, monitorização residencial ou ambulatorial. Metas mais baixas podem ser consideradas em grupos específicos, como diabéticos ou pacientes com doença renal, conforme a diretriz. Como esta é uma questão de exemplo, confira sempre a versão mais recente da diretriz antes de usar o conteúdo.",
+      "fonte": "Diretriz Brasileira de Hipertensão Arterial (SBC, 2020)",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "CARD-HAS-006",
+      "assunto": "Hipertensão arterial",
+      "tipo": "ce",
+      "enunciado": "Na insuficiência cardíaca com fração de ejeção reduzida, os inibidores da enzima conversora ou bloqueadores do receptor de angiotensina ocupam papel central no tratamento.",
+      "gabarito": "C",
+      "comentario": "Na insuficiência cardíaca com fração de ejeção reduzida, o tratamento de base inclui quatro pilares: inibidor da enzima conversora ou bloqueador do receptor de angiotensina (ou sacubitril-valsartana), betabloqueador, antagonista de mineralocorticoide e inibidor de SGLT2. A afirmação é certa, porque essas classes têm papel central e benefício em mortalidade e hospitalização. A introdução deve ser gradual, com monitorização de pressão, potássio e função renal. Confirme a sequência e as doses recomendadas na diretriz vigente.",
+      "fonte": "Diretriz de Insuficiência Cardíaca (SBC)",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "CARD-HAS-007",
+      "assunto": "Hipertensão arterial",
+      "tipo": "fc",
+      "frente": "A partir de qual valor de pressão no consultório se define hipertensão arterial no adulto?",
+      "verso": "PA sistólica igual ou acima de 140 mmHg e/ou diastólica igual ou acima de 90 mmHg, confirmada em mais de uma ocasião ou por MAPA/MRPA.",
+      "fonte": "Diretriz Brasileira de Hipertensão Arterial (SBC, 2020)",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "CARD-HAS-001",
+      "assunto": "Hipertensão arterial",
+      "tipo": "mc",
+      "enunciado": "Em paciente hipertenso sem comorbidades graves, qual medida não farmacológica tem maior impacto inicial na pressão arterial?",
+      "alternativas": [
+        "Restrição rigorosa de potássio",
+        "Redução do consumo de sódio na dieta",
+        "Aumento do consumo de carboidratos simples",
+        "Suspensão da atividade física",
+        "Consumo livre de álcool"
+      ],
+      "gabarito": "B",
+      "comentario": "A redução do sódio na dieta, com consumo abaixo de 5 g por dia, faz parte das medidas não farmacológicas de maior impacto, junto com perda de peso, atividade física regular, dieta rica em vegetais e moderação no álcool. As demais alternativas contrariam essas recomendações ou não têm efeito comprovado sobre a pressão arterial.",
+      "fonte": "Diretriz Brasileira de Hipertensão Arterial (SBC, 2020)",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "CARD-HAS-002",
+      "assunto": "Hipertensão arterial",
+      "tipo": "mc",
+      "enunciado": "Qual classe de anti-hipertensivo é preferencial, em geral, como primeira escolha em hipertenso com diabetes e albuminúria?",
+      "alternativas": [
+        "Diurético de alça",
+        "Inibidor da enzima conversora de angiotensina ou bloqueador do receptor de angiotensina",
+        "Alfabloqueador isolado",
+        "Vasodilatador direto isolado",
+        "Anticoagulante oral"
+      ],
+      "gabarito": "B",
+      "comentario": "Inibidores da enzima conversora e bloqueadores do receptor de angiotensina são preferidos em diabéticos, sobretudo quando há albuminúria, por seu efeito de proteção renal. A escolha final depende do quadro clínico e das comorbidades, conforme a diretriz vigente.",
+      "fonte": "Diretriz Brasileira de Hipertensão Arterial (SBC, 2020); KDIGO",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "CARD-HAS-003",
+      "assunto": "Hipertensão arterial",
+      "tipo": "mc",
+      "enunciado": "Na urgência hipertensiva, sem lesão aguda de órgão-alvo, qual é a conduta mais adequada?",
+      "alternativas": [
+        "Internação em UTI para redução rápida da pressão",
+        "Redução gradual com medicação oral e seguimento ambulatorial",
+        "Infusão contínua de nitroprussiato",
+        "Redução imediata para 100 x 60 mmHg",
+        "Observação sem tratamento"
+      ],
+      "gabarito": "B",
+      "comentario": "Na urgência hipertensiva, sem dano agudo a órgão-alvo, a conduta é a redução gradual da pressão com medicação oral e acompanhamento ambulatorial, evitando hipotensão abrupta. A emergência hipertensiva, com lesão aguda de órgão, exige redução controlada em ambiente hospitalar com medicação parenteral.",
+      "fonte": "Diretriz Brasileira de Hipertensão Arterial (SBC, 2020)",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "CARD-HAS-004",
+      "assunto": "Hipertensão arterial",
+      "tipo": "ce",
+      "enunciado": "Na medida da pressão arterial, o paciente deve permanecer sentado em repouso por cerca de cinco minutos, com o braço apoiado na altura do coração.",
+      "gabarito": "C",
+      "comentario": "A padronização da medida inclui repouso prévio, posição sentada, braço apoiado na altura do coração e manguito de tamanho adequado. Sem essas condições, os valores podem superestimar a pressão arterial e levar a diagnóstico ou tratamento incorretos.",
+      "fonte": "Diretriz Brasileira de Hipertensão Arterial (SBC, 2020)",
+      "revisor": null,
+      "data_revisao": null
+    }
+  ]
+}

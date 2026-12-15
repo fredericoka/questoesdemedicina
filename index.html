@@ -180,44 +180,12 @@ footer .copy{display:block;margin-bottom:2px}
 <script>
 const DATA = {
   specs: [
-    { nome: "Cardiologia", assuntos: [{ nome: "Hipertensão arterial", itens: [
-      { tipo: "mc", enunciado: "Segundo a diretriz brasileira de hipertensão arterial (SBC, 2020), qual é a meta pressórica geral recomendada para a maioria dos adultos, quando tolerada?", alts: ["<130 x 80 mmHg", "<140 x 90 mmHg", "<150 x 100 mmHg", "<120 x 70 mmHg", "<160 x 100 mmHg"], gab: 0, comentario: "Para a maioria dos adultos com hipertensão, a meta pressórica geral é inferior a 130 x 80 mmHg, desde que tolerada sem efeitos adversos importantes. A medida deve ser feita de forma padronizada, com técnica correta e, quando indicado, monitorização residencial ou ambulatorial. Metas mais baixas podem ser consideradas em grupos específicos, como diabéticos ou pacientes com doença renal, conforme a diretriz. Como esta é uma questão de exemplo, confira sempre a versão mais recente da diretriz antes de usar o conteúdo.", fonte: "Diretriz Brasileira de Hipertensão Arterial (SBC, 2020)", revisao: "exemplo" },
-      { tipo: "ce", enunciado: "Na insuficiência cardíaca com fração de ejeção reduzida, os inibidores da enzima conversora ou bloqueadores do receptor de angiotensina ocupam papel central no tratamento.", gab: true, comentario: "Na insuficiência cardíaca com fração de ejeção reduzida, o tratamento de base inclui quatro pilares: inibidor da enzima conversora ou bloqueador do receptor de angiotensina (ou sacubitril-valsartana), betabloqueador, antagonista de mineralocorticoide e inibidor de SGLT2. A afirmação é certa, porque essas classes têm papel central e benefício em mortalidade e hospitalização. A introdução deve ser gradual, com monitorização de pressão, potássio e função renal. Confirme a sequência e as doses recomendadas na diretriz vigente.", fonte: "Diretriz de Insuficiência Cardíaca (SBC)", revisao: "exemplo" },
-      { tipo: "fc", frente: "A partir de qual valor de pressão no consultório se define hipertensão arterial no adulto?", verso: "PA sistólica igual ou acima de 140 mmHg e/ou diastólica igual ou acima de 90 mmHg, confirmada em mais de uma ocasião ou por MAPA/MRPA.", fonte: "Diretriz Brasileira de Hipertensão Arterial (SBC, 2020)", revisao: "pendente de revisão médica" },
-      { tipo: "mc", enunciado: "Em paciente hipertenso sem comorbidades graves, qual medida não farmacológica tem maior impacto inicial na pressão arterial?", alts: ["Restrição rigorosa de potássio", "Redução do consumo de sódio na dieta", "Aumento do consumo de carboidratos simples", "Suspensão da atividade física", "Consumo livre de álcool"], gab: 1, comentario: "A redução do sódio na dieta, com consumo abaixo de 5 g por dia, faz parte das medidas não farmacológicas de maior impacto, junto com perda de peso, atividade física regular, dieta rica em vegetais e moderação no álcool. As demais alternativas contrariam essas recomendações ou não têm efeito comprovado sobre a pressão arterial.", fonte: "Diretriz Brasileira de Hipertensão Arterial (SBC, 2020)", revisao: "pendente de revisão médica" },
-      { tipo: "mc", enunciado: "Qual classe de anti-hipertensivo é preferencial, em geral, como primeira escolha em hipertenso com diabetes e albuminúria?", alts: ["Diurético de alça", "Inibidor da enzima conversora de angiotensina ou bloqueador do receptor de angiotensina", "Alfabloqueador isolado", "Vasodilatador direto isolado", "Anticoagulante oral"], gab: 1, comentario: "Inibidores da enzima conversora e bloqueadores do receptor de angiotensina são preferidos em diabéticos, sobretudo quando há albuminúria, por seu efeito de proteção renal. A escolha final depende do quadro clínico e das comorbidades, conforme a diretriz vigente.", fonte: "Diretriz Brasileira de Hipertensão Arterial (SBC, 2020); KDIGO", revisao: "pendente de revisão médica" },
-      { tipo: "mc", enunciado: "Na urgência hipertensiva, sem lesão aguda de órgão-alvo, qual é a conduta mais adequada?", alts: ["Internação em UTI para redução rápida da pressão", "Redução gradual com medicação oral e seguimento ambulatorial", "Infusão contínua de nitroprussiato", "Redução imediata para 100 x 60 mmHg", "Observação sem tratamento"], gab: 1, comentario: "Na urgência hipertensiva, sem dano agudo a órgão-alvo, a conduta é a redução gradual da pressão com medicação oral e acompanhamento ambulatorial, evitando hipotensão abrupta. A emergência hipertensiva, com lesão aguda de órgão, exige redução controlada em ambiente hospitalar com medicação parenteral.", fonte: "Diretriz Brasileira de Hipertensão Arterial (SBC, 2020)", revisao: "pendente de revisão médica" },
-      { tipo: "ce", enunciado: "Na medida da pressão arterial, o paciente deve permanecer sentado em repouso por cerca de cinco minutos, com o braço apoiado na altura do coração.", gab: true, comentario: "A padronização da medida inclui repouso prévio, posição sentada, braço apoiado na altura do coração e manguito de tamanho adequado. Sem essas condições, os valores podem superestimar a pressão arterial e levar a diagnóstico ou tratamento incorretos.", fonte: "Diretriz Brasileira de Hipertensão Arterial (SBC, 2020)", revisao: "pendente de revisão médica" }
-    ]}]},
-    { nome: "Endocrinologia e Metabologia", assuntos: [{ nome: "Diabetes tipo 2", itens: [
-      { tipo: "mc", enunciado: "Em paciente com diabetes tipo 2 e doença aterosclerótica estabelecida, qual classe de fármaco tem benefício cardiovascular comprovado?", alts: ["Sulfonilureia", "Inibidor de SGLT2 ou agonista de GLP-1", "Glinida", "Acarbose", "Pioglitazona isolada"], gab: 1, comentario: "Em pacientes com diabetes tipo 2 e doença aterosclerótica estabelecida, a escolha deve priorizar fármacos com benefício cardiovascular comprovado em estudos de desfecho. Inibidores de SGLT2 e agonistas de GLP-1 se destacam nesse papel, com proteção renal e cardiovascular em alguns perfis. Sulfonilureias, glinidas, acarbose e pioglitazona isolada não têm o mesmo perfil de benefício cardiovascular nesse contexto. A indicação exata depende de comorbidades, função renal e objetivos individuais, conforme a diretriz vigente.", fonte: "Diretriz de Diabetes (SBD)", revisao: "exemplo" },
-      { tipo: "ce", enunciado: "A metformina é, em geral, a primeira opção para o diabetes tipo 2 quando não há contraindicações e a função renal está preservada.", gab: true, comentario: "A metformina é, de forma geral, a primeira linha no diabetes tipo 2, por eficácia, custo e perfil de segurança. A afirmação só vale na ausência de contraindicações, como insuficiência renal avançada, e com ajuste conforme a função renal. Quando a meta glicêmica não é atingida, ou há indicação específica, outras classes entram em combinação. Em pacientes com doença cardiovascular ou renal, a escolha de fármacos adicionais deve considerar os benefícios comprovados.", fonte: "Diretriz de Diabetes (SBD)", revisao: "exemplo" },
-      { tipo: "fc", frente: "Qual o critério de diagnóstico de diabetes pela glicemia de jejum?", verso: "Glicemia de jejum igual ou acima de 126 mg/dL, confirmada em outra ocasião.", fonte: "Diretriz de Diabetes (SBD)", revisao: "exemplo" },
-      { tipo: "mc", enunciado: "Qual exame reflete o controle glicêmico médio dos últimos dois a três meses?", alts: ["Glicemia de jejum", "Hemoglobina glicada (HbA1c)", "Glicemia pós-prandial", "Frutosamina", "Peptídeo C"], gab: 1, comentario: "A HbA1c reflete a média glicêmica dos últimos dois a três meses, pois depende da vida média das hemácias. A glicemia capilar mostra apenas o momento da medida, e a frutosamina reflete um período mais curto, de cerca de duas a três semanas. O peptídeo C avalia a secreção endógena de insulina.", fonte: "Diretriz de Diabetes (SBD)", revisao: "pendente de revisão médica" },
-      { tipo: "mc", enunciado: "Paciente com diabetes tipo 2 em uso de metformina evolui com TFG menor que 30 mL/min/1,73 m². Qual é a conduta adequada?", alts: ["Manter a dose plena", "Suspender a metformina", "Dobrar a dose para melhor controle", "Trocar por sulfonilureia em dose alta", "Iniciar insulina somente se HbA1c acima de 12%"], gab: 1, comentario: "A metformina é contraindicada quando a TFG é menor que 30 mL/min/1,73 m², pelo risco de acidose lática. Nessa situação, deve ser suspensa, e a terapia passa a ser reajustada com outras classes, considerando a função renal e o risco de cada fármaco.", fonte: "Diretriz de Diabetes (SBD); KDIGO", revisao: "pendente de revisão médica" },
-      { tipo: "mc", enunciado: "Qual é o principal efeito adverso das sulfonilureias?", alts: ["Hipoglicemia", "Hipopotassemia", "Cetoacidose euglicêmica", "Pancreatite isolada", "Constipação intestinal"], gab: 0, comentario: "A hipoglicemia é o principal risco das sulfonilureias, sobretudo em idosos e em pacientes com doença renal, porque o fármaco estimula a secreção de insulina independentemente da glicemia. O ganho de peso também é um efeito comum e deve ser considerado na escolha.", fonte: "Diretriz de Diabetes (SBD)", revisao: "pendente de revisão médica" },
-      { tipo: "ce", enunciado: "No teste oral de tolerância à glicose de 75 g, uma glicemia de duas horas igual ou superior a 200 mg/dL atende ao critério diagnóstico de diabetes.", gab: true, comentario: "O critério diagnóstico de diabetes no teste oral de tolerância à glicose é a glicemia de duas horas igual ou superior a 200 mg/dL, confirmada em outra ocasião quando não há sintomas clássicos. O valor deve ser interpretado com os demais critérios e o contexto clínico.", fonte: "Diretriz de Diabetes (SBD)", revisao: "pendente de revisão médica" },
-      { tipo: "fc", frente: "Qual é a meta de HbA1c geral para muitos adultos com diabetes tipo 2?", verso: "Em geral, menor que 7%, individualizando conforme risco e comorbidades.", fonte: "Diretriz de Diabetes (SBD)", revisao: "exemplo" }
-    ]}]},
-    { nome: "Nefrologia", assuntos: [{ nome: "Doença renal crônica", itens: [
-      { tipo: "mc", enunciado: "Qual exame é usado com maior frequência para estimar a taxa de filtração glomerular em adultos?", alts: ["Ureia sérica isolada", "Creatinina sérica com equação que inclui idade e sexo", "Clearance de inulina de rotina", "Urina de 24 horas para proteína", "Dosagem de potássio"], gab: 1, comentario: "A taxa de filtração glomerular é estimada, na prática, pela creatinina sérica, usando equações como a CKD-EPI, que consideram idade e sexo. A versão mais recente dessa equação dispensa a variável raça. Ureia e potássio não são marcadores adequados da função glomerular, e a clearance de inulina é método de pesquisa, não de rotina. A urina de 24 horas quantifica proteinúria, mas não estima a TFG. Em idade extrema, massa muscular anormal ou certos fármacos, a estimativa pode ser menos precisa e merece interpretação cuidadosa.", fonte: "KDIGO / Sociedade Brasileira de Nefrologia", revisao: "exemplo" },
-      { tipo: "ce", enunciado: "A albuminúria é marcador de lesão renal e de risco cardiovascular, e deve ser avaliada junto com a taxa de filtração glomerular.", gab: true, comentario: "Na doença renal crônica, a TFG sozinha não define o risco. A albuminúria, medida pela relação albumina/creatinina urinária, acrescenta informação sobre lesão glomerular e sobre o risco de progressão e de eventos cardiovasculares. Por isso, o KDIGO recomenda estratificar os pacientes cruzando as categorias de TFG e de albuminúria. A afirmação da questão é certa. Na prática, a alteração deve ser confirmada por repetição da avaliação, em intervalos definidos pela diretriz.", fonte: "KDIGO", revisao: "exemplo" },
-      { tipo: "fc", frente: "Qual é a definição de DRC segundo o KDIGO?", verso: "Alteração da estrutura ou da função dos rins presente por mais de três meses, com TFG menor que 60 mL/min/1,73 m² ou marcador de lesão renal, como albuminúria.", fonte: "KDIGO", revisao: "exemplo" },
-      { tipo: "mc", enunciado: "Segundo o KDIGO, como a doença renal crônica é classificada?", alts: ["Apenas pela creatinina sérica", "Pela combinação de categorias de TFG e de albuminúria", "Apenas pela ureia sérica", "Apenas pela proteinúria de 24 horas", "Pelo clearance de creatinina urinário isolado"], gab: 1, comentario: "O KDIGO classifica a DRC cruzando as categorias de taxa de filtração glomerular (G) com as de albuminúria (A). Essa combinação estratifica melhor o risco de progressão e de eventos cardiovasculares do que qualquer marcador isolado.", fonte: "KDIGO (Chronic Kidney Disease Guideline)", revisao: "pendente de revisão médica" },
-      { tipo: "mc", enunciado: "Qual é o principal fator fisiopatológico da anemia na doença renal crônica?", alts: ["Deficiência isolada de ferro", "Deficiência relativa de eritropoetina", "Hemólise", "Hipervolemia", "Perdas cirúrgicas"], gab: 1, comentario: "A produção insuficiente de eritropoetina pelo rim lesado é um fator central da anemia na DRC. Deficiência de ferro, inflamação, redução da vida das hemácias e perdas sanguíneas também contribuem, e devem ser investigadas antes do tratamento.", fonte: "KDIGO (Anemia in CKD)", revisao: "pendente de revisão médica" },
-      { tipo: "mc", enunciado: "Paciente com DRC apresenta hipercalemia com alteração eletrocardiográfica. Qual medida deve ser feita primeiro?", alts: ["Restrição hídrica", "Gluconato de cálcio intravenoso", "Diurético tiazídico", "Suplementação de potássio", "Aumento da ingestão proteica"], gab: 1, comentario: "O cálcio intravenoso estabiliza a membrana cardíaca de forma rápida quando há alteração eletrocardiográfica por hipercalemia, enquanto insulina com glicose e outras medidas reduzem o potássio. Suplementar potássio nesse cenário agrava o quadro.", fonte: "Diretriz de emergências em nefrologia (SBN)", revisao: "pendente de revisão médica" },
-      { tipo: "ce", enunciado: "Para confirmar a presença de albuminúria persistente, a dosagem deve ser repetida em duas de três amostras coletadas em intervalos de três a seis meses.", gab: true, comentario: "O KDIGO recomenda confirmar a albuminúria elevada com repetição da medida, em duas de três amostras obtidas em intervalos de três a seis meses, para diferenciar alterações transitórias de lesão renal persistente.", fonte: "KDIGO (Chronic Kidney Disease Guideline)", revisao: "pendente de revisão médica" }
-    ]}]},
-    { nome: "Pneumologia", assuntos: [{ nome: "Asma e DPOC", itens: [
-      { tipo: "mc", enunciado: "Qual é o principal fator de risco modificável para o desenvolvimento de DPOC?", alts: ["Poluição urbana isolada", "Tabagismo", "Obesidade", "Hipertensão arterial", "Sedentarismo"], gab: 1, comentario: "O tabagismo é o principal fator de risco modificável para a DPOC, responsável pela maior parte dos casos nos países com alta prevalência de fumo. Poluição, exposição ocupacional e biomassa também contribuem, mas com peso menor no conjunto. Obesidade, hipertensão e sedentarismo não são fatores causais diretos da doença. Além de cessar o tabagismo, o manejo inclui broncodilatadores, vacinação, reabilitação pulmonar e acompanhamento da função pulmonar, conforme o GOLD.", fonte: "GOLD", revisao: "exemplo" },
-      { tipo: "ce", enunciado: "Na DPOC, relação VEF1/CVF pós-broncodilatador menor que 0,70 confirma obstrução persistente ao fluxo aéreo.", gab: true, comentario: "A relação VEF1/CVF pós-broncodilatador abaixo de 0,70 é o critério espirométrico de obstrução persistente ao fluxo aéreo usado pelo GOLD. Quando associado a sintomas ou exposição a fatores de risco, confirma o diagnóstico de DPOC. A medida deve ser feita após broncodilatador, para evitar falsos positivos por reversibilidade. O critério tem limitações em idosos, pois tende a superdiagnosticar obstrução leve. Por isso, a interpretação deve considerar idade, sintomas e gravidade do VEF1 em conjunto.", fonte: "GOLD", revisao: "exemplo" },
-      { tipo: "fc", frente: "Qual é a classe de broncodilatador usada no alívio inicial da asma?", verso: "Beta-2 agonista de curta ação (SABA), inalatório.", fonte: "GINA", revisao: "exemplo" },
-      { tipo: "mc", enunciado: "Qual é o tratamento de manutenção preferido em asma para adultos, segundo a GINA?", alts: ["Beta-2 agonista de curta ação isolado", "Corticoide inalatório associado a beta-2 agonista de longa ação", "Corticoide oral contínuo", "Anticolinérgico isolado", "Teofilina"], gab: 1, comentario: "A GINA recomenda que adultos com asma usem corticoide inalatório associado a um beta-2 agonista de longa ação, de preferência o formoterol, que também pode ser usado como alívio no mesmo inalador. O beta-2 de curta ação isolado não controla a inflamação das vias aéreas e não deve ser o único tratamento.", fonte: "GINA (Global Strategy for Asthma Management)", revisao: "pendente de revisão médica" },
-      { tipo: "mc", enunciado: "Qual é o padrão espirométrico típico de distúrbio ventilatório obstrutivo?", alts: ["VEF1/CVF reduzida", "CVF reduzida com VEF1/CVF normal", "CPT aumentada isolada", "DLCO isolada reduzida", "Pressão inspiratória máxima reduzida"], gab: 0, comentario: "No padrão obstrutivo, a relação VEF1/CVF está reduzida, porque o ar sai lentamente dos pulmões. O padrão restritivo costuma mostrar CVF reduzida com relação VEF1/CVF normal ou aumentada, o que diferencia os dois quadros.", fonte: "Diretriz de Espirometria (SBPT)", revisao: "pendente de revisão médica" },
-      { tipo: "mc", enunciado: "Paciente com DPOC grave em exacerbação, com acidose respiratória e hipercapnia, sem contraindicações. Qual é a conduta indicada?", alts: ["Alta hospitalar imediata", "Ventilação não invasiva", "Uso de sedativo para conforto", "Oxigênio em alto fluxo sem monitorização", "Apenas antibiótico"], gab: 1, comentario: "A ventilação não invasiva reduz a necessidade de intubação e a mortalidade em exacerbação da DPOC com acidose respiratória e hipercapnia. Ela deve ser associada a broncodilatadores, corticoide sistêmico e antibiótico, quando indicado, conforme o quadro clínico.", fonte: "GOLD (Global Strategy for COPD)", revisao: "pendente de revisão médica" },
-      { tipo: "ce", enunciado: "Em pacientes com DPOC, a vacinação contra influenza é recomendada como medida de prevenção de exacerbações.", gab: true, comentario: "A vacinação contra influenza está recomendada para pacientes com DPOC, por reduzir o risco de infecções respiratórias e de exacerbações. Outras vacinas, como a pneumocócica, também fazem parte da prevenção, conforme as diretrizes vigentes.", fonte: "GOLD (Global Strategy for COPD); Ministério da Saúde", revisao: "pendente de revisão médica" }
-    ]}]}
-
+    // As questões ficam na pasta questoes/ (um arquivo por especialidade) e são carregadas ao abrir o site.
+    // Novas especialidades: sempre acrescentar no FIM da lista.
+    { nome: "Cardiologia", assuntos: [] },
+    { nome: "Endocrinologia e Metabologia", assuntos: [] },
+    { nome: "Nefrologia", assuntos: [] },
+    { nome: "Pneumologia", assuntos: [] }
     ,{ nome: "Reumatologia", assuntos: [] },
     { nome: "Gastroenterologia", assuntos: [] },
     { nome: "Infectologia", assuntos: [] },
@@ -238,7 +206,6 @@ const DATA = {
     { nome: "Semiologia", assuntos: [] },
     { nome: "Nutrologia", assuntos: [] },
     { nome: "Atenção Primária", assuntos: [] },
-    // Novas especialidades: sempre acrescentar no FIM da lista, para não mudar o histórico salvo dos usuários.
     { nome: "Anestesiologia", assuntos: [] },
     { nome: "Ginecologia e Obstetrícia", assuntos: [] },
     { nome: "Pediatria", assuntos: [] },
@@ -311,7 +278,11 @@ const PLANOS = [
     { sigla: 'TEOT', nome: 'Título de Especialista em Ortopedia e Traumatologia', para: 'Ortopedistas em prova de título',
       desc: 'Revisão de trauma ortopédico, ortopedia pediátrica e afecções do aparelho locomotor.',
       inclui: ['Questões de ortopedia e traumatologia por assunto', 'Flashcards de classificações', 'Simulados por tema', 'Atualizações de diretrizes'],
-      areas: ['Ortopedia', 'Cirurgia'] }
+      areas: ['Ortopedia', 'Cirurgia'] },
+    { sigla: 'TEPsiq', nome: 'Título de Especialista em Psiquiatria', para: 'Psiquiatras em prova de título',
+      desc: 'Revisão de psicopatologia, diagnóstico, psicofarmacologia, psiquiatria da infância e do idoso e aspectos éticos e legais.',
+      inclui: ['Questões de psiquiatria por assunto', 'Flashcards de critérios diagnósticos e psicofármacos', 'Simulados por tema', 'Atualizações de diretrizes'],
+      areas: ['Psiquiatria', 'Fármacos', 'Neurologia', 'Geriatria'] }
   ]},
   { grupo: 'Carreira e atualização', curto: 'Carreira', itens: [
     { sigla: 'Concursos Médicos', nome: 'Concursos públicos para médicos', para: 'Candidatos a concursos municipais, estaduais, federais e militares',
@@ -334,14 +305,42 @@ function renderAuth() {
 }
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const KEY = 'qdm_proto';
+const KEY = 'qdm_v2';
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
 S.done = S.done || {}; S.fc = S.fc || {}; S.reset = S.reset || {}; S.sims = S.sims || []; S.last = new Date().toISOString();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const ui = { tab: 'h', spec: 0, open: { left: true, right: true }, simTotal: 10, simDist: {}, simOpen: null };
 
-function itemsOf(si) { return DATA.specs[si].assuntos.flatMap((a, ai) => a.itens.map((it, ii) => ({ it, id: si + '-' + ai + '-' + ii, assunto: a.nome }))); }
+function itemsOf(si) { return DATA.specs[si].assuntos.flatMap(a => a.itens.map(it => ({ it, id: it.id, assunto: a.nome }))); }
+const IDX = {};
+const siOf = id => (IDX[id.replace(/_show$/, '')] || { si: -1 }).si;
+// No lançamento, trocar para false: assim só aparecem questões com revisor preenchido.
+const MOSTRAR_PENDENTES = true;
+async function carregarQuestoes() {
+  const r = await fetch('questoes/indice.json', { cache: 'no-cache' });
+  if (!r.ok) throw new Error('indice.json');
+  const ind = await r.json();
+  const arqs = await Promise.all(ind.arquivos.map(a => fetch('questoes/' + a, { cache: 'no-cache' }).then(x => { if (!x.ok) throw new Error(a); return x.json(); })));
+  arqs.forEach(f => {
+    const si = DATA.specs.findIndex(s => s.nome === f.especialidade);
+    if (si < 0) { console.warn('Especialidade fora do menu:', f.especialidade); return; }
+    const sp = DATA.specs[si];
+    f.questoes.forEach(q => {
+      if (!q.revisor && !MOSTRAR_PENDENTES) return;
+      let a = sp.assuntos.find(x => x.nome === q.assunto);
+      if (!a) sp.assuntos.push(a = { nome: q.assunto, itens: [] });
+      const it = { id: q.id, tipo: q.tipo, fonte: q.fonte || '', revisao: q.revisor ? 'revisado por ' + q.revisor + (q.data_revisao ? ' em ' + q.data_revisao : '') : 'pendente de revisão médica' };
+      if (q.tipo === 'fc') { it.frente = q.frente; it.verso = q.verso; }
+      else {
+        it.enunciado = q.enunciado; it.comentario = q.comentario || '';
+        if (q.tipo === 'mc') { it.alts = q.alternativas; it.gab = q.gabarito.toUpperCase().charCodeAt(0) - 65; }
+        else it.gab = q.gabarito.toUpperCase() === 'C';
+      }
+      a.itens.push(it); IDX[q.id] = { it, si, assunto: a.nome };
+    });
+  });
+}
 
 function renderNav() {
   $('#nav').innerHTML = DATA.specs.map((s, i) => ({ s, i })).sort((a, b) => a.s.nome.localeCompare(b.s.nome, 'pt-BR')).map(({ s, i }) =>
@@ -357,7 +356,7 @@ function renderItem(it, id) {
     h += `<div class="flip">${esc(it.frente)}</div>`;
     if (!st && !S.fc[id + '_show']) h += `<div class="row"><button class="ghost" data-act="show" data-id="${id}">Mostrar verso</button></div>`;
     else {
-      h += `<div class="gab">${esc(it.verso)}<div class="muted">Fonte: ${esc(it.fonte)} · revisão: ${esc(it.revisao)}</div></div>`;
+      h += `<div class="gab">${esc(it.verso)}<div class="muted">Fonte: ${esc(it.fonte)} · ${esc(it.revisao)}</div></div>`;
       if (!st) h += `<div class="row"><button class="primary" data-act="fc" data-id="${id}" data-v="k">Sabia</button><button class="ghost" data-act="fc" data-id="${id}" data-v="n">Não sabia</button></div>`;
       else h += `<p class="muted">Marcado como: ${st === 'k' ? 'sabia' : 'não sabia'}</p>`;
     }
@@ -372,7 +371,7 @@ function renderItem(it, id) {
     if (d) {
       h += `<div class="res ${d.ok ? 'ok' : 'no'}">${d.ok ? 'Acertou' : 'Errou'}</div>`;
       const gl = it.tipo === 'mc' ? String.fromCharCode(65 + it.gab) : (it.gab ? 'Certo' : 'Errado');
-      h += `<div class="gab"><b>Gabarito: ${gl}</b><br>${esc(it.comentario)}<div class="muted">Fonte: ${esc(it.fonte)} · revisão: ${esc(it.revisao)}</div></div>`;
+      h += `<div class="gab"><b>Gabarito: ${gl}</b><br>${esc(it.comentario)}<div class="muted">Fonte: ${esc(it.fonte)} · ${esc(it.revisao)}</div></div>`;
     }
   }
   return h + '</div>';
@@ -380,11 +379,11 @@ function renderItem(it, id) {
 
 function renderMainQ() {
   const sp = DATA.specs[ui.spec];
-  let h = '<div class="mbar"><button class="ghost" data-act="mleft">Especialidades</button><button class="ghost" data-act="mright">Painel</button></div>' + `<h2>${esc(sp.nome)}</h2><p class="muted">Lista por assunto. Responda antes de ver o gabarito.</p>`;
+  let h = '<div class="mbar"><button class="ghost" data-act="mleft">Especialidades</button><button class="ghost" data-act="mright">Painel</button></div>' + `<h2>${esc(sp.nome)}</h2><p class="muted">Lista por assunto. Responda antes de ver o gabarito.</p>` + (ui.erroCarga ? '<div class="card res no">Não foi possível carregar as questões. Verifique a conexão e recarregue a página.</div>' : '');
   if (!sp.assuntos.length) return h + '<div class="card muted">Conteúdo em preparação. As questões desta subespecialidade serão publicadas em breve.</div>';
   sp.assuntos.forEach((a, ai) => {
     h += `<h3>${esc(a.nome)}</h3>`;
-    a.itens.forEach((it, ii) => { h += renderItem(it, ui.spec + '-' + ai + '-' + ii); });
+    a.itens.forEach(it => { h += renderItem(it, it.id); });
   });
   const all = itemsOf(ui.spec).filter(x => x.it.tipo !== 'fc' && S.done[x.id]);
   h += `<div class="card"><b>Gabarito comentado da lista</b><p class="muted">${all.length} de ${itemsOf(ui.spec).filter(x => x.it.tipo !== 'fc').length} respondidas.</p>` +
@@ -435,13 +434,13 @@ function renderSimItem(sim, x, n) {
   });
   if (r) h += `<div class="res ${r.ok ? 'ok' : 'no'}">${r.ok ? 'Acertou' : 'Errou'}</div>`;
   else if (sim.finalizado) h += '<div class="res no">Não respondida</div>';
-  if (r || sim.finalizado) h += `<div class="gab"><b>Gabarito: ${it.tipo === 'mc' ? String.fromCharCode(65 + it.gab) : (it.gab ? 'Certo' : 'Errado')}</b><br>${esc(it.comentario)}<div class="muted">Fonte: ${esc(it.fonte)} · revisão: ${esc(it.revisao)}</div></div>`;
+  if (r || sim.finalizado) h += `<div class="gab"><b>Gabarito: ${it.tipo === 'mc' ? String.fromCharCode(65 + it.gab) : (it.gab ? 'Certo' : 'Errado')}</b><br>${esc(it.comentario)}<div class="muted">Fonte: ${esc(it.fonte)} · ${esc(it.revisao)}</div></div>`;
   return h + '</div>';
 }
 function renderSim(sim) {
   const respN = Object.keys(sim.resp).length;
   let h = `<button class="ghost" data-act="simBack">← Voltar</button><h2 style="margin-top:12px">${esc(sim.nome)}</h2><p class="muted">${respN} de ${sim.total} respondidas${sim.finalizado ? ` · nota ${sim.nota}%` : ''}</p>`;
-  h += sim.itens.map((x, n) => renderSimItem(sim, x, n + 1)).join('');
+  h += sim.itens.filter(x => findItem(x.q)).map((x, n) => renderSimItem(sim, x, n + 1)).join('');
   if (!sim.finalizado) h += `<button class="primary" data-act="simFinish" data-id="${sim.id}">Finalizar simulado</button>`;
   return h;
 }
@@ -476,17 +475,17 @@ function updList(f) {
 
 function statsOf(si) {
   const from = (S.reset && S.reset[si]) || 0;
-  return Object.entries(S.done).filter(([id, v]) => +id.split('-')[0] === si && (v.t || 0) >= from);
+  return Object.entries(S.done).filter(([id, v]) => siOf(id) === si && (v.t || 0) >= from);
 }
 function errorsOf(si) {
   const from = (S.reset && S.reset[si]) || 0, e = {};
-  const nome = id => DATA.specs[si].assuntos[+id.split('-')[1]].nome;
+  const nome = id => IDX[id.replace(/_show$/, '')].assunto;
   Object.entries(S.done).forEach(([id, v]) => {
-    if (+id.split('-')[0] !== si || v.ok || (v.t || 0) < from) return;
+    if (siOf(id) !== si || v.ok || (v.t || 0) < from) return;
     e[nome(id)] = (e[nome(id)] || 0) + 1;
   });
   Object.entries(S.fc).forEach(([id, v]) => {
-    if (id.endsWith('_show') || v !== 'n' || +id.split('-')[0] !== si) return;
+    if (id.endsWith('_show') || v !== 'n' || siOf(id) !== si) return;
     e[nome(id)] = (e[nome(id)] || 0) + 1;
   });
   return e;
@@ -494,7 +493,7 @@ function errorsOf(si) {
 function specStatsAll() {
   return DATA.specs.map((s, i) => {
     const r = statsOf(i), ok = r.filter(([, v]) => v.ok).length;
-    return { i, nome: s.nome, total: Object.keys(S.done).filter(id => +id.split('-')[0] === i).length, n: r.length, p: r.length ? Math.round(ok / r.length * 100) : 0 };
+    return { i, nome: s.nome, total: Object.keys(S.done).filter(id => siOf(id) === i).length, n: r.length, p: r.length ? Math.round(ok / r.length * 100) : 0 };
   });
 }
 function insightsHtml() {
@@ -529,25 +528,6 @@ function renderDash() {
     <b>Acerto por especialidade</b>${bySpec}
     <div class="row" style="margin:12px 0"><button class="ghost" data-act="panel" data-v="edit">Editar estatísticas</button><button class="ghost" data-act="panel" data-v="insights">Insights de erros</button></div>${panel}`;
 }
-function renderDashOld() {
-  const rs = Object.entries(S.done);
-  const tot = rs.length, ok = rs.filter(([, v]) => v.ok).length;
-  const pct = tot ? Math.round(ok / tot * 100) : 0;
-  const fcAll = DATA.specs.reduce((n, s) => n + itemsOf(DATA.specs.indexOf(s)).filter(x => x.it.tipo === 'fc').length, 0);
-  const fcRev = Object.keys(S.fc).filter(k => !k.endsWith('_show')).length;
-  const bySpec = DATA.specs.map((s, i) => {
-    const r = rs.filter(([id]) => id.startsWith(i + '-'));
-    const p = r.length ? Math.round(r.filter(([, v]) => v.ok).length / r.length * 100) : 0;
-    return `<div><span>${esc(s.nome)}</span> <span class="muted">${r.length} resp. · ${p}%</span><div class="bar"><i style="width:${p}%"></i></div></div>`;
-  }).join('');
-  const last = S.last ? new Date(S.last).toLocaleString('pt-BR') : '—';
-  $('#dash').innerHTML = `<b>Seu desempenho</b>
-    <div class="kpi" style="margin-top:8px"><div><b>${tot}</b>questões</div><div><b>${pct}%</b>acerto geral</div><div><b>${fcRev}</b>flashcards revisados</div><div><b>${fcAll - fcRev}</b>cards pendentes</div></div>
-    <p class="muted">Último acesso: ${last}</p>
-    <b>Acerto por especialidade</b>${bySpec}
-    <p class="muted">Evolução ao longo do tempo e assuntos com menor desempenho entram na versão completa.</p>`;
-}
-
 function render() {
   renderAuth();
   renderNav();
@@ -602,16 +582,17 @@ document.body.addEventListener('click', e => {
     const it = findItem(id);
     const val = it.tipo === 'mc' ? +v : !!+v;
     const ok = it.tipo === 'mc' ? val === it.gab : val === it.gab;
-    S.done[id] = { ans: it.tipo === 'mc' ? +v : +v, ok, spec: +id.split('-')[0], t: Date.now() };
+    S.done[id] = { ans: it.tipo === 'mc' ? +v : +v, ok, spec: siOf(id), t: Date.now() };
   }
   save(); render();
   if (a === 'plano' && ui.plano) { const el = document.getElementById(plId(ui.plano)); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
 });
 document.body.addEventListener('change', e => { if (e.target.id === 'f') $('#ulist').innerHTML = updList(e.target.value); if (e.target.dataset.sd !== undefined) { ui.simDist[+e.target.dataset.sd] = Math.max(0, +e.target.value || 0); render(); } });
 
-function findItem(id) { const [s, a, i] = id.split('-').map(Number); return DATA.specs[s].assuntos[a].itens[i]; }
+function findItem(id) { return IDX[id] ? IDX[id].it : null; }
 
-render();
+$('#main').innerHTML = '<p class="muted">Carregando questões…</p>';
+carregarQuestoes().catch(e => { console.error(e); ui.erroCarga = true; }).finally(render);
 </script>
 </body>
 </html>

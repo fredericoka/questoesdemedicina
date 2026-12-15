@@ -1,0 +1,8 @@
+{
+  "arquivos": [
+    "cardiologia.json",
+    "endocrinologia-e-metabologia.json",
+    "nefrologia.json",
+    "pneumologia.json"
+  ]
+}

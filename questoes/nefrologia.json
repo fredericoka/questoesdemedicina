@@ -1,0 +1,109 @@
+{
+  "especialidade": "Nefrologia",
+  "questoes": [
+    {
+      "id": "NEFRO-DRC-005",
+      "assunto": "Doença renal crônica",
+      "tipo": "mc",
+      "enunciado": "Qual exame é usado com maior frequência para estimar a taxa de filtração glomerular em adultos?",
+      "alternativas": [
+        "Ureia sérica isolada",
+        "Creatinina sérica com equação que inclui idade e sexo",
+        "Clearance de inulina de rotina",
+        "Urina de 24 horas para proteína",
+        "Dosagem de potássio"
+      ],
+      "gabarito": "B",
+      "comentario": "A taxa de filtração glomerular é estimada, na prática, pela creatinina sérica, usando equações como a CKD-EPI, que consideram idade e sexo. A versão mais recente dessa equação dispensa a variável raça. Ureia e potássio não são marcadores adequados da função glomerular, e a clearance de inulina é método de pesquisa, não de rotina. A urina de 24 horas quantifica proteinúria, mas não estima a TFG. Em idade extrema, massa muscular anormal ou certos fármacos, a estimativa pode ser menos precisa e merece interpretação cuidadosa.",
+      "fonte": "KDIGO / Sociedade Brasileira de Nefrologia",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "NEFRO-DRC-006",
+      "assunto": "Doença renal crônica",
+      "tipo": "ce",
+      "enunciado": "A albuminúria é marcador de lesão renal e de risco cardiovascular, e deve ser avaliada junto com a taxa de filtração glomerular.",
+      "gabarito": "C",
+      "comentario": "Na doença renal crônica, a TFG sozinha não define o risco. A albuminúria, medida pela relação albumina/creatinina urinária, acrescenta informação sobre lesão glomerular e sobre o risco de progressão e de eventos cardiovasculares. Por isso, o KDIGO recomenda estratificar os pacientes cruzando as categorias de TFG e de albuminúria. A afirmação da questão é certa. Na prática, a alteração deve ser confirmada por repetição da avaliação, em intervalos definidos pela diretriz.",
+      "fonte": "KDIGO",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "NEFRO-DRC-007",
+      "assunto": "Doença renal crônica",
+      "tipo": "fc",
+      "frente": "Qual é a definição de DRC segundo o KDIGO?",
+      "verso": "Alteração da estrutura ou da função dos rins presente por mais de três meses, com TFG menor que 60 mL/min/1,73 m² ou marcador de lesão renal, como albuminúria.",
+      "fonte": "KDIGO",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "NEFRO-DRC-001",
+      "assunto": "Doença renal crônica",
+      "tipo": "mc",
+      "enunciado": "Segundo o KDIGO, como a doença renal crônica é classificada?",
+      "alternativas": [
+        "Apenas pela creatinina sérica",
+        "Pela combinação de categorias de TFG e de albuminúria",
+        "Apenas pela ureia sérica",
+        "Apenas pela proteinúria de 24 horas",
+        "Pelo clearance de creatinina urinário isolado"
+      ],
+      "gabarito": "B",
+      "comentario": "O KDIGO classifica a DRC cruzando as categorias de taxa de filtração glomerular (G) com as de albuminúria (A). Essa combinação estratifica melhor o risco de progressão e de eventos cardiovasculares do que qualquer marcador isolado.",
+      "fonte": "KDIGO (Chronic Kidney Disease Guideline)",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "NEFRO-DRC-002",
+      "assunto": "Doença renal crônica",
+      "tipo": "mc",
+      "enunciado": "Qual é o principal fator fisiopatológico da anemia na doença renal crônica?",
+      "alternativas": [
+        "Deficiência isolada de ferro",
+        "Deficiência relativa de eritropoetina",
+        "Hemólise",
+        "Hipervolemia",
+        "Perdas cirúrgicas"
+      ],
+      "gabarito": "B",
+      "comentario": "A produção insuficiente de eritropoetina pelo rim lesado é um fator central da anemia na DRC. Deficiência de ferro, inflamação, redução da vida das hemácias e perdas sanguíneas também contribuem, e devem ser investigadas antes do tratamento.",
+      "fonte": "KDIGO (Anemia in CKD)",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "NEFRO-DRC-003",
+      "assunto": "Doença renal crônica",
+      "tipo": "mc",
+      "enunciado": "Paciente com DRC apresenta hipercalemia com alteração eletrocardiográfica. Qual medida deve ser feita primeiro?",
+      "alternativas": [
+        "Restrição hídrica",
+        "Gluconato de cálcio intravenoso",
+        "Diurético tiazídico",
+        "Suplementação de potássio",
+        "Aumento da ingestão proteica"
+      ],
+      "gabarito": "B",
+      "comentario": "O cálcio intravenoso estabiliza a membrana cardíaca de forma rápida quando há alteração eletrocardiográfica por hipercalemia, enquanto insulina com glicose e outras medidas reduzem o potássio. Suplementar potássio nesse cenário agrava o quadro.",
+      "fonte": "Diretriz de emergências em nefrologia (SBN)",
+      "revisor": null,
+      "data_revisao": null
+    },
+    {
+      "id": "NEFRO-DRC-004",
+      "assunto": "Doença renal crônica",
+      "tipo": "ce",
+      "enunciado": "Para confirmar a presença de albuminúria persistente, a dosagem deve ser repetida em duas de três amostras coletadas em intervalos de três a seis meses.",
+      "gabarito": "C",
+      "comentario": "O KDIGO recomenda confirmar a albuminúria elevada com repetição da medida, em duas de três amostras obtidas em intervalos de três a seis meses, para diferenciar alterações transitórias de lesão renal persistente.",
+      "fonte": "KDIGO (Chronic Kidney Disease Guideline)",
+      "revisor": null,
+      "data_revisao": null
+    }
+  ]
+}
