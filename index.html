@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Questões de Medicina (QdM)</title>
+<meta name="claude:search" content="Protótipo de plataforma de treino e atualização médica em português, com questões por subespecialidade, flashcards, guia de atualizações e painel de desempenho. Conteúdo de exemplo.">
+<style>
+:root{--bg:#f4f7fa;--surface:#fff;--text:#0f2233;--muted:#5b6b7a;--line:#dfe6ec;--navy:#0B3C5D;--accent:#0B3C5D;--green:#22B573;--gold:#D4A93A;--bad:#c0392b}
+:root[data-theme="dark"]{--bg:#1a2330;--surface:#222d3b;--text:#eef2f5;--muted:#a9b6c3;--line:#33425a;--accent:#7fd8b0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1a2330;--surface:#222d3b;--text:#eef2f5;--muted:#a9b6c3;--line:#33425a;--accent:#7fd8b0}}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;display:flex;flex-direction:column;min-height:100%;padding-bottom:env(safe-area-inset-bottom,0px)}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.brand{font-weight:800;color:var(--navy);font-size:18px;letter-spacing:.3px}
+.brand span{color:var(--green)}
+.tab{background:none;border:0;padding:8px 12px;border-radius:8px;color:var(--muted);cursor:pointer;font:inherit}
+.tab.on{background:var(--navy);color:#fff}
+.spacer{flex:1}
+.mob-name{display:none}
+header > button:first-child{background:#f7f3ee!important;border-radius:12px;padding:6px 10px!important}
+.mbar{display:none}
+button{font:inherit;cursor:pointer}
+.ghost{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px}
+.primary{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:8px 14px}
+.layout{display:grid;grid-template-columns:220px 1fr 250px;flex:1;transition:grid-template-columns .2s}
+aside{background:#fbf1e8;color:#3b2a20;overflow:auto;padding:12px;min-width:0;font-size:13px}
+:root[data-theme="dark"] aside{background:#283140;color:var(--text)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) aside{background:#283140;color:var(--text)}}
+aside.left{border-right:1px solid var(--line)}
+aside.right{border-left:1px solid var(--line)}
+aside.collapsed{padding:8px 6px}
+aside.collapsed .txt{display:none}
+aside .nav button{font-size:13px;padding:6px 8px}
+aside .kpi b{font-size:16px}
+aside h3{font-size:13px;margin:14px 0 6px}
+aside .muted{font-size:12px}
+.toggle{display:block;margin-bottom:10px;width:100%}
+.nav button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:8px;color:var(--text)}
+.nav button.on{background:var(--navy);color:#fff}
+.nav .ini{display:none;font-weight:700;text-align:center}
+aside.collapsed .nav .ini{display:block}
+main{padding:20px;min-width:0}
+h2{margin:0 0 4px;color:var(--accent)}
+:root[data-theme="dark"] h2{color:#8fd3b1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h2{color:#8fd3b1}}
+h3{margin:22px 0 8px;font-size:16px;color:var(--gold)}
+.muted{color:var(--muted);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.badge{display:inline-block;font-size:12px;border-radius:999px;padding:2px 9px;background:var(--line);color:var(--muted);margin-bottom:8px}
+.alt{display:block;width:100%;text-align:left;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 10px;margin:6px 0}
+.alt.ok{border-color:var(--green);background:rgba(34,181,115,.12)}
+.alt.no{border-color:var(--bad);background:rgba(192,57,43,.1)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.gab{margin-top:10px;padding:10px 12px;border-left:3px solid var(--green);background:rgba(34,181,115,.08);border-radius:6px;font-size:14px}
+.res{font-weight:700;margin-top:8px}
+.res.ok{color:var(--green)}.res.no{color:var(--bad)}
+.bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin:4px 0 10px}
+.bar>i{display:block;height:100%;background:var(--green)}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.kpi div{background:var(--bg);border-radius:10px;padding:10px}
+.kpi b{display:block;font-size:20px;color:var(--navy)}
+:root[data-theme="dark"] .kpi b{color:#8fd3b1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kpi b{color:#8fd3b1}}
+select{font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+footer{margin-top:auto;padding:8px 16px;border-top:1px solid var(--line);font-size:11px;line-height:1.5;color:var(--muted);text-align:left;background:var(--surface)}
+footer .copy{display:block;margin-bottom:2px}
+.flip{min-height:90px;display:flex;align-items:center;font-size:16px}
+@media (max-width:900px){
+ .layout{grid-template-columns:1fr!important}
+ header{position:static;padding:8px 12px}
+ header img{height:44px!important}
+ header > span.muted{display:none}
+ .mob-name{display:inline!important;font-weight:800;font-size:16px;color:var(--text)}
+ header nav{display:flex;gap:4px;overflow-x:auto;max-width:100%;white-space:nowrap}
+ .tab{padding:8px 10px}
+ aside{border:0!important;padding:12px!important}
+ aside.collapsed .txt{display:revert!important}
+ aside.collapsed .nav .ini{display:none!important}
+
+
+ .nav button{width:100%;min-height:44px}
+ .nav .ini{display:none!important}
+ aside.left,aside.right{position:fixed;top:0;bottom:0;width:82%;max-width:320px;z-index:30;transition:transform .2s;overflow:auto;box-shadow:0 0 24px rgba(0,0,0,.25)}
+ aside.left{left:0;transform:translateX(-105%)}
+ aside.right{right:0;transform:translateX(105%)}
+ body.m-left aside.left,body.m-right aside.right{transform:none}
+ .mbar{display:flex;gap:8px;margin-bottom:12px}
+ main{padding:12px}
+ h2{font-size:20px}
+ button{min-height:40px}
+ .kpi{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <button data-act="tab" data-v="h" title="Ir para o Início" style="background:none;border:0;padding:0;cursor:pointer"><img src="logo-qd-transparente.png" alt="QdM - Questões de Medicina" style="height:64px;width:auto;display:block"></button><span class="mob-name">QdM</span>
+  <nav>
+    <button class="tab" data-act="tab" data-v="q">Questões</button>
+    <button class="tab" data-act="tab" data-v="f">Flashcards</button>
+    <button class="tab" data-act="tab" data-v="s">Simulados</button>
+    <button class="tab" data-act="tab" data-v="r">Resumos</button>
+    <button class="tab" data-act="tab" data-v="d">Diretrizes</button>
+    <button class="tab" data-act="tab" data-v="u">Atualizações</button>
+  </nav>
+  <div class="spacer"></div>
+  <span id="auth"></span>
+  <button class="ghost" data-act="theme">Tema</button>
+  <span class="muted">Protótipo · conteúdo de exemplo</span>
+</header>
+<div class="layout" id="layout">
+  <aside class="left" id="left">
+    <button class="ghost toggle" data-act="left" title="Recolher menu">&#9776; <span class="txt">Recolher</span></button>
+    <nav class="nav" id="nav"></nav>
+  </aside>
+  <main id="main"></main>
+  <aside class="right" id="right">
+    <button class="ghost toggle" data-act="right" title="Recolher painel">&#9776; <span class="txt">Recolher painel</span></button>
+    <div class="txt" id="dash"></div>
+  </aside>
+</div>
+<footer><span class="copy">© 2026 Questões de Medicina (QdM). Todos os direitos reservados.</span><span>QdM é uma plataforma de treinamento e atualização médica. Não se destina a consultas teóricas com finalidade assistencial. As informações não substituem o julgamento clínico nem as diretrizes vigentes para cada caso.</span></footer>
+
+<script>
+const DATA = {
+  specs: [
+    { nome: "Cardiologia", assuntos: [{ nome: "Hipertensão arterial", itens: [
+      { tipo: "mc", enunciado: "Segundo a diretriz brasileira de hipertensão arterial (SBC, 2020), qual é a meta pressórica geral recomendada para a maioria dos adultos, quando tolerada?", alts: ["<130 x 80 mmHg", "<140 x 90 mmHg", "<150 x 100 mmHg", "<120 x 70 mmHg", "<160 x 100 mmHg"], gab: 0, comentario: "Para a maioria dos adultos com hipertensão, a meta pressórica geral é inferior a 130 x 80 mmHg, desde que tolerada sem efeitos adversos importantes. A medida deve ser feita de forma padronizada, com técnica correta e, quando indicado, monitorização residencial ou ambulatorial. Metas mais baixas podem ser consideradas em grupos específicos, como diabéticos ou pacientes com doença renal, conforme a diretriz. Como esta é uma questão de exemplo, confira sempre a versão mais recente da diretriz antes de usar o conteúdo.", fonte: "Diretriz Brasileira de Hipertensão Arterial (SBC, 2020)", revisao: "exemplo" },
+      { tipo: "ce", enunciado: "Na insuficiência cardíaca com fração de ejeção reduzida, os inibidores da enzima conversora ou bloqueadores do receptor de angiotensina ocupam papel central no tratamento.", gab: true, comentario: "Na insuficiência cardíaca com fração de ejeção reduzida, o tratamento de base inclui quatro pilares: inibidor da enzima conversora ou bloqueador do receptor de angiotensina (ou sacubitril-valsartana), betabloqueador, antagonista de mineralocorticoide e inibidor de SGLT2. A afirmação é certa, porque essas classes têm papel central e benefício em mortalidade e hospitalização. A introdução deve ser gradual, com monitorização de pressão, potássio e função renal. Confirme a sequência e as doses recomendadas na diretriz vigente.", fonte: "Diretriz de Insuficiência Cardíaca (SBC)", revisao: "exemplo" },
+      { tipo: "fc", frente: "Qual é a meta de HbA1c geral para muitos adultos com diabetes tipo 2?", verso: "Em geral, menor que 7%, individualizando conforme risco e comorbidades.", fonte: "Diretriz de Diabetes (SBD)", revisao: "exemplo" }
+    ]}]},
+    { nome: "Endocrinologia e Metabologia", assuntos: [{ nome: "Diabetes tipo 2", itens: [
+      { tipo: "mc", enunciado: "Em paciente com diabetes tipo 2 e doença aterosclerótica estabelecida, qual classe de fármaco tem benefício cardiovascular comprovado?", alts: ["Sulfonilureia", "Inibidor de SGLT2 ou agonista de GLP-1", "Glinida", "Acarbose", "Pioglitazona isolada"], gab: 1, comentario: "Em pacientes com diabetes tipo 2 e doença aterosclerótica estabelecida, a escolha deve priorizar fármacos com benefício cardiovascular comprovado em estudos de desfecho. Inibidores de SGLT2 e agonistas de GLP-1 se destacam nesse papel, com proteção renal e cardiovascular em alguns perfis. Sulfonilureias, glinidas, acarbose e pioglitazona isolada não têm o mesmo perfil de benefício cardiovascular nesse contexto. A indicação exata depende de comorbidades, função renal e objetivos individuais, conforme a diretriz vigente.", fonte: "Diretriz de Diabetes (SBD)", revisao: "exemplo" },
+      { tipo: "ce", enunciado: "A metformina é, em geral, a primeira opção para o diabetes tipo 2 quando não há contraindicações e a função renal está preservada.", gab: true, comentario: "A metformina é, de forma geral, a primeira linha no diabetes tipo 2, por eficácia, custo e perfil de segurança. A afirmação só vale na ausência de contraindicações, como insuficiência renal avançada, e com ajuste conforme a função renal. Quando a meta glicêmica não é atingida, ou há indicação específica, outras classes entram em combinação. Em pacientes com doença cardiovascular ou renal, a escolha de fármacos adicionais deve considerar os benefícios comprovados.", fonte: "Diretriz de Diabetes (SBD)", revisao: "exemplo" },
+      { tipo: "fc", frente: "Qual o critério de diagnóstico de diabetes pela glicemia de jejum?", verso: "Glicemia de jejum igual ou acima de 126 mg/dL, confirmada em outra ocasião.", fonte: "Diretriz de Diabetes (SBD)", revisao: "exemplo" }
+    ]}]},
+    { nome: "Nefrologia", assuntos: [{ nome: "Doença renal crônica", itens: [
+      { tipo: "mc", enunciado: "Qual exame é usado com maior frequência para estimar a taxa de filtração glomerular em adultos?", alts: ["Ureia sérica isolada", "Creatinina sérica com equação que inclui idade e sexo", "Clearance de inulina de rotina", "Urina de 24 horas para proteína", "Dosagem de potássio"], gab: 1, comentario: "A taxa de filtração glomerular é estimada, na prática, pela creatinina sérica, usando equações como a CKD-EPI, que consideram idade e sexo. A versão mais recente dessa equação dispensa a variável raça. Ureia e potássio não são marcadores adequados da função glomerular, e a clearance de inulina é método de pesquisa, não de rotina. A urina de 24 horas quantifica proteinúria, mas não estima a TFG. Em idade extrema, massa muscular anormal ou certos fármacos, a estimativa pode ser menos precisa e merece interpretação cuidadosa.", fonte: "KDIGO / Sociedade Brasileira de Nefrologia", revisao: "exemplo" },
+      { tipo: "ce", enunciado: "A albuminúria é marcador de lesão renal e de risco cardiovascular, e deve ser avaliada junto com a taxa de filtração glomerular.", gab: true, comentario: "Na doença renal crônica, a TFG sozinha não define o risco. A albuminúria, medida pela relação albumina/creatinina urinária, acrescenta informação sobre lesão glomerular e sobre o risco de progressão e de eventos cardiovasculares. Por isso, o KDIGO recomenda estratificar os pacientes cruzando as categorias de TFG e de albuminúria. A afirmação da questão é certa. Na prática, a alteração deve ser confirmada por repetição da avaliação, em intervalos definidos pela diretriz.", fonte: "KDIGO", revisao: "exemplo" },
+      { tipo: "fc", frente: "Qual é a definição de DRC segundo o KDIGO?", verso: "Alteração estrutural ou funcional da função renal por mais de três meses, com TFG menor que 60 ou marcador de lesão.", fonte: "KDIGO", revisao: "exemplo" }
+    ]}]},
+    { nome: "Pneumologia", assuntos: [{ nome: "DPOC", itens: [
+      { tipo: "mc", enunciado: "Qual é o principal fator de risco modificável para o desenvolvimento de DPOC?", alts: ["Poluição urbana isolada", "Tabagismo", "Obesidade", "Hipertensão arterial", "Sedentarismo"], gab: 1, comentario: "O tabagismo é o principal fator de risco modificável para a DPOC, responsável pela maior parte dos casos nos países com alta prevalência de fumo. Poluição, exposição ocupacional e biomassa também contribuem, mas com peso menor no conjunto. Obesidade, hipertensão e sedentarismo não são fatores causais diretos da doença. Além de cessar o tabagismo, o manejo inclui broncodilatadores, vacinação, reabilitação pulmonar e acompanhamento da função pulmonar, conforme o GOLD.", fonte: "GOLD", revisao: "exemplo" },
+      { tipo: "ce", enunciado: "Na DPOC, relação VEF1/CVF pós-broncodilatador menor que 0,70 confirma obstrução persistente ao fluxo aéreo.", gab: true, comentario: "A relação VEF1/CVF pós-broncodilatador abaixo de 0,70 é o critério espirométrico de obstrução persistente ao fluxo aéreo usado pelo GOLD. Quando associado a sintomas ou exposição a fatores de risco, confirma o diagnóstico de DPOC. A medida deve ser feita após broncodilatador, para evitar falsos positivos por reversibilidade. O critério tem limitações em idosos, pois tende a superdiagnosticar obstrução leve. Por isso, a interpretação deve considerar idade, sintomas e gravidade do VEF1 em conjunto.", fonte: "GOLD", revisao: "exemplo" },
+      { tipo: "fc", frente: "Qual é a classe de broncodilatador usada no alívio inicial da asma?", verso: "Beta-2 agonista de curta ação (SABA), inalatório.", fonte: "GINA", revisao: "exemplo" }
+    ]}]}
+
+    ,{ nome: "Reumatologia", assuntos: [] },
+    { nome: "Gastroenterologia", assuntos: [] },
+    { nome: "Infectologia", assuntos: [] },
+    { nome: "Neurologia", assuntos: [] },
+    { nome: "Hepatologia", assuntos: [] },
+    { nome: "Hematologia", assuntos: [] },
+    { nome: "Oncologia Clínica", assuntos: [] },
+    { nome: "Medicina Intensiva", assuntos: [] },
+    { nome: "Medicina de Emergência", assuntos: [] },
+    { nome: "Psiquiatria para o Clínico", assuntos: [] },
+    { nome: "Medicina do Trabalho para o Clínico", assuntos: [] },
+    { nome: "Dermatologia para o Clínico", assuntos: [] },
+    { nome: "Epidemiologia Clínica", assuntos: [] },
+    { nome: "Fármacos", assuntos: [] },
+    { nome: "Perícia Médica Administrativa", assuntos: [] },
+    { nome: "Ética e Resoluções do CFM", assuntos: [] },
+    { nome: "Geriatria", assuntos: [] },
+    { nome: "Semiologia", assuntos: [] },
+    { nome: "Nutrologia", assuntos: [] },
+    { nome: "Atenção Primária", assuntos: [] }
+  ],
+  updates: [
+    { tipo: "Diretriz nacional", titulo: "Exemplo: atualização de diretriz nacional de hipertensão", fonte: "SBC", data: "2026-10-01", spec: "Cardiologia", status: "curadoria automática, sem revisão humana", link: "#" },
+    { tipo: "Diretriz internacional", titulo: "Exemplo: nova recomendação de manejo do diabetes tipo 2", fonte: "ADA", data: "2026-09-15", spec: "Endocrinologia e Metabologia", status: "revisado", link: "#" },
+    { tipo: "Artigo", titulo: "Exemplo: ensaio clínico randomizado em doença renal crônica", fonte: "NEJM", data: "2026-11-20", spec: "Nefrologia", status: "curadoria automática, sem revisão humana", link: "#" }
+  ]
+};
+
+const PROFS = ['ENAMED', 'Residência (R+)', 'ENARE', 'Concursos', 'Título de especialista', 'Atualização profissional'];
+function renderAuth() {
+  const u = S.user, el = $('#auth');
+  if (u) el.innerHTML = `<span><b>${esc(u.nome)}</b> <span class="badge" style="margin:0 0 0 4px">${esc(u.perfil)}</span></span> <button class="ghost" data-act="signout">Sair</button>`;
+  else if (ui.login) el.innerHTML = `<input id="uname" placeholder="Seu nome" style="width:120px;padding:5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit"> <select id="uprof">${PROFS.map(p => `<option>${esc(p)}</option>`).join('')}</select> <button class="primary" data-act="signin">Entrar</button>`;
+  else el.innerHTML = '<button class="ghost" data-act="login">Entrar</button>';
+}
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY = 'qdm_proto';
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
+S.done = S.done || {}; S.fc = S.fc || {}; S.reset = S.reset || {}; S.sims = S.sims || []; S.last = new Date().toISOString();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const ui = { tab: 'h', spec: 0, open: { left: true, right: true }, simTotal: 30, simDist: {}, simOpen: null };
+
+function itemsOf(si) { return DATA.specs[si].assuntos.flatMap((a, ai) => a.itens.map((it, ii) => ({ it, id: si + '-' + ai + '-' + ii, assunto: a.nome }))); }
+
+function renderNav() {
+  $('#nav').innerHTML = DATA.specs.map((s, i) => ({ s, i })).sort((a, b) => a.s.nome.localeCompare(b.s.nome, 'pt-BR')).map(({ s, i }) =>
+    `<button class="${i === ui.spec && ui.tab === 'q' ? 'on' : ''}" data-act="spec" data-v="${i}"><span class="ini">${esc(s.nome.slice(0, 2).toUpperCase())}</span><span class="txt">${esc(s.nome)}</span></button>`
+  ).join('');
+}
+
+function renderItem(it, id) {
+  const d = S.done[id];
+  let h = `<div class="card"><span class="badge">${it.tipo === 'mc' ? 'Múltipla escolha' : it.tipo === 'ce' ? 'Certo ou errado' : 'Flashcard'}</span>`;
+  if (it.tipo === 'fc') {
+    const st = S.fc[id];
+    h += `<div class="flip">${esc(it.frente)}</div>`;
+    if (!st && !S.fc[id + '_show']) h += `<div class="row"><button class="ghost" data-act="show" data-id="${id}">Mostrar verso</button></div>`;
+    else {
+      h += `<div class="gab">${esc(it.verso)}<div class="muted">Fonte: ${esc(it.fonte)} · revisão: ${esc(it.revisao)}</div></div>`;
+      if (!st) h += `<div class="row"><button class="primary" data-act="fc" data-id="${id}" data-v="k">Sabia</button><button class="ghost" data-act="fc" data-id="${id}" data-v="n">Não sabia</button></div>`;
+      else h += `<p class="muted">Marcado como: ${st === 'k' ? 'sabia' : 'não sabia'}</p>`;
+    }
+  } else {
+    h += `<div>${esc(it.enunciado)}</div>`;
+    const opts = it.tipo === 'mc' ? it.alts.map((a, k) => ({ l: String.fromCharCode(65 + k), t: a, k })) : [{ l: 'C', t: 'Certo', k: true }, { l: 'E', t: 'Errado', k: false }];
+    opts.forEach(o => {
+      let cls = '';
+      if (d) { if (Number(o.k) === Number(it.gab)) cls = "ok"; else if (Number(o.k) === d.ans) cls = "no"; }
+      h += `<button class="alt ${cls}" ${d ? 'disabled' : ''} data-act="ans" data-id="${id}" data-v="${it.tipo === 'mc' ? o.k : (o.k ? 1 : 0)}">${o.l}) ${esc(o.t)}</button>`;
+    });
+    if (d) {
+      h += `<div class="res ${d.ok ? 'ok' : 'no'}">${d.ok ? 'Acertou' : 'Errou'}</div>`;
+      const gl = it.tipo === 'mc' ? String.fromCharCode(65 + it.gab) : (it.gab ? 'Certo' : 'Errado');
+      h += `<div class="gab"><b>Gabarito: ${gl}</b><br>${esc(it.comentario)}<div class="muted">Fonte: ${esc(it.fonte)} · revisão: ${esc(it.revisao)}</div></div>`;
+    }
+  }
+  return h + '</div>';
+}
+
+function renderMainQ() {
+  const sp = DATA.specs[ui.spec];
+  let h = '<div class="mbar"><button class="ghost" data-act="mleft">Especialidades</button><button class="ghost" data-act="mright">Painel</button></div>' + `<h2>${esc(sp.nome)}</h2><p class="muted">Lista por assunto. Responda antes de ver o gabarito.</p>`;
+  if (!sp.assuntos.length) return h + '<div class="card muted">Conteúdo em preparação. As questões desta subespecialidade serão publicadas em breve.</div>';
+  sp.assuntos.forEach((a, ai) => {
+    h += `<h3>${esc(a.nome)}</h3>`;
+    a.itens.forEach((it, ii) => { h += renderItem(it, ui.spec + '-' + ai + '-' + ii); });
+  });
+  const all = itemsOf(ui.spec).filter(x => x.it.tipo !== 'fc' && S.done[x.id]);
+  h += `<div class="card"><b>Gabarito comentado da lista</b><p class="muted">${all.length} de ${itemsOf(ui.spec).filter(x => x.it.tipo !== 'fc').length} respondidas.</p>` +
+    all.map(x => `<div class="gab"><b>${S.done[x.id] ? (S.done[x.id].ok ? '✔' : '✖') : '·'}</b> ${esc(x.it.enunciado.slice(0, 80))}… <br>${esc(x.it.comentario)}</div>`).join('') + `</div>`;
+  return h;
+}
+
+function renderMainF() {
+  const fcs = DATA.specs.flatMap((s, si) => itemsOf(si).filter(x => x.it.tipo === 'fc'));
+  let h = '<h2>Flashcards</h2><p class="muted">Frente e verso, de todas as especialidades. Marque se sabia ou não sabia. Os cards marcados como "não sabia" entram nos insights.</p>';
+  if (!fcs.length) return h + '<div class="card muted">Nenhum flashcard cadastrado ainda.</div>';
+  return h + fcs.map(x => renderItem(x.it, x.id)).join('');
+}
+function renderMainR() {
+  const nomes = DATA.specs.map(s => s.nome).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  return '<h2>Resumos</h2><p class="muted">Resumos curtos por especialidade, escritos com as próprias palavras e sempre com link para a fonte original.</p>' + nomes.map(n => `<div class="card muted"><b>${esc(n)}</b> · resumos em preparação</div>`).join('');
+}
+function renderMainD() {
+  const d = DATA.updates.filter(u => u.tipo !== 'Artigo');
+  let h = '<h2>Diretrizes</h2><p class="muted">Diretrizes nacionais e internacionais, com fonte, data e link para o documento original.</p>';
+  if (!d.length) return h + '<div class="card muted">Nenhuma diretriz cadastrada ainda.</div>';
+  return h + d.map(u => `<div class="card"><span class="badge">${esc(u.tipo)}</span><b>${esc(u.titulo)}</b><div class="muted">${esc(u.fonte)} · ${esc(u.data)} · ${esc(u.spec)}</div><div class="muted">${esc(u.status)}</div><a href="${u.link}">Ver original</a></div>`).join('');
+}
+function renderMainH() {
+  const planos = [
+    { nome: 'ENAMED', para: 'Estudantes de medicina', itens: ['Questões por subespecialidade', 'Flashcards', 'Painel de desempenho'] },
+    { nome: 'Residência (R+)', para: 'Recém-formados em processo seletivo', itens: ['Questões por assunto', 'Flashcards', 'Insights de erros'] },
+    { nome: 'ENARE', para: 'Candidatos ao exame de residência', itens: ['Questões por assunto', 'Flashcards', 'Insights de erros'] },
+    { nome: 'Concursos', para: 'Candidatos a concursos públicos', itens: ['Questões por assunto', 'Flashcards', 'Insights de erros'] },
+    { nome: 'Título de especialista', para: 'Egressos de residência e médicos em prova de título', itens: ['Questões por assunto', 'Flashcards', 'Guia de Atualizações e Diretrizes'] },
+    { nome: 'Atualização profissional', para: 'Médicos experientes em reciclagem', itens: ['Guia de Atualizações e Diretrizes', 'Resumos por especialidade', 'Insights de erros'] }
+  ];
+  const cards = planos.map(p => `<div class="card" style="display:flex;flex-direction:column"><b style="color:var(--accent);font-size:17px">${esc(p.nome)}</b><div class="muted" style="margin-bottom:8px">${esc(p.para)}</div><ul style="padding-left:18px;margin:0 0 12px;flex:1">${p.itens.map(i => `<li>${esc(i)}</li>`).join('')}</ul><div class="muted" style="margin-bottom:8px">Valor a definir</div><button class="primary" data-act="assinar" data-v="${esc(p.nome)}">Assinar</button></div>`).join('');
+  return `<div class="card" style="padding:24px"><h2 style="font-size:24px">QdM: treino e atualização médica</h2><p>Questões por subespecialidade, flashcards, resumos e diretrizes, em um só lugar. Escolha o plano de acordo com o seu objetivo.</p></div><h3 style="font-size:18px;margin:18px 0 10px">Planos de assinatura</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px">${cards}</div><p class="muted" style="margin-top:14px">Os planos e valores serão definidos antes do lançamento. Esta versão é um protótipo, sem cobrança.</p>`;
+}
+function elig(si) { return itemsOf(si).filter(x => x.it.tipo !== 'fc').map(x => x.id); }
+function renderSimItem(sim, x, n) {
+  const it = findItem(x.q), r = sim.resp[x.q];
+  let h = `<div class="card"><span class="badge">${n}. ${esc(DATA.specs[x.sp].nome)} · ${it.tipo === 'mc' ? 'Múltipla escolha' : 'Certo ou errado'}</span><div>${esc(it.enunciado)}</div>`;
+  const opts = it.tipo === 'mc' ? it.alts.map((a, k) => ({ l: String.fromCharCode(65 + k), t: a, v: k })) : [{ l: 'C', t: 'Certo', v: 1 }, { l: 'E', t: 'Errado', v: 0 }];
+  opts.forEach(o => {
+    let cls = '';
+    if (r) { if (Number(o.v) === Number(it.gab)) cls = 'ok'; else if (o.v === r.ans) cls = 'no'; }
+    h += `<button class="alt ${cls}" ${r || sim.finalizado ? 'disabled' : ''} data-act="simAns" data-id="${sim.id}" data-q="${x.q}" data-v="${o.v}">${o.l}) ${esc(o.t)}</button>`;
+  });
+  if (r) h += `<div class="res ${r.ok ? 'ok' : 'no'}">${r.ok ? 'Acertou' : 'Errou'}</div>`;
+  else if (sim.finalizado) h += '<div class="res no">Não respondida</div>';
+  if (r || sim.finalizado) h += `<div class="gab"><b>Gabarito: ${it.tipo === 'mc' ? String.fromCharCode(65 + it.gab) : (it.gab ? 'Certo' : 'Errado')}</b><br>${esc(it.comentario)}<div class="muted">Fonte: ${esc(it.fonte)} · revisão: ${esc(it.revisao)}</div></div>`;
+  return h + '</div>';
+}
+function renderSim(sim) {
+  const respN = Object.keys(sim.resp).length;
+  let h = `<button class="ghost" data-act="simBack">← Voltar</button><h2 style="margin-top:12px">${esc(sim.nome)}</h2><p class="muted">${respN} de ${sim.total} respondidas${sim.finalizado ? ` · nota ${sim.nota}%` : ''}</p>`;
+  h += sim.itens.map((x, n) => renderSimItem(sim, x, n + 1)).join('');
+  if (!sim.finalizado) h += `<button class="primary" data-act="simFinish" data-id="${sim.id}">Finalizar simulado</button>`;
+  return h;
+}
+function renderMainS() {
+  if (!S.user) return '<h2>Simulados</h2><div class="card">Entre para montar e arquivar seus simulados. Use o botão "Entrar" no topo.</div>';
+  if (ui.simOpen) { const sim = S.sims.find(x => x.id === ui.simOpen); if (sim) return renderSim(sim); ui.simOpen = null; }
+  const T = ui.simTotal, dist = ui.simDist;
+  const soma = DATA.specs.reduce((a, _, i) => a + (dist[i] || 0), 0);
+  const ok = soma === T && DATA.specs.every((_, i) => (dist[i] || 0) <= elig(i).length);
+  let h = '<h2>Simulados</h2><p class="muted">Escolha o total e quantas questões quer de cada especialidade. O simulado fica arquivado na sua conta.</p>';
+  h += '<div class="card"><b>Total de questões</b><div class="row">' + [30, 50, 70, 100].map(t => `<button class="${t === T ? 'primary' : 'ghost'}" data-act="simTotal" data-v="${t}">${t}</button>`).join('') + '</div>';
+  h += '<div style="margin-top:12px">' + DATA.specs.map((s, i) => { const n = elig(i).length; return `<div class="row" style="justify-content:space-between;align-items:center;margin:6px 0"><span>${esc(s.nome)} <span class="muted">(${n} disponíveis)</span></span><input type="number" min="0" max="${n}" value="${dist[i] || 0}" data-sd="${i}" style="width:70px;padding:5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text)"></div>`; }).join('') + '</div>';
+  h += `<p class="${soma === T ? '' : 'res no'}"><b>Soma: ${soma} de ${T}</b>${soma !== T ? ' · ajuste para fechar o total' : ''}</p>`;
+  h += `<button class="primary" data-act="simGen" ${ok ? '' : 'disabled'}>Gerar simulado</button></div>`;
+  h += '<h3>Meus simulados</h3>' + (S.sims.length ? S.sims.slice().reverse().map(sim => `<div class="card"><b>${esc(sim.nome)}</b><div class="muted">${new Date(sim.criado).toLocaleString('pt-BR')} · ${sim.total} questões · ${sim.finalizado ? 'concluído: nota ' + sim.nota + '%' : 'em andamento'}</div><div class="row"><button class="ghost" data-act="simOpenId" data-id="${sim.id}">Abrir</button></div></div>`).join('') : '<div class="card muted">Nenhum simulado ainda.</div>');
+  return h;
+}
+function renderMainU() {
+  return `<h2>Atualizações</h2><p class="muted">Diretrizes e artigos recentes, com link para a fonte original.</p>
+  <div class="row"><select id="f">${['Todos','Diretriz nacional','Diretriz internacional','Artigo'].map(t => `<option>${t}</option>`).join('')}</select></div>
+  <div id="ulist">${updList('Todos')}</div>`;
+}
+function updList(f) {
+  return DATA.updates.filter(u => f === 'Todos' || u.tipo === f).map(u =>
+    `<div class="card"><span class="badge">${esc(u.tipo)}</span><b>${esc(u.titulo)}</b><div class="muted">${esc(u.fonte)} · ${esc(u.data)} · ${esc(u.spec)}</div><div class="muted">${esc(u.status)}</div><a href="${u.link}">Ver original</a></div>`).join('');
+}
+
+function statsOf(si) {
+  const from = (S.reset && S.reset[si]) || 0;
+  return Object.entries(S.done).filter(([id, v]) => +id.split('-')[0] === si && (v.t || 0) >= from);
+}
+function errorsOf(si) {
+  const from = (S.reset && S.reset[si]) || 0, e = {};
+  const nome = id => DATA.specs[si].assuntos[+id.split('-')[1]].nome;
+  Object.entries(S.done).forEach(([id, v]) => {
+    if (+id.split('-')[0] !== si || v.ok || (v.t || 0) < from) return;
+    e[nome(id)] = (e[nome(id)] || 0) + 1;
+  });
+  Object.entries(S.fc).forEach(([id, v]) => {
+    if (id.endsWith('_show') || v !== 'n' || +id.split('-')[0] !== si) return;
+    e[nome(id)] = (e[nome(id)] || 0) + 1;
+  });
+  return e;
+}
+function specStatsAll() {
+  return DATA.specs.map((s, i) => {
+    const r = statsOf(i), ok = r.filter(([, v]) => v.ok).length;
+    return { i, nome: s.nome, total: Object.keys(S.done).filter(id => +id.split('-')[0] === i).length, n: r.length, p: r.length ? Math.round(ok / r.length * 100) : 0 };
+  });
+}
+function insightsHtml() {
+  const st = specStatsAll().filter(x => x.n > 0);
+  let h = '<div class="card" style="padding:10px"><b>Insights de erros</b>';
+  if (st.length) { const w = st.reduce((a, b) => (b.p < a.p ? b : a)); h += `<div class="gab" style="margin:8px 0"><b>Maior oportunidade:</b> ${esc(w.nome)}, com ${w.p}% de acerto.</div>`; }
+  DATA.specs.forEach((s, i) => {
+    const e = Object.entries(errorsOf(i)).sort((a, b) => b[1] - a[1]);
+    if (!e.length) return;
+    h += `<h3>${esc(s.nome)}</h3>` + e.slice(0, 3).map(([a, n]) => `<div class="gab" style="margin:6px 0">${esc(a)}: ${n} ${n > 1 ? 'erros' : 'erro'}. Revise este assunto antes de avançar.</div>`).join('');
+  });
+  if (!st.length) h += '<p class="muted">Responda algumas questões para gerar insights.</p>';
+  return h + '</div>';
+}
+function editHtml() {
+  return '<div class="card" style="padding:10px"><b>Zerar acerto por especialidade</b><p class="muted">Zera só a taxa de acerto e os insights daquela especialidade. O total de questões realizadas é histórico e não muda.</p>' + DATA.specs.map((s, i) => `<div class="row" style="justify-content:space-between;align-items:center"><span>${esc(s.nome)}</span><button class="ghost" data-act="reset" data-v="${i}">Zerar</button></div>`).join('') + '</div>';
+}
+function renderDash() {
+  const specs = specStatsAll();
+  const rAll = specs.reduce((a, x) => a + x.n, 0);
+  const okAll = DATA.specs.reduce((a, _, i) => a + statsOf(i).filter(([, v]) => v.ok).length, 0);
+  const pct = rAll ? Math.round(okAll / rAll * 100) : 0;
+  const tot = Object.keys(S.done).length;
+  const fcAll = DATA.specs.reduce((n, s, i) => n + itemsOf(i).filter(x => x.it.tipo === 'fc').length, 0);
+  const fcRev = Object.keys(S.fc).filter(k => !k.endsWith('_show')).length;
+  const bySpec = specs.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')).map(x => `<div><span>${esc(x.nome)}</span> <span class="muted">${x.total} resp. · ${x.p}%</span><div class="bar"><i style="width:${x.p}%"></i></div></div>`).join('');
+  const panel = ui.panel === 'edit' ? editHtml() : ui.panel === 'insights' ? insightsHtml() : '';
+  const last = S.last ? new Date(S.last).toLocaleString('pt-BR') : '—';
+  $('#dash').innerHTML = `<b>Seu desempenho</b>
+    <div class="kpi" style="margin-top:8px"><div><b>${tot}</b>questões realizadas</div><div><b>${pct}%</b>acerto no período</div><div><b>${fcRev}</b>flashcards revisados</div><div><b>${fcAll - fcRev}</b>cards pendentes</div></div>
+    <p class="muted">Último acesso: ${last}</p>
+    <b>Acerto por especialidade</b>${bySpec}
+    <div class="row" style="margin:12px 0"><button class="ghost" data-act="panel" data-v="edit">Editar estatísticas</button><button class="ghost" data-act="panel" data-v="insights">Insights de erros</button></div>${panel}`;
+}
+function renderDashOld() {
+  const rs = Object.entries(S.done);
+  const tot = rs.length, ok = rs.filter(([, v]) => v.ok).length;
+  const pct = tot ? Math.round(ok / tot * 100) : 0;
+  const fcAll = DATA.specs.reduce((n, s) => n + itemsOf(DATA.specs.indexOf(s)).filter(x => x.it.tipo === 'fc').length, 0);
+  const fcRev = Object.keys(S.fc).filter(k => !k.endsWith('_show')).length;
+  const bySpec = DATA.specs.map((s, i) => {
+    const r = rs.filter(([id]) => id.startsWith(i + '-'));
+    const p = r.length ? Math.round(r.filter(([, v]) => v.ok).length / r.length * 100) : 0;
+    return `<div><span>${esc(s.nome)}</span> <span class="muted">${r.length} resp. · ${p}%</span><div class="bar"><i style="width:${p}%"></i></div></div>`;
+  }).join('');
+  const last = S.last ? new Date(S.last).toLocaleString('pt-BR') : '—';
+  $('#dash').innerHTML = `<b>Seu desempenho</b>
+    <div class="kpi" style="margin-top:8px"><div><b>${tot}</b>questões</div><div><b>${pct}%</b>acerto geral</div><div><b>${fcRev}</b>flashcards revisados</div><div><b>${fcAll - fcRev}</b>cards pendentes</div></div>
+    <p class="muted">Último acesso: ${last}</p>
+    <b>Acerto por especialidade</b>${bySpec}
+    <p class="muted">Evolução ao longo do tempo e assuntos com menor desempenho entram na versão completa.</p>`;
+}
+
+function render() {
+  renderAuth();
+  renderNav();
+  $('#main').innerHTML = ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() :   $('#main').innerHTML = ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 's' ? renderMainS() : renderMainU();
+  if (ui.tab === 'q' || ui.tab === 'f') renderDash();
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.v === ui.tab));
+  $('#dash').parentElement.style.display = ui.tab === 'q' || ui.tab === 'f' ? '' : 'none';
+  $('#layout').style.gridTemplateColumns = (ui.tab === 'q' ? '' : '') || '';
+  const L = ui.open.left ? '220px' : '56px', R = ui.open.right ? '250px' : '56px';
+  $('#layout').style.gridTemplateColumns = ui.tab === 'q' || ui.tab === 'f' ? `${L} 1fr ${R}` : `${L} 1fr 0px`;
+  $('#left').classList.toggle('collapsed', !ui.open.left);
+  $('#right').classList.toggle('collapsed', !ui.open.right);
+  const f = $('#f'); if (f) f.onchange = () => { $('#ulist').innerHTML = updList(f.value); };
+}
+
+document.body.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const a = b.dataset.act, v = b.dataset.v, id = b.dataset.id;
+  if (a === 'tab') ui.tab = v;
+  if (a === 'spec') { ui.spec = +v; ui.tab = 'q'; document.body.classList.remove('m-left', 'm-right'); }
+  if (a === 'left') { if (matchMedia('(max-width:900px)').matches) document.body.classList.toggle('m-left'); else ui.open.left = !ui.open.left; }
+  if (a === 'right') { if (matchMedia('(max-width:900px)').matches) document.body.classList.toggle('m-right'); else ui.open.right = !ui.open.right; }
+  if (a === 'mleft') document.body.classList.toggle('m-left');
+  if (a === 'mright') document.body.classList.toggle('m-right');
+  if (a === 'theme') { const d = document.documentElement; const cur = d.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); d.dataset.theme = cur === 'dark' ? 'light' : 'dark'; }
+  if (a === 'assinar') { if (S.user) { S.user.perfil = v; ui.tab = 'q'; } else { ui.login = true; } }
+  if (a === 'simTotal') { ui.simTotal = +v; }
+  if (a === 'simGen') {
+    const itens = [];
+    DATA.specs.forEach((s, i) => { const n = ui.simDist[i] || 0; if (!n) return; elig(i).sort(() => Math.random() - 0.5).slice(0, n).forEach(q => itens.push({ q, sp: i })); });
+    const sim = { id: 's' + Date.now(), nome: 'Simulado de ' + ui.simTotal + ' questões', total: ui.simTotal, itens, resp: {}, criado: new Date().toISOString(), finalizado: null, nota: null };
+    S.sims.push(sim); ui.simOpen = sim.id; ui.simDist = {};
+  }
+  if (a === 'simOpenId') ui.simOpen = id;
+  if (a === 'simBack') ui.simOpen = null;
+  if (a === 'simAns') { const sim = S.sims.find(x => x.id === id); const q = b.dataset.q; if (sim && !sim.finalizado && !sim.resp[q]) { const it = findItem(q); const val = +v; sim.resp[q] = { ans: val, ok: Number(val) === Number(it.gab) }; } }
+  if (a === 'simFinish') { const sim = S.sims.find(x => x.id === id); if (sim && !sim.finalizado) { const oks = Object.values(sim.resp).filter(r => r.ok).length; sim.finalizado = new Date().toISOString(); sim.nota = Math.round(oks / sim.total * 100); } }
+  if (a === 'login') ui.login = true;
+  if (a === 'signin') { const n = ($('#uname').value || '').trim(); if (n) { S.user = { nome: n, perfil: $('#uprof').value }; ui.login = false; } }
+  if (a === 'signout') { S.user = null; ui.login = false; }
+  if (a === 'show') { S.fc[id + '_show'] = 1; }
+  if (a === 'panel') ui.panel = ui.panel === v ? null : v;
+  if (a === 'reset') { S.reset[v] = Date.now(); }
+  if (a === 'fc') { S.fc[id] = v; }
+  if (a === 'ans') {
+    const it = findItem(id);
+    const val = it.tipo === 'mc' ? +v : !!+v;
+    const ok = it.tipo === 'mc' ? val === it.gab : val === it.gab;
+    S.done[id] = { ans: it.tipo === 'mc' ? +v : +v, ok, spec: +id.split('-')[0], t: Date.now() };
+  }
+  save(); render();
+});
+document.body.addEventListener('change', e => { if (e.target.id === 'f') $('#ulist').innerHTML = updList(e.target.value); if (e.target.dataset.sd !== undefined) { ui.simDist[+e.target.dataset.sd] = Math.max(0, +e.target.value || 0); render(); } });
+
+function findItem(id) { const [s, a, i] = id.split('-').map(Number); return DATA.specs[s].assuntos[a].itens[i]; }
+
+render();
+</script>
+</body>
+</html>
