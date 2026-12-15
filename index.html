@@ -5,29 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Questões de Medicina (QdM)</title>
 <meta name="claude:search" content="Protótipo de plataforma de treino e atualização médica em português, com questões por subespecialidade, flashcards, guia de atualizações e painel de desempenho. Conteúdo de exemplo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f7fa;--surface:#fff;--text:#0f2233;--muted:#5b6b7a;--line:#dfe6ec;--navy:#0B3C5D;--accent:#0B3C5D;--green:#22B573;--gold:#D4A93A;--bad:#c0392b}
-:root[data-theme="dark"]{--bg:#1a2330;--surface:#222d3b;--text:#eef2f5;--muted:#a9b6c3;--line:#33425a;--accent:#7fd8b0}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1a2330;--surface:#222d3b;--text:#eef2f5;--muted:#a9b6c3;--line:#33425a;--accent:#7fd8b0}}
+:root{--bg:#F5F7FA;--surface:#fff;--text:#0E2B4F;--muted:#56657A;--line:#DCE3EB;--navy:#0B3C5D;--accent:#0B3C5D;--green:#1E8F5F;--gold:#D9A21B;--bad:#B83A2E;--side:#EDF1F6;--s1:#0B3C5D;--s2:#2E5A6B;--s3:#C79A2A;--s4:#E2AE2C}
+:root[data-theme="dark"]{--bg:#121C29;--surface:#1A2636;--text:#E9EEF4;--muted:#A3B1C2;--line:#2C3B50;--accent:#F0C25A;--side:#162232;--green:#3DBE86;--bad:#E26A5C}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121C29;--surface:#1A2636;--text:#E9EEF4;--muted:#A3B1C2;--line:#2C3B50;--accent:#F0C25A;--side:#162232;--green:#3DBE86;--bad:#E26A5C}}
 *{box-sizing:border-box}
 html,body{min-height:100%;margin:0}
-body{background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;display:flex;flex-direction:column;min-height:100%;padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--text);font:300 15px/1.6 Lexend,system-ui,Segoe UI,Arial,sans-serif;display:flex;flex-direction:column;min-height:100%;padding-bottom:env(safe-area-inset-bottom,0px)}
 header{display:flex;align-items:center;gap:12px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap}
 .brand{font-weight:800;color:var(--navy);font-size:18px;letter-spacing:.3px}
 .brand span{color:var(--green)}
-.tab{background:none;border:0;padding:8px 12px;border-radius:8px;color:var(--muted);cursor:pointer;font:inherit}
-.tab.on{background:var(--navy);color:#fff}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:8px 4px;margin:0 8px;border-radius:0;color:var(--muted);cursor:pointer;font:inherit;font-weight:400}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--text);font-weight:500;border-bottom-color:var(--gold)}
 .spacer{flex:1}
 .mob-name{display:none}
-header > button:first-child{background:#f7f3ee!important;border-radius:12px;padding:6px 10px!important}
+header > button:first-child{border-radius:12px;padding:4px 8px!important}
+:root[data-theme="dark"] header > button:first-child{background:#fff!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header > button:first-child{background:#fff!important}}
 .mbar{display:none}
 button{font:inherit;cursor:pointer}
-.ghost{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px}
-.primary{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:8px 14px}
+b,strong{font-weight:600}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.ghost{background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:6px 12px}
+.ghost:hover{border-color:var(--muted)}
+.primary{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:500}
+.primary:hover{background:#0E4A72}
+button:disabled{opacity:.45;cursor:not-allowed}
 .layout{display:grid;grid-template-columns:220px 1fr 250px;flex:1;transition:grid-template-columns .2s}
-aside{background:#fbf1e8;color:#3b2a20;overflow:auto;padding:12px;min-width:0;font-size:13px}
-:root[data-theme="dark"] aside{background:#283140;color:var(--text)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) aside{background:#283140;color:var(--text)}}
+aside{background:var(--side);color:var(--text);overflow:auto;padding:12px;min-width:0;font-size:13px}
 aside.left{border-right:1px solid var(--line)}
 aside.right{border-left:1px solid var(--line)}
 aside.collapsed{padding:8px 6px}
@@ -38,50 +48,68 @@ aside h3{font-size:13px;margin:14px 0 6px}
 aside .muted{font-size:12px}
 .toggle{display:block;margin-bottom:10px;width:100%}
 .nav button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:8px;color:var(--text)}
-.nav button.on{background:var(--navy);color:#fff}
+.nav button:hover{background:var(--surface)}
+.nav button.on{background:var(--navy);color:#fff;font-weight:500}
 .nav .ini{display:none;font-weight:700;text-align:center}
 aside.collapsed .nav .ini{display:block}
 main{padding:20px;min-width:0}
-h2{margin:0 0 4px;color:var(--accent)}
-:root[data-theme="dark"] h2{color:#8fd3b1}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h2{color:#8fd3b1}}
-h3{margin:22px 0 8px;font-size:16px;color:var(--gold)}
+h2{margin:0 0 4px;color:var(--text);font-weight:600;letter-spacing:-.01em}
+h3{margin:24px 0 8px;font-size:17px;font-weight:600;color:var(--text)}
 .muted{color:var(--muted);font-size:13px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
-.badge{display:inline-block;font-size:12px;border-radius:999px;padding:2px 9px;background:var(--line);color:var(--muted);margin-bottom:8px}
-.alt{display:block;width:100%;text-align:left;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 10px;margin:6px 0}
-.alt.ok{border-color:var(--green);background:rgba(34,181,115,.12)}
+.badge{display:inline-block;font-size:12px;border-radius:6px;padding:2px 8px;background:var(--bg);border:1px solid var(--line);color:var(--muted);margin-bottom:10px}
+.alt{display:block;width:100%;text-align:left;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;margin:6px 0}
+.alt:not(:disabled):hover{border-color:var(--navy);background:var(--bg)}
+.alt:disabled{opacity:1;cursor:default}
+.alt.ok{border-color:var(--green);background:rgba(30,143,95,.1)}
 .alt.no{border-color:var(--bad);background:rgba(192,57,43,.1)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.gab{margin-top:10px;padding:10px 12px;border-left:3px solid var(--green);background:rgba(34,181,115,.08);border-radius:6px;font-size:14px}
+.gab{margin-top:12px;padding:12px 14px;border-left:3px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;font-size:14px;line-height:1.65;max-width:78ch}
 .res{font-weight:700;margin-top:8px}
 .res.ok{color:var(--green)}.res.no{color:var(--bad)}
 .bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin:4px 0 10px}
-.bar>i{display:block;height:100%;background:var(--green)}
+.bar>i{display:block;height:100%;background:var(--navy)}
+:root[data-theme="dark"] .bar>i{background:var(--accent)}
 .kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
 .kpi div{background:var(--bg);border-radius:10px;padding:10px}
-.kpi b{display:block;font-size:20px;color:var(--navy)}
-:root[data-theme="dark"] .kpi b{color:#8fd3b1}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kpi b{color:#8fd3b1}}
+.kpi b{display:block;font-size:20px;font-weight:600;color:var(--navy)}
+:root[data-theme="dark"] .kpi b{color:var(--accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kpi b{color:var(--accent)}}
 select{font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
 footer{margin-top:auto;padding:8px 16px;border-top:1px solid var(--line);font-size:11px;line-height:1.5;color:var(--muted);text-align:left;background:var(--surface)}
 footer .copy{display:block;margin-bottom:2px}
 .flip{min-height:90px;display:flex;align-items:center;font-size:16px}
-.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13px;background:var(--bg);color:var(--text);margin:6px 6px 0 0}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13px;background:var(--surface);color:var(--text);margin:6px 6px 0 0}
 .chip:hover{border-color:var(--accent);color:var(--accent)}
-.plgrp{margin:22px 0 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--gold)}
-.pl{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
-.pl.on{border-color:var(--accent)}
-.pl-h{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;padding:12px 16px;text-align:left;color:var(--text)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:end;padding:28px 4px 8px}
+.hero h2{font-size:34px;line-height:1.15;font-weight:600;letter-spacing:-.02em;max-width:16ch;margin-bottom:12px}
+.hero p{max-width:46ch;color:var(--muted);margin:0}
+.trilha{display:flex;align-items:flex-end;gap:8px}
+.degrau{flex:1;min-width:0;color:#fff;padding:30px 12px 14px;clip-path:polygon(0 18px,50% 0,100% 18px,100% 100%,0 100%);display:flex;flex-direction:column;gap:8px}
+.degrau b{font-size:15px}
+.degrau:nth-child(1){background:var(--s1);min-height:150px}
+.degrau:nth-child(2){background:var(--s2);min-height:195px}
+.degrau:nth-child(3){background:var(--s3);color:#0E2B4F;min-height:240px}
+.degrau:nth-child(4){background:var(--s4);color:#0E2B4F;min-height:285px}
+.degrau .sg{display:flex;flex-wrap:wrap;gap:4px}
+.degrau button{background:rgba(255,255,255,.16);color:inherit;border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:2px 7px;font-size:12.5px}
+.degrau:nth-child(n+3) button{background:rgba(255,255,255,.3);border-color:rgba(14,43,79,.25)}
+.degrau button:hover{background:#fff;color:#0E2B4F}
+.grupo{display:flex;align-items:center;gap:10px;margin:32px 0 10px;font-size:19px}
+.grupo i{width:12px;height:12px;border-radius:3px;flex:none}
+.plist{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pl+.pl{border-top:1px solid var(--line)}
+.pl-h{display:flex;align-items:center;gap:16px;width:100%;background:none;border:0;padding:14px 18px;text-align:left;color:var(--text)}
 .pl-h:hover{background:var(--bg)}
-.pl-sig{flex:0 0 150px;font-weight:800;color:var(--accent);font-size:15px}
-.pl-nome{flex:1;min-width:0;font-weight:600}
-.pl-nome small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.pl-sig{flex:0 0 150px;font-weight:600;font-size:16px}
+.pl-nome{flex:1;min-width:0}
+.pl-nome small{display:block;color:var(--muted);font-size:13px}
 .pl-arrow{color:var(--muted);transition:transform .15s}
+.pl.on{background:var(--bg)}
 .pl.on .pl-arrow{transform:rotate(90deg)}
-.pl-b{padding:4px 16px 16px 180px}
-.pl-b p{margin:0 0 10px}
-.pl-b ul{margin:4px 0 12px;padding-left:18px}
+.pl-b{padding:2px 18px 18px 184px;max-width:calc(184px + 72ch)}
+.pl-b p{margin:0 0 12px}
+.pl-b ul{margin:4px 0 14px;padding-left:18px}
 @media (max-width:900px){
  .layout{grid-template-columns:1fr!important}
  header{position:static;padding:8px 12px}
@@ -109,6 +137,10 @@ footer .copy{display:block;margin-bottom:2px}
  .pl-h{flex-wrap:wrap;gap:2px 10px}
  .pl-sig{flex:1 0 100%}
  .pl-b{padding:4px 16px 16px}
+ .hero{grid-template-columns:1fr;padding-top:8px}
+ .hero h2{font-size:27px}
+ .trilha{flex-direction:column;align-items:stretch}
+ .degrau{clip-path:none;min-height:0!important;padding:12px 14px;border-radius:10px}
 }
 </style>
 </head>
@@ -219,7 +251,7 @@ const DATA = {
 };
 
 const PLANOS = [
-  { grupo: 'Graduação e revalidação', itens: [
+  { grupo: 'Graduação e revalidação', curto: 'Graduação', itens: [
     { sigla: 'ENAMED', nome: 'Exame Nacional de Avaliação da Formação Médica', para: 'Estudantes de medicina na fase final do curso',
       desc: 'Preparação para a prova nacional do INEP, com foco nas grandes áreas da formação médica geral e em raciocínio clínico.',
       inclui: ['Questões das grandes áreas: Clínica Médica, Cirurgia, Pediatria, Ginecologia e Obstetrícia, Medicina de Família e Preventiva', 'Simulados montados por área, com gabarito comentado', 'Flashcards dos temas mais cobrados', 'Painel de desempenho e insights de erros'],
@@ -229,7 +261,7 @@ const PLANOS = [
       inclui: ['Questões das grandes áreas com foco em protocolos do Ministério da Saúde', 'Simulados no formato da etapa teórica', 'Resumos de diretrizes brasileiras', 'Insights de erros por área'],
       areas: ['Medicina de Família e Comunidade', 'Preventiva', 'Pediatria', 'Ginecologia e Obstetrícia', 'Cirurgia', 'Medicina de Emergência'] }
   ]},
-  { grupo: 'Residência médica', itens: [
+  { grupo: 'Residência médica', curto: 'Residência', itens: [
     { sigla: 'R1 Acesso Direto', nome: 'Residência de acesso direto', para: 'Recém-formados e candidatos ao ENARE e a processos seletivos de instituições',
       desc: 'Preparação para as provas de residência sem pré-requisito, que cobram as cinco grandes áreas em questões objetivas e casos clínicos.',
       inclui: ['Questões por grande área e por assunto', 'Simulados com distribuição semelhante à das provas', 'Flashcards e resumos dos temas de maior incidência', 'Insights de erros e evolução do desempenho'],
@@ -243,7 +275,7 @@ const PLANOS = [
       inclui: ['Questões de Cirurgia Geral, trauma e perioperatório', 'Simulados de Cirurgia', 'Flashcards de condutas cirúrgicas', 'Insights de erros por assunto'],
       areas: ['Cirurgia', 'Medicina de Emergência', 'Medicina Intensiva', 'Gastroenterologia', 'Anestesiologia'] }
   ]},
-  { grupo: 'Títulos de especialista', itens: [
+  { grupo: 'Títulos de especialista', curto: 'Títulos', itens: [
     { sigla: 'TECM', nome: 'Título de Especialista em Clínica Médica', para: 'Clínicos em prova de título',
       desc: 'Revisão ampla de Clínica Médica, com ênfase em diretrizes atuais e em condutas da prática clínica.',
       inclui: ['Questões de todas as subespecialidades clínicas', 'Guia de atualizações e diretrizes', 'Simulados no estilo da prova de título', 'Insights de erros'],
@@ -277,7 +309,7 @@ const PLANOS = [
       inclui: ['Questões de ortopedia e traumatologia por assunto', 'Flashcards de classificações', 'Simulados por tema', 'Atualizações de diretrizes'],
       areas: ['Ortopedia', 'Cirurgia'] }
   ]},
-  { grupo: 'Carreira e atualização', itens: [
+  { grupo: 'Carreira e atualização', curto: 'Carreira', itens: [
     { sigla: 'Concursos Médicos', nome: 'Concursos públicos para médicos', para: 'Candidatos a concursos municipais, estaduais, federais e militares',
       desc: 'Preparação para os conhecimentos específicos e gerais cobrados em editais da área médica.',
       inclui: ['Questões de conhecimentos específicos por especialidade', 'Legislação do SUS, ética médica e resoluções do CFM', 'Simulados montados conforme o edital', 'Insights de erros'],
@@ -373,19 +405,19 @@ function renderMainD() {
   return h + d.map(u => `<div class="card"><span class="badge">${esc(u.tipo)}</span><b>${esc(u.titulo)}</b><div class="muted">${esc(u.fonte)} · ${esc(u.data)} · ${esc(u.spec)}</div><div class="muted">${esc(u.status)}</div><a href="${u.link}">Ver original</a></div>`).join('');
 }
 function renderMainH() {
-  const idx = PLANOS.flatMap(g => g.itens).map(p => `<button class="chip" data-act="plano" data-v="${esc(p.sigla)}">${esc(p.sigla)}</button>`).join('');
   const linha = p => {
     const on = ui.plano === p.sigla;
     const areas = p.areas.map(n => ({ n, i: DATA.specs.findIndex(s => s.nome === n) })).filter(x => x.i >= 0);
-    let h = `<div class="pl${on ? ' on' : ''}" id="${plId(p.sigla)}"><button class="pl-h" data-act="plano" data-v="${esc(p.sigla)}" aria-expanded="${on}"><span class="pl-sig">${esc(p.sigla)}</span><span class="pl-nome">${esc(p.nome)}<small>${esc(p.para)}</small></span><span class="pl-arrow">&#9656;</span></button>`;
+    let h = `<div class="pl${on ? ' on' : ''}" id="${plId(p.sigla)}"><button class="pl-h" data-act="plano" data-v="${esc(p.sigla)}" aria-expanded="${on}"><span class="pl-sig">${esc(p.sigla)}</span><span class="pl-nome">${esc(p.nome)}<small>${esc(p.para)}</small></span><span class="pl-arrow" aria-hidden="true">&#9656;</span></button>`;
     if (on) h += `<div class="pl-b"><p>${esc(p.desc)}</p><b>O que inclui</b><ul>${p.inclui.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` +
-      (areas.length ? `<b>Áreas em destaque</b><div style="margin:4px 0 12px">${areas.map(x => `<button class="chip" data-act="spec" data-v="${x.i}">${esc(x.n)}</button>`).join('')}</div>` : '') +
+      (areas.length ? `<b>Áreas em destaque</b><div style="margin:2px 0 14px">${areas.map(x => `<button class="chip" data-act="spec" data-v="${x.i}">${esc(x.n)}</button>`).join('')}</div>` : '') +
       `<div class="row" style="align-items:center;justify-content:space-between"><span class="muted">Valor a definir</span><button class="primary" data-act="assinar" data-v="${esc(p.sigla)}">Assinar ${esc(p.sigla)}</button></div></div>`;
     return h + '</div>';
   };
-  return `<div class="card" style="padding:24px"><h2 style="font-size:24px">QdM: treino e atualização médica</h2><p>Questões por especialidade, flashcards, simulados, resumos e diretrizes, em um só lugar. Escolha a preparação de acordo com o seu objetivo.</p><div>${idx}</div></div>` +
-    PLANOS.map(g => `<div class="plgrp">${esc(g.grupo)}</div>` + g.itens.map(linha).join('')).join('') +
-    `<p class="muted" style="margin-top:14px">Os planos e valores serão definidos antes do lançamento. Esta versão é um protótipo, sem cobrança.</p>`;
+  const trilha = PLANOS.map(g => `<div class="degrau"><b>${esc(g.curto)}</b><div class="sg">${g.itens.map(p => `<button data-act="plano" data-v="${esc(p.sigla)}">${esc(p.sigla)}</button>`).join('')}</div></div>`).join('');
+  return `<section class="hero"><div><h2>Estude para a próxima etapa da sua carreira médica</h2><p>Questões comentadas, flashcards, simulados e diretrizes atualizadas, organizados para cada prova. Escolha a sua preparação.</p></div><div class="trilha" aria-label="Preparações por etapa da carreira">${trilha}</div></section>` +
+    PLANOS.map((g, n) => `<h3 class="grupo"><i style="background:var(--s${n + 1})"></i>${esc(g.grupo)}</h3><div class="plist">` + g.itens.map(linha).join('') + '</div>').join('') +
+    `<p class="muted" style="margin-top:16px">Os planos e valores serão definidos antes do lançamento. Esta versão é um protótipo, sem cobrança.</p>`;
 }
 function elig(si) { return itemsOf(si).filter(x => x.it.tipo !== 'fc').map(x => x.id); }
 function renderSimItem(sim, x, n) {
