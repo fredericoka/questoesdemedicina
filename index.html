@@ -26,7 +26,6 @@ header{display:flex;align-items:center;gap:12px;padding:10px 16px;padding-top:ca
 .tab:hover{color:var(--text)}
 .tab.on{color:var(--text);font-weight:500;border-bottom-color:var(--gold)}
 .spacer{flex:1}
-.mob-name{display:none}
 header > button:first-child{border-radius:12px;padding:4px 8px!important}
 :root[data-theme="dark"] header > button:first-child{background:#fff!important}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header > button:first-child{background:#fff!important}}
@@ -122,7 +121,6 @@ footer .copy{display:block;margin-bottom:2px}
  header{position:static;padding:8px 12px}
  header img{height:44px!important}
  header > span.muted{display:none}
- .mob-name{display:inline!important;font-weight:800;font-size:16px;color:var(--text)}
  header nav{display:flex;gap:4px;overflow-x:auto;max-width:100%;white-space:nowrap}
  .tab{padding:8px 10px}
  aside{border:0!important;padding:12px!important}
@@ -154,7 +152,7 @@ footer .copy{display:block;margin-bottom:2px}
 </head>
 <body>
 <header>
-  <button data-act="tab" data-v="h" title="Ir para o Início" style="background:none;border:0;padding:0;cursor:pointer"><img src="logo-qd-transparente.png" alt="QdM - Questões de Medicina" style="height:64px;width:auto;display:block"></button><span class="mob-name">QdM</span>
+  <button data-act="tab" data-v="h" title="Ir para o Início" style="background:none;border:0;padding:0;cursor:pointer"><img src="logo-qd-transparente.png" alt="QdM - Questões de Medicina" style="height:64px;width:auto;display:block"></button>
   <nav>
     <button class="tab" data-act="tab" data-v="q">Questões</button>
     <button class="tab" data-act="tab" data-v="f">Flashcards</button>
