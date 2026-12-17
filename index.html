@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Questões de Medicina (QdM)</title>
+<meta name="description" content="Questões comentadas, flashcards, simulados, diretrizes atualizadas e mentorias para ENAMED, Revalida, residência médica, títulos de especialista e concursos.">
 <meta name="claude:search" content="Protótipo de plataforma de treino e atualização médica em português, com questões por subespecialidade, flashcards, guia de atualizações e painel de desempenho. Conteúdo de exemplo.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/favicon-512.png" sizes="512x512">
@@ -243,7 +244,11 @@ const PLANOS = [
     { sigla: 'R+ CIR', nome: 'Residência com pré-requisito em Cirurgia', para: 'Residentes e egressos de Cirurgia Geral que buscam especialidade cirúrgica',
       desc: 'Prova de Cirurgia Geral aprofundada, com trauma, perioperatório e urgências cirúrgicas.',
       inclui: ['Questões de Cirurgia Geral, trauma e perioperatório', 'Simulados de Cirurgia', 'Flashcards de condutas cirúrgicas', 'Insights de erros por assunto'],
-      areas: ['Cirurgia', 'Medicina de Emergência', 'Medicina Intensiva', 'Gastroenterologia', 'Anestesiologia'] }
+      areas: ['Cirurgia', 'Medicina de Emergência', 'Medicina Intensiva', 'Gastroenterologia', 'Anestesiologia'] },
+    { sigla: 'R+ PED', nome: 'Residência com pré-requisito em Pediatria', para: 'Residentes e egressos de Pediatria que buscam área de atuação pediátrica',
+      desc: 'Prova de Pediatria aprofundada, com neonatologia, emergências e terapia intensiva pediátrica.',
+      inclui: ['Questões aprofundadas de Pediatria por área de atuação', 'Simulados de Pediatria', 'Flashcards de doses e condutas pediátricas', 'Insights de erros por assunto'],
+      areas: ['Pediatria', 'Infectologia', 'Medicina de Emergência', 'Medicina Intensiva', 'Pneumologia'] }
   ]},
   { grupo: 'Títulos de especialista', curto: 'Títulos', itens: [
     { sigla: 'TECM', nome: 'Título de Especialista em Clínica Médica', para: 'Clínicos em prova de título',
@@ -297,7 +302,7 @@ const PLANOS = [
 const PROFS = PLANOS.flatMap(g => g.itens.map(p => p.sigla));
 // Recursos de cada plano no menu superior: q Questões, f Flashcards, s Simulados, r Resumos, d Diretrizes, u Atualizações.
 const RECURSOS = {
-  'ENAMED': 'qfs', 'Revalida': 'qsrd', 'R1 Acesso Direto': 'qfsr', 'R+ CLM': 'qsdu', 'R+ CIR': 'qfs',
+  'ENAMED': 'qfs', 'Revalida': 'qsrd', 'R1 Acesso Direto': 'qfsr', 'R+ CLM': 'qsdu', 'R+ CIR': 'qfs', 'R+ PED': 'qfs',
   'TECM': 'qsdu', 'TEME': 'qfsu', 'TEMI': 'qfsdu', 'TEMFC': 'qsd', 'TEGO': 'qfsdu', 'TEP': 'qfsdu',
   'TEA': 'qfsdu', 'TEOT': 'qfsdu', 'TEPsiq': 'qfsdu', 'Concursos Médicos': 'qs', 'Atualização profissional': 'qrdu'
 };
@@ -428,10 +433,10 @@ function renderMainH() {
     const areas = p.areas.length ? p.areas.join(', ') : 'todas as especialidades';
     return `<article class="pl${ui.plano === p.sigla ? ' on' : ''}" id="${plId(p.sigla)}"><h4 class="pl-sig">${esc(p.sigla)}</h4><p class="pl-nome">${esc(p.nome)}</p><p class="pl-para">${esc(p.para)}</p>` +
       `<ul>${p.inclui.map(i => `<li>${esc(i)}</li>`).join('')}</ul><p class="pl-areas"><b>Áreas:</b> ${esc(areas)}</p>` +
-      `<div class="pl-pe"><span class="muted">Valor a definir</span>${meu ? '<span class="pl-meu">Seu plano</span>' : `<button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}">Assinar ${esc(p.sigla)}</button>`}</div></article>`;
+      `<div class="pl-pe"><span class="muted">Valor a definir</span>${meu ? '<span class="pl-meu">Seu plano</span>' : `<button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}" aria-label="Assinar ${esc(p.sigla)}">Assinar</button>`}</div></article>`;
   };
   const trilha = PLANOS.map(g => `<div class="degrau"><b>${esc(g.curto)}</b><div class="sg">${g.itens.map(p => `<button data-act="plano" data-v="${esc(p.sigla)}">${esc(p.sigla)}</button>`).join('')}</div></div>`).join('');
-  return `<section class="hero"><div><h2>Estude para a próxima etapa da sua carreira médica</h2><p>Questões comentadas, flashcards, simulados e diretrizes atualizadas, organizados para cada prova. Escolha a sua preparação.</p></div><div class="trilha" aria-label="Preparações por etapa da carreira">${trilha}</div></section>` +
+  return `<section class="hero"><div><h2>Estude para a próxima etapa da sua carreira médica</h2><p>Questões comentadas, flashcards, simulados, diretrizes atualizadas e mentorias, organizados para cada prova. Escolha a sua preparação.</p></div><div class="trilha" aria-label="Preparações por etapa da carreira">${trilha}</div></section>` +
     PLANOS.map((g, n) => `<h3 class="grupo"><i style="background:var(--s${n + 1})"></i>${esc(g.grupo)}</h3><div class="plist" style="--c:var(--s${n + 1})">` + g.itens.map(linha).join('') + '</div>').join('') +
     `<p class="muted" style="margin-top:16px">Os planos e valores serão definidos antes do lançamento. Esta versão é um protótipo, sem cobrança.</p>`;
 }
