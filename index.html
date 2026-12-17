@@ -41,6 +41,7 @@ b,strong{font-weight:600}
 .assinar{background:var(--gold);color:#0E2B4F;font-weight:600}
 .assinar:hover{background:#E8B532}
 button:disabled{opacity:.45;cursor:not-allowed}
+body.visitante header nav,body.visitante aside.left{display:none}
 .layout{display:grid;grid-template-columns:220px 1fr 250px;flex:1;transition:grid-template-columns .2s}
 aside{background:var(--side);color:var(--text);overflow:auto;padding:12px;min-width:0;font-size:13px}
 aside.left{border-right:1px solid var(--line)}
@@ -303,7 +304,7 @@ function renderAuth() {
   const u = S.user, el = $('#auth');
   if (u) el.innerHTML = `<span><b>${esc(u.nome)}</b> <span class="badge" style="margin:0 0 0 4px">${esc(u.perfil)}</span></span> <button class="ghost" data-act="signout">Sair</button>`;
   else if (ui.login) el.innerHTML = `<input id="uname" placeholder="Seu nome" style="width:120px;padding:5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit"> <select id="uprof">${PROFS.map(p => `<option>${esc(p)}</option>`).join('')}</select> <button class="primary" data-act="signin">Entrar</button>`;
-  else el.innerHTML = '<button class="ghost" data-act="login">Entrar</button>';
+  else el.innerHTML = '<button class="primary" data-act="login">Entrar</button>';
 }
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -319,6 +320,9 @@ const IDX = {};
 const siOf = id => (IDX[id.replace(/_show$/, '')] || { si: -1 }).si;
 // No lançamento, trocar para false: assim só aparecem questões com revisor preenchido.
 const MOSTRAR_PENDENTES = true;
+// Visitante sem login vê só a página inicial (portfólio). Questões, flashcards etc. exigem login.
+const EXIGIR_LOGIN = true;
+const liberado = () => !EXIGIR_LOGIN || !!S.user;
 async function carregarQuestoes() {
   const r = await fetch('questoes/indice.json', { cache: 'no-cache' });
   if (!r.ok) throw new Error('indice.json');
@@ -531,6 +535,9 @@ function renderDash() {
     <div class="row" style="margin:12px 0"><button class="ghost" data-act="panel" data-v="edit">Editar estatísticas</button><button class="ghost" data-act="panel" data-v="insights">Insights de erros</button></div>${panel}`;
 }
 function render() {
+  const vis = !liberado();
+  if (vis) ui.tab = 'h';
+  document.body.classList.toggle('visitante', vis);
   renderAuth();
   renderNav();
   $('#main').innerHTML = ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 's' ? renderMainS() : renderMainU();
@@ -538,15 +545,17 @@ function render() {
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.v === ui.tab));
   $('#dash').parentElement.style.display = ui.tab === 'q' || ui.tab === 'f' ? '' : 'none';
   const L = ui.open.left ? '220px' : '56px', R = ui.open.right ? '250px' : '56px';
-  $('#layout').style.gridTemplateColumns = ui.tab === 'q' || ui.tab === 'f' ? `${L} 1fr ${R}` : `${L} 1fr 0px`;
+  $('#layout').style.gridTemplateColumns = vis ? '1fr' : ui.tab === 'q' || ui.tab === 'f' ? `${L} 1fr ${R}` : `${L} 1fr 0px`;
   $('#left').classList.toggle('collapsed', !ui.open.left);
   $('#right').classList.toggle('collapsed', !ui.open.right);
+  if (ui.login && !S.user) { const n = $('#uname'); if (n && document.activeElement !== n) n.focus(); }
   const f = $('#f'); if (f) f.onchange = () => { $('#ulist').innerHTML = updList(f.value); };
 }
 
 document.body.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
   const a = b.dataset.act, v = b.dataset.v, id = b.dataset.id;
+  if (!liberado() && ((a === 'tab' && v !== 'h') || a === 'spec')) { ui.login = true; save(); render(); return; }
   if (a === 'tab') ui.tab = v;
   if (a === 'spec') { ui.spec = +v; ui.tab = 'q'; document.body.classList.remove('m-left', 'm-right'); }
   if (a === 'left') { if (matchMedia('(max-width:900px)').matches) document.body.classList.toggle('m-left'); else ui.open.left = !ui.open.left; }
@@ -575,7 +584,7 @@ document.body.addEventListener('click', e => {
   if (a === 'simFinish') { const sim = S.sims.find(x => x.id === id); if (sim && !sim.finalizado) { const oks = Object.values(sim.resp).filter(r => r.ok).length; sim.finalizado = new Date().toISOString(); sim.nota = Math.round(oks / sim.total * 100); } }
   if (a === 'login') ui.login = true;
   if (a === 'signin') { const n = ($('#uname').value || '').trim(); if (n) { S.user = { nome: n, perfil: $('#uprof').value }; ui.login = false; } }
-  if (a === 'signout') { S.user = null; ui.login = false; }
+  if (a === 'signout') { S.user = null; ui.login = false; ui.tab = 'h'; }
   if (a === 'show') { S.fc[id + '_show'] = 1; }
   if (a === 'panel') ui.panel = ui.panel === v ? null : v;
   if (a === 'reset') { S.reset[v] = Date.now(); }
