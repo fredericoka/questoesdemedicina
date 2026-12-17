@@ -41,7 +41,7 @@ b,strong{font-weight:600}
 .assinar{background:var(--gold);color:#0E2B4F;font-weight:600}
 .assinar:hover{background:#E8B532}
 button:disabled{opacity:.45;cursor:not-allowed}
-body.visitante header nav,body.visitante aside.left{display:none}
+body.visitante header nav,body.visitante aside.left,body.inicio aside.left{display:none}
 .layout{display:grid;grid-template-columns:220px 1fr 250px;flex:1;transition:grid-template-columns .2s}
 aside{background:var(--side);color:var(--text);overflow:auto;padding:12px;min-width:0;font-size:13px}
 aside.left{border-right:1px solid var(--line)}
@@ -104,19 +104,18 @@ footer .copy{display:block;margin-bottom:2px}
 .degrau button:hover{background:#fff;color:#0E2B4F}
 .grupo{display:flex;align-items:center;gap:10px;margin:32px 0 10px;font-size:19px}
 .grupo i{width:12px;height:12px;border-radius:3px;flex:none}
-.plist{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.pl+.pl{border-top:1px solid var(--line)}
-.pl-h{display:flex;align-items:center;gap:16px;width:100%;background:none;border:0;padding:14px 18px;text-align:left;color:var(--text)}
-.pl-h:hover{background:var(--bg)}
-.pl-sig{flex:0 0 150px;font-weight:600;font-size:16px}
-.pl-nome{flex:1;min-width:0}
-.pl-nome small{display:block;color:var(--muted);font-size:13px}
-.pl-arrow{color:var(--muted);transition:transform .15s}
-.pl.on{background:var(--tint)}
-.pl.on .pl-arrow{transform:rotate(90deg)}
-.pl-b{padding:2px 18px 18px 184px;max-width:calc(184px + 72ch)}
-.pl-b p{margin:0 0 12px}
-.pl-b ul{margin:4px 0 14px;padding-left:18px}
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.pl{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:4px 4px 12px 12px;padding:18px 20px 16px;scroll-margin-top:120px}
+.pl.on{outline:2px solid var(--c);outline-offset:3px}
+.pl-sig{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0;line-height:1.2}
+.pl-nome{font-size:15px;line-height:1.4;margin:6px 0 2px}
+.pl-para{color:var(--muted);font-size:13.5px;line-height:1.45;margin:0 0 14px}
+.pl ul{margin:0 0 14px;padding-left:18px;font-size:14px;line-height:1.5}
+.pl li+li{margin-top:5px}
+.pl-areas{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 16px}
+.pl-areas b{color:var(--text);font-weight:500}
+.pl-pe{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.pl-meu{font-size:13px;font-weight:600;color:var(--navy);background:var(--goldtint);border-radius:8px;padding:8px 12px}
 @media (max-width:900px){
  .layout{grid-template-columns:1fr!important}
  header{position:static;padding:8px 12px}
@@ -140,9 +139,6 @@ footer .copy{display:block;margin-bottom:2px}
  h2{font-size:20px}
  button{min-height:40px}
  .kpi{grid-template-columns:1fr 1fr}
- .pl-h{flex-wrap:wrap;gap:2px 10px}
- .pl-sig{flex:1 0 100%}
- .pl-b{padding:4px 16px 16px}
  .hero{grid-template-columns:1fr;padding:20px 16px 16px}
  .hero > div:first-child{padding-bottom:0}
  .hero h2{font-size:27px}
@@ -299,6 +295,18 @@ const PLANOS = [
   ]}
 ];
 const PROFS = PLANOS.flatMap(g => g.itens.map(p => p.sigla));
+// Recursos de cada plano no menu superior: q Questões, f Flashcards, s Simulados, r Resumos, d Diretrizes, u Atualizações.
+const RECURSOS = {
+  'ENAMED': 'qfs', 'Revalida': 'qsrd', 'R1 Acesso Direto': 'qfsr', 'R+ CLM': 'qsdu', 'R+ CIR': 'qfs',
+  'TECM': 'qsdu', 'TEME': 'qfsu', 'TEMI': 'qfsdu', 'TEMFC': 'qsd', 'TEGO': 'qfsdu', 'TEP': 'qfsdu',
+  'TEA': 'qfsdu', 'TEOT': 'qfsdu', 'TEPsiq': 'qfsdu', 'Concursos Médicos': 'qs', 'Atualização profissional': 'qrdu'
+};
+const planoAtual = () => S.user ? PLANOS.flatMap(g => g.itens).find(p => p.sigla === S.user.perfil) || null : null;
+const recursos = () => { const p = planoAtual(); return p ? (RECURSOS[p.sigla] || 'qfsrdu') : (EXIGIR_LOGIN ? '' : 'qfsrdu'); };
+// Especialidades do plano (plano sem áreas listadas = todas). Sem plano e sem exigir login = todas.
+const specsPlano = () => { const p = planoAtual(); const todas = DATA.specs.map((_, i) => i); if (!p || !p.areas.length) return todas; return p.areas.map(n => DATA.specs.findIndex(s => s.nome === n)).filter(i => i >= 0); };
+const noPlano = i => specsPlano().includes(i);
+const nomesPlano = () => specsPlano().map(i => DATA.specs[i].nome);
 const plId = s => 'pl-' + s.replace(/[^A-Za-z0-9]/g, '');
 function renderAuth() {
   const u = S.user, el = $('#auth');
@@ -349,7 +357,8 @@ async function carregarQuestoes() {
 }
 
 function renderNav() {
-  $('#nav').innerHTML = DATA.specs.map((s, i) => ({ s, i })).sort((a, b) => a.s.nome.localeCompare(b.s.nome, 'pt-BR')).map(({ s, i }) =>
+  const p = planoAtual();
+  $('#nav').innerHTML = (p ? `<p class="muted txt" style="margin:6px 8px 10px">Plano <b>${esc(p.sigla)}</b></p>` : '') + specsPlano().map(i => ({ s: DATA.specs[i], i })).sort((a, b) => a.s.nome.localeCompare(b.s.nome, 'pt-BR')).map(({ s, i }) =>
     `<button class="${i === ui.spec && ui.tab === 'q' ? 'on' : ''}" data-act="spec" data-v="${i}"><span class="ini">${esc(s.nome.slice(0, 2).toUpperCase())}</span><span class="txt">${esc(s.nome)}</span></button>`
   ).join('');
 }
@@ -398,37 +407,35 @@ function renderMainQ() {
 }
 
 function renderMainF() {
-  const fcs = DATA.specs.flatMap((s, si) => itemsOf(si).filter(x => x.it.tipo === 'fc'));
+  const fcs = DATA.specs.flatMap((s, si) => noPlano(si) ? itemsOf(si).filter(x => x.it.tipo === 'fc') : []);
   let h = '<h2>Flashcards</h2><p class="muted">Frente e verso, de todas as especialidades. Marque se sabia ou não sabia. Os cards marcados como "não sabia" entram nos insights.</p>';
   if (!fcs.length) return h + '<div class="card muted">Nenhum flashcard cadastrado ainda.</div>';
   return h + fcs.map(x => renderItem(x.it, x.id)).join('');
 }
 function renderMainR() {
-  const nomes = DATA.specs.map(s => s.nome).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const nomes = nomesPlano().sort((a, b) => a.localeCompare(b, 'pt-BR'));
   return '<h2>Resumos</h2><p class="muted">Resumos curtos por especialidade, escritos com as próprias palavras e sempre com link para a fonte original.</p>' + nomes.map(n => `<div class="card muted"><b>${esc(n)}</b> · resumos em preparação</div>`).join('');
 }
 function renderMainD() {
-  const d = DATA.updates.filter(u => u.tipo !== 'Artigo');
+  const d = DATA.updates.filter(u => u.tipo !== 'Artigo' && nomesPlano().includes(u.spec));
   let h = '<h2>Diretrizes</h2><p class="muted">Diretrizes nacionais e internacionais, com fonte, data e link para o documento original.</p>';
   if (!d.length) return h + '<div class="card muted">Nenhuma diretriz cadastrada ainda.</div>';
   return h + d.map(u => `<div class="card"><span class="badge">${esc(u.tipo)}</span><b>${esc(u.titulo)}</b><div class="muted">${esc(u.fonte)} · ${esc(u.data)} · ${esc(u.spec)}</div><div class="muted">${esc(u.status)}</div><a href="${u.link}">Ver original</a></div>`).join('');
 }
 function renderMainH() {
   const linha = p => {
-    const on = ui.plano === p.sigla;
-    const areas = p.areas.map(n => ({ n, i: DATA.specs.findIndex(s => s.nome === n) })).filter(x => x.i >= 0);
-    let h = `<div class="pl${on ? ' on' : ''}" id="${plId(p.sigla)}"><button class="pl-h" data-act="plano" data-v="${esc(p.sigla)}" aria-expanded="${on}"><span class="pl-sig">${esc(p.sigla)}</span><span class="pl-nome">${esc(p.nome)}<small>${esc(p.para)}</small></span><span class="pl-arrow" aria-hidden="true">&#9656;</span></button>`;
-    if (on) h += `<div class="pl-b"><p>${esc(p.desc)}</p><b>O que inclui</b><ul>${p.inclui.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` +
-      (areas.length ? `<b>Áreas em destaque</b><div style="margin:2px 0 14px">${areas.map(x => `<button class="chip" data-act="spec" data-v="${x.i}">${esc(x.n)}</button>`).join('')}</div>` : '') +
-      `<div class="row" style="align-items:center;justify-content:space-between"><span class="muted">Valor a definir</span><button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}">Assinar ${esc(p.sigla)}</button></div></div>`;
-    return h + '</div>';
+    const meu = S.user && S.user.perfil === p.sigla;
+    const areas = p.areas.length ? p.areas.join(', ') : 'todas as especialidades';
+    return `<article class="pl${ui.plano === p.sigla ? ' on' : ''}" id="${plId(p.sigla)}"><h4 class="pl-sig">${esc(p.sigla)}</h4><p class="pl-nome">${esc(p.nome)}</p><p class="pl-para">${esc(p.para)}</p>` +
+      `<ul>${p.inclui.map(i => `<li>${esc(i)}</li>`).join('')}</ul><p class="pl-areas"><b>Áreas:</b> ${esc(areas)}</p>` +
+      `<div class="pl-pe"><span class="muted">Valor a definir</span>${meu ? '<span class="pl-meu">Seu plano</span>' : `<button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}">Assinar ${esc(p.sigla)}</button>`}</div></article>`;
   };
   const trilha = PLANOS.map(g => `<div class="degrau"><b>${esc(g.curto)}</b><div class="sg">${g.itens.map(p => `<button data-act="plano" data-v="${esc(p.sigla)}">${esc(p.sigla)}</button>`).join('')}</div></div>`).join('');
   return `<section class="hero"><div><h2>Estude para a próxima etapa da sua carreira médica</h2><p>Questões comentadas, flashcards, simulados e diretrizes atualizadas, organizados para cada prova. Escolha a sua preparação.</p></div><div class="trilha" aria-label="Preparações por etapa da carreira">${trilha}</div></section>` +
-    PLANOS.map((g, n) => `<h3 class="grupo"><i style="background:var(--s${n + 1})"></i>${esc(g.grupo)}</h3><div class="plist">` + g.itens.map(linha).join('') + '</div>').join('') +
+    PLANOS.map((g, n) => `<h3 class="grupo"><i style="background:var(--s${n + 1})"></i>${esc(g.grupo)}</h3><div class="plist" style="--c:var(--s${n + 1})">` + g.itens.map(linha).join('') + '</div>').join('') +
     `<p class="muted" style="margin-top:16px">Os planos e valores serão definidos antes do lançamento. Esta versão é um protótipo, sem cobrança.</p>`;
 }
-function elig(si) { return itemsOf(si).filter(x => x.it.tipo !== 'fc').map(x => x.id); }
+function elig(si) { if (!noPlano(si)) return []; return itemsOf(si).filter(x => x.it.tipo !== 'fc').map(x => x.id); }
 function renderSimItem(sim, x, n) {
   const it = findItem(x.q), r = sim.resp[x.q];
   let h = `<div class="card"><span class="badge">${n}. ${esc(DATA.specs[x.sp].nome)} · ${it.tipo === 'mc' ? 'Múltipla escolha' : 'Certo ou errado'}</span><div>${esc(it.enunciado)}</div>`;
@@ -475,7 +482,7 @@ function renderMainU() {
   <div id="ulist">${updList('Todos')}</div>`;
 }
 function updList(f) {
-  return DATA.updates.filter(u => f === 'Todos' || u.tipo === f).map(u =>
+  return DATA.updates.filter(u => (f === 'Todos' || u.tipo === f) && nomesPlano().includes(u.spec)).map(u =>
     `<div class="card"><span class="badge">${esc(u.tipo)}</span><b>${esc(u.titulo)}</b><div class="muted">${esc(u.fonte)} · ${esc(u.data)} · ${esc(u.spec)}</div><div class="muted">${esc(u.status)}</div><a href="${u.link}">Ver original</a></div>`).join('');
 }
 
@@ -500,13 +507,14 @@ function specStatsAll() {
   return DATA.specs.map((s, i) => {
     const r = statsOf(i), ok = r.filter(([, v]) => v.ok).length;
     return { i, nome: s.nome, total: Object.keys(S.done).filter(id => siOf(id) === i).length, n: r.length, p: r.length ? Math.round(ok / r.length * 100) : 0 };
-  });
+  }).filter(x => noPlano(x.i));
 }
 function insightsHtml() {
   const st = specStatsAll().filter(x => x.n > 0);
   let h = '<div class="card" style="padding:10px"><b>Insights de erros</b>';
   if (st.length) { const w = st.reduce((a, b) => (b.p < a.p ? b : a)); h += `<div class="gab" style="margin:8px 0"><b>Maior oportunidade:</b> ${esc(w.nome)}, com ${w.p}% de acerto.</div>`; }
   DATA.specs.forEach((s, i) => {
+    if (!noPlano(i)) return;
     const e = Object.entries(errorsOf(i)).sort((a, b) => b[1] - a[1]);
     if (!e.length) return;
     h += `<h3>${esc(s.nome)}</h3>` + e.slice(0, 3).map(([a, n]) => `<div class="gab" style="margin:6px 0">${esc(a)}: ${n} ${n > 1 ? 'erros' : 'erro'}. Revise este assunto antes de avançar.</div>`).join('');
@@ -515,7 +523,7 @@ function insightsHtml() {
   return h + '</div>';
 }
 function editHtml() {
-  return '<div class="card" style="padding:10px"><b>Zerar acerto por especialidade</b><p class="muted">Zera só a taxa de acerto e os insights daquela especialidade. O total de questões realizadas é histórico e não muda.</p>' + DATA.specs.map((s, i) => `<div class="row" style="justify-content:space-between;align-items:center"><span>${esc(s.nome)}</span><button class="ghost" data-act="reset" data-v="${i}">Zerar</button></div>`).join('') + '</div>';
+  return '<div class="card" style="padding:10px"><b>Zerar acerto por especialidade</b><p class="muted">Zera só a taxa de acerto e os insights daquela especialidade. O total de questões realizadas é histórico e não muda.</p>' + DATA.specs.map((s, i) => !noPlano(i) ? '' : `<div class="row" style="justify-content:space-between;align-items:center"><span>${esc(s.nome)}</span><button class="ghost" data-act="reset" data-v="${i}">Zerar</button></div>`).join('') + '</div>';
 }
 function renderDash() {
   const specs = specStatsAll();
@@ -523,8 +531,8 @@ function renderDash() {
   const okAll = DATA.specs.reduce((a, _, i) => a + statsOf(i).filter(([, v]) => v.ok).length, 0);
   const pct = rAll ? Math.round(okAll / rAll * 100) : 0;
   const tot = Object.keys(S.done).length;
-  const fcAll = DATA.specs.reduce((n, s, i) => n + itemsOf(i).filter(x => x.it.tipo === 'fc').length, 0);
-  const fcRev = Object.keys(S.fc).filter(k => !k.endsWith('_show')).length;
+  const fcAll = DATA.specs.reduce((n, s, i) => n + (noPlano(i) ? itemsOf(i).filter(x => x.it.tipo === 'fc').length : 0), 0);
+  const fcRev = Object.keys(S.fc).filter(k => !k.endsWith('_show') && noPlano(siOf(k))).length;
   const bySpec = specs.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')).map(x => `<div><span>${esc(x.nome)}</span> <span class="muted">${x.total} resp. · ${x.p}%</span><div class="bar"><i style="width:${x.p}%"></i></div></div>`).join('');
   const panel = ui.panel === 'edit' ? editHtml() : ui.panel === 'insights' ? insightsHtml() : '';
   const last = S.last ? new Date(S.last).toLocaleString('pt-BR') : '—';
@@ -536,8 +544,13 @@ function renderDash() {
 }
 function render() {
   const vis = !liberado();
-  if (vis) ui.tab = 'h';
+  const rec = recursos();
+  if (vis || (ui.tab !== 'h' && !rec.includes(ui.tab))) ui.tab = 'h';
+  if (!noPlano(ui.spec)) ui.spec = specsPlano()[0] || 0;
+  const ini = ui.tab === 'h';
   document.body.classList.toggle('visitante', vis);
+  document.body.classList.toggle('inicio', ini);
+  document.querySelectorAll('header nav .tab').forEach(b => { b.hidden = !rec.includes(b.dataset.v); });
   renderAuth();
   renderNav();
   $('#main').innerHTML = ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 's' ? renderMainS() : renderMainU();
@@ -545,7 +558,7 @@ function render() {
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.v === ui.tab));
   $('#dash').parentElement.style.display = ui.tab === 'q' || ui.tab === 'f' ? '' : 'none';
   const L = ui.open.left ? '220px' : '56px', R = ui.open.right ? '250px' : '56px';
-  $('#layout').style.gridTemplateColumns = vis ? '1fr' : ui.tab === 'q' || ui.tab === 'f' ? `${L} 1fr ${R}` : `${L} 1fr 0px`;
+  $('#layout').style.gridTemplateColumns = vis || ini ? '1fr' : ui.tab === 'q' || ui.tab === 'f' ? `${L} 1fr ${R}` : `${L} 1fr 0px`;
   $('#left').classList.toggle('collapsed', !ui.open.left);
   $('#right').classList.toggle('collapsed', !ui.open.right);
   if (ui.login && !S.user) { const n = $('#uname'); if (n && document.activeElement !== n) n.focus(); }
@@ -563,7 +576,7 @@ document.body.addEventListener('click', e => {
   if (a === 'mleft') document.body.classList.toggle('m-left');
   if (a === 'mright') document.body.classList.toggle('m-right');
   if (a === 'theme') { const d = document.documentElement; const cur = d.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); d.dataset.theme = cur === 'dark' ? 'light' : 'dark'; }
-  if (a === 'assinar') { if (S.user) { S.user.perfil = v; ui.tab = 'q'; } else { ui.login = true; } }
+  if (a === 'assinar') { if (S.user) { S.user.perfil = v; ui.tab = 'q'; ui.spec = specsPlano()[0] || 0; } else { ui.login = true; } }
   if (a === 'plano') ui.plano = ui.plano === v ? null : v;
   if (a === 'simTotal') { ui.simTotal = +v; ui.simDist = {}; }
   if (a === 'simAuto') {
@@ -583,7 +596,7 @@ document.body.addEventListener('click', e => {
   if (a === 'simAns') { const sim = S.sims.find(x => x.id === id); const q = b.dataset.q; if (sim && !sim.finalizado && !sim.resp[q]) { const it = findItem(q); const val = +v; sim.resp[q] = { ans: val, ok: Number(val) === Number(it.gab) }; } }
   if (a === 'simFinish') { const sim = S.sims.find(x => x.id === id); if (sim && !sim.finalizado) { const oks = Object.values(sim.resp).filter(r => r.ok).length; sim.finalizado = new Date().toISOString(); sim.nota = Math.round(oks / sim.total * 100); } }
   if (a === 'login') ui.login = true;
-  if (a === 'signin') { const n = ($('#uname').value || '').trim(); if (n) { S.user = { nome: n, perfil: $('#uprof').value }; ui.login = false; } }
+  if (a === 'signin') { const n = ($('#uname').value || '').trim(); if (n) { S.user = { nome: n, perfil: $('#uprof').value }; ui.login = false; ui.spec = specsPlano()[0] || 0; } }
   if (a === 'signout') { S.user = null; ui.login = false; ui.tab = 'h'; }
   if (a === 'show') { S.fc[id + '_show'] = 1; }
   if (a === 'panel') ui.panel = ui.panel === v ? null : v;
@@ -596,7 +609,7 @@ document.body.addEventListener('click', e => {
     S.done[id] = { ans: it.tipo === 'mc' ? +v : +v, ok, spec: siOf(id), t: Date.now() };
   }
   save(); render();
-  if (a === 'plano' && ui.plano) { const el = document.getElementById(plId(ui.plano)); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  if (a === 'plano' && ui.plano) { const el = document.getElementById(plId(ui.plano)); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); }
 });
 document.body.addEventListener('change', e => { if (e.target.id === 'f') $('#ulist').innerHTML = updList(e.target.value); if (e.target.dataset.sd !== undefined) { ui.simDist[+e.target.dataset.sd] = Math.max(0, +e.target.value || 0); render(); } });
 
