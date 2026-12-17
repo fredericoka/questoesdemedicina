@@ -111,6 +111,7 @@ footer .copy{display:block;margin-bottom:2px}
 .pl-sig{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0;line-height:1.2}
 .pl-nome{font-size:15px;line-height:1.4;margin:6px 0 2px}
 .pl-para{color:var(--muted);font-size:13.5px;line-height:1.45;margin:0 0 14px}
+.pl-aviso{font-size:13px;line-height:1.5;margin:0 0 14px;padding:8px 10px;border-left:3px solid var(--gold);background:var(--goldtint);border-radius:0 8px 8px 0}
 .pl ul{margin:0 0 14px;padding-left:18px;font-size:14px;line-height:1.5}
 .pl li+li{margin-top:5px}
 .pl-areas{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 16px}
@@ -215,6 +216,7 @@ const DATA = {
     { nome: "Preventiva", assuntos: [] }
   ],
   updates: [
+    { tipo: "Legislação", titulo: "Lei 15.527/2026: Enamed em três etapas e proficiência exigida para o registro no CRM", fonte: "Planalto", data: "2026-11-09", spec: "Ética e Resoluções do CFM", status: "curadoria automática, sem revisão humana", link: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15527.htm" },
     { tipo: "Diretriz nacional", titulo: "Exemplo: atualização de diretriz nacional de hipertensão", fonte: "SBC", data: "2026-10-01", spec: "Cardiologia", status: "curadoria automática, sem revisão humana", link: "#" },
     { tipo: "Diretriz internacional", titulo: "Exemplo: nova recomendação de manejo do diabetes tipo 2", fonte: "ADA", data: "2026-09-15", spec: "Endocrinologia e Metabologia", status: "revisado", link: "#" },
     { tipo: "Artigo", titulo: "Exemplo: ensaio clínico randomizado em doença renal crônica", fonte: "NEJM", data: "2026-11-20", spec: "Nefrologia", status: "curadoria automática, sem revisão humana", link: "#" }
@@ -223,17 +225,20 @@ const DATA = {
 
 const PLANOS = [
   { grupo: 'Graduação e revalidação', curto: 'Graduação', itens: [
-    { sigla: 'ENAMED', nome: 'Exame Nacional de Avaliação da Formação Médica', para: 'Estudantes de medicina na fase final do curso',
-      desc: 'Preparação para a prova nacional do INEP, com foco nas grandes áreas da formação médica geral e em raciocínio clínico.',
-      inclui: ['Questões das grandes áreas: Clínica Médica, Cirurgia, Pediatria, Ginecologia e Obstetrícia, Medicina de Família e Preventiva', 'Simulados montados por área, com gabarito comentado', 'Flashcards dos temas mais cobrados', 'Painel de desempenho e insights de erros'],
+    { sigla: 'ENAMED', nome: 'Exame Nacional de Avaliação da Formação Médica', para: 'Estudantes de medicina, do 2º ano à formatura',
+      aviso: 'Pela Lei 15.527/2026, o Enamed tem três etapas, ao fim do 4º, 8º e 12º semestres, com aplicação semestral a partir de 2027. Para quem entrou no curso a partir de 19 de junho de 2026, a proficiência no exame é exigida para o registro no CRM.',
+      desc: 'Preparação para as três etapas da prova nacional do Inep, com foco nas grandes áreas da formação médica geral e em raciocínio clínico.',
+      inclui: ['Preparação para cada uma das três etapas do exame', 'Questões das grandes áreas: Clínica Médica, Cirurgia, Pediatria, Ginecologia e Obstetrícia, Medicina de Família e Preventiva', 'Simulados montados por área, com gabarito comentado', 'Flashcards dos temas mais cobrados', 'Painel de desempenho e insights de erros'],
       areas: ['Cardiologia', 'Cirurgia', 'Pediatria', 'Ginecologia e Obstetrícia', 'Medicina de Família e Comunidade', 'Preventiva', 'Ética e Resoluções do CFM'] },
     { sigla: 'Revalida', nome: 'Revalidação de diplomas médicos obtidos no exterior', para: 'Médicos formados fora do Brasil',
+      aviso: 'O Inep informa que o Enamed passará a ser a prova objetiva do Revalida.',
       desc: 'Treino para a etapa teórica do Revalida, com ênfase na realidade do SUS, nos protocolos nacionais e nas grandes áreas.',
       inclui: ['Questões das grandes áreas com foco em protocolos do Ministério da Saúde', 'Simulados no formato da etapa teórica', 'Resumos de diretrizes brasileiras', 'Insights de erros por área'],
       areas: ['Medicina de Família e Comunidade', 'Preventiva', 'Pediatria', 'Ginecologia e Obstetrícia', 'Cirurgia', 'Medicina de Emergência'] }
   ]},
   { grupo: 'Residência médica', curto: 'Residência', itens: [
     { sigla: 'R1 Acesso Direto', nome: 'Residência de acesso direto', para: 'Recém-formados e candidatos ao ENARE e a processos seletivos de instituições',
+      aviso: 'A nota do Enamed pode ser usada como prova objetiva do Enare (acesso direto), conforme as regras de cada edital.',
       desc: 'Preparação para as provas de residência sem pré-requisito, que cobram as cinco grandes áreas em questões objetivas e casos clínicos.',
       inclui: ['Questões por grande área e por assunto', 'Simulados com distribuição semelhante à das provas', 'Flashcards e resumos dos temas de maior incidência', 'Insights de erros e evolução do desempenho'],
       areas: ['Cirurgia', 'Pediatria', 'Ginecologia e Obstetrícia', 'Medicina de Família e Comunidade', 'Preventiva', 'Cardiologia', 'Infectologia'] },
@@ -422,16 +427,16 @@ function renderMainR() {
   return '<h2>Resumos</h2><p class="muted">Resumos curtos por especialidade, escritos com as próprias palavras e sempre com link para a fonte original.</p>' + nomes.map(n => `<div class="card muted"><b>${esc(n)}</b> · resumos em preparação</div>`).join('');
 }
 function renderMainD() {
-  const d = DATA.updates.filter(u => u.tipo !== 'Artigo' && nomesPlano().includes(u.spec));
+  const d = DATA.updates.filter(u => u.tipo.startsWith('Diretriz') && nomesPlano().includes(u.spec));
   let h = '<h2>Diretrizes</h2><p class="muted">Diretrizes nacionais e internacionais, com fonte, data e link para o documento original.</p>';
   if (!d.length) return h + '<div class="card muted">Nenhuma diretriz cadastrada ainda.</div>';
-  return h + d.map(u => `<div class="card"><span class="badge">${esc(u.tipo)}</span><b>${esc(u.titulo)}</b><div class="muted">${esc(u.fonte)} · ${esc(u.data)} · ${esc(u.spec)}</div><div class="muted">${esc(u.status)}</div><a href="${u.link}">Ver original</a></div>`).join('');
+  return h + d.map(u => `<div class="card"><span class="badge">${esc(u.tipo)}</span><b>${esc(u.titulo)}</b><div class="muted">${esc(u.fonte)} · ${esc(u.data)} · ${esc(u.spec)}</div><div class="muted">${esc(u.status)}</div><a href="${u.link}" target="_blank" rel="noopener">Ver original</a></div>`).join('');
 }
 function renderMainH() {
   const linha = p => {
     const meu = S.user && S.user.perfil === p.sigla;
     const areas = p.areas.length ? p.areas.join(', ') : 'todas as especialidades';
-    return `<article class="pl${ui.plano === p.sigla ? ' on' : ''}" id="${plId(p.sigla)}"><h4 class="pl-sig">${esc(p.sigla)}</h4><p class="pl-nome">${esc(p.nome)}</p><p class="pl-para">${esc(p.para)}</p>` +
+    return `<article class="pl${ui.plano === p.sigla ? ' on' : ''}" id="${plId(p.sigla)}"><h4 class="pl-sig">${esc(p.sigla)}</h4><p class="pl-nome">${esc(p.nome)}</p><p class="pl-para">${esc(p.para)}</p>` + (p.aviso ? `<p class="pl-aviso">${esc(p.aviso)}</p>` : '') +
       `<ul>${p.inclui.map(i => `<li>${esc(i)}</li>`).join('')}</ul><p class="pl-areas"><b>Áreas:</b> ${esc(areas)}</p>` +
       `<div class="pl-pe"><span class="muted">Valor a definir</span>${meu ? '<span class="pl-meu">Seu plano</span>' : `<button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}" aria-label="Assinar ${esc(p.sigla)}">Assinar</button>`}</div></article>`;
   };
@@ -483,12 +488,12 @@ function renderMainS() {
 }
 function renderMainU() {
   return `<h2>Atualizações</h2><p class="muted">Diretrizes e artigos recentes, com link para a fonte original.</p>
-  <div class="row"><select id="f">${['Todos','Diretriz nacional','Diretriz internacional','Artigo'].map(t => `<option>${t}</option>`).join('')}</select></div>
+  <div class="row"><select id="f">${['Todos','Diretriz nacional','Diretriz internacional','Legislação','Artigo'].map(t => `<option>${t}</option>`).join('')}</select></div>
   <div id="ulist">${updList('Todos')}</div>`;
 }
 function updList(f) {
   return DATA.updates.filter(u => (f === 'Todos' || u.tipo === f) && nomesPlano().includes(u.spec)).map(u =>
-    `<div class="card"><span class="badge">${esc(u.tipo)}</span><b>${esc(u.titulo)}</b><div class="muted">${esc(u.fonte)} · ${esc(u.data)} · ${esc(u.spec)}</div><div class="muted">${esc(u.status)}</div><a href="${u.link}">Ver original</a></div>`).join('');
+    `<div class="card"><span class="badge">${esc(u.tipo)}</span><b>${esc(u.titulo)}</b><div class="muted">${esc(u.fonte)} · ${esc(u.data)} · ${esc(u.spec)}</div><div class="muted">${esc(u.status)}</div><a href="${u.link}" target="_blank" rel="noopener">Ver original</a></div>`).join('');
 }
 
 function statsOf(si) {
