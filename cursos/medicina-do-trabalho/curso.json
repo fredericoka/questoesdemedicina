@@ -1,0 +1,37 @@
+{
+  "produto": "Atualização em Medicina do Trabalho",
+  "pasta": "medicina-do-trabalho",
+  "prazo_minimo_dias": 20,
+  "questoes_final": 60,
+  "nota_minima": 70,
+  "pre_avaliacao": "pre_avaliacao.json",
+  "avaliacao_final": "avaliacao_final.json",
+  "aulas": [
+    {
+      "titulo": "Fundamentos e história da Medicina do Trabalho",
+      "resumo": "Dos precursores a Ramazzini, a industrialização, os marcos brasileiros, a Convenção 161 da OIT, a PNSTT, os conceitos de risco, nexo e capacidade e a atualização de 2026 da NR-1.",
+      "fixacao": "aula01_fixacao.json",
+      "materiais": [
+        {"tipo": "slides", "titulo": "Apresentação da aula (33 slides)", "arquivo": "medicina-do-trabalho/aula01-slides.pdf", "minutos": 90},
+        {"tipo": "apostila", "titulo": "Apostila da aula", "pendente": true, "minutos": 180},
+        {"tipo": "leitura", "titulo": "Convenção 161 da OIT (Decreto nº 10.088/2019, anexo)", "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/decreto/d10088.htm", "minutos": 45},
+        {"tipo": "leitura", "titulo": "Lei nº 8.080/1990, art. 6º (saúde do trabalhador no SUS)", "url": "https://www.planalto.gov.br/ccivil_03/leis/l8080.htm", "minutos": 30},
+        {"tipo": "leitura", "titulo": "Lei nº 8.213/1991, arts. 19 a 21 (acidente e doença do trabalho)", "url": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm", "minutos": 45},
+        {"tipo": "leitura", "titulo": "NR-1, capítulo 1.5 (GRO e PGR, com a Portaria MTE nº 1.419/2024) e NR-7 – portal do Ministério do Trabalho e Emprego", "url": "https://www.gov.br/trabalho-e-emprego", "minutos": 90},
+        {"tipo": "leitura", "titulo": "PNSTT (Portaria de Consolidação nº 2/2017, anexo XV) e Lista de Doenças Relacionadas ao Trabalho (Portaria GM/MS nº 1.999/2023) – Ministério da Saúde", "url": "https://www.gov.br/saude", "minutos": 60},
+        {"tipo": "questoes", "titulo": "Casos clínicos e questões de fixação", "minutos": 60}
+      ]
+    },
+    {"titulo": "Legislação trabalhista e previdenciária"},
+    {"titulo": "Normas Regulamentadoras (NRs)"},
+    {"titulo": "GRO, PGR, PCMSO e exames ocupacionais"},
+    {"titulo": "Riscos ocupacionais, higiene e toxicologia"},
+    {"titulo": "Doenças relacionadas ao trabalho"},
+    {"titulo": "Ergonomia e doenças osteomusculares"},
+    {"titulo": "Saúde mental e riscos psicossociais"},
+    {"titulo": "Acidentes de trabalho e biossegurança"},
+    {"titulo": "Perícia médica, nexo causal e capacidade laborativa"},
+    {"titulo": "Saúde ocupacional e perícia no serviço público"},
+    {"titulo": "Ética, responsabilidade médica e gestão em saúde ocupacional"}
+  ]
+}

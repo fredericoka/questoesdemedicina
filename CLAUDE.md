@@ -28,6 +28,15 @@ Domínio: www.questoesdemedicina.com.br (DNS na Vercel). Todo push em `main` pub
 - Se mudar menus/planos no `index.html`: `python3 ferramentas/gerar_planos_sql.py` e depois
   `SUPABASE_TOKEN=... python3 ferramentas/enviar_supabase.py`.
 
+## Cursos de atualização (Educação Continuada)
+- Conteúdo em `cursos/<pasta>/curso.json` (aulas, materiais, prazo mínimo, nº de questões da prova final)
+  e arquivos de questões (`pre_avaliacao.json`, `aulaNN_fixacao.json`, `avaliacao_final.json`; `correta` 0 = A).
+  Enviar com `SUPABASE_TOKEN=... python3 ferramentas/enviar_cursos.py` (aulas, questões e PDFs no armazenamento
+  privado `cursos`, liberado só a matriculados). Estrutura em `supabase/006_cursos.sql`.
+- Percurso do aluno em `curso_eventos` (só inclusão); prova final sorteada e corrigida no servidor
+  (`iniciar_prova`/`entregar_prova`); o banco da prova final não é legível pelo aluno.
+- `cursos/` não é publicado (`.vercelignore`).
+
 ## Próximos passos combinados
 E-mail próprio via Resend (plano grátis) para o login, depois pagamentos: assinaturas de 1 ou 2 anos
 nos preparatórios e cursos avulsos/combos na Educação Continuada.

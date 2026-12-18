@@ -208,6 +208,27 @@ footer .copy{display:block;margin-bottom:2px}
  .trilha{flex-direction:column;align-items:stretch}
  .degrau{clip-path:none;min-height:0!important;padding:12px 14px;border-radius:10px}
 }
+.cs-l{list-style:none;padding:0;margin:0 0 12px}
+.cs-l button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:8px;color:var(--text);font:inherit;cursor:pointer}
+.cs-l button:hover:not([disabled]){border-color:var(--navy)}
+.cs-l button[disabled]{cursor:default;opacity:.65}
+.cs-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--tint);font-weight:600}
+.cs-tt{flex:1}
+.cs-st{font-size:13px;color:var(--muted);white-space:nowrap}
+.cs-st.ok{color:var(--green);font-weight:600}.cs-st.dis{color:var(--navy);font-weight:600}.cs-st.no{color:var(--bad)}
+:root[data-theme="dark"] .cs-st.dis{color:var(--accent)}
+.cs-mat{list-style:none;padding:0;margin:8px 0 0}
+.cs-mat li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.cs-mat a.ghost{text-decoration:none}
+.cs-tp{flex:none;width:118px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.cq{border:1px solid var(--line)}
+.cq label{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
+.cq label:has(input:checked){border-color:var(--navy);background:var(--tint)}
+.alt.ok{border-color:var(--green);background:var(--oktint)}.alt.no{border-color:var(--bad);background:var(--notint)}
+.cs-req{list-style:none;padding:0}.cs-req li{padding:3px 0;color:var(--muted)}.cs-req li.ok{color:var(--green)}
+.cs-cmp>div{display:grid;grid-template-columns:130px 1fr 48px;gap:10px;align-items:center;margin-top:8px}
+.cs-card b{font-size:17px}
+@media (max-width:600px){.cs-tp{width:auto}.cs-mat li{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -716,7 +737,7 @@ const PROFS = PLANOS.flatMap(g => g.itens.map(p => p.sigla));
 const RECURSOS = {
   'ENAMED/1': 'qfs', 'ENAMED/2': 'qfs', 'ENAMED/3': 'qfs', 'Revalida': 'qsrd', 'R1 Acesso Direto': 'qfsr', 'R+ CLM': 'qsdu', 'R+ CIR': 'qfs', 'R+ PED': 'qfs',
   'TECM': 'qsdu', 'TEME': 'qfsu', 'TEMI': 'qfsdu', 'TEMFC': 'qsd', 'TEGO': 'qfsdu', 'TEP': 'qfsdu',
-  'TEA': 'qfsdu', 'TEOT': 'qfsdu', 'TEPsiq': 'qfsdu', 'TED': 'qfsdu', 'TEEM': 'qfsdu', 'TEN': 'qfsdu', 'Meus cursos': 'qrdu', 'Concursos Médicos': 'qs', 'Educação Continuada': 'qrdu'
+  'TEA': 'qfsdu', 'TEOT': 'qfsdu', 'TEPsiq': 'qfsdu', 'TED': 'qfsdu', 'TEEM': 'qfsdu', 'TEN': 'qfsdu', 'Meus cursos': 'k', 'Concursos Médicos': 'qs', 'Educação Continuada': 'qrdu'
 };
 // Menu de disciplinas de cada plano (referência: QdM_Menu_de_Disciplinas_por_Plano.docx).
 // Cada item: [rótulo, descrição, especialidade em DATA.specs quando o nome difere do rótulo].
@@ -819,7 +840,7 @@ async function entrarComSessao(session) {
   limparQuestoes();
   sbUser = session ? session.user : null;
   PROGRESSO.forEach(k => { S[k] = k === 'sims' ? [] : {}; });
-  if (!sbUser) { S.user = null; save(); return; }
+  if (!sbUser) { S.user = null; CUR.aulas = {}; CUR.ev = []; CUR.provas = []; CUR.qs = {}; save(); return; }
   const [{ data: perfil }, { data: prog }, { data: mats }] = await Promise.all([
     sb.from('perfis').select('nome, plano').eq('id', sbUser.id).maybeSingle(),
     sb.from('progresso').select('dados').eq('user_id', sbUser.id).maybeSingle(),
@@ -831,6 +852,7 @@ async function entrarComSessao(session) {
   const c = contextos(); if (!c.some(p => p.sigla === ui.ctx)) ui.ctx = c[0] ? c[0].sigla : null;
   ui.erroCarga = false;
   if (S.user.produtos.length) { try { await carregarQuestoes(); } catch (e) { console.error(e); ui.erroCarga = true; } }
+  try { await carregarCursos(); } catch (e) { console.error(e); }
   ui.spec = specsPlano()[0] || 0;
   save();
 }
@@ -904,7 +926,8 @@ function renderNav() {
   const cs = S.user ? contextos() : [];
   let h = p ? (cs.length > 1 ? `<label class="txt nav-ctx"><span class="muted">Estudando</span><select id="ctxsel">${cs.map(c => `<option${c.sigla === p.sigla ? ' selected' : ''}>${esc(c.sigla)}</option>`).join('')}</select></label>` : `<p class="muted txt" style="margin:6px 8px 10px">${p.sigla === MEUS_CURSOS ? '' : 'Plano '}<b>${esc(p.sigla)}</b></p>`) : '';
   if (p && MENUS[p.sigla]) {
-    h += MENUS[p.sigla].map(g => (g.g ? `<p class="nav-g txt">${esc(g.g)}</p>` : '') + g.i.map(([rot, desc, sp]) => { const i = DATA.specs.findIndex(s => s.nome === (sp || rot)); return i < 0 ? '' : btn(i, rot, desc); }).join('')).join('');
+    if (p.sigla === MEUS_CURSOS) h += MENUS[p.sigla].map(g => (g.g ? `<p class="nav-g txt">${esc(g.g)}</p>` : '') + g.i.map(([rot]) => `<button class="${ui.tab === 'k' && ui.curso === rot ? 'on' : ''}" data-act="curso" data-v="${esc(rot)}" title="${esc(rot)}"><span class="ini">${esc(rot.replace(/^(Atualização|Curso) (em|de) /, '').slice(0, 2).toUpperCase())}</span><span class="txt">${esc(rot)}</span></button>`).join('')).join('');
+    else h += MENUS[p.sigla].map(g => (g.g ? `<p class="nav-g txt">${esc(g.g)}</p>` : '') + g.i.map(([rot, desc, sp]) => { const i = DATA.specs.findIndex(s => s.nome === (sp || rot)); return i < 0 ? '' : btn(i, rot, desc); }).join('')).join('');
   } else {
     h += specsPlano().map(i => ({ s: DATA.specs[i], i })).sort((a, b) => a.s.nome.localeCompare(b.s.nome, 'pt-BR')).map(({ s, i }) => btn(i, s.nome)).join('');
   }
@@ -1218,6 +1241,175 @@ function renderMainP() {
     </div>
     ${renderTroca()}<p class="muted" style="margin-top:12px"><button class="ghost" data-act="tab" data-v="h">Ver todos os pacotes</button></p>`;
 }
+// ---- Cursos de atualização (Educação Continuada) ----
+const CUR = { aulas: {}, ev: [], provas: [], qs: {}, sit: {}, prova: null, res: null };
+async function carregarCursos() {
+  CUR.aulas = {}; CUR.ev = []; CUR.provas = []; CUR.qs = {}; CUR.sit = {}; CUR.prova = null; CUR.res = null;
+  const cursos = S.user ? S.user.produtos.map(m => m.produto).filter(ehCurso) : [];
+  if (!cursos.length) return;
+  const [{ data: a }, { data: e }, { data: p }] = await Promise.all([
+    sb.from('curso_aulas').select('produto, ordem, titulo, resumo, materiais').in('produto', cursos).order('ordem'),
+    sb.from('curso_eventos').select('produto, tipo, aula, dados, criado_em').neq('tipo', 'acesso').order('criado_em'),
+    sb.from('curso_provas').select('id, produto, iniciada_em, entregue_em, acertos, total, nota, aprovado').order('iniciada_em'),
+    sb.from('curso_questoes').select('id, produto, tipo, aula, enunciado, alternativas, correta, comentario, fonte').in('produto', cursos).order('id')
+  ]).then(r => { cursos.forEach(c => { CUR.qs[c] = (r[3].data || []).filter(q => q.produto === c); }); return r; });
+  (a || []).forEach(x => (CUR.aulas[x.produto] = CUR.aulas[x.produto] || []).push(x));
+  CUR.ev = e || []; CUR.provas = p || [];
+}
+async function abrirCurso(sig, ver) {
+  ui.curso = sig; ui.curVer = ver || 'geral'; ui.tab = 'k'; CUR.prova = null; CUR.res = null;
+  document.body.classList.remove('m-left', 'm-right'); scrollTo(0, 0);
+  if (!CUR.qs[sig]) {
+    const { data, error } = await sb.from('curso_questoes').select('id, tipo, aula, enunciado, alternativas, correta, comentario, fonte').eq('produto', sig).order('id');
+    if (error) console.error(error);
+    CUR.qs[sig] = data || [];
+  }
+  await atualizarSituacao(sig);
+  ui.acessou = ui.acessou || {};
+  if (!ui.acessou[sig]) { ui.acessou[sig] = 1; registrar(sig, 'acesso'); }
+  render();
+}
+async function atualizarSituacao(sig) { const { data } = await sb.rpc('situacao_final', { p_produto: sig }); CUR.sit[sig] = data || null; }
+async function registrar(sig, tipo, aula = null, dados = null) {
+  if (tipo !== 'acesso') CUR.ev.push({ produto: sig, tipo, aula, dados, criado_em: new Date().toISOString() });
+  const { error } = await sb.from('curso_eventos').insert({ produto: sig, tipo, aula, dados });
+  if (error) { console.error(error); ui.aviso = 'Não foi possível registrar seu progresso. Verifique a conexão e tente de novo.'; render(); }
+}
+const cargaDe = sig => { const it = (MENUS['Educação Continuada'] || []).flatMap(g => g.i).find(x => x[0] === sig); const m = it && /(\d+)h/.exec(it[1]); return m ? +m[1] : null; };
+const hhmm = min => { const h = Math.floor(min / 60), m = min % 60; return h ? `${h}h${m ? String(m).padStart(2, '0') : ''}` : `${m} min`; };
+function estadoCurso(sig) {
+  const aulas = CUR.aulas[sig] || [], ev = CUR.ev.filter(e => e.produto === sig), qs = CUR.qs[sig] || [];
+  const pre = ev.find(e => e.tipo === 'pre'), temPre = qs.some(q => q.tipo === 'pre');
+  const conc = new Map(ev.filter(e => e.tipo === 'aula_concluida').map(e => [e.aula, e.criado_em]));
+  const fix = n => ev.filter(e => e.tipo === 'fixacao' && e.aula === n).pop();
+  const preOk = !!pre || !temPre;
+  const liberada = n => conc.has(n) || (preOk && (n === 1 || conc.has(n - 1)));
+  const provas = CUR.provas.filter(p => p.produto === sig && p.entregue_em);
+  const aprov = provas.find(p => p.aprovado);
+  const melhor = provas.reduce((m, p) => Math.max(m, p.nota), -1);
+  const pct = aulas.length ? Math.round((conc.size + (aprov ? 1 : 0)) / (aulas.length + 1) * 100) : 0;
+  const prox = aulas.find(a => !conc.has(a.ordem));
+  return { aulas, qs, pre, temPre, preOk, conc, fix, liberada, provas, aprov, melhor, pct, prox };
+}
+function proximoPasso(sig, E) {
+  if (!E.preOk) return ['pre', 'Fazer a pré-avaliação'];
+  if (E.prox) return ['a:' + E.prox.ordem, (E.conc.size ? 'Continuar: aula ' : 'Começar: aula ') + E.prox.ordem];
+  return ['final', E.aprov ? 'Ver resultado da avaliação final' : 'Ir para a avaliação final'];
+}
+function renderPainelCursos() {
+  const cursos = S.user.produtos.filter(m => ehCurso(m.produto));
+  const cards = cursos.map(m => {
+    const sig = m.produto, E = estadoCurso(sig), [ver, rot] = proximoPasso(sig, E), ch = cargaDe(sig);
+    return `<div class="card cs-card"><p class="muted" style="margin:0">${ch ? ch + 'h · ' : ''}EaD · até ${dataBR(m.fim)}</p><b>${esc(sig)}</b>
+      <div class="bar" title="${E.pct}% concluído"><i style="width:${E.pct}%"></i></div>
+      <p class="muted" style="margin:4px 0 10px">${E.aulas.length ? `${E.conc.size} de ${E.aulas.length} aulas concluídas` : 'Conteúdo em preparação'}${E.aprov ? ` · aprovado com ${E.aprov.nota}%` : ''}</p>
+      <button class="primary" data-act="curso" data-v="${esc(sig)}" data-ver="${ver}">${esc(rot)}</button> <button class="ghost" data-act="curso" data-v="${esc(sig)}">Ver o curso</button></div>`;
+  }).join('');
+  return `<div class="pn-top"><div><p class="muted" style="margin:0">Meus cursos de Educação Continuada</p><h2>Olá, ${esc(S.user.nome)}</h2></div></div>${renderCtxTroca()}
+    <h3>Meus cursos</h3>${cards}<p class="muted" style="margin-top:12px"><button class="ghost" data-act="tab" data-v="c">Ver o catálogo de cursos</button></p>${renderTroca()}`;
+}
+function renderCtxTroca() {
+  const p = planoAtual(), ctxs = contextos();
+  return ctxs.length > 1 ? `<div class="pn-ctx" role="group" aria-label="Escolha o que estudar">${ctxs.map(c => `<button class="${c.sigla === p.sigla ? 'on' : ''}" data-act="ctx" data-v="${esc(c.sigla)}" aria-pressed="${c.sigla === p.sigla}">${esc(c.sigla)}</button>`).join('')}</div>` : '';
+}
+const letra = k => String.fromCharCode(65 + k);
+function formQuestoes(qs, pref) {
+  return qs.map((q, i) => `<fieldset class="card cq"><legend class="muted">Questão ${i + 1} de ${qs.length}</legend><p>${esc(q.enunciado)}</p>${q.alternativas.map((a, k) => `<label><input type="radio" name="${pref}${i}" value="${k}"> <span><b>${letra(k)})</b> ${esc(a)}</span></label>`).join('')}</fieldset>`).join('');
+}
+function lerRespostas(n, pref) { return [...Array(n)].map((_, i) => { const r = document.querySelector(`input[name="${pref}${i}"]:checked`); return r ? +r.value : null; }); }
+function renderMainK() {
+  const sig = ui.curso;
+  if (!sig || !S.user || !S.user.produtos.some(m => m.produto === sig)) return '<p class="muted">Escolha um curso no menu.</p>';
+  const E = estadoCurso(sig), ch = cargaDe(sig), v = ui.curVer || 'geral';
+  const topo = `<div class="mbar"><button class="ghost" data-act="mleft">Cursos</button></div><p class="muted" style="margin:0">Curso livre de atualização${ch ? ` · ${ch}h` : ''} · EaD autoinstrucional</p><h2 style="margin-top:2px">${esc(sig)}</h2>`;
+  const voltar = '<p><button class="ghost" data-act="cver" data-v="geral">← Voltar ao curso</button></p>';
+  if (v === 'pre') {
+    const qs = E.qs.filter(q => q.tipo === 'pre');
+    if (E.pre) return topo + voltar + `<div class="card"><b>Pré-avaliação concluída</b><p>Você acertou ${E.pre.dados.acertos} de ${E.pre.dados.total}. Ela serve só para diagnóstico: o resultado será comparado com o da avaliação final.</p><button class="primary" data-act="cver" data-v="a:1">Ir para a aula 1</button></div>`;
+    return topo + voltar + `<h3>Pré-avaliação</h3><p class="muted">${qs.length} questões, sem nota mínima. Serve para você e para nós medirmos o quanto o curso acrescentou. O gabarito não é mostrado agora.</p>` + formQuestoes(qs, 'pre') + '<button class="primary" data-act="cpre">Enviar pré-avaliação</button>';
+  }
+  if (v.startsWith('a:')) {
+    const n = +v.slice(2), a = E.aulas.find(x => x.ordem === n);
+    if (!a || !E.liberada(n)) return topo + voltar + '<div class="card muted">Esta aula ainda está bloqueada. Conclua as etapas anteriores.</div>';
+    const mats = a.materiais || [], fq = E.qs.filter(q => q.tipo === 'fixacao' && q.aula === n), fx = E.fix(n), feita = E.conc.get(n);
+    const tot = mats.reduce((s, m) => s + (m.minutos || 0), 0);
+    const ic = { slides: 'Slides', apostila: 'Apostila', leitura: 'Leitura dirigida', questoes: 'Atividade' };
+    const lista = mats.map(m => `<li><span class="cs-tp">${ic[m.tipo] || 'Material'}</span><span class="cs-tt">${esc(m.titulo)}${m.minutos ? ` <span class="muted">· ${hhmm(m.minutos)}</span>` : ''}</span>${m.pendente ? '<em class="muted">em produção</em>' : m.arquivo ? `<button class="ghost" data-act="cmat" data-v="${esc(m.arquivo)}">Abrir</button>` : m.url ? `<a class="ghost" href="${esc(m.url)}" target="_blank" rel="noopener">Abrir</a>` : m.tipo === 'questoes' ? '<em class="muted">abaixo</em>' : ''}</li>`).join('');
+    let h = topo + voltar + `<p class="muted" style="margin:0">Aula ${n} de ${E.aulas.length}</p><h3 style="margin-top:2px">${esc(a.titulo)}</h3>` + (a.resumo ? `<p>${esc(a.resumo)}</p>` : '');
+    if (!mats.length) return h + '<div class="card muted">Esta aula está em produção. Você será avisado quando for publicada.</div>';
+    h += `<div class="card"><b>Materiais e roteiro de estudo</b>${tot ? ` <span class="muted">· tempo estimado ${hhmm(tot)}</span>` : ''}<ul class="cs-mat">${lista}</ul></div>`;
+    if (fq.length) {
+      h += '<h3>Questões de fixação</h3>';
+      if (fx) {
+        h += `<p class="muted">Você acertou ${fx.dados.acertos} de ${fx.dados.total}. Confira o gabarito comentado.</p>` + fq.map((q, i) => { const r = fx.dados.respostas[i]; return `<div class="card"><p><b>${i + 1}.</b> ${esc(q.enunciado)}</p>${q.alternativas.map((t, k) => `<div class="alt ${k === q.correta ? 'ok' : k === r ? 'no' : ''}">${letra(k)}) ${esc(t)}</div>`).join('')}<div class="gab"><b>Gabarito: ${letra(q.correta)}</b>${r === q.correta ? ' · você acertou' : ' · sua resposta: ' + (r == null ? '—' : letra(r))}<br>${esc(q.comentario || '')}<div class="muted">Fonte: ${esc(q.fonte)}</div></div></div>`; }).join('');
+      } else h += '<p class="muted">Responda às questões para liberar a conclusão da aula. O gabarito comentado aparece logo depois, qualquer que seja o resultado.</p>' + formQuestoes(fq, 'fx') + `<button class="primary" data-act="cfix" data-v="${n}">Enviar respostas</button>`;
+    }
+    if (feita) h += `<div class="card"><b>Aula concluída em ${new Date(feita).toLocaleDateString('pt-BR')}.</b> ${E.aulas.some(x => x.ordem === n + 1) ? `<button class="primary" data-act="cver" data-v="a:${n + 1}">Próxima aula</button>` : '<button class="primary" data-act="cver" data-v="final">Ir para a avaliação final</button>'}</div>`;
+    else if (fx || !fq.length) h += `<div class="card"><button class="primary" data-act="cfim" data-v="${n}">Concluir a aula ${n}</button> <span class="muted">A aula continua disponível para revisão.</span></div>`;
+    return h;
+  }
+  if (v === 'final') {
+    const s = CUR.sit[sig] || {}, hoje = new Date().toISOString().slice(0, 10);
+    let h = topo + voltar + '<h3>Avaliação final</h3>';
+    if (CUR.res) {
+      const r = CUR.res;
+      h += `<div class="card"><b class="res ${r.aprovado ? 'ok' : 'no'}">${r.aprovado ? 'Aprovado' : 'Não atingiu a nota mínima'}</b><p>Você acertou ${r.acertos} de ${r.total} (${r.nota}%). Nota mínima: ${r.minima}%.</p>${r.aprovado ? '<p class="muted">O certificado digital está em implantação e será emitido para esta aprovação.</p>' : '<p>Revise as aulas e faça uma nova tentativa quando quiser. As questões são sorteadas novamente.</p>'}</div>`;
+    } else if (CUR.prova) {
+      return h + `<p class="muted">${CUR.prova.questoes.length} questões. Você pode sair e voltar: a tentativa fica aberta até a entrega. Marque as respostas e entregue no fim.</p>` + formQuestoes(CUR.prova.questoes, 'fn') + '<button class="primary" data-act="cent">Entregar a avaliação</button>';
+    }
+    const ok = (b, t) => `<li class="${b ? 'ok' : ''}">${b ? '✔' : '○'} ${t}</li>`;
+    if (!E.aprov) h += `<div class="card"><b>Requisitos</b><ul class="cs-req">${ok(E.preOk, 'Pré-avaliação respondida')}${ok(s.aulas && s.concluidas >= s.aulas, `Aulas concluídas: ${s.concluidas || 0} de ${s.aulas || 0}`)}${ok(s.libera_em && s.libera_em <= hoje, `Prazo mínimo do curso: a partir de ${s.libera_em ? dataBR(s.libera_em) : '—'}`)}${ok(s.banco_pronto, s.banco_pronto ? `Banco de questões: ${s.questoes} questões sorteadas` : 'Banco de questões da avaliação final em preparação')}</ul>
+      <p class="muted">Nota mínima de 70%. Em caso de reprovação, é possível fazer nova tentativa.</p>${s.pode ? '<button class="primary" data-act="cini">Iniciar a avaliação final</button>' : ''}</div>`;
+    if (E.provas.length) h += `<div class="card"><b>Tentativas</b>${E.provas.map((p, i) => `<div class="row" style="justify-content:space-between"><span>${i + 1}ª · ${new Date(p.entregue_em).toLocaleDateString('pt-BR')}</span><b class="${p.aprovado ? 'cs-st ok' : 'cs-st no'}">${p.nota}%</b></div>`).join('')}</div>`;
+    if (E.pre && E.melhor >= 0) { const pp = Math.round(E.pre.dados.acertos / E.pre.dados.total * 100); h += `<div class="card"><b>Sua evolução</b><div class="cs-cmp"><div><span>Pré-avaliação</span><div class="bar"><i style="width:${pp}%"></i></div><b>${pp}%</b></div><div><span>Avaliação final</span><div class="bar"><i style="width:${E.melhor}%"></i></div><b>${E.melhor}%</b></div></div></div>`; }
+    return h;
+  }
+  const [pv, prot] = proximoPasso(sig, E);
+  const st = (cls, t) => `<span class="cs-st ${cls}">${t}</span>`;
+  const passo = (ver, lib, num, tit, status) => `<li><button ${lib ? `data-act="cver" data-v="${ver}"` : 'disabled'}><span class="cs-n">${num}</span><span class="cs-tt">${esc(tit)}</span>${status}</button></li>`;
+  const preQ = E.qs.filter(q => q.tipo === 'pre').length;
+  let l = passo('pre', E.temPre, '0', 'Pré-avaliação', E.pre ? st('ok', `Feita · ${E.pre.dados.acertos}/${E.pre.dados.total}`) : E.temPre ? st('dis', `${preQ} questões`) : st('', 'em preparação'));
+  E.aulas.forEach(a => { const n = a.ordem, c = E.conc.get(n), lib = E.liberada(n), vazia = !(a.materiais || []).length; l += passo('a:' + n, lib, n, a.titulo, c ? st('ok', 'Concluída') : vazia ? st('', 'em produção') : lib ? st('dis', 'Disponível') : st('', 'Bloqueada')); });
+  l += passo('final', true, '✓', 'Avaliação final', E.aprov ? st('ok', `Aprovado · ${E.aprov.nota}%`) : E.provas.length ? st('no', `Melhor nota ${E.melhor}%`) : st('', 'Após as aulas'));
+  return topo + `<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><span>${E.pct}% concluído</span><button class="primary" data-act="cver" data-v="${pv}">${esc(prot)}</button></div><div class="bar"><i style="width:${E.pct}%"></i></div></div>
+    <ol class="cs-l">${l}</ol><p class="muted">Estude no seu ritmo: as aulas são liberadas em sequência e as concluídas continuam disponíveis para revisão. Seu percurso (acessos, aulas, respostas e notas) fica registrado para a emissão do certificado.</p>`;
+}
+async function acaoCurso(a, v) {
+  const sig = ui.curso, E = estadoCurso(sig);
+  if (a === 'cpre') {
+    const qs = E.qs.filter(q => q.tipo === 'pre'), r = lerRespostas(qs.length, 'pre');
+    if (r.includes(null)) { alert('Responda a todas as questões antes de enviar.'); return; }
+    const ac = r.filter((x, i) => x === qs[i].correta).length;
+    await registrar(sig, 'pre', null, { respostas: r, acertos: ac, total: qs.length, ids: qs.map(q => q.id) });
+  }
+  if (a === 'cfix') {
+    const n = +v, qs = E.qs.filter(q => q.tipo === 'fixacao' && q.aula === n), r = lerRespostas(qs.length, 'fx');
+    if (r.includes(null)) { alert('Responda às cinco questões antes de enviar.'); return; }
+    await registrar(sig, 'fixacao', n, { respostas: r, acertos: r.filter((x, i) => x === qs[i].correta).length, total: qs.length, ids: qs.map(q => q.id) });
+  }
+  if (a === 'cfim') { await registrar(sig, 'aula_concluida', +v); await atualizarSituacao(sig); }
+  if (a === 'cmat') {
+    const w = window.open('', '_blank');
+    const { data, error } = await sb.storage.from('cursos').createSignedUrl(v, 3600);
+    if (error || !data) { if (w) w.close(); ui.aviso = 'Não foi possível abrir o material. Tente de novo.'; render(); return; }
+    if (w) w.location = data.signedUrl; else location.href = data.signedUrl;
+    return;
+  }
+  if (a === 'cini') {
+    const { data, error } = await sb.rpc('iniciar_prova', { p_produto: sig });
+    if (error) { ui.aviso = error.message; render(); return; }
+    CUR.prova = data; CUR.res = null; scrollTo(0, 0);
+  }
+  if (a === 'cent') {
+    const r = lerRespostas(CUR.prova.questoes.length, 'fn'), falta = r.filter(x => x === null).length;
+    if (falta && !confirm(`Há ${falta} questão(ões) sem resposta, que contam como erro. Entregar assim mesmo?`)) return;
+    const { data, error } = await sb.rpc('entregar_prova', { p_prova: CUR.prova.id, p_respostas: r });
+    if (error) { ui.aviso = error.message; render(); return; }
+    CUR.provas.push({ id: CUR.prova.id, produto: sig, entregue_em: new Date().toISOString(), ...data });
+    CUR.prova = null; CUR.res = data; scrollTo(0, 0);
+  }
+  render();
+}
 function render() {
   const vis = !liberado();
   const rec = recursos();
@@ -1231,7 +1423,7 @@ function render() {
   document.querySelectorAll('header nav .tab').forEach(b => { b.hidden = b.dataset.v !== 'p' && !rec.includes(b.dataset.v); });
   renderAuth();
   renderNav();
-  $('#main').innerHTML = (ui.aviso ? `<p class="lg-msg" role="status">${esc(ui.aviso)}</p>` : '') + (ui.login && (!S.user || ui.authModo === 'nova') ? renderLogin() : ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'c' ? renderMainC() : ui.tab === 'termos' ? renderTermos() : ui.tab === 'priv' ? renderPrivacidade() : ui.tab === 'p' ? renderMainP() : ui.tab === 's' ? renderMainS() : renderMainU());
+  $('#main').innerHTML = (ui.aviso ? `<p class="lg-msg" role="status">${esc(ui.aviso)}</p>` : '') + (ui.login && (!S.user || ui.authModo === 'nova') ? renderLogin() : ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'c' ? renderMainC() : ui.tab === 'termos' ? renderTermos() : ui.tab === 'priv' ? renderPrivacidade() : ui.tab === 'p' ? (planoAtual() && planoAtual().sigla === MEUS_CURSOS ? renderPainelCursos() : renderMainP()) : ui.tab === 'k' ? renderMainK() : ui.tab === 's' ? renderMainS() : renderMainU());
   if (ui.tab === 'q' || ui.tab === 'f') renderDash();
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.v === ui.tab));
   $('#dash').parentElement.style.display = ui.tab === 'q' || ui.tab === 'f' ? '' : 'none';
@@ -1266,6 +1458,9 @@ document.body.addEventListener('click', e => {
     if (v.startsWith('=')) { const sig = v.slice(1); ui.guia = null; if (sig === 'Educação Continuada') { ui.tab = 'c'; scrollTo(0, 0); } else { ui.plano = sig; save(); render(); const el = document.getElementById(plId(sig)); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); return; } }
     else ui.guia = v === 'ini' ? null : v;
   }
+  if (a === 'curso') { abrirCurso(v, b.dataset.ver); return; }
+  if (a === 'cver') { ui.curVer = v; CUR.res = null; if (v.startsWith('a:')) { const n = +v.slice(2), E = estadoCurso(ui.curso); if (E.liberada(n) && !CUR.ev.some(e => e.produto === ui.curso && e.tipo === 'aula_inicio' && e.aula === n)) registrar(ui.curso, 'aula_inicio', n); } scrollTo(0, 0); }
+  if (['cpre', 'cfix', 'cfim', 'cmat', 'cini', 'cent'].includes(a)) { acaoCurso(a, v); return; }
   if (a === 'trocar') { trocar(v); return; }
   if (a === 'ctx') { ui.ctx = v; ui.spec = specsPlano()[0] || 0; ui.tab = 'p'; }
   if (a === 'plano') ui.plano = ui.plano === v ? null : v;
