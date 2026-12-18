@@ -112,6 +112,15 @@ footer .lnk{color:inherit}
 .legal{max-width:760px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 26px;line-height:1.6}
 .legal h3{margin:18px 0 4px;font-size:17px}
 .legal p{margin:0 0 8px}
+.guia{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:16px 20px;margin:0 0 22px}
+.guia h3{margin:0 0 4px}
+.guia-q{margin:0 0 10px;color:var(--muted)}
+.guia-ops{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.guia-ops button{border:1px solid var(--line);background:var(--tint);color:var(--text);border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;text-align:left}
+.guia-ops button:hover{border-color:var(--navy)}
+.troca-l{align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.troca-l span{min-width:140px;font-weight:500}
+.troca-l select{padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;max-width:100%}
 .nav-g{margin:14px 8px 4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gold)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
 .badge{display:inline-block;font-size:12px;border-radius:6px;padding:2px 8px;background:var(--bg);border:1px solid var(--line);color:var(--muted);margin-bottom:10px}
@@ -603,7 +612,7 @@ const DATA = {
 const PLANOS = [
   { grupo: 'Graduação e revalidação', curto: 'Graduação', itens: [
     { sigla: 'ENAMED/1', nome: 'Enamed, 1ª etapa: bases da medicina', para: 'Estudantes do 1º ao 4º semestre',
-      aviso: 'Pela Lei 15.527/2026, o Enamed tem três etapas, ao fim do 4º, 8º e 12º semestres, com aplicação semestral a partir de 2027. Para quem entrou no curso a partir de 19 de junho de 2026, a proficiência no exame é exigida para o registro no CRM.',
+      aviso: 'Atualizado conforme a Lei 15.527/2026.',
       desc: 'Preparação para a primeira etapa do Enamed, ao fim do 4º semestre, com as disciplinas básicas e a introdução à saúde coletiva.',
       inclui: ["Questões das disciplinas básicas, de Anatomia a Habilidades médicas", "Flashcards de conceitos fundamentais", "Simulados por disciplina e no formato da etapa"],
       areas: [] },
@@ -616,14 +625,12 @@ const PLANOS = [
       inclui: ["Questões das grandes áreas e de urgência e emergência", "Flashcards de condutas", "Simulados integrados e provas completas por edição"],
       areas: [] },
     { sigla: 'Revalida', nome: 'Revalidação de diplomas médicos obtidos no exterior', para: 'Médicos formados fora do Brasil',
-      aviso: 'O Inep informa que o Enamed passará a ser a prova objetiva do Revalida.',
       desc: 'Treino para a etapa teórica do Revalida, com ênfase na realidade do SUS, nos protocolos nacionais e nas grandes áreas.',
       inclui: ['Questões das grandes áreas com foco em protocolos do Ministério da Saúde', 'Simulados no formato da etapa teórica', 'Resumos de diretrizes brasileiras', 'Insights de erros por área'],
       areas: ['Medicina de Família e Comunidade', 'Preventiva', 'Pediatria', 'Ginecologia e Obstetrícia', 'Cirurgia', 'Medicina de Emergência'] }
   ]},
   { grupo: 'Residência médica', curto: 'Residência', itens: [
     { sigla: 'R1 Acesso Direto', nome: 'Residência de acesso direto', para: 'Recém-formados e candidatos ao ENARE e a processos seletivos de instituições',
-      aviso: 'A nota do Enamed pode ser usada como prova objetiva do Enare (acesso direto), conforme as regras de cada edital.',
       desc: 'Preparação para as provas de residência sem pré-requisito, que cobram as cinco grandes áreas em questões objetivas e casos clínicos.',
       inclui: ['Questões por grande área e por assunto', 'Simulados com distribuição semelhante à das provas', 'Flashcards e resumos dos temas de maior incidência', 'Insights de erros e evolução do desempenho'],
       areas: ['Cirurgia', 'Pediatria', 'Ginecologia e Obstetrícia', 'Medicina de Família e Comunidade', 'Preventiva', 'Cardiologia', 'Infectologia'] },
@@ -814,7 +821,7 @@ async function entrarComSessao(session) {
   const [{ data: perfil }, { data: prog }, { data: mats }] = await Promise.all([
     sb.from('perfis').select('nome, plano').eq('id', sbUser.id).maybeSingle(),
     sb.from('progresso').select('dados').eq('user_id', sbUser.id).maybeSingle(),
-    sb.from('matriculas').select('produto, inicio, fim').gte('fim', new Date().toISOString().slice(0, 10))
+    sb.from('matriculas').select('produto, inicio, fim, criado_em, trocado_de').gte('fim', new Date().toISOString().slice(0, 10))
   ]);
   if (prog && prog.dados) PROGRESSO.forEach(k => { if (prog.dados[k]) S[k] = prog.dados[k]; });
   const hoje = new Date().toISOString().slice(0, 10);
@@ -969,6 +976,7 @@ function renderTermos() {
     ['1. Quem somos', [`O QdM (Questões de Medicina) é uma plataforma de estudo e atualização para estudantes de Medicina e profissionais de saúde, operada por ${EMPRESA}. Contato: ${CONTATO}.`]],
     ['2. Cadastro', ['Para usar os recursos é preciso criar uma conta com dados verdadeiros. A conta é pessoal e intransferível; você é responsável por manter sua senha em sigilo e por tudo o que for feito com ela.', 'O compartilhamento de acesso com outras pessoas pode levar à suspensão da conta.']],
     ['3. Assinaturas e cursos', ['Os preparatórios são oferecidos como assinaturas de 1 ou 2 anos. Os cursos de Educação Continuada são vendidos individualmente ou em combos, com acesso por 12 meses a partir da compra.', 'Preços, formas de pagamento, renovação e cancelamento serão informados antes da contratação. Nas compras pela internet, você pode desistir em até 7 dias, conforme o Código de Defesa do Consumidor.']],
+    ['3a. Troca e desistência', ['Desistência: em até 7 dias da compra, você pode desistir e receber o reembolso integral, conforme o art. 49 do Código de Defesa do Consumidor.', 'Troca: em até 7 dias da compra, você pode trocar, uma única vez, a assinatura por outra assinatura ou o curso por outro curso, de valor igual ou menor, na sua área do aluno. A validade continua contando da compra original. Troca para produto de maior valor exige o pagamento da diferença.', 'Após 7 dias, não há troca nem reembolso, salvo situações avaliadas pela equipe ou previstas em lei.']],
     ['4. Natureza do conteúdo', ['O conteúdo tem finalidade educacional. Não substitui o julgamento clínico, as diretrizes vigentes nem a avaliação de cada caso, e não deve ser usado para decisões assistenciais.', 'Os cursos de Educação Continuada são cursos livres: não equivalem a pós-graduação, residência ou título de especialista. A aceitação de certificados para fins de licença ou progressão depende das regras de cada órgão.', 'Questões ainda não revisadas por médico são identificadas como "pendente de revisão médica".']],
     ['5. Propriedade intelectual', ['Textos, questões, comentários, imagens e a marca QdM são protegidos. É proibido copiar, reproduzir, distribuir ou extrair o conteúdo, inclusive por meios automatizados, sem autorização por escrito.']],
     ['6. Conduta', ['Não é permitido tentar burlar a segurança da plataforma, acessar dados de outros usuários ou usar o serviço para fins ilícitos.']],
@@ -987,6 +995,45 @@ function renderPrivacidade() {
     ['7. Seus direitos', ['Você pode pedir confirmação e acesso aos seus dados, correção, portabilidade, exclusão (quando não houver obrigação legal de guarda) e revogar o consentimento para novidades a qualquer momento, sem prejuízo do serviço contratado.']],
     ['8. Cookies e armazenamento local', ['Usamos o armazenamento do navegador para manter sua sessão e uma cópia do seu progresso. Não usamos cookies de publicidade.']]
   ]);
+}
+// Guia "Qual plano é o meu?": perguntas curtas que levam ao cartão certo.
+const GUIA = {
+  ini: ['Em que momento você está?', [['Estudante de Medicina', 'sem'], ['Formado(a) em Medicina no exterior', '=Revalida'], ['Médico(a) sem residência, buscando R1', '=R1 Acesso Direto'], ['Em residência ou residência concluída, buscando especialidade com pré-requisito', 'pre'], ['Especialista, buscando prova de título', 'tit'], ['Médico(a) buscando concurso público', '=Concursos Médicos'], ['Médico(a) buscando atualização profissional', '=Educação Continuada']]],
+  sem: ['Em que semestre você está?', [['1º ao 4º semestre', '=ENAMED/1'], ['5º ao 8º semestre', '=ENAMED/2'], ['9º ao 12º semestre (internato)', '=ENAMED/3']]],
+  pre: ['Qual é a residência de pré-requisito?', [['Clínica Médica', '=R+ CLM'], ['Cirurgia Geral', '=R+ CIR'], ['Pediatria', '=R+ PED']]],
+  tit: ['Qual título?', null]
+};
+function renderGuia() {
+  const passo = ui.guia || 'ini';
+  let ops;
+  if (passo === 'tit') ops = PLANOS.find(g => g.curto === 'Títulos').itens.map(p => [p.nome.replace('Título de Especialista em ', ''), '=' + p.sigla]);
+  else ops = GUIA[passo][1];
+  return `<section class="guia" aria-labelledby="guia-t"><h3 id="guia-t">Qual plano é o meu?</h3><p class="guia-q">${esc(GUIA[passo][0])}</p><div class="guia-ops">` +
+    ops.map(([t, v]) => `<button data-act="guia" data-v="${esc(v)}">${esc(t)}</button>`).join('') + '</div>' +
+    (passo !== 'ini' ? '<button class="lnk" data-act="guia" data-v="ini">Recomeçar</button>' : '') + '</section>';
+}
+function produtosTrocaveis() {
+  const lim = Date.now() - 7 * 864e5;
+  return meusProdutos().filter(m => !m.trocado_de && m.criado_em && Date.parse(m.criado_em) >= lim);
+}
+function renderTroca() {
+  const t = produtosTrocaveis();
+  if (!t.length) return '';
+  const opcoes = m => (ehCurso(m.produto) ? (MENUS['Educação Continuada'] || []).flatMap(g => g.i.map(x => x[0])) : PLANOS.flatMap(g => g.itens).map(p => p.sigla).filter(x => x !== 'Educação Continuada'))
+    .filter(x => x !== m.produto && !meusProdutos().some(y => y.produto === x));
+  return '<div class="card troca"><b>Comprou o plano ou curso errado?</b><p class="muted">Você pode trocar uma vez, em até 7 dias após a compra, por outro do mesmo tipo. A validade continua a mesma.</p>' +
+    t.map(m => `<div class="row troca-l"><span>${esc(m.produto)}</span><select data-troca="${esc(m.produto)}"><option value="">Trocar por…</option>${opcoes(m).map(o => `<option>${esc(o)}</option>`).join('')}</select><button class="ghost" data-act="trocar" data-v="${esc(m.produto)}">Trocar</button></div>`).join('') +
+    (ui.trocaMsg ? `<p class="lg-msg${ui.trocaErro ? ' no' : ''}" role="status">${esc(ui.trocaMsg)}</p>` : '') + '</div>';
+}
+async function trocar(de) {
+  const sel = document.querySelector(`select[data-troca="${CSS.escape(de)}"]`), para = sel ? sel.value : '';
+  if (!para) { ui.trocaMsg = 'Escolha o plano ou curso de destino.'; ui.trocaErro = true; return render(); }
+  if (!confirm(`Trocar ${de} por ${para}? A troca só pode ser feita uma vez.`)) return;
+  const { error } = await sb.rpc('trocar_produto', { de, para });
+  if (error) { ui.trocaMsg = error.message; ui.trocaErro = true; return render(); }
+  const { data: { session } } = await sb.auth.getSession();
+  await entrarComSessao(session); ui.ctx = ehCurso(para) ? MEUS_CURSOS : para;
+  ui.trocaMsg = ''; ui.aviso = `Pronto: ${de} foi trocado por ${para}. A validade continua a mesma.`; ui.tab = 'p'; render();
 }
 function renderMainC() {
   const blocos = MENUS['Educação Continuada'] || [];
@@ -1013,6 +1060,7 @@ function renderMainH() {
   };
   const trilha = PLANOS.map(g => `<div class="degrau"><b>${esc(g.curto)}</b><div class="sg">${g.itens.map(p => `<button data-act="plano" data-v="${esc(p.sigla)}">${esc(p.sigla)}</button>`).join('')}</div></div>`).join('');
   return `<section class="hero"><div><h2>Estude para a próxima etapa da sua carreira médica</h2><p>Questões comentadas, flashcards, simulados, diretrizes atualizadas e mentorias, organizados para cada prova. Escolha a sua preparação.</p></div><div class="trilha" aria-label="Preparações por etapa da carreira">${trilha}</div></section>` +
+    renderGuia() +
     PLANOS.map((g, n) => `<h3 class="grupo"><i style="background:var(--s${n + 1})"></i>${esc(g.grupo)}</h3><div class="plist" style="--c:var(--s${n + 1})">` + g.itens.map(linha).join('') + '</div>').join('') +
     `<p class="muted" style="margin-top:16px">Os planos e valores serão definidos antes do lançamento. Esta versão é um protótipo, sem cobrança.</p>`;
 }
@@ -1166,7 +1214,7 @@ function renderMainP() {
       <div class="card"><b>Acerto por disciplina</b>${fraca ? `<div class="gab" style="margin:8px 0"><b>Maior oportunidade:</b> ${esc(fraca.nome)}, com ${fraca.p}% de acerto.</div>` : ''}<div style="margin-top:8px">${bySpec}</div></div>
       <div class="card"><b>Histórico de simulados</b><div style="margin-top:8px">${hist}</div></div>
     </div>
-    <p class="muted" style="margin-top:12px"><button class="ghost" data-act="tab" data-v="h">Ver todos os pacotes</button></p>`;
+    ${renderTroca()}<p class="muted" style="margin-top:12px"><button class="ghost" data-act="tab" data-v="h">Ver todos os pacotes</button></p>`;
 }
 function render() {
   const vis = !liberado();
@@ -1212,6 +1260,11 @@ document.body.addEventListener('click', e => {
     if (S.user) ui.aviso = `Os pagamentos ainda não estão disponíveis. Por enquanto, a equipe QdM libera ${oque} manualmente.`;
     else { ui.login = true; ui.authModo = 'cadastrar'; ui.authMsg = ''; }
   }
+  if (a === 'guia') {
+    if (v.startsWith('=')) { const sig = v.slice(1); ui.guia = null; if (sig === 'Educação Continuada') { ui.tab = 'c'; scrollTo(0, 0); } else { ui.plano = sig; save(); render(); const el = document.getElementById(plId(sig)); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); return; } }
+    else ui.guia = v === 'ini' ? null : v;
+  }
+  if (a === 'trocar') { trocar(v); return; }
   if (a === 'ctx') { ui.ctx = v; ui.spec = specsPlano()[0] || 0; ui.tab = 'p'; }
   if (a === 'plano') ui.plano = ui.plano === v ? null : v;
   if (a === 'simTotal') { ui.simTotal = +v; ui.simDist = {}; }
