@@ -104,6 +104,14 @@ h3{margin:24px 0 8px;font-size:17px;font-weight:600;color:var(--text)}
 .pn-ctx button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .nav-ctx{display:flex;flex-direction:column;gap:4px;margin:6px 8px 10px;font-size:13px}
 .nav-ctx select{padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit}
+.lg-c select{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:16px}
+.lg-ck{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.45}
+.lg-ck input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--navy)}
+.lnk{background:none;border:0;padding:0;font:inherit;color:var(--navy);text-decoration:underline;cursor:pointer}
+footer .lnk{color:inherit}
+.legal{max-width:760px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 26px;line-height:1.6}
+.legal h3{margin:18px 0 4px;font-size:17px}
+.legal p{margin:0 0 8px}
 .nav-g{margin:14px 8px 4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gold)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
 .badge{display:inline-block;font-size:12px;border-radius:6px;padding:2px 8px;background:var(--bg);border:1px solid var(--line);color:var(--muted);margin-bottom:10px}
@@ -219,7 +227,7 @@ footer .copy{display:block;margin-bottom:2px}
     <div class="txt" id="dash"></div>
   </aside>
 </div>
-<footer><span class="copy">© 2026 Questões de Medicina (QdM). Todos os direitos reservados.</span><span>QdM é uma plataforma de treinamento e atualização médica. Não se destina a consultas teóricas com finalidade assistencial. As informações não substituem o julgamento clínico nem as diretrizes vigentes para cada caso.</span></footer>
+<footer><span class="copy">© 2026 Questões de Medicina (QdM). Todos os direitos reservados. <button class="lnk" data-act="tab" data-v="termos">Termos de Uso</button> · <button class="lnk" data-act="tab" data-v="priv">Política de Privacidade</button></span><span>QdM é uma plataforma de treinamento e atualização médica. Não se destina a consultas teóricas com finalidade assistencial. As informações não substituem o julgamento clínico nem as diretrizes vigentes para cada caso.</span></footer>
 
 <script src="vendor/supabase-2.120.1.js"></script>
 <script>
@@ -838,9 +846,16 @@ function renderLogin() {
   let h = `<section class="lg"><h2>${tit}</h2>`;
   if (ui.authMsg) h += `<p class="lg-msg${ui.authErro ? ' no' : ''}" role="status">${esc(ui.authMsg)}</p>`;
   h += '<form id="lgform" novalidate>';
-  if (m === 'cadastrar') h += campo('lgnome', 'Nome', 'text', 'name');
+  if (m === 'cadastrar') {
+    h += campo('lgnome', 'Nome completo', 'text', 'name');
+    const pf = (ui.lgv && ui.lgv.lgperfil) || '';
+    h += `<label class="lg-c"><span>Você é</span><select id="lgperfil" required><option value="">Selecione</option>${[['estudante', 'Estudante de Medicina'], ['medico', 'Médico(a)'], ['outro', 'Outro profissional de saúde']].map(([v, t]) => `<option value="${v}"${pf === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`;
+    h += campo('lgcel', 'Celular com DDD (opcional)', 'tel', 'tel');
+  }
   if (m !== 'nova') h += campo('lgemail', 'E-mail', 'email', 'email');
   if (m !== 'esqueci') h += campo('lgsenha', m === 'nova' ? 'Nova senha (mínimo de 8 caracteres)' : m === 'cadastrar' ? 'Senha (mínimo de 8 caracteres)' : 'Senha', 'password', m === 'entrar' ? 'current-password' : 'new-password');
+  if (m === 'cadastrar') h += `<label class="lg-ck"><input type="checkbox" id="lgtermos"> <span>Li e aceito os <button type="button" class="lnk" data-act="tab" data-v="termos">Termos de Uso</button> e a <button type="button" class="lnk" data-act="tab" data-v="priv">Política de Privacidade</button>.</span></label>
+    <label class="lg-ck"><input type="checkbox" id="lgnov"> <span>Quero receber novidades e ofertas do QdM por e-mail (opcional; posso cancelar quando quiser).</span></label>`;
   h += `<button class="primary" type="submit"${ui.authOcupado ? ' disabled' : ''}>${{ entrar: 'Entrar', cadastrar: 'Criar conta', esqueci: 'Enviar link', nova: 'Salvar senha' }[m]}</button></form><p class="lg-links">`;
   if (m === 'entrar') h += '<button class="ghost" data-act="authModo" data-v="cadastrar">Criar conta</button><button class="ghost" data-act="authModo" data-v="esqueci">Esqueci a senha</button>';
   else if (m !== 'nova') h += '<button class="ghost" data-act="authModo" data-v="entrar">Já tenho conta</button>';
@@ -848,13 +863,20 @@ function renderLogin() {
 }
 async function enviarLogin() {
   const m = ui.authModo || 'entrar', val = id => ($('#' + id) || {}).value || '';
-  const email = val('lgemail').trim(), senha = val('lgsenha'), nome = val('lgnome').trim();
-  ui.lgv = { lgemail: email, lgnome: nome };
-  if (m === 'cadastrar' && !nome) { ui.authMsg = 'Informe seu nome.'; ui.authErro = true; return render(); }
+  const email = val('lgemail').trim(), senha = val('lgsenha'), nome = val('lgnome').trim().replace(/\s+/g, ' ');
+  const perfil = val('lgperfil'), cel = val('lgcel').replace(/\D/g, ''), termos = !!($('#lgtermos') || {}).checked, nov = !!($('#lgnov') || {}).checked;
+  ui.lgv = { lgemail: email, lgnome: nome, lgperfil: perfil, lgcel: val('lgcel') };
+  const falha = msg => { ui.authMsg = msg; ui.authErro = true; render(); };
+  if (m === 'cadastrar') {
+    if (nome.split(' ').length < 2) return falha('Informe seu nome completo (nome e sobrenome).');
+    if (!perfil) return falha('Selecione se você é estudante, médico(a) ou outro profissional de saúde.');
+    if (cel && !/^\d{10,11}$/.test(cel)) return falha('Confira o celular: informe DDD e número, só com dígitos.');
+    if (!termos) return falha('Para criar a conta, é preciso aceitar os Termos de Uso e a Política de Privacidade.');
+  }
   ui.authOcupado = true; ui.authMsg = ''; render();
   let r;
   if (m === 'entrar') r = await sb.auth.signInWithPassword({ email, password: senha });
-  if (m === 'cadastrar') r = await sb.auth.signUp({ email, password: senha, options: { data: { nome }, emailRedirectTo: location.origin + location.pathname } });
+  if (m === 'cadastrar') r = await sb.auth.signUp({ email, password: senha, options: { data: { nome, perfil_profissional: perfil, celular: cel || null, termos_versao: TERMOS_VERSAO, aceita_novidades: nov }, emailRedirectTo: location.origin + location.pathname } });
   if (m === 'esqueci') r = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
   if (m === 'nova') r = await sb.auth.updateUser({ password: senha });
   ui.authOcupado = false;
@@ -938,6 +960,33 @@ function renderMainD() {
   let h = '<h2>Diretrizes</h2><p class="muted">Diretrizes nacionais e internacionais, com fonte, data e link para o documento original.</p>';
   if (!d.length) return h + '<div class="card muted">Nenhuma diretriz cadastrada ainda.</div>';
   return h + d.map(u => `<div class="card"><span class="badge">${esc(u.tipo)}</span><b>${esc(u.titulo)}</b><div class="muted">${esc(u.fonte)} · ${esc(u.data)} · ${esc(u.spec)}</div><div class="muted">${esc(u.status)}</div><a href="${u.link}" target="_blank" rel="noopener">Ver original</a></div>`).join('');
+}
+const TERMOS_VERSAO = 'minuta-2026-12-18';
+const EMPRESA = '[razão social e CNPJ a definir]', CONTATO = '[e-mail de contato a definir]';
+const legal = (tit, secs) => `<section class="legal"><p class="muted" style="margin:0">Versão ${TERMOS_VERSAO.replace('minuta-', 'preliminar de ')} · em revisão jurídica</p><h2>${tit}</h2>` + secs.map(([h, ps]) => `<h3>${h}</h3>` + ps.map(p => `<p>${p}</p>`).join('')).join('') + '</section>';
+function renderTermos() {
+  return legal('Termos de Uso', [
+    ['1. Quem somos', [`O QdM (Questões de Medicina) é uma plataforma de estudo e atualização para estudantes de Medicina e profissionais de saúde, operada por ${EMPRESA}. Contato: ${CONTATO}.`]],
+    ['2. Cadastro', ['Para usar os recursos é preciso criar uma conta com dados verdadeiros. A conta é pessoal e intransferível; você é responsável por manter sua senha em sigilo e por tudo o que for feito com ela.', 'O compartilhamento de acesso com outras pessoas pode levar à suspensão da conta.']],
+    ['3. Assinaturas e cursos', ['Os preparatórios são oferecidos como assinaturas de 1 ou 2 anos. Os cursos de Educação Continuada são vendidos individualmente ou em combos, com acesso por 12 meses a partir da compra.', 'Preços, formas de pagamento, renovação e cancelamento serão informados antes da contratação. Nas compras pela internet, você pode desistir em até 7 dias, conforme o Código de Defesa do Consumidor.']],
+    ['4. Natureza do conteúdo', ['O conteúdo tem finalidade educacional. Não substitui o julgamento clínico, as diretrizes vigentes nem a avaliação de cada caso, e não deve ser usado para decisões assistenciais.', 'Os cursos de Educação Continuada são cursos livres: não equivalem a pós-graduação, residência ou título de especialista. A aceitação de certificados para fins de licença ou progressão depende das regras de cada órgão.', 'Questões ainda não revisadas por médico são identificadas como "pendente de revisão médica".']],
+    ['5. Propriedade intelectual', ['Textos, questões, comentários, imagens e a marca QdM são protegidos. É proibido copiar, reproduzir, distribuir ou extrair o conteúdo, inclusive por meios automatizados, sem autorização por escrito.']],
+    ['6. Conduta', ['Não é permitido tentar burlar a segurança da plataforma, acessar dados de outros usuários ou usar o serviço para fins ilícitos.']],
+    ['7. Disponibilidade e alterações', ['Buscamos manter o serviço disponível, mas pode haver interrupções para manutenção. Estes termos podem ser atualizados; mudanças relevantes serão avisadas, e o uso continuado depende do novo aceite quando exigido.']],
+    ['8. Foro', ['Aplica-se a legislação brasileira. Fica eleito o foro do domicílio do consumidor.']]
+  ]);
+}
+function renderPrivacidade() {
+  return legal('Política de Privacidade', [
+    ['1. Controlador', [`${EMPRESA}, responsável pelo QdM. Para exercer seus direitos ou tirar dúvidas: ${CONTATO}.`]],
+    ['2. Dados que coletamos', ['No cadastro: nome completo, e-mail, senha (guardada de forma criptografada), perfil (estudante, médico ou outro profissional de saúde) e, se você informar, celular.', 'No uso: respostas, desempenho, flashcards, simulados e datas de acesso, para mostrar seu progresso.', 'Na primeira compra: CPF e os dados exigidos pelo meio de pagamento e pela emissão de nota fiscal. Os dados do cartão são tratados pelo meio de pagamento, não pelo QdM.']],
+    ['3. Para que usamos', ['Criar e manter sua conta; liberar o conteúdo contratado; mostrar seu desempenho; emitir recibos, notas fiscais e certificados; dar suporte; cumprir obrigações legais; e, somente com sua autorização, enviar novidades e ofertas.']],
+    ['4. Bases legais (LGPD)', ['Execução de contrato (conta, conteúdo, progresso e certificados), cumprimento de obrigação legal (dados fiscais), legítimo interesse (segurança e prevenção de fraudes) e consentimento (novidades e ofertas por e-mail).']],
+    ['5. Compartilhamento', ['Usamos fornecedores que tratam dados em nosso nome: hospedagem do site, banco de dados e autenticação (Supabase, com servidores em São Paulo), envio de e-mails (Resend) e, quando houver, meio de pagamento. Não vendemos seus dados.']],
+    ['6. Guarda e segurança', ['Os dados ficam em servidores com acesso controlado; cada aluno só acessa os próprios dados. Mantemos os dados enquanto a conta estiver ativa e, depois, pelo prazo exigido em lei (por exemplo, dados fiscais).']],
+    ['7. Seus direitos', ['Você pode pedir confirmação e acesso aos seus dados, correção, portabilidade, exclusão (quando não houver obrigação legal de guarda) e revogar o consentimento para novidades a qualquer momento, sem prejuízo do serviço contratado.']],
+    ['8. Cookies e armazenamento local', ['Usamos o armazenamento do navegador para manter sua sessão e uma cópia do seu progresso. Não usamos cookies de publicidade.']]
+  ]);
 }
 function renderMainC() {
   const blocos = MENUS['Educação Continuada'] || [];
@@ -1123,15 +1172,16 @@ function render() {
   const vis = !liberado();
   const rec = recursos();
   if (ui.tab === 'p' && vis) ui.tab = 'h';
-  if (ui.tab !== 'h' && ui.tab !== 'p' && ui.tab !== 'c' && !rec.includes(ui.tab)) ui.tab = 'h';
+  const PUB = ['h', 'p', 'c', 'termos', 'priv'];
+  if (!PUB.includes(ui.tab) && !rec.includes(ui.tab)) ui.tab = 'h';
   if (!noPlano(ui.spec)) ui.spec = specsPlano()[0] || 0;
-  const ini = ui.tab === 'h' || ui.tab === 'p' || ui.tab === 'c';
+  const ini = PUB.includes(ui.tab);
   document.body.classList.toggle('visitante', vis);
   document.body.classList.toggle('inicio', ini);
   document.querySelectorAll('header nav .tab').forEach(b => { b.hidden = b.dataset.v !== 'p' && !rec.includes(b.dataset.v); });
   renderAuth();
   renderNav();
-  $('#main').innerHTML = (ui.aviso ? `<p class="lg-msg" role="status">${esc(ui.aviso)}</p>` : '') + (ui.login && (!S.user || ui.authModo === 'nova') ? renderLogin() : ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'c' ? renderMainC() : ui.tab === 'p' ? renderMainP() : ui.tab === 's' ? renderMainS() : renderMainU());
+  $('#main').innerHTML = (ui.aviso ? `<p class="lg-msg" role="status">${esc(ui.aviso)}</p>` : '') + (ui.login && (!S.user || ui.authModo === 'nova') ? renderLogin() : ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'c' ? renderMainC() : ui.tab === 'termos' ? renderTermos() : ui.tab === 'priv' ? renderPrivacidade() : ui.tab === 'p' ? renderMainP() : ui.tab === 's' ? renderMainS() : renderMainU());
   if (ui.tab === 'q' || ui.tab === 'f') renderDash();
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.v === ui.tab));
   $('#dash').parentElement.style.display = ui.tab === 'q' || ui.tab === 'f' ? '' : 'none';
@@ -1148,8 +1198,8 @@ document.body.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
   const a = b.dataset.act, v = b.dataset.v, id = b.dataset.id;
   if (a !== 'assinar' && a !== 'comprar') ui.aviso = '';
-  if (!liberado() && ((a === 'tab' && v !== 'h' && v !== 'c') || a === 'spec')) { ui.login = true; save(); render(); return; }
-  if (a === 'tab') { if (ui.tab !== v) scrollTo(0, 0); ui.tab = v; }
+  if (!liberado() && ((a === 'tab' && !['h', 'c', 'termos', 'priv'].includes(v)) || a === 'spec')) { ui.login = true; save(); render(); return; }
+  if (a === 'tab') { if (ui.tab !== v) scrollTo(0, 0); ui.tab = v; if (v === 'termos' || v === 'priv') ui.login = false; }
   if (a === 'logo') ui.tab = S.user ? 'p' : 'h';
   if (a === 'spec') { ui.spec = +v; ui.tab = 'q'; document.body.classList.remove('m-left', 'm-right'); }
   if (a === 'left') { if (matchMedia('(max-width:900px)').matches) document.body.classList.toggle('m-left'); else ui.open.left = !ui.open.left; }
