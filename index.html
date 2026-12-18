@@ -63,6 +63,22 @@ main{padding:20px;min-width:0}
 h2{margin:0 0 4px;color:var(--text);font-weight:600;letter-spacing:-.01em}
 h3{margin:24px 0 8px;font-size:17px;font-weight:600;color:var(--text)}
 .muted{color:var(--muted);font-size:13px}
+.pn-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.pn-top h2{margin:0;font-size:26px}
+.pn-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.pn-kpi div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--muted)}
+.pn-kpi b{display:block;font-size:26px;font-weight:600;color:var(--navy)}
+:root[data-theme="dark"] .pn-kpi b{color:var(--accent)}
+.pn-rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px}
+.pn-rec button{text-align:left;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:14px;cursor:pointer;color:var(--text);font:inherit;display:flex;flex-direction:column;gap:4px}
+.pn-rec button:hover{border-color:var(--navy)}
+.pn-rec b{font-size:18px}
+.pn-rec span{color:var(--muted);font-size:14px}
+.pn-rec em{font-style:normal;color:var(--navy);font-weight:600;font-size:14px;margin-top:4px}
+.pn-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.pn-sem{display:flex;gap:6px;align-items:flex-end;height:90px;margin-top:10px}
+.pn-sem div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--muted)}
+.pn-sem i{display:block;width:100%;background:var(--navy);border-radius:4px 4px 0 0;min-height:2px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
 .badge{display:inline-block;font-size:12px;border-radius:6px;padding:2px 8px;background:var(--bg);border:1px solid var(--line);color:var(--muted);margin-bottom:10px}
 .alt{display:block;width:100%;text-align:left;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;margin:6px 0}
@@ -151,8 +167,9 @@ footer .copy{display:block;margin-bottom:2px}
 </head>
 <body>
 <header>
-  <button data-act="tab" data-v="h" title="Ir para o Início" style="background:none;border:0;padding:0;cursor:pointer"><img src="logo-qd-transparente.png" alt="QdM - Questões de Medicina" style="height:64px;width:auto;display:block"></button>
+  <button data-act="logo" title="Ir para o início" style="background:none;border:0;padding:0;cursor:pointer"><img src="logo-qd-transparente.png" alt="QdM - Questões de Medicina" style="height:64px;width:auto;display:block"></button>
   <nav>
+    <button class="tab" data-act="tab" data-v="p">Painel</button>
     <button class="tab" data-act="tab" data-v="q">Questões</button>
     <button class="tab" data-act="tab" data-v="f">Flashcards</button>
     <button class="tab" data-act="tab" data-v="s">Simulados</button>
@@ -331,7 +348,7 @@ let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
 S.done = S.done || {}; S.fc = S.fc || {}; S.reset = S.reset || {}; S.sims = S.sims || []; S.last = new Date().toISOString();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-const ui = { tab: 'h', spec: 0, open: { left: true, right: true }, simTotal: 10, simDist: {}, simOpen: null };
+const ui = { tab: S.user ? 'p' : 'h', spec: 0, open: { left: true, right: true }, simTotal: 10, simDist: {}, simOpen: null };
 
 function itemsOf(si) { return DATA.specs[si].assuntos.flatMap(a => a.itens.map(it => ({ it, id: it.id, assunto: a.nome }))); }
 const IDX = {};
@@ -552,18 +569,59 @@ function renderDash() {
     <b>Acerto por especialidade</b>${bySpec}
     <div class="row" style="margin:12px 0"><button class="ghost" data-act="panel" data-v="edit">Editar estatísticas</button><button class="ghost" data-act="panel" data-v="insights">Insights de erros</button></div>${panel}`;
 }
+const REC_INFO = {
+  q: ['Questões', 'Resolva questões comentadas por especialidade.'],
+  f: ['Flashcards', 'Revise conceitos com repetição.'],
+  s: ['Simulados', 'Monte provas no formato do exame.'],
+  r: ['Resumos', 'Leia os pontos essenciais de cada tema.'],
+  d: ['Diretrizes', 'Consulte as diretrizes mais recentes.'],
+  u: ['Atualizações', 'Veja o que mudou na sua área.']
+};
+function renderMainP() {
+  const p = planoAtual(), rec = recursos();
+  const specs = specStatsAll();
+  const resp = specs.reduce((a, x) => a + x.n, 0);
+  const ok = specs.reduce((a, x) => a + statsOf(x.i).filter(([, v]) => v.ok).length, 0);
+  const pct = resp ? Math.round(ok / resp * 100) : 0;
+  const tot = Object.keys(S.done).filter(id => noPlano(siOf(id))).length;
+  const fcRev = Object.keys(S.fc).filter(k => !k.endsWith('_show') && noPlano(siOf(k))).length;
+  const fcAll = specsPlano().reduce((n, i) => n + itemsOf(i).filter(x => x.it.tipo === 'fc').length, 0);
+  const simsF = S.sims.filter(x => x.finalizado);
+  const ultimo = Object.entries(S.done).filter(([id]) => noPlano(siOf(id))).sort((a, b) => (b[1].t || 0) - (a[1].t || 0))[0];
+  const cont = ultimo ? siOf(ultimo[0]) : -1;
+  const extra = { q: tot ? `${tot} ${tot > 1 ? 'respondidas' : 'respondida'}` : 'Comece agora', f: fcAll ? `${fcAll - fcRev} pendentes` : '', s: simsF.length ? `${simsF.length} concluídos` : 'Nenhum ainda' };
+  const cards = rec.split('').map(k => `<button data-act="tab" data-v="${k}"><b>${REC_INFO[k][0]}</b><span>${REC_INFO[k][1]}</span>${extra[k] ? `<em>${extra[k]}</em>` : ''}</button>`).join('');
+  const dias = [...Array(7)].map((_, d) => { const dt = new Date(); dt.setHours(0, 0, 0, 0); dt.setDate(dt.getDate() - 6 + d); return dt; });
+  const porDia = dias.map(dt => Object.values(S.done).filter(v => v.t >= dt.getTime() && v.t < dt.getTime() + 864e5).length);
+  const mx = Math.max(1, ...porDia);
+  const sem = dias.map((dt, d) => `<div title="${porDia[d]} questões"><span>${porDia[d] || ''}</span><i style="height:${porDia[d] / mx * 70}%"></i>${dt.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '')}</div>`).join('');
+  const bySpec = specs.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')).map(x => `<div><span>${esc(x.nome)}</span> <span class="muted">${x.total} resp. · ${x.p}%</span><div class="bar"><i style="width:${x.p}%"></i></div></div>`).join('');
+  const hist = simsF.slice(-5).reverse().map(x => `<div class="row" style="justify-content:space-between"><span>${esc(x.nome)} <span class="muted">· ${new Date(x.finalizado).toLocaleDateString('pt-BR')}</span></span><b>${x.nota}%</b></div>`).join('') || '<p class="muted">Você ainda não concluiu simulados.</p>';
+  const fraca = specs.filter(x => x.n >= 3).sort((a, b) => a.p - b.p)[0];
+  return `<div class="pn-top"><div><p class="muted" style="margin:0">Plano ${esc(p ? p.nome || p.sigla : '')}</p><h2>Olá, ${esc(S.user.nome)}</h2></div>
+    ${cont >= 0 ? `<button class="primary" data-act="spec" data-v="${cont}">Continuar em ${esc(DATA.specs[cont].nome)}</button>` : rec.includes('q') ? `<button class="primary" data-act="tab" data-v="q">Começar as questões</button>` : ''}</div>
+    <div class="pn-kpi"><div><b>${tot}</b>questões realizadas</div><div><b>${pct}%</b>de acerto</div><div><b>${fcRev}</b>flashcards revisados</div><div><b>${simsF.length}</b>simulados concluídos</div></div>
+    <h3>O que você quer fazer agora?</h3>
+    <div class="pn-rec">${cards}</div>
+    <div class="pn-cols">
+      <div class="card"><b>Últimos 7 dias</b><div class="pn-sem">${sem}</div></div>
+      <div class="card"><b>Acerto por especialidade</b>${fraca ? `<div class="gab" style="margin:8px 0"><b>Maior oportunidade:</b> ${esc(fraca.nome)}, com ${fraca.p}% de acerto.</div>` : ''}<div style="margin-top:8px">${bySpec}</div></div>
+      <div class="card"><b>Histórico de simulados</b><div style="margin-top:8px">${hist}</div></div>
+    </div>
+    <p class="muted" style="margin-top:12px"><button class="ghost" data-act="tab" data-v="h">Ver todos os pacotes</button></p>`;
+}
 function render() {
   const vis = !liberado();
   const rec = recursos();
-  if (vis || (ui.tab !== 'h' && !rec.includes(ui.tab))) ui.tab = 'h';
+  if (vis || (ui.tab !== 'h' && ui.tab !== 'p' && !rec.includes(ui.tab))) ui.tab = 'h';
   if (!noPlano(ui.spec)) ui.spec = specsPlano()[0] || 0;
-  const ini = ui.tab === 'h';
+  const ini = ui.tab === 'h' || ui.tab === 'p';
   document.body.classList.toggle('visitante', vis);
   document.body.classList.toggle('inicio', ini);
-  document.querySelectorAll('header nav .tab').forEach(b => { b.hidden = !rec.includes(b.dataset.v); });
+  document.querySelectorAll('header nav .tab').forEach(b => { b.hidden = b.dataset.v !== 'p' && !rec.includes(b.dataset.v); });
   renderAuth();
   renderNav();
-  $('#main').innerHTML = ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 's' ? renderMainS() : renderMainU();
+  $('#main').innerHTML = ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'p' ? renderMainP() : ui.tab === 's' ? renderMainS() : renderMainU();
   if (ui.tab === 'q' || ui.tab === 'f') renderDash();
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.v === ui.tab));
   $('#dash').parentElement.style.display = ui.tab === 'q' || ui.tab === 'f' ? '' : 'none';
@@ -580,6 +638,7 @@ document.body.addEventListener('click', e => {
   const a = b.dataset.act, v = b.dataset.v, id = b.dataset.id;
   if (!liberado() && ((a === 'tab' && v !== 'h') || a === 'spec')) { ui.login = true; save(); render(); return; }
   if (a === 'tab') ui.tab = v;
+  if (a === 'logo') ui.tab = S.user ? 'p' : 'h';
   if (a === 'spec') { ui.spec = +v; ui.tab = 'q'; document.body.classList.remove('m-left', 'm-right'); }
   if (a === 'left') { if (matchMedia('(max-width:900px)').matches) document.body.classList.toggle('m-left'); else ui.open.left = !ui.open.left; }
   if (a === 'right') { if (matchMedia('(max-width:900px)').matches) document.body.classList.toggle('m-right'); else ui.open.right = !ui.open.right; }
@@ -606,7 +665,7 @@ document.body.addEventListener('click', e => {
   if (a === 'simAns') { const sim = S.sims.find(x => x.id === id); const q = b.dataset.q; if (sim && !sim.finalizado && !sim.resp[q]) { const it = findItem(q); const val = +v; sim.resp[q] = { ans: val, ok: Number(val) === Number(it.gab) }; } }
   if (a === 'simFinish') { const sim = S.sims.find(x => x.id === id); if (sim && !sim.finalizado) { const oks = Object.values(sim.resp).filter(r => r.ok).length; sim.finalizado = new Date().toISOString(); sim.nota = Math.round(oks / sim.total * 100); } }
   if (a === 'login') ui.login = true;
-  if (a === 'signin') { const n = ($('#uname').value || '').trim(); if (n) { S.user = { nome: n, perfil: $('#uprof').value }; ui.login = false; ui.spec = specsPlano()[0] || 0; } }
+  if (a === 'signin') { const n = ($('#uname').value || '').trim(); if (n) { S.user = { nome: n, perfil: $('#uprof').value }; ui.login = false; ui.tab = 'p'; ui.spec = specsPlano()[0] || 0; } }
   if (a === 'signout') { S.user = null; ui.login = false; ui.tab = 'h'; }
   if (a === 'show') { S.fc[id + '_show'] = 1; }
   if (a === 'panel') ui.panel = ui.panel === v ? null : v;
