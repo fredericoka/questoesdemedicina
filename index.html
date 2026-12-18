@@ -1085,7 +1085,7 @@ function renderMainH() {
   };
   const trilha = PLANOS.map(g => `<div class="degrau"><b>${esc(g.curto)}</b><div class="sg">${g.itens.map(p => `<button data-act="plano" data-v="${esc(p.sigla)}">${esc(p.sigla)}</button>`).join('')}</div></div>`).join('');
   return `<section class="hero"><div><h2>Estude para a próxima etapa da sua carreira médica</h2><p>Questões comentadas, flashcards, simulados, diretrizes atualizadas e mentorias, organizados para cada prova. Escolha a sua preparação.</p></div><div class="trilha" aria-label="Preparações por etapa da carreira">${trilha}</div></section>` +
-    renderGuia() +
+    
     PLANOS.map((g, n) => `<h3 class="grupo"><i style="background:var(--s${n + 1})"></i>${esc(g.grupo)}</h3><div class="plist" style="--c:var(--s${n + 1})">` + g.itens.map(linha).join('') + '</div>').join('') +
     `<p class="muted" style="margin-top:16px">Os planos e valores serão definidos antes do lançamento. Esta versão é um protótipo, sem cobrança.</p>`;
 }
