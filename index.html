@@ -148,7 +148,9 @@ footer .copy{display:block;margin-bottom:2px}
 .chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13px;background:var(--surface);color:var(--text);margin:6px 6px 0 0}
 .chip:hover{border-color:var(--accent);color:var(--accent)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:end;padding:32px 28px 0;background:var(--tint);border-radius:18px;overflow:hidden}
-.hero > div:first-child{padding-bottom:30px}
+.hero > div:first-child{padding:0 0 30px 4%;align-self:center}
+.lema{display:flex;align-items:center;gap:6px;font-style:italic;font-size:12px;color:#0B3C5D;white-space:nowrap;margin-top:2px}
+.lema::before,.lema::after{content:"";flex:1;min-width:10px;height:1.5px;background:#D9A21B}
 .hero h2{font-size:34px;line-height:1.15;font-weight:600;letter-spacing:-.02em;max-width:16ch;margin-bottom:12px}
 .hero p{max-width:46ch;color:var(--muted);margin:0}
 .trilha{display:flex;align-items:flex-end;gap:8px}
@@ -201,7 +203,7 @@ footer .copy{display:block;margin-bottom:2px}
  button{min-height:40px}
  .kpi{grid-template-columns:1fr 1fr}
  .hero{grid-template-columns:1fr;padding:20px 16px 16px}
- .hero > div:first-child{padding-bottom:0}
+ .hero > div:first-child{padding:0}
  .hero h2{font-size:27px}
  .trilha{flex-direction:column;align-items:stretch}
  .degrau{clip-path:none;min-height:0!important;padding:12px 14px;border-radius:10px}
@@ -210,7 +212,7 @@ footer .copy{display:block;margin-bottom:2px}
 </head>
 <body>
 <header>
-  <button data-act="logo" title="Ir para o início" style="background:none;border:0;padding:0;cursor:pointer"><img src="logo-qd-transparente.png" alt="QdM - Questões de Medicina" style="height:64px;width:auto;display:block"></button>
+  <button data-act="logo" title="Ir para o início" style="background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column"><img src="logo-qd-sem-frase.png" alt="QdM - Questões de Medicina" style="height:52px;width:auto;display:block;margin:0 auto"><span class="lema">Conhecimento que evolui.</span></button>
   <nav>
     <button class="tab" data-act="tab" data-v="p">Painel</button>
     <button class="tab" data-act="tab" data-v="q">Questões</button>
