@@ -83,6 +83,16 @@ h3{margin:24px 0 8px;font-size:17px;font-weight:600;color:var(--text)}
 .pl-prog summary{cursor:pointer;color:var(--navy);font-weight:500}
 .pl-prog ul{margin:6px 0 8px;padding-left:18px}
 .pl-prog b{display:block;margin-top:8px;color:var(--text);font-weight:500}
+.lg{max-width:420px;margin:24px auto;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:14px;padding:22px 24px}
+.lg h2{margin:0 0 14px}
+.lg form{display:flex;flex-direction:column;gap:12px}
+.lg-c{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+.lg-c input{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:16px}
+.lg-c input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.lg form .primary{padding:11px;font-size:16px}
+.lg-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.lg-msg{background:var(--oktint);border-radius:10px;padding:10px 12px;margin:0 0 12px}
+.lg-msg.no{background:var(--notint)}
 .nav-g{margin:14px 8px 4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gold)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
 .badge{display:inline-block;font-size:12px;border-radius:6px;padding:2px 8px;background:var(--bg);border:1px solid var(--line);color:var(--muted);margin-bottom:10px}
@@ -200,7 +210,10 @@ footer .copy{display:block;margin-bottom:2px}
 </div>
 <footer><span class="copy">© 2026 Questões de Medicina (QdM). Todos os direitos reservados.</span><span>QdM é uma plataforma de treinamento e atualização médica. Não se destina a consultas teóricas com finalidade assistencial. As informações não substituem o julgamento clínico nem as diretrizes vigentes para cada caso.</span></footer>
 
+<script src="vendor/supabase-2.120.1.js"></script>
 <script>
+// Supabase: a chave publicável pode ficar no código; quem protege os dados são as regras (RLS) do banco.
+const sb = supabase.createClient('https://xpxwigkpbypavytxrvxl.supabase.co', 'sb_publishable_wTHJBWYdxm7Ky7hjQ5eQcg_cjEwSdUc');
 const DATA = {
   specs: [
     // As questões ficam na pasta questoes/ (um arquivo por especialidade) e são carregadas ao abrir o site.
@@ -698,14 +711,13 @@ const recursos = () => { const p = planoAtual(); return p ? (RECURSOS[p.sigla] |
 // Especialidades do plano (plano sem áreas listadas = todas). Sem plano e sem exigir login = todas.
 const itensMenu = sig => (MENUS[sig] || []).flatMap(g => g.i.map(([rot, desc, sp]) => ({ rot, desc, si: DATA.specs.findIndex(s => s.nome === (sp || rot)), g: g.g })));
 const menuItem = si => { const p = planoAtual(); return p ? itensMenu(p.sigla).find(x => x.si === si) : null; };
-const specsPlano = () => { const p = planoAtual(); const todas = DATA.specs.map((_, i) => i); if (p && MENUS[p.sigla]) return [...new Set(itensMenu(p.sigla).map(x => x.si).filter(i => i >= 0))]; if (!p || !p.areas.length) return todas; return p.areas.map(n => DATA.specs.findIndex(s => s.nome === n)).filter(i => i >= 0); };
+const specsPlano = () => { const p = planoAtual(); const todas = DATA.specs.map((_, i) => i); if (!p && EXIGIR_LOGIN) return []; if (p && MENUS[p.sigla]) return [...new Set(itensMenu(p.sigla).map(x => x.si).filter(i => i >= 0))]; if (!p || !p.areas.length) return todas; return p.areas.map(n => DATA.specs.findIndex(s => s.nome === n)).filter(i => i >= 0); };
 const noPlano = i => specsPlano().includes(i);
 const nomesPlano = () => specsPlano().map(i => DATA.specs[i].nome);
 const plId = s => 'pl-' + s.replace(/[^A-Za-z0-9]/g, '');
 function renderAuth() {
   const u = S.user, el = $('#auth');
-  if (u) el.innerHTML = `<span><b>${esc(u.nome)}</b> <span class="badge" style="margin:0 0 0 4px">${esc(u.perfil)}</span></span> <button class="ghost" data-act="signout">Sair</button>`;
-  else if (ui.login) el.innerHTML = `<input id="uname" placeholder="Seu nome" style="width:120px;padding:5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit"> <select id="uprof">${PROFS.map(p => `<option>${esc(p)}</option>`).join('')}</select> <button class="primary" data-act="signin">Entrar</button>`;
+  if (u) el.innerHTML = `<span><b>${esc(u.nome)}</b> <span class="badge" style="margin:0 0 0 4px">${esc(u.perfil || 'sem plano')}</span></span> <button class="ghost" data-act="signout">Sair</button>`;
   else el.innerHTML = '<button class="primary" data-act="login">Entrar</button>';
 }
 const $ = s => document.querySelector(s);
@@ -716,7 +728,7 @@ try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
 if (S.user && S.user.perfil === 'ENAMED') S.user.perfil = 'ENAMED/1';
 if (S.user && S.user.perfil === 'Atualização profissional') S.user.perfil = 'Educação Continuada';
 S.done = S.done || {}; S.fc = S.fc || {}; S.reset = S.reset || {}; S.sims = S.sims || []; S.last = new Date().toISOString();
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} salvarNoServidor(); };
 const ui = { tab: S.user ? 'p' : 'h', spec: 0, open: { left: true, right: true }, simTotal: 10, simDist: {}, simOpen: null };
 
 function itemsOf(si) { return DATA.specs[si].assuntos.flatMap(a => a.itens.map(it => ({ it, id: it.id, assunto: a.nome }))); }
@@ -727,11 +739,19 @@ const MOSTRAR_PENDENTES = true;
 // Visitante sem login vê só a página inicial (portfólio). Questões, flashcards etc. exigem login.
 const EXIGIR_LOGIN = true;
 const liberado = () => !EXIGIR_LOGIN || !!S.user;
+function limparQuestoes() { DATA.specs.forEach(sp => { sp.assuntos = []; }); Object.keys(IDX).forEach(k => delete IDX[k]); }
+// As questões vêm do Supabase. O banco só entrega as especialidades do plano do aluno logado.
 async function carregarQuestoes() {
-  const r = await fetch('questoes/indice.json', { cache: 'no-cache' });
-  if (!r.ok) throw new Error('indice.json');
-  const ind = await r.json();
-  const arqs = await Promise.all(ind.arquivos.map(a => fetch('questoes/' + a, { cache: 'no-cache' }).then(x => { if (!x.ok) throw new Error(a); return x.json(); })));
+  const linhas = [];
+  for (let de = 0; ; de += 1000) {
+    const { data, error } = await sb.from('questoes').select('especialidade, dados').order('id').range(de, de + 999);
+    if (error) throw error;
+    linhas.push(...data);
+    if (data.length < 1000) break;
+  }
+  const porEsp = {};
+  linhas.forEach(l => { (porEsp[l.especialidade] = porEsp[l.especialidade] || []).push(l.dados); });
+  const arqs = Object.entries(porEsp).map(([especialidade, questoes]) => ({ especialidade, questoes }));
   arqs.forEach(f => {
     const si = DATA.specs.findIndex(s => s.nome === f.especialidade);
     if (si < 0) { console.warn('Especialidade fora do menu:', f.especialidade); return; }
@@ -750,6 +770,74 @@ async function carregarQuestoes() {
       a.itens.push(it); IDX[q.id] = { it, si, assunto: a.nome };
     });
   });
+}
+
+const PROGRESSO = ['done', 'fc', 'reset', 'sims'];
+let sbUser = null, salvarT = null;
+async function entrarComSessao(session) {
+  limparQuestoes();
+  sbUser = session ? session.user : null;
+  PROGRESSO.forEach(k => { S[k] = k === 'sims' ? [] : {}; });
+  if (!sbUser) { S.user = null; save(); return; }
+  const [{ data: perfil }, { data: prog }] = await Promise.all([
+    sb.from('perfis').select('nome, plano').eq('id', sbUser.id).maybeSingle(),
+    sb.from('progresso').select('dados').eq('user_id', sbUser.id).maybeSingle()
+  ]);
+  if (prog && prog.dados) PROGRESSO.forEach(k => { if (prog.dados[k]) S[k] = prog.dados[k]; });
+  S.user = { nome: (perfil && perfil.nome) || sbUser.email, perfil: perfil ? perfil.plano : null, email: sbUser.email };
+  ui.erroCarga = false;
+  if (S.user.perfil) { try { await carregarQuestoes(); } catch (e) { console.error(e); ui.erroCarga = true; } }
+  ui.spec = specsPlano()[0] || 0;
+  save();
+}
+function salvarNoServidor() {
+  if (!sbUser) return;
+  clearTimeout(salvarT);
+  salvarT = setTimeout(() => {
+    const dados = {}; PROGRESSO.forEach(k => { dados[k] = S[k]; });
+    sb.from('progresso').upsert({ user_id: sbUser.id, dados, atualizado_em: new Date().toISOString() }).then(({ error }) => { if (error) console.error(error); });
+  }, 800);
+}
+const ERROS_AUTH = {
+  'Invalid login credentials': 'E-mail ou senha incorretos.',
+  'Email not confirmed': 'Confirme seu e-mail pelo link que enviamos antes de entrar.',
+  'User already registered': 'Já existe uma conta com este e-mail. Use "Entrar" ou "Esqueci a senha".'
+};
+const erroAuth = e => ERROS_AUTH[e.message] || (/at least|characters/i.test(e.message) ? 'A senha precisa ter pelo menos 8 caracteres.' : /rate limit|seconds/i.test(e.message) ? 'Muitas tentativas. Aguarde alguns minutos e tente de novo.' : /valid email|invalid/i.test(e.message) ? 'Confira o e-mail informado.' : 'Não foi possível concluir. Tente novamente.');
+function renderLogin() {
+  const m = ui.authModo || 'entrar';
+  const tit = { entrar: 'Entrar no QdM', cadastrar: 'Criar conta', esqueci: 'Recuperar senha', nova: 'Criar nova senha' }[m];
+  const campo = (id, rot, tipo, auto) => `<label class="lg-c"><span>${rot}</span><input id="${id}" type="${tipo}" autocomplete="${auto}"${tipo !== 'password' && ui.lgv && ui.lgv[id] ? ` value="${esc(ui.lgv[id])}"` : ''} required></label>`;
+  let h = `<section class="lg"><h2>${tit}</h2>`;
+  if (ui.authMsg) h += `<p class="lg-msg${ui.authErro ? ' no' : ''}" role="status">${esc(ui.authMsg)}</p>`;
+  h += '<form id="lgform" novalidate>';
+  if (m === 'cadastrar') h += campo('lgnome', 'Nome', 'text', 'name');
+  if (m !== 'nova') h += campo('lgemail', 'E-mail', 'email', 'email');
+  if (m !== 'esqueci') h += campo('lgsenha', m === 'nova' ? 'Nova senha (mínimo de 8 caracteres)' : m === 'cadastrar' ? 'Senha (mínimo de 8 caracteres)' : 'Senha', 'password', m === 'entrar' ? 'current-password' : 'new-password');
+  h += `<button class="primary" type="submit"${ui.authOcupado ? ' disabled' : ''}>${{ entrar: 'Entrar', cadastrar: 'Criar conta', esqueci: 'Enviar link', nova: 'Salvar senha' }[m]}</button></form><p class="lg-links">`;
+  if (m === 'entrar') h += '<button class="ghost" data-act="authModo" data-v="cadastrar">Criar conta</button><button class="ghost" data-act="authModo" data-v="esqueci">Esqueci a senha</button>';
+  else if (m !== 'nova') h += '<button class="ghost" data-act="authModo" data-v="entrar">Já tenho conta</button>';
+  return h + '</p></section>';
+}
+async function enviarLogin() {
+  const m = ui.authModo || 'entrar', val = id => ($('#' + id) || {}).value || '';
+  const email = val('lgemail').trim(), senha = val('lgsenha'), nome = val('lgnome').trim();
+  ui.lgv = { lgemail: email, lgnome: nome };
+  if (m === 'cadastrar' && !nome) { ui.authMsg = 'Informe seu nome.'; ui.authErro = true; return render(); }
+  ui.authOcupado = true; ui.authMsg = ''; render();
+  let r;
+  if (m === 'entrar') r = await sb.auth.signInWithPassword({ email, password: senha });
+  if (m === 'cadastrar') r = await sb.auth.signUp({ email, password: senha, options: { data: { nome }, emailRedirectTo: location.origin + location.pathname } });
+  if (m === 'esqueci') r = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+  if (m === 'nova') r = await sb.auth.updateUser({ password: senha });
+  ui.authOcupado = false;
+  if (r.error) { ui.authMsg = erroAuth(r.error); ui.authErro = true; return render(); }
+  ui.authErro = false;
+  if (m === 'cadastrar' && !r.data.session) ui.authMsg = `Enviamos um link de confirmação para ${email}. Abra o e-mail e clique no link para ativar sua conta.`;
+  else if (m === 'esqueci') ui.authMsg = `Se houver uma conta com ${email}, você vai receber um link para criar uma nova senha.`;
+  else if (m === 'nova') { ui.authMsg = ''; ui.login = false; ui.aviso = 'Senha alterada.'; }
+  else ui.authMsg = '';
+  render();
 }
 
 function renderNav() {
@@ -954,6 +1042,7 @@ const REC_INFO = {
 };
 function renderMainP() {
   const p = planoAtual(), rec = recursos();
+  if (!p) return `<div class="pn-top"><div><h2>Olá, ${esc(S.user.nome)}</h2></div></div><div class="card"><b>Sua conta está criada.</b><p>Seu plano ainda não foi liberado. Os pagamentos estarão disponíveis em breve; por enquanto, a equipe QdM libera o plano manualmente.</p><p><button class="ghost" data-act="tab" data-v="h">Ver os pacotes</button></p></div>`;
   const specs = specStatsAll();
   const resp = specs.reduce((a, x) => a + x.n, 0);
   const ok = specs.reduce((a, x) => a + statsOf(x.i).filter(([, v]) => v.ok).length, 0);
@@ -996,7 +1085,7 @@ function render() {
   document.querySelectorAll('header nav .tab').forEach(b => { b.hidden = b.dataset.v !== 'p' && !rec.includes(b.dataset.v); });
   renderAuth();
   renderNav();
-  $('#main').innerHTML = ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'p' ? renderMainP() : ui.tab === 's' ? renderMainS() : renderMainU();
+  $('#main').innerHTML = (ui.aviso ? `<p class="lg-msg" role="status">${esc(ui.aviso)}</p>` : '') + (ui.login && (!S.user || ui.authModo === 'nova') ? renderLogin() : ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'p' ? renderMainP() : ui.tab === 's' ? renderMainS() : renderMainU());
   if (ui.tab === 'q' || ui.tab === 'f') renderDash();
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.v === ui.tab));
   $('#dash').parentElement.style.display = ui.tab === 'q' || ui.tab === 'f' ? '' : 'none';
@@ -1004,13 +1093,15 @@ function render() {
   $('#layout').style.gridTemplateColumns = vis || ini ? '1fr' : ui.tab === 'q' || ui.tab === 'f' ? `${L} 1fr ${R}` : `${L} 1fr 0px`;
   $('#left').classList.toggle('collapsed', !ui.open.left);
   $('#right').classList.toggle('collapsed', !ui.open.right);
-  if (ui.login && !S.user) { const n = $('#uname'); if (n && document.activeElement !== n) n.focus(); }
+  if (ui.login && !ui.authMsg) { const n = $('#lgform input'); if (n && !n.value && document.activeElement !== n) n.focus(); }
+  const lf = $('#lgform'); if (lf) lf.onsubmit = ev => { ev.preventDefault(); enviarLogin(); };
   const f = $('#f'); if (f) f.onchange = () => { $('#ulist').innerHTML = updList(f.value); };
 }
 
 document.body.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
   const a = b.dataset.act, v = b.dataset.v, id = b.dataset.id;
+  if (a !== 'assinar') ui.aviso = '';
   if (!liberado() && ((a === 'tab' && v !== 'h') || a === 'spec')) { ui.login = true; save(); render(); return; }
   if (a === 'tab') ui.tab = v;
   if (a === 'logo') ui.tab = S.user ? 'p' : 'h';
@@ -1020,7 +1111,7 @@ document.body.addEventListener('click', e => {
   if (a === 'mleft') document.body.classList.toggle('m-left');
   if (a === 'mright') document.body.classList.toggle('m-right');
   if (a === 'theme') { const d = document.documentElement; const cur = d.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); d.dataset.theme = cur === 'dark' ? 'light' : 'dark'; }
-  if (a === 'assinar') { if (S.user) { S.user.perfil = v; ui.tab = 'q'; ui.spec = specsPlano()[0] || 0; } else { ui.login = true; } }
+  if (a === 'assinar') { if (S.user) ui.aviso = `Os pagamentos ainda não estão disponíveis. Por enquanto, a equipe QdM libera o plano ${v} manualmente.`; else { ui.login = true; ui.authModo = 'cadastrar'; } }
   if (a === 'plano') ui.plano = ui.plano === v ? null : v;
   if (a === 'simTotal') { ui.simTotal = +v; ui.simDist = {}; }
   if (a === 'simAuto') {
@@ -1039,9 +1130,9 @@ document.body.addEventListener('click', e => {
   if (a === 'simBack') ui.simOpen = null;
   if (a === 'simAns') { const sim = S.sims.find(x => x.id === id); const q = b.dataset.q; if (sim && !sim.finalizado && !sim.resp[q]) { const it = findItem(q); const val = +v; sim.resp[q] = { ans: val, ok: Number(val) === Number(it.gab) }; } }
   if (a === 'simFinish') { const sim = S.sims.find(x => x.id === id); if (sim && !sim.finalizado) { const oks = Object.values(sim.resp).filter(r => r.ok).length; sim.finalizado = new Date().toISOString(); sim.nota = Math.round(oks / sim.total * 100); } }
-  if (a === 'login') ui.login = true;
-  if (a === 'signin') { const n = ($('#uname').value || '').trim(); if (n) { S.user = { nome: n, perfil: $('#uprof').value }; ui.login = false; ui.tab = 'p'; ui.spec = specsPlano()[0] || 0; } }
-  if (a === 'signout') { S.user = null; ui.login = false; ui.tab = 'h'; }
+  if (a === 'login') { ui.login = true; ui.authModo = 'entrar'; ui.authMsg = ''; }
+  if (a === 'authModo') { ui.authModo = v; ui.authMsg = ''; }
+  if (a === 'signout') { ui.login = false; ui.tab = 'h'; sb.auth.signOut(); }
   if (a === 'show') { S.fc[id + '_show'] = 1; }
   if (a === 'panel') ui.panel = ui.panel === v ? null : v;
   if (a === 'reset') { S.reset[v] = Date.now(); }
@@ -1060,8 +1151,20 @@ document.body.addEventListener('change', e => { if (e.target.id === 'f') $('#uli
 function findItem(id) { return IDX[id] ? IDX[id].it : null; }
 
 $('#main').innerHTML = '<p class="muted">Carregando questões…</p>';
-if (S.user) ui.spec = specsPlano()[0] || 0;
-carregarQuestoes().catch(e => { console.error(e); ui.erroCarga = true; }).finally(render);
+S.user = null;
+sb.auth.onAuthStateChange((ev, session) => {
+  // Fora do callback (recomendação do Supabase) para não travar a sessão.
+  setTimeout(async () => {
+    if (ev === 'PASSWORD_RECOVERY') { ui.login = true; ui.authModo = 'nova'; ui.authMsg = ''; }
+    const novo = session ? session.user.id : null;
+    if (ev === 'INITIAL_SESSION' || (sbUser ? sbUser.id : null) !== novo) {
+      await entrarComSessao(session);
+      if (novo && ui.authModo !== 'nova') { ui.login = false; ui.tab = 'p'; }
+      if (!novo) ui.tab = 'h';
+    }
+    render();
+  }, 0);
+});
 </script>
 </body>
 </html>

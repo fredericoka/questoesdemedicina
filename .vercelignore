@@ -1,4 +1,4 @@
-conteudo/
-.claude/
+# Não publicar na Vercel: as questões ficam no Supabase, protegidas por login.
+questoes/
 ferramentas/
-CLAUDE.md
+supabase/

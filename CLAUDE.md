@@ -13,10 +13,16 @@ Domínio: www.questoesdemedicina.com.br (DNS na Vercel). Todo push em `main` pub
 
 ## Banco de questões
 - `questoes/indice.json` lista os arquivos; um JSON por especialidade, com `id` estável por questão.
-- O progresso do aluno é guardado por `id` no navegador (chave `qdm_v2`).
+  Esses arquivos são a fonte; o site lê as questões do Supabase. Depois de editar, enviar com
+  `SUPABASE_TOKEN=... python3 ferramentas/enviar_supabase.py` (atualiza por `id`, sem duplicar).
+- `.vercelignore` impede que `questoes/`, `ferramentas/` e `supabase/` sejam publicados.
+- O progresso do aluno fica na tabela `progresso` do Supabase (cópia local na chave `qdm_v2`).
 - Planilha-modelo: `ferramentas/modelo-questoes.xlsx`. Para importar:
   `python3 ferramentas/planilha_para_json.py planilha.xlsx --verificar` e depois sem `--verificar`.
-- Os arquivos de `questoes/` são públicos. Antes de cobrar, migrar para banco com login (plano: Supabase).
+- Supabase (projeto `qdm`, São Paulo): login por e-mail, tabelas `planos`, `plano_especialidades`,
+  `perfis`, `progresso` e `questoes`, todas com RLS. Estrutura em `supabase/*.sql`.
+  O plano do aluno é liberado à mão (coluna `plano` de `perfis`) até existir pagamento.
+  Se mudar menus/planos no `index.html`, regenerar `supabase/002_planos.sql` e reenviar.
 
 ## Próximos passos combinados
-Login real e banco de dados, depois pagamentos (assinatura recorrente).
+E-mail próprio (SMTP) para o login, depois pagamentos (assinatura recorrente).
