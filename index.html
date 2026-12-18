@@ -93,6 +93,17 @@ h3{margin:24px 0 8px;font-size:17px;font-weight:600;color:var(--text)}
 .lg-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
 .lg-msg{background:var(--oktint);border-radius:10px;padding:10px 12px;margin:0 0 12px}
 .lg-msg.no{background:var(--notint)}
+.pl-bt{display:flex;gap:6px}
+.cat-top{max-width:760px;margin-bottom:8px}
+.cat{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.cur{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.cur b{font-size:16px;font-weight:600}
+.cur-pe{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pn-ctx{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 16px}
+.pn-ctx button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+.pn-ctx button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.nav-ctx{display:flex;flex-direction:column;gap:4px;margin:6px 8px 10px;font-size:13px}
+.nav-ctx select{padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit}
 .nav-g{margin:14px 8px 4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gold)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
 .badge{display:inline-block;font-size:12px;border-radius:6px;padding:2px 8px;background:var(--bg);border:1px solid var(--line);color:var(--muted);margin-bottom:10px}
@@ -678,7 +689,7 @@ const PLANOS = [
       areas: ['Preventiva', 'Ética e Resoluções do CFM', 'Perícia Médica Administrativa', 'Medicina do Trabalho', 'Epidemiologia Clínica', 'Atenção Primária'] },
     { sigla: 'Educação Continuada', nome: 'Carreira médica e educação continuada', para: 'Médicos em atividade de todas as especialidades',
       desc: 'Cursos livres de atualização, 100% EaD, com carga horária definida e avaliação final.',
-      inclui: ['Competências transversais, clínica ambulatorial, medicina do trabalho e perícia, saúde mental e ortopedia', 'Aulas, leituras, questões e casos práticos', 'Avaliação final em cada curso', 'Guia de atualizações e diretrizes'],
+      inclui: ['Compre só os cursos que quiser, sem assinatura', 'Combos com desconto', 'Aulas, leituras, questões e casos práticos', 'Avaliação final em cada curso', 'Acesso por 12 meses a cada curso'],
       semPrograma: true,
       areas: [] }
   ]}
@@ -688,7 +699,7 @@ const PROFS = PLANOS.flatMap(g => g.itens.map(p => p.sigla));
 const RECURSOS = {
   'ENAMED/1': 'qfs', 'ENAMED/2': 'qfs', 'ENAMED/3': 'qfs', 'Revalida': 'qsrd', 'R1 Acesso Direto': 'qfsr', 'R+ CLM': 'qsdu', 'R+ CIR': 'qfs', 'R+ PED': 'qfs',
   'TECM': 'qsdu', 'TEME': 'qfsu', 'TEMI': 'qfsdu', 'TEMFC': 'qsd', 'TEGO': 'qfsdu', 'TEP': 'qfsdu',
-  'TEA': 'qfsdu', 'TEOT': 'qfsdu', 'TEPsiq': 'qfsdu', 'TED': 'qfsdu', 'TEEM': 'qfsdu', 'TEN': 'qfsdu', 'Concursos Médicos': 'qs', 'Educação Continuada': 'qrdu'
+  'TEA': 'qfsdu', 'TEOT': 'qfsdu', 'TEPsiq': 'qfsdu', 'TED': 'qfsdu', 'TEEM': 'qfsdu', 'TEN': 'qfsdu', 'Meus cursos': 'qrdu', 'Concursos Médicos': 'qs', 'Educação Continuada': 'qrdu'
 };
 // Menu de disciplinas de cada plano (referência: QdM_Menu_de_Disciplinas_por_Plano.docx).
 // Cada item: [rótulo, descrição, especialidade em DATA.specs quando o nome difere do rótulo].
@@ -704,9 +715,23 @@ const COBERTURA = {
   'R+ CIR': 'Temas de Cirurgia Geral cobrados nas provas com pré-requisito, com filtros por instituição e ano.',
   'R+ PED': 'Temas de Pediatria cobrados nas provas com pré-requisito, com filtros por instituição e ano.',
   'Concursos Médicos': 'Núcleo comum dos editais e trilhas específicas por cargo.',
-  'Educação Continuada': 'Cursos livres de atualização profissional em cinco áreas, com novos cursos lançados ao longo do ano.',
+  'Educação Continuada': 'Cursos livres de atualização profissional em cinco áreas: competências transversais, clínica ambulatorial, medicina do trabalho e perícia, saúde mental e ortopedia.',
 };
-const planoAtual = () => S.user ? PLANOS.flatMap(g => g.itens).find(p => p.sigla === S.user.perfil) || null : null;
+// Produtos do aluno (matrículas vigentes). O "contexto" é o que ele está estudando agora:
+// uma assinatura (sigla do plano) ou 'Meus cursos' (todos os cursos avulsos comprados).
+const MEUS_CURSOS = 'Meus cursos';
+const CURSOS_PL = { sigla: MEUS_CURSOS, nome: 'Educação Continuada', para: '', inclui: [], areas: [] };
+const ehCurso = sigla => (MENUS['Educação Continuada'] || []).some(g => g.i.some(x => x[0] === sigla));
+const meusProdutos = () => (S.user && S.user.produtos) || [];
+const fimDe = sigla => { const m = meusProdutos().filter(x => x.produto === sigla).map(x => x.fim).sort().pop(); return m || null; };
+const dataBR = d => d.split('-').reverse().join('/');
+function contextos() {
+  const ass = PLANOS.flatMap(g => g.itens).filter(p => meusProdutos().some(x => x.produto === p.sigla));
+  const cursos = meusProdutos().filter(x => ehCurso(x.produto)).map(x => x.produto);
+  MENUS[MEUS_CURSOS] = (MENUS['Educação Continuada'] || []).map(g => ({ g: g.g, i: g.i.filter(x => cursos.includes(x[0])) })).filter(g => g.i.length);
+  return [...ass, ...(cursos.length ? [CURSOS_PL] : [])];
+}
+const planoAtual = () => { if (!S.user) return null; const c = contextos(); return c.find(p => p.sigla === ui.ctx) || c[0] || null; };
 const recursos = () => { const p = planoAtual(); return p ? (RECURSOS[p.sigla] || 'qfsrdu') : (EXIGIR_LOGIN ? '' : 'qfsrdu'); };
 // Especialidades do plano (plano sem áreas listadas = todas). Sem plano e sem exigir login = todas.
 const itensMenu = sig => (MENUS[sig] || []).flatMap(g => g.i.map(([rot, desc, sp]) => ({ rot, desc, si: DATA.specs.findIndex(s => s.nome === (sp || rot)), g: g.g })));
@@ -717,7 +742,8 @@ const nomesPlano = () => specsPlano().map(i => DATA.specs[i].nome);
 const plId = s => 'pl-' + s.replace(/[^A-Za-z0-9]/g, '');
 function renderAuth() {
   const u = S.user, el = $('#auth');
-  if (u) el.innerHTML = `<span><b>${esc(u.nome)}</b> <span class="badge" style="margin:0 0 0 4px">${esc(u.perfil || 'sem plano')}</span></span> <button class="ghost" data-act="signout">Sair</button>`;
+  const p = planoAtual();
+  if (u) el.innerHTML = `<span><b>${esc(u.nome)}</b> <span class="badge" style="margin:0 0 0 4px">${esc(p ? p.sigla : 'sem plano')}</span></span> <button class="ghost" data-act="signout">Sair</button>`;
   else el.innerHTML = '<button class="primary" data-act="login">Entrar</button>';
 }
 const $ = s => document.querySelector(s);
@@ -725,8 +751,6 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const KEY = 'qdm_v2';
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
-if (S.user && S.user.perfil === 'ENAMED') S.user.perfil = 'ENAMED/1';
-if (S.user && S.user.perfil === 'Atualização profissional') S.user.perfil = 'Educação Continuada';
 S.done = S.done || {}; S.fc = S.fc || {}; S.reset = S.reset || {}; S.sims = S.sims || []; S.last = new Date().toISOString();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} salvarNoServidor(); };
 const ui = { tab: S.user ? 'p' : 'h', spec: 0, open: { left: true, right: true }, simTotal: 10, simDist: {}, simOpen: null };
@@ -779,14 +803,17 @@ async function entrarComSessao(session) {
   sbUser = session ? session.user : null;
   PROGRESSO.forEach(k => { S[k] = k === 'sims' ? [] : {}; });
   if (!sbUser) { S.user = null; save(); return; }
-  const [{ data: perfil }, { data: prog }] = await Promise.all([
+  const [{ data: perfil }, { data: prog }, { data: mats }] = await Promise.all([
     sb.from('perfis').select('nome, plano').eq('id', sbUser.id).maybeSingle(),
-    sb.from('progresso').select('dados').eq('user_id', sbUser.id).maybeSingle()
+    sb.from('progresso').select('dados').eq('user_id', sbUser.id).maybeSingle(),
+    sb.from('matriculas').select('produto, inicio, fim').gte('fim', new Date().toISOString().slice(0, 10))
   ]);
   if (prog && prog.dados) PROGRESSO.forEach(k => { if (prog.dados[k]) S[k] = prog.dados[k]; });
-  S.user = { nome: (perfil && perfil.nome) || sbUser.email, perfil: perfil ? perfil.plano : null, email: sbUser.email };
+  const hoje = new Date().toISOString().slice(0, 10);
+  S.user = { nome: (perfil && perfil.nome) || sbUser.email.split('@')[0], email: sbUser.email, produtos: (mats || []).filter(m => m.inicio <= hoje) };
+  const c = contextos(); if (!c.some(p => p.sigla === ui.ctx)) ui.ctx = c[0] ? c[0].sigla : null;
   ui.erroCarga = false;
-  if (S.user.perfil) { try { await carregarQuestoes(); } catch (e) { console.error(e); ui.erroCarga = true; } }
+  if (S.user.produtos.length) { try { await carregarQuestoes(); } catch (e) { console.error(e); ui.erroCarga = true; } }
   ui.spec = specsPlano()[0] || 0;
   save();
 }
@@ -843,7 +870,8 @@ async function enviarLogin() {
 function renderNav() {
   const p = planoAtual();
   const btn = (i, rot, desc) => `<button class="${i === ui.spec && ui.tab === 'q' ? 'on' : ''}" data-act="spec" data-v="${i}"${desc ? ` title="${esc(desc)}"` : ''}><span class="ini">${esc(rot.slice(0, 2).toUpperCase())}</span><span class="txt">${esc(rot)}</span></button>`;
-  let h = p ? `<p class="muted txt" style="margin:6px 8px 10px">Plano <b>${esc(p.sigla)}</b></p>` : '';
+  const cs = S.user ? contextos() : [];
+  let h = p ? (cs.length > 1 ? `<label class="txt nav-ctx"><span class="muted">Estudando</span><select id="ctxsel">${cs.map(c => `<option${c.sigla === p.sigla ? ' selected' : ''}>${esc(c.sigla)}</option>`).join('')}</select></label>` : `<p class="muted txt" style="margin:6px 8px 10px">${p.sigla === MEUS_CURSOS ? '' : 'Plano '}<b>${esc(p.sigla)}</b></p>`) : '';
   if (p && MENUS[p.sigla]) {
     h += MENUS[p.sigla].map(g => (g.g ? `<p class="nav-g txt">${esc(g.g)}</p>` : '') + g.i.map(([rot, desc, sp]) => { const i = DATA.specs.findIndex(s => s.nome === (sp || rot)); return i < 0 ? '' : btn(i, rot, desc); }).join('')).join('');
   } else {
@@ -911,14 +939,28 @@ function renderMainD() {
   if (!d.length) return h + '<div class="card muted">Nenhuma diretriz cadastrada ainda.</div>';
   return h + d.map(u => `<div class="card"><span class="badge">${esc(u.tipo)}</span><b>${esc(u.titulo)}</b><div class="muted">${esc(u.fonte)} · ${esc(u.data)} · ${esc(u.spec)}</div><div class="muted">${esc(u.status)}</div><a href="${u.link}" target="_blank" rel="noopener">Ver original</a></div>`).join('');
 }
+function renderMainC() {
+  const blocos = MENUS['Educação Continuada'] || [];
+  const total = blocos.reduce((n, g) => n + g.i.length, 0);
+  return `<section class="cat-top"><p class="muted" style="margin:0">Educação Continuada</p><h2>Catálogo de cursos</h2>
+    <p>Cursos livres de atualização profissional, 100% EaD, com avaliação final. Compre só os cursos que quiser, sem assinatura; cada curso fica disponível por 12 meses.</p>
+    <p class="muted">${total} cursos em ${blocos.length} áreas. Os cursos estão em produção e serão lançados ao longo do ano.</p></section>` +
+    blocos.map((g, n) => `<h3 class="grupo"><i style="background:var(--s${n % 4 + 1})"></i>${esc(g.g)}</h3><div class="cat">` + g.i.map(([nome, desc]) => {
+      const h = (desc.match(/(\d+)h/) || [])[1], fim = fimDe(nome);
+      return `<article class="cur"><b>${esc(nome)}</b><span class="muted">${h}h · 100% EaD</span><div class="cur-pe">${fim ? `<span class="pl-meu">Seu curso até ${dataBR(fim)}</span>` : `<span class="muted">Valor a definir</span><button class="primary assinar" data-act="comprar" data-v="${esc(nome)}" aria-label="Comprar ${esc(nome)}">Comprar</button>`}</div></article>`;
+    }).join('') + '</div>').join('') +
+    `<p class="muted" style="margin-top:16px">Cursos livres não equivalem a pós-graduação nem a título de especialista.</p>`;
+}
 function renderMainH() {
   const linha = p => {
-    const meu = S.user && S.user.perfil === p.sigla;
+    const fim = fimDe(p.sigla), cat = p.sigla === 'Educação Continuada';
     const cob = COBERTURA[p.sigla] || (p.sigla.startsWith('TE') ? `Temas previstos no edital mais recente da prova de título, atualizados a cada nova edição.` : '');
     const prog = p.semPrograma ? '' : MENUS[p.sigla] ? MENUS[p.sigla].map(g => (g.g ? `<b>${esc(g.g)}</b>` : '') + `<ul>${g.i.map(x => `<li>${esc(x[0])}</li>`).join('')}</ul>`).join('') : p.areas.length ? `<ul>${p.areas.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : '';
     return `<article class="pl${ui.plano === p.sigla ? ' on' : ''}" id="${plId(p.sigla)}"><h4 class="pl-sig">${esc(p.sigla)}</h4><p class="pl-nome">${esc(p.nome)}</p><p class="pl-para">${esc(p.para)}</p>` + (p.aviso ? `<p class="pl-aviso">${esc(p.aviso)}</p>` : '') +
       `<ul>${p.inclui.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${cob ? `<p class="pl-areas">${esc(cob)}</p>` : ''}${prog ? `<details class="pl-prog"><summary>Ver programa completo</summary>${prog}</details>` : ''}` +
-      `<div class="pl-pe"><span class="muted">Valor a definir</span>${meu ? '<span class="pl-meu">Seu plano</span>' : `<button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}" aria-label="Assinar ${esc(p.sigla)}">Assinar</button>`}</div></article>`;
+      `<div class="pl-pe">${cat ? `<span class="muted">Cursos avulsos ou combos</span><button class="primary assinar" data-act="tab" data-v="c">Ver catálogo</button>`
+        : fim ? `<span class="muted">Assinatura até ${dataBR(fim)}</span><span class="pl-meu">Seu plano</span>`
+        : `<span class="muted">1 ou 2 anos · valor a definir</span><span class="pl-bt"><button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}" data-m="12" aria-label="Assinar ${esc(p.sigla)} por 1 ano">1 ano</button><button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}" data-m="24" aria-label="Assinar ${esc(p.sigla)} por 2 anos">2 anos</button></span>`}</div></article>`;
   };
   const trilha = PLANOS.map(g => `<div class="degrau"><b>${esc(g.curto)}</b><div class="sg">${g.itens.map(p => `<button data-act="plano" data-v="${esc(p.sigla)}">${esc(p.sigla)}</button>`).join('')}</div></div>`).join('');
   return `<section class="hero"><div><h2>Estude para a próxima etapa da sua carreira médica</h2><p>Questões comentadas, flashcards, simulados, diretrizes atualizadas e mentorias, organizados para cada prova. Escolha a sua preparação.</p></div><div class="trilha" aria-label="Preparações por etapa da carreira">${trilha}</div></section>` +
@@ -1042,7 +1084,10 @@ const REC_INFO = {
 };
 function renderMainP() {
   const p = planoAtual(), rec = recursos();
-  if (!p) return `<div class="pn-top"><div><h2>Olá, ${esc(S.user.nome)}</h2></div></div><div class="card"><b>Sua conta está criada.</b><p>Seu plano ainda não foi liberado. Os pagamentos estarão disponíveis em breve; por enquanto, a equipe QdM libera o plano manualmente.</p><p><button class="ghost" data-act="tab" data-v="h">Ver os pacotes</button></p></div>`;
+  if (!p) return `<div class="pn-top"><div><h2>Olá, ${esc(S.user.nome)}</h2></div></div><div class="card"><b>Sua conta está criada.</b><p>Você ainda não tem assinatura nem curso liberado. Os pagamentos estarão disponíveis em breve; por enquanto, a equipe QdM libera o acesso manualmente.</p><p class="row"><button class="ghost" data-act="tab" data-v="h">Ver os pacotes</button><button class="ghost" data-act="tab" data-v="c">Ver o catálogo de cursos</button></p></div>`;
+  const ctxs = contextos();
+  const troca = ctxs.length > 1 ? `<div class="pn-ctx" role="group" aria-label="Escolha o que estudar">${ctxs.map(c => `<button class="${c.sigla === p.sigla ? 'on' : ''}" data-act="ctx" data-v="${esc(c.sigla)}" aria-pressed="${c.sigla === p.sigla}">${esc(c.sigla)}</button>`).join('')}</div>` : '';
+  const val = p.sigla === MEUS_CURSOS ? '' : fimDe(p.sigla) ? ` · até ${dataBR(fimDe(p.sigla))}` : '';
   const specs = specStatsAll();
   const resp = specs.reduce((a, x) => a + x.n, 0);
   const ok = specs.reduce((a, x) => a + statsOf(x.i).filter(([, v]) => v.ok).length, 0);
@@ -1062,9 +1107,9 @@ function renderMainP() {
   const bySpec = specs.filter(x => x.total > 0).sort((a, b) => b.total - a.total).slice(0, 8).map(x => `<div><span>${esc((menuItem(x.i) || x).rot || x.nome)}</span> <span class="muted">${x.total} resp. · ${x.p}%</span><div class="bar"><i style="width:${x.p}%"></i></div></div>`).join('') || '<p class="muted">Responda questões para ver o acerto por disciplina.</p>';
   const hist = simsF.slice(-5).reverse().map(x => `<div class="row" style="justify-content:space-between"><span>${esc(x.nome)} <span class="muted">· ${new Date(x.finalizado).toLocaleDateString('pt-BR')}</span></span><b>${x.nota}%</b></div>`).join('') || '<p class="muted">Você ainda não concluiu simulados.</p>';
   const fraca = specs.filter(x => x.n >= 3).sort((a, b) => a.p - b.p)[0];
-  return `<div class="pn-top"><div><p class="muted" style="margin:0">Plano ${esc(p ? p.nome || p.sigla : '')}</p><h2>Olá, ${esc(S.user.nome)}</h2></div>
+  return `<div class="pn-top"><div><p class="muted" style="margin:0">${p.sigla === MEUS_CURSOS ? 'Meus cursos de Educação Continuada' : 'Plano ' + esc(p.nome || p.sigla)}${val}</p><h2>Olá, ${esc(S.user.nome)}</h2></div>
     ${cont >= 0 ? `<button class="primary" data-act="spec" data-v="${cont}">Continuar em ${esc(DATA.specs[cont].nome)}</button>` : rec.includes('q') ? `<button class="primary" data-act="tab" data-v="q">Começar as questões</button>` : ''}</div>
-    <div class="pn-kpi"><div><b>${tot}</b>questões realizadas</div><div><b>${pct}%</b>de acerto</div><div><b>${fcRev}</b>flashcards revisados</div><div><b>${simsF.length}</b>simulados concluídos</div></div>
+    ${troca}<div class="pn-kpi"><div><b>${tot}</b>questões realizadas</div><div><b>${pct}%</b>de acerto</div><div><b>${fcRev}</b>flashcards revisados</div><div><b>${simsF.length}</b>simulados concluídos</div></div>
     <h3>O que você quer fazer agora?</h3>
     <div class="pn-rec">${cards}</div>
     <div class="pn-cols">
@@ -1077,15 +1122,16 @@ function renderMainP() {
 function render() {
   const vis = !liberado();
   const rec = recursos();
-  if (vis || (ui.tab !== 'h' && ui.tab !== 'p' && !rec.includes(ui.tab))) ui.tab = 'h';
+  if (ui.tab === 'p' && vis) ui.tab = 'h';
+  if (ui.tab !== 'h' && ui.tab !== 'p' && ui.tab !== 'c' && !rec.includes(ui.tab)) ui.tab = 'h';
   if (!noPlano(ui.spec)) ui.spec = specsPlano()[0] || 0;
-  const ini = ui.tab === 'h' || ui.tab === 'p';
+  const ini = ui.tab === 'h' || ui.tab === 'p' || ui.tab === 'c';
   document.body.classList.toggle('visitante', vis);
   document.body.classList.toggle('inicio', ini);
   document.querySelectorAll('header nav .tab').forEach(b => { b.hidden = b.dataset.v !== 'p' && !rec.includes(b.dataset.v); });
   renderAuth();
   renderNav();
-  $('#main').innerHTML = (ui.aviso ? `<p class="lg-msg" role="status">${esc(ui.aviso)}</p>` : '') + (ui.login && (!S.user || ui.authModo === 'nova') ? renderLogin() : ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'p' ? renderMainP() : ui.tab === 's' ? renderMainS() : renderMainU());
+  $('#main').innerHTML = (ui.aviso ? `<p class="lg-msg" role="status">${esc(ui.aviso)}</p>` : '') + (ui.login && (!S.user || ui.authModo === 'nova') ? renderLogin() : ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'c' ? renderMainC() : ui.tab === 'p' ? renderMainP() : ui.tab === 's' ? renderMainS() : renderMainU());
   if (ui.tab === 'q' || ui.tab === 'f') renderDash();
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.v === ui.tab));
   $('#dash').parentElement.style.display = ui.tab === 'q' || ui.tab === 'f' ? '' : 'none';
@@ -1101,9 +1147,9 @@ function render() {
 document.body.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
   const a = b.dataset.act, v = b.dataset.v, id = b.dataset.id;
-  if (a !== 'assinar') ui.aviso = '';
-  if (!liberado() && ((a === 'tab' && v !== 'h') || a === 'spec')) { ui.login = true; save(); render(); return; }
-  if (a === 'tab') ui.tab = v;
+  if (a !== 'assinar' && a !== 'comprar') ui.aviso = '';
+  if (!liberado() && ((a === 'tab' && v !== 'h' && v !== 'c') || a === 'spec')) { ui.login = true; save(); render(); return; }
+  if (a === 'tab') { if (ui.tab !== v) scrollTo(0, 0); ui.tab = v; }
   if (a === 'logo') ui.tab = S.user ? 'p' : 'h';
   if (a === 'spec') { ui.spec = +v; ui.tab = 'q'; document.body.classList.remove('m-left', 'm-right'); }
   if (a === 'left') { if (matchMedia('(max-width:900px)').matches) document.body.classList.toggle('m-left'); else ui.open.left = !ui.open.left; }
@@ -1111,7 +1157,12 @@ document.body.addEventListener('click', e => {
   if (a === 'mleft') document.body.classList.toggle('m-left');
   if (a === 'mright') document.body.classList.toggle('m-right');
   if (a === 'theme') { const d = document.documentElement; const cur = d.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); d.dataset.theme = cur === 'dark' ? 'light' : 'dark'; }
-  if (a === 'assinar') { if (S.user) ui.aviso = `Os pagamentos ainda não estão disponíveis. Por enquanto, a equipe QdM libera o plano ${v} manualmente.`; else { ui.login = true; ui.authModo = 'cadastrar'; } }
+  if (a === 'assinar' || a === 'comprar') {
+    const oque = a === 'comprar' ? `o curso ${v}` : `${v} por ${b.dataset.m === '24' ? '2 anos' : '1 ano'}`;
+    if (S.user) ui.aviso = `Os pagamentos ainda não estão disponíveis. Por enquanto, a equipe QdM libera ${oque} manualmente.`;
+    else { ui.login = true; ui.authModo = 'cadastrar'; ui.authMsg = ''; }
+  }
+  if (a === 'ctx') { ui.ctx = v; ui.spec = specsPlano()[0] || 0; ui.tab = 'p'; }
   if (a === 'plano') ui.plano = ui.plano === v ? null : v;
   if (a === 'simTotal') { ui.simTotal = +v; ui.simDist = {}; }
   if (a === 'simAuto') {
@@ -1146,7 +1197,8 @@ document.body.addEventListener('click', e => {
   save(); render();
   if (a === 'plano' && ui.plano) { const el = document.getElementById(plId(ui.plano)); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); }
 });
-document.body.addEventListener('change', e => { if (e.target.id === 'f') $('#ulist').innerHTML = updList(e.target.value); if (e.target.dataset.sd !== undefined) { ui.simDist[+e.target.dataset.sd] = Math.max(0, +e.target.value || 0); render(); } });
+document.body.addEventListener('change', e => {
+  if (e.target.id === 'ctxsel') { ui.ctx = e.target.value; ui.spec = specsPlano()[0] || 0; ui.tab = 'q'; render(); return; } if (e.target.id === 'f') $('#ulist').innerHTML = updList(e.target.value); if (e.target.dataset.sd !== undefined) { ui.simDist[+e.target.dataset.sd] = Math.max(0, +e.target.value || 0); render(); } });
 
 function findItem(id) { return IDX[id] ? IDX[id].it : null; }
 
