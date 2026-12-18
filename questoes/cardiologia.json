@@ -5,7 +5,7 @@
       "id": "CARD-HAS-005",
       "assunto": "Hipertensão arterial",
       "tipo": "mc",
-      "enunciado": "Segundo a diretriz brasileira de hipertensão arterial (SBC, 2020), qual é a meta pressórica geral recomendada para a maioria dos adultos, quando tolerada?",
+      "enunciado": "Segundo a Diretriz Brasileira de Hipertensão Arterial de 2025, qual é a meta pressórica recomendada para os adultos em tratamento, quando tolerada?",
       "alternativas": [
         "<130 x 80 mmHg",
         "<140 x 90 mmHg",
@@ -14,8 +14,8 @@
         "<160 x 100 mmHg"
       ],
       "gabarito": "A",
-      "comentario": "Para a maioria dos adultos com hipertensão, a meta pressórica geral é inferior a 130 x 80 mmHg, desde que tolerada sem efeitos adversos importantes. A medida deve ser feita de forma padronizada, com técnica correta e, quando indicado, monitorização residencial ou ambulatorial. Metas mais baixas podem ser consideradas em grupos específicos, como diabéticos ou pacientes com doença renal, conforme a diretriz. Como esta é uma questão de exemplo, confira sempre a versão mais recente da diretriz antes de usar o conteúdo.",
-      "fonte": "Diretriz Brasileira de Hipertensão Arterial (SBC, 2020)",
+      "comentario": "A diretriz de 2025 recomenda meta inferior a 130 x 80 mmHg para os hipertensos em geral, independentemente da idade e do risco cardiovascular, inclusive diabéticos. Em idosos frágeis, muito idosos ou com expectativa de vida limitada, a pressão deve ser reduzida até o menor valor tolerado. A medida deve seguir técnica padronizada e, quando indicado, ser complementada por MAPA ou MRPA.",
+      "fonte": "Diretriz Brasileira de Hipertensão Arterial – 2025 (SBC/SBH/SBN). Brandão AA et al. Arq Bras Cardiol. 2025;122(9):e20250624",
       "revisor": null,
       "data_revisao": null
     },
@@ -35,8 +35,8 @@
       "assunto": "Hipertensão arterial",
       "tipo": "fc",
       "frente": "A partir de qual valor de pressão no consultório se define hipertensão arterial no adulto?",
-      "verso": "PA sistólica igual ou acima de 140 mmHg e/ou diastólica igual ou acima de 90 mmHg, confirmada em mais de uma ocasião ou por MAPA/MRPA.",
-      "fonte": "Diretriz Brasileira de Hipertensão Arterial (SBC, 2020)",
+      "verso": "PA sistólica ≥ 140 mmHg e/ou diastólica ≥ 90 mmHg no consultório, confirmada em mais de uma ocasião ou por MAPA/MRPA. Pela diretriz de 2025, valores de 120–139 e/ou 80–89 mmHg são classificados como pré-hipertensão.",
+      "fonte": "Diretriz Brasileira de Hipertensão Arterial – 2025 (SBC/SBH/SBN). Brandão AA et al. Arq Bras Cardiol. 2025;122(9):e20250624",
       "revisor": null,
       "data_revisao": null
     },
@@ -54,7 +54,7 @@
       ],
       "gabarito": "B",
       "comentario": "A redução do sódio na dieta, com consumo abaixo de 5 g por dia, faz parte das medidas não farmacológicas de maior impacto, junto com perda de peso, atividade física regular, dieta rica em vegetais e moderação no álcool. As demais alternativas contrariam essas recomendações ou não têm efeito comprovado sobre a pressão arterial.",
-      "fonte": "Diretriz Brasileira de Hipertensão Arterial (SBC, 2020)",
+      "fonte": "Diretriz Brasileira de Hipertensão Arterial – 2025 (SBC/SBH/SBN). Brandão AA et al. Arq Bras Cardiol. 2025;122(9):e20250624",
       "revisor": null,
       "data_revisao": null
     },
@@ -72,7 +72,7 @@
       ],
       "gabarito": "B",
       "comentario": "Inibidores da enzima conversora e bloqueadores do receptor de angiotensina são preferidos em diabéticos, sobretudo quando há albuminúria, por seu efeito de proteção renal. A escolha final depende do quadro clínico e das comorbidades, conforme a diretriz vigente.",
-      "fonte": "Diretriz Brasileira de Hipertensão Arterial (SBC, 2020); KDIGO",
+      "fonte": "Diretriz Brasileira de Hipertensão Arterial – 2025 (SBC/SBH/SBN). Brandão AA et al. Arq Bras Cardiol. 2025;122(9):e20250624; KDIGO",
       "revisor": null,
       "data_revisao": null
     },
@@ -90,7 +90,7 @@
       ],
       "gabarito": "B",
       "comentario": "Na urgência hipertensiva, sem dano agudo a órgão-alvo, a conduta é a redução gradual da pressão com medicação oral e acompanhamento ambulatorial, evitando hipotensão abrupta. A emergência hipertensiva, com lesão aguda de órgão, exige redução controlada em ambiente hospitalar com medicação parenteral.",
-      "fonte": "Diretriz Brasileira de Hipertensão Arterial (SBC, 2020)",
+      "fonte": "Diretriz Brasileira de Hipertensão Arterial – 2025 (SBC/SBH/SBN). Brandão AA et al. Arq Bras Cardiol. 2025;122(9):e20250624",
       "revisor": null,
       "data_revisao": null
     },
@@ -101,7 +101,7 @@
       "enunciado": "Na medida da pressão arterial, o paciente deve permanecer sentado em repouso por cerca de cinco minutos, com o braço apoiado na altura do coração.",
       "gabarito": "C",
       "comentario": "A padronização da medida inclui repouso prévio, posição sentada, braço apoiado na altura do coração e manguito de tamanho adequado. Sem essas condições, os valores podem superestimar a pressão arterial e levar a diagnóstico ou tratamento incorretos.",
-      "fonte": "Diretriz Brasileira de Hipertensão Arterial (SBC, 2020)",
+      "fonte": "Diretriz Brasileira de Hipertensão Arterial – 2025 (SBC/SBH/SBN). Brandão AA et al. Arq Bras Cardiol. 2025;122(9):e20250624",
       "revisor": null,
       "data_revisao": null
     }
