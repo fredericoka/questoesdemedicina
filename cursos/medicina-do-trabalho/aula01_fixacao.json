@@ -1,0 +1,47 @@
+{
+  "curso": "Atualização em Medicina do Trabalho",
+  "aula": 1,
+  "titulo": "Fundamentos e história da Medicina do Trabalho",
+  "questoes": [
+    {
+      "id": "MT-A01-F01",
+      "enunciado": "Um médico atende trabalhador com sintomas respiratórios e, seguindo a tradição iniciada por Bernardino Ramazzini, acrescenta à anamnese uma pergunta específica. Qual é a principal contribuição de Ramazzini para a prática clínica atual?",
+      "alternativas": ["Incluir a ocupação do paciente na investigação clínica.", "Criar os primeiros serviços médicos dentro das fábricas.", "Definir juridicamente o acidente do trabalho.", "Instituir exames admissionais obrigatórios."],
+      "correta": 0,
+      "comentario": "Em De Morbis Artificum Diatriba (1700), Ramazzini relacionou doenças a dezenas de ocupações e propôs perguntar ao doente qual era o seu ofício. Os médicos de fábrica surgem no século XIX; a definição legal de acidente e os exames obrigatórios são muito posteriores.",
+      "fonte": "Ramazzini B. De Morbis Artificum Diatriba, 1700."
+    },
+    {
+      "id": "MT-A01-F02",
+      "enunciado": "Em uma metalúrgica, o ruído de uma prensa excede os limites de tolerância. Segundo a NR-1, qual medida deve ser considerada em primeiro lugar?",
+      "alternativas": ["Fornecer protetor auricular a todos os operadores.", "Reduzir o tempo de exposição por rodízio de função.", "Eliminar ou reduzir o ruído na fonte, por substituição ou engenharia.", "Intensificar a audiometria periódica dos expostos."],
+      "correta": 2,
+      "comentario": "A NR-1 estabelece a hierarquia: eliminação ou substituição do perigo, proteção coletiva e engenharia, medidas administrativas e, por fim, EPI. O rodízio é medida administrativa, o protetor é EPI e a audiometria é vigilância (prevenção secundária), não controle do risco.",
+      "fonte": "Ministério do Trabalho e Emprego. NR-1 – Disposições Gerais e Gerenciamento de Riscos Ocupacionais."
+    },
+    {
+      "id": "MT-A01-F03",
+      "enunciado": "Desde maio de 2026, as organizações devem incluir no gerenciamento de riscos ocupacionais fatores como metas excessivas e baixa autonomia. Onde esses fatores devem ser registrados?",
+      "alternativas": ["No Atestado de Saúde Ocupacional (ASO).", "No inventário de riscos e no plano de ação do PGR.", "Na Comunicação de Acidente de Trabalho (CAT).", "Apenas no prontuário médico do trabalhador."],
+      "correta": 1,
+      "comentario": "A Portaria MTE nº 1.419/2024 incluiu expressamente os fatores de riscos psicossociais relacionados ao trabalho no GRO da NR-1. Eles integram o inventário de riscos e o plano de ação do PGR, como os demais perigos. ASO e CAT são documentos individuais, e o prontuário não substitui a gestão coletiva do risco.",
+      "fonte": "MTE. Portaria nº 1.419/2024; NR-1, capítulo 1.5."
+    },
+    {
+      "id": "MT-A01-F04",
+      "enunciado": "Servidora administrativa apresenta lombalgia crônica e ressonância com discopatia degenerativa. Qual afirmação está correta quanto a nexo e capacidade laborativa?",
+      "alternativas": ["O achado de imagem confirma a incapacidade para o trabalho.", "A discopatia exclui o nexo, por ser degenerativa.", "Nexo e capacidade dependem da correlação entre clínica, tarefas, exposição e exigências da função.", "Basta o diagnóstico clínico para caracterizar doença do trabalho."],
+      "correta": 2,
+      "comentario": "Diagnóstico, nexo e capacidade são perguntas distintas. Achados degenerativos são frequentes em assintomáticos e, isolados, não provam nexo nem incapacidade. Por outro lado, o trabalho pode atuar como concausa (Lei 8.213/1991, art. 21, I), o que impede descartar o nexo apenas pela natureza degenerativa.",
+      "fonte": "Lei nº 8.213/1991, arts. 20 e 21; Ministério da Saúde. Portaria GM/MS nº 1.999/2023."
+    },
+    {
+      "id": "MT-A01-F05",
+      "enunciado": "Trabalhador informal com suspeita de intoxicação por agrotóxico procura a unidade básica de saúde. Qual estrutura do SUS oferece apoio técnico especializado à equipe nesse caso?",
+      "alternativas": ["Centro de Referência em Saúde do Trabalhador (Cerest).", "Serviço Especializado em Segurança e Medicina do Trabalho (SESMT).", "Comissão Interna de Prevenção de Acidentes e de Assédio (CIPA).", "Agência da Previdência Social (INSS)."],
+      "correta": 0,
+      "comentario": "O Cerest integra a Renast e dá retaguarda técnica e atenção especializada aos agravos relacionados ao trabalho, inclusive de trabalhadores informais, que a PNSTT abrange independentemente do vínculo. SESMT e CIPA são estruturas das empresas (NR-4 e NR-5), e o INSS trata de benefícios previdenciários.",
+      "fonte": "Ministério da Saúde. PNSTT (Portaria de Consolidação nº 2/2017, anexo XV); Renast/Cerest."
+    }
+  ]
+}
