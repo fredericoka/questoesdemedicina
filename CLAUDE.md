@@ -19,10 +19,15 @@ Domínio: www.questoesdemedicina.com.br (DNS na Vercel). Todo push em `main` pub
 - O progresso do aluno fica na tabela `progresso` do Supabase (cópia local na chave `qdm_v2`).
 - Planilha-modelo: `ferramentas/modelo-questoes.xlsx`. Para importar:
   `python3 ferramentas/planilha_para_json.py planilha.xlsx --verificar` e depois sem `--verificar`.
-- Supabase (projeto `qdm`, São Paulo): login por e-mail, tabelas `planos`, `plano_especialidades`,
-  `perfis`, `progresso` e `questoes`, todas com RLS. Estrutura em `supabase/*.sql`.
-  O plano do aluno é liberado à mão (coluna `plano` de `perfis`) até existir pagamento.
-  Se mudar menus/planos no `index.html`, regenerar `supabase/002_planos.sql` e reenviar.
+- Supabase (projeto `qdm`, São Paulo): login por e-mail, tabelas `planos` (assinaturas e cursos
+  avulsos), `plano_especialidades`, `perfis`, `matriculas`, `progresso` e `questoes`, todas com RLS.
+  Estrutura em `supabase/*.sql`.
+- Cada aluno pode ter várias matrículas (assinatura de 1 ou 2 anos, ou curso avulso de 12 meses),
+  cada uma com validade. Até existir pagamento, liberar no SQL Editor:
+  `select public.liberar('email@aluno.com', 'TEMI', 12);`
+- Se mudar menus/planos no `index.html`: `python3 ferramentas/gerar_planos_sql.py` e depois
+  `SUPABASE_TOKEN=... python3 ferramentas/enviar_supabase.py`.
 
 ## Próximos passos combinados
-E-mail próprio (SMTP) para o login, depois pagamentos (assinatura recorrente).
+E-mail próprio via Resend (plano grátis) para o login, depois pagamentos: assinaturas de 1 ou 2 anos
+nos preparatórios e cursos avulsos/combos na Educação Continuada.
