@@ -79,6 +79,7 @@ h3{margin:24px 0 8px;font-size:17px;font-weight:600;color:var(--text)}
 .pn-sem{display:flex;gap:6px;align-items:flex-end;height:90px;margin-top:10px}
 .pn-sem div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--muted)}
 .pn-sem i{display:block;width:100%;background:var(--navy);border-radius:4px 4px 0 0;min-height:2px}
+.nav-g{margin:14px 8px 4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gold)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
 .badge{display:inline-block;font-size:12px;border-radius:6px;padding:2px 8px;background:var(--bg);border:1px solid var(--line);color:var(--muted);margin-bottom:10px}
 .alt{display:block;width:100%;text-align:left;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;margin:6px 0}
@@ -231,6 +232,208 @@ const DATA = {
     { nome: "Cirurgia", assuntos: [] },
     { nome: "Medicina de Família e Comunidade", assuntos: [] },
     { nome: "Preventiva", assuntos: [] }
+    // Disciplinas dos menus por plano (dez. 2026).
+    ,{ nome: "Anatomia humana", assuntos: [] }
+    ,{ nome: "Histologia e biologia celular", assuntos: [] }
+    ,{ nome: "Embriologia", assuntos: [] }
+    ,{ nome: "Bioquímica e biologia molecular", assuntos: [] }
+    ,{ nome: "Fisiologia", assuntos: [] }
+    ,{ nome: "Genética médica", assuntos: [] }
+    ,{ nome: "Imunologia", assuntos: [] }
+    ,{ nome: "Microbiologia", assuntos: [] }
+    ,{ nome: "Parasitologia", assuntos: [] }
+    ,{ nome: "Patologia geral", assuntos: [] }
+    ,{ nome: "Farmacologia básica", assuntos: [] }
+    ,{ nome: "Saúde coletiva e SUS", assuntos: [] }
+    ,{ nome: "Epidemiologia e bioestatística", assuntos: [] }
+    ,{ nome: "Habilidades médicas e humanidades", assuntos: [] }
+    ,{ nome: "Semiologia e propedêutica", assuntos: [] }
+    ,{ nome: "Patologia especial e fisiopatologia", assuntos: [] }
+    ,{ nome: "Farmacologia clínica e terapêutica", assuntos: [] }
+    ,{ nome: "Gastroenterologia e hepatologia", assuntos: [] }
+    ,{ nome: "Nefrologia e urologia clínica", assuntos: [] }
+    ,{ nome: "Hematologia e oncologia", assuntos: [] }
+    ,{ nome: "Reumatologia, alergia e imunologia clínica", assuntos: [] }
+    ,{ nome: "Dermatologia, oftalmologia e otorrinolaringologia", assuntos: [] }
+    ,{ nome: "Geriatria e cuidados paliativos", assuntos: [] }
+    ,{ nome: "Cirurgia e anestesiologia", assuntos: [] }
+    ,{ nome: "Diagnóstico complementar", assuntos: [] }
+    ,{ nome: "Medicina de família, saúde coletiva e evidências", assuntos: [] }
+    ,{ nome: "Clínica Médica", assuntos: [] }
+    ,{ nome: "Urgência e emergência", assuntos: [] }
+    ,{ nome: "Ortopedia e traumatologia", assuntos: [] }
+    ,{ nome: "Diagnóstico e procedimentos", assuntos: [] }
+    ,{ nome: "Ética, comunicação e segurança", assuntos: [] }
+    ,{ nome: "Simulados integrados ENAMED", assuntos: [] }
+    ,{ nome: "Habilidades clínicas e avaliação prática", assuntos: [] }
+    ,{ nome: "Simulados Revalida", assuntos: [] }
+    ,{ nome: "Simulados R1", assuntos: [] }
+    ,{ nome: "Alergia e imunologia", assuntos: [] }
+    ,{ nome: "Medicina intensiva e emergência", assuntos: [] }
+    ,{ nome: "Clínica geral e medicina hospitalar", assuntos: [] }
+    ,{ nome: "Provas específicas R+", assuntos: [] }
+    ,{ nome: "Cirurgia geral e técnica operatória", assuntos: [] }
+    ,{ nome: "Avaliação perioperatória", assuntos: [] }
+    ,{ nome: "Trauma e cirurgia de emergência", assuntos: [] }
+    ,{ nome: "Cirurgia do aparelho digestivo", assuntos: [] }
+    ,{ nome: "Cirurgia hepatobiliopancreática", assuntos: [] }
+    ,{ nome: "Coloproctologia", assuntos: [] }
+    ,{ nome: "Cirurgia vascular", assuntos: [] }
+    ,{ nome: "Urologia", assuntos: [] }
+    ,{ nome: "Cirurgia torácica", assuntos: [] }
+    ,{ nome: "Cirurgia de cabeça e pescoço", assuntos: [] }
+    ,{ nome: "Cirurgia plástica e reconstrutiva", assuntos: [] }
+    ,{ nome: "Cirurgia pediátrica", assuntos: [] }
+    ,{ nome: "Cirurgia oncológica", assuntos: [] }
+    ,{ nome: "Hérnias e parede abdominal", assuntos: [] }
+    ,{ nome: "Infecção e cuidados pós-operatórios", assuntos: [] }
+    ,{ nome: "Minimamente invasiva e tecnologia", assuntos: [] }
+    ,{ nome: "Puericultura e desenvolvimento", assuntos: [] }
+    ,{ nome: "Neonatologia", assuntos: [] }
+    ,{ nome: "Cardiologia pediátrica", assuntos: [] }
+    ,{ nome: "Pneumologia pediátrica", assuntos: [] }
+    ,{ nome: "Gastroenterologia e hepatologia pediátricas", assuntos: [] }
+    ,{ nome: "Nefrologia pediátrica", assuntos: [] }
+    ,{ nome: "Endocrinologia pediátrica", assuntos: [] }
+    ,{ nome: "Hematologia e oncologia pediátricas", assuntos: [] }
+    ,{ nome: "Infectologia e imunizações", assuntos: [] }
+    ,{ nome: "Alergia e imunologia pediátricas", assuntos: [] }
+    ,{ nome: "Reumatologia pediátrica", assuntos: [] }
+    ,{ nome: "Neurologia pediátrica", assuntos: [] }
+    ,{ nome: "Medicina do adolescente", assuntos: [] }
+    ,{ nome: "Emergência e terapia intensiva pediátrica", assuntos: [] }
+    ,{ nome: "Nutrologia e genética", assuntos: [] }
+    ,{ nome: "Proteção da criança", assuntos: [] }
+    ,{ nome: "Hematologia/oncologia", assuntos: [] }
+    ,{ nome: "Clínica geral e geriatria", assuntos: [] }
+    ,{ nome: "Competências e cenários", assuntos: [] }
+    ,{ nome: "Abordagem inicial e reanimação", assuntos: [] }
+    ,{ nome: "Emergências cardiovasculares e respiratórias", assuntos: [] }
+    ,{ nome: "Emergências neurológicas e psiquiátricas", assuntos: [] }
+    ,{ nome: "Trauma e emergências cirúrgicas", assuntos: [] }
+    ,{ nome: "Emergências metabólicas, infecciosas e toxicológicas", assuntos: [] }
+    ,{ nome: "Emergências especiais", assuntos: [] }
+    ,{ nome: "Procedimentos e ultrassom à beira-leito", assuntos: [] }
+    ,{ nome: "Organização da emergência", assuntos: [] }
+    ,{ nome: "Hemodinâmica e choque", assuntos: [] }
+    ,{ nome: "Ventilação e insuficiência respiratória", assuntos: [] }
+    ,{ nome: "Sepse e infecções", assuntos: [] }
+    ,{ nome: "Cardiologia intensiva", assuntos: [] }
+    ,{ nome: "Nefrologia intensiva e metabolismo", assuntos: [] }
+    ,{ nome: "Neurointensivismo", assuntos: [] }
+    ,{ nome: "Sedação, analgesia e mobilização", assuntos: [] }
+    ,{ nome: "Nutrição e gastroenterologia", assuntos: [] }
+    ,{ nome: "Hematologia e emergências especiais", assuntos: [] }
+    ,{ nome: "Gestão e ética na UTI", assuntos: [] }
+    ,{ nome: "Fundamentos e psicopatologia", assuntos: [] }
+    ,{ nome: "Transtornos do humor e ansiedade", assuntos: [] }
+    ,{ nome: "Espectro psicótico", assuntos: [] }
+    ,{ nome: "Transtornos por substâncias", assuntos: [] }
+    ,{ nome: "Transtornos de personalidade, alimentares e do sono", assuntos: [] }
+    ,{ nome: "Psiquiatria da infância, adolescência e geriátrica", assuntos: [] }
+    ,{ nome: "Psicofarmacologia e tratamentos", assuntos: [] }
+    ,{ nome: "Urgências psiquiátricas", assuntos: [] }
+    ,{ nome: "Psiquiatria de ligação e forense", assuntos: [] }
+    ,{ nome: "Saúde mental coletiva", assuntos: [] }
+    ,{ nome: "Ortopedia — Fundamentos", assuntos: [] }
+    ,{ nome: "Ortopedia — Traumatologia", assuntos: [] }
+    ,{ nome: "Ortopedia — Ombro e cotovelo", assuntos: [] }
+    ,{ nome: "Ortopedia — Mão e punho", assuntos: [] }
+    ,{ nome: "Ortopedia — Coluna vertebral", assuntos: [] }
+    ,{ nome: "Ortopedia — Quadril e pelve", assuntos: [] }
+    ,{ nome: "Ortopedia — Joelho", assuntos: [] }
+    ,{ nome: "Ortopedia — Pé e tornozelo", assuntos: [] }
+    ,{ nome: "Ortopedia — Ortopedia pediátrica", assuntos: [] }
+    ,{ nome: "Ortopedia — Oncologia, infecção e reabilitação", assuntos: [] }
+    ,{ nome: "Puericultura", assuntos: [] }
+    ,{ nome: "Doenças infecciosas", assuntos: [] }
+    ,{ nome: "Pneumologia e alergia", assuntos: [] }
+    ,{ nome: "Cardiologia e nefrologia", assuntos: [] }
+    ,{ nome: "Gastroenterologia e nutrologia", assuntos: [] }
+    ,{ nome: "Endocrinologia e genética", assuntos: [] }
+    ,{ nome: "Hematologia, oncologia e reumatologia", assuntos: [] }
+    ,{ nome: "Neurologia e adolescência", assuntos: [] }
+    ,{ nome: "Urgências e proteção", assuntos: [] }
+    ,{ nome: "Fundamentos da MFC", assuntos: [] }
+    ,{ nome: "Abordagem familiar e comunitária", assuntos: [] }
+    ,{ nome: "Prevenção e promoção de saúde", assuntos: [] }
+    ,{ nome: "Condições crônicas", assuntos: [] }
+    ,{ nome: "Queixas agudas e urgências na APS", assuntos: [] }
+    ,{ nome: "Saúde da criança e do adolescente", assuntos: [] }
+    ,{ nome: "Saúde da mulher e reprodutiva", assuntos: [] }
+    ,{ nome: "Saúde do homem e da pessoa idosa", assuntos: [] }
+    ,{ nome: "Saúde mental e substâncias", assuntos: [] }
+    ,{ nome: "Dermatologia, musculoesquelético e queixas comuns", assuntos: [] }
+    ,{ nome: "Infectologia na APS", assuntos: [] }
+    ,{ nome: "Procedimentos ambulatoriais", assuntos: [] }
+    ,{ nome: "Cuidados domiciliares e paliativos", assuntos: [] }
+    ,{ nome: "SUS e gestão da APS", assuntos: [] }
+    ,{ nome: "Epidemiologia e medicina baseada em evidências", assuntos: [] }
+    ,{ nome: "Ética, diversidade e equidade", assuntos: [] }
+    ,{ nome: "Língua portuguesa", assuntos: [] }
+    ,{ nome: "Raciocínio lógico e informática", assuntos: [] }
+    ,{ nome: "SUS e saúde pública", assuntos: [] }
+    ,{ nome: "Administração e legislação do serviço público", assuntos: [] }
+    ,{ nome: "Ética médica e legislação profissional", assuntos: [] }
+    ,{ nome: "Concurso Clínica Médica — Especialidades clínicas", assuntos: [] }
+    ,{ nome: "Concurso Clínica Médica — Clínica geral e geriatria", assuntos: [] }
+    ,{ nome: "Concurso Clínica Médica — Urgência e emergência", assuntos: [] }
+    ,{ nome: "Concurso Clínica Médica — Propedêutica e terapêutica", assuntos: [] }
+    ,{ nome: "Concurso Cardiologia — Propedêutica cardiovascular", assuntos: [] }
+    ,{ nome: "Concurso Cardiologia — Doenças cardiovasculares", assuntos: [] }
+    ,{ nome: "Concurso Cardiologia — Arritmias e dispositivos", assuntos: [] }
+    ,{ nome: "Concurso Cardiologia — Emergências e prevenção cardiovascular", assuntos: [] }
+    ,{ nome: "Concurso Medicina do Trabalho — Saúde ocupacional e epidemiologia", assuntos: [] }
+    ,{ nome: "Concurso Medicina do Trabalho — Normas e programas", assuntos: [] }
+    ,{ nome: "Concurso Medicina do Trabalho — Patologia ocupacional", assuntos: [] }
+    ,{ nome: "Concurso Medicina do Trabalho — Perícia, previdência e gestão", assuntos: [] }
+    ,{ nome: "Concurso Pediatria — Puericultura e neonatologia", assuntos: [] }
+    ,{ nome: "Concurso Pediatria — Doenças respiratórias e infecciosas", assuntos: [] }
+    ,{ nome: "Concurso Pediatria — Gastroenterologia e nutrição", assuntos: [] }
+    ,{ nome: "Concurso Pediatria — Especialidades pediátricas", assuntos: [] }
+    ,{ nome: "Concurso Pediatria — Urgências pediátricas", assuntos: [] }
+    ,{ nome: "Concurso Pediatria — Adolescência e proteção integral", assuntos: [] }
+    ,{ nome: "Concurso Medicina de Família e Comunidade — Fundamentos da APS e ESF", assuntos: [] }
+    ,{ nome: "Concurso Medicina de Família e Comunidade — Condições clínicas prevalentes", assuntos: [] }
+    ,{ nome: "Concurso Medicina de Família e Comunidade — Ciclos de vida", assuntos: [] }
+    ,{ nome: "Concurso Medicina de Família e Comunidade — Saúde mental e vulnerabilidades", assuntos: [] }
+    ,{ nome: "Concurso Medicina de Família e Comunidade — Prevenção e vigilância", assuntos: [] }
+    ,{ nome: "Concurso Medicina de Família e Comunidade — Procedimentos e urgências na APS", assuntos: [] }
+    ,{ nome: "Concurso Medicina de Família e Comunidade — Gestão do cuidado e SUS", assuntos: [] }
+    ,{ nome: "Curso Eletrocardiografia (ECG) — Fundamentos", assuntos: [] }
+    ,{ nome: "Curso Eletrocardiografia (ECG) — Ritmos e arritmias", assuntos: [] }
+    ,{ nome: "Curso Eletrocardiografia (ECG) — Sobrecargas", assuntos: [] }
+    ,{ nome: "Curso Eletrocardiografia (ECG) — Isquemia e infarto", assuntos: [] }
+    ,{ nome: "Curso Eletrocardiografia (ECG) — Situações especiais", assuntos: [] }
+    ,{ nome: "Curso Eletrocardiografia (ECG) — Casos clínicos", assuntos: [] }
+    ,{ nome: "Curso Radiografia — Fundamentos", assuntos: [] }
+    ,{ nome: "Curso Radiografia — Radiografia de tórax", assuntos: [] }
+    ,{ nome: "Curso Radiografia — Radiografia de abdome", assuntos: [] }
+    ,{ nome: "Curso Radiografia — Ossos e articulações", assuntos: [] }
+    ,{ nome: "Curso Radiografia — Dispositivos e controle", assuntos: [] }
+    ,{ nome: "Curso Radiografia — Casos e limites", assuntos: [] }
+    ,{ nome: "Curso Medicina Baseada em Evidências — Pergunta clínica e busca", assuntos: [] }
+    ,{ nome: "Curso Medicina Baseada em Evidências — Desenhos de estudo e vieses", assuntos: [] }
+    ,{ nome: "Curso Medicina Baseada em Evidências — Diagnóstico e rastreamento", assuntos: [] }
+    ,{ nome: "Curso Medicina Baseada em Evidências — Resultados terapêuticos", assuntos: [] }
+    ,{ nome: "Curso Medicina Baseada em Evidências — Síntese e recomendações", assuntos: [] }
+    ,{ nome: "Curso Medicina Baseada em Evidências — Aplicação prática", assuntos: [] }
+    ,{ nome: "Curso Ética Médica — Fundamentos", assuntos: [] }
+    ,{ nome: "Curso Ética Médica — Documentação e responsabilidade", assuntos: [] }
+    ,{ nome: "Curso Ética Médica — Relação médico-paciente", assuntos: [] }
+    ,{ nome: "Curso Ética Médica — Dilemas contemporâneos", assuntos: [] }
+    ,{ nome: "Curso Inteligência Emocional — Autoconhecimento e autorregulação", assuntos: [] }
+    ,{ nome: "Curso Inteligência Emocional — Comunicação e empatia", assuntos: [] }
+    ,{ nome: "Curso Inteligência Emocional — Trabalho em equipe", assuntos: [] }
+    ,{ nome: "Curso Inteligência Emocional — Bem-estar profissional", assuntos: [] }
+    ,{ nome: "Curso Gestão para Médicos — Gestão de consultório e serviços", assuntos: [] }
+    ,{ nome: "Curso Gestão para Médicos — Finanças e indicadores", assuntos: [] }
+    ,{ nome: "Curso Gestão para Médicos — Pessoas e liderança", assuntos: [] }
+    ,{ nome: "Curso Gestão para Médicos — Qualidade, segurança e compliance", assuntos: [] }
+    ,{ nome: "Curso Informática Médica — Sistemas clínicos", assuntos: [] }
+    ,{ nome: "Curso Informática Médica — Dados e interoperabilidade", assuntos: [] }
+    ,{ nome: "Curso Informática Médica — Segurança e privacidade", assuntos: [] }
+    ,{ nome: "Curso Informática Médica — IA e ferramentas digitais", assuntos: [] }
   ],
   updates: [
     { tipo: "Legislação", titulo: "Lei 15.527/2026: Enamed em três etapas e proficiência exigida para o registro no CRM", fonte: "Planalto", data: "2026-11-09", spec: "Ética e Resoluções do CFM", status: "curadoria automática, sem revisão humana", link: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15527.htm" },
@@ -242,11 +445,19 @@ const DATA = {
 
 const PLANOS = [
   { grupo: 'Graduação e revalidação', curto: 'Graduação', itens: [
-    { sigla: 'ENAMED', nome: 'Exame Nacional de Avaliação da Formação Médica', para: 'Estudantes de medicina, do 2º ano à formatura',
+    { sigla: 'ENAMED/1', nome: 'Enamed, 1ª etapa: bases da medicina', para: 'Estudantes do 1º ao 4º semestre',
       aviso: 'Pela Lei 15.527/2026, o Enamed tem três etapas, ao fim do 4º, 8º e 12º semestres, com aplicação semestral a partir de 2027. Para quem entrou no curso a partir de 19 de junho de 2026, a proficiência no exame é exigida para o registro no CRM.',
-      desc: 'Preparação para as três etapas da prova nacional do Inep, com foco nas grandes áreas da formação médica geral e em raciocínio clínico.',
-      inclui: ['Preparação para cada uma das três etapas do exame', 'Questões das grandes áreas: Clínica Médica, Cirurgia, Pediatria, Ginecologia e Obstetrícia, Medicina de Família e Preventiva', 'Simulados montados por área, com gabarito comentado', 'Flashcards dos temas mais cobrados', 'Painel de desempenho e insights de erros'],
-      areas: ['Cardiologia', 'Cirurgia', 'Pediatria', 'Ginecologia e Obstetrícia', 'Medicina de Família e Comunidade', 'Preventiva', 'Ética e Resoluções do CFM'] },
+      desc: 'Preparação para a primeira etapa do Enamed, ao fim do 4º semestre, com as disciplinas básicas e a introdução à saúde coletiva.',
+      inclui: ["Questões das disciplinas básicas, de Anatomia a Habilidades médicas", "Flashcards de conceitos fundamentais", "Simulados por disciplina e no formato da etapa"],
+      areas: [] },
+    { sigla: 'ENAMED/2', nome: 'Enamed, 2ª etapa: ciclo clínico', para: 'Estudantes do 5º ao 8º semestre',
+      desc: 'Preparação para a segunda etapa, ao fim do 8º semestre, com semiologia, fisiopatologia e abordagem por sistemas.',
+      inclui: ["Questões de semiologia, farmacologia clínica e especialidades", "Flashcards de diagnóstico e terapêutica", "Simulados por sistema e no formato da etapa"],
+      areas: [] },
+    { sigla: 'ENAMED/3', nome: 'Enamed, 3ª etapa: internato', para: 'Estudantes do 9º ao 12º semestre',
+      desc: 'Preparação para a terceira etapa, ao fim do 12º semestre, com casos integrados das grandes áreas e decisões clínicas do internato.',
+      inclui: ["Questões das grandes áreas e de urgência e emergência", "Flashcards de condutas", "Simulados integrados e provas completas por edição"],
+      areas: [] },
     { sigla: 'Revalida', nome: 'Revalidação de diplomas médicos obtidos no exterior', para: 'Médicos formados fora do Brasil',
       aviso: 'O Inep informa que o Enamed passará a ser a prova objetiva do Revalida.',
       desc: 'Treino para a etapa teórica do Revalida, com ênfase na realidade do SUS, nos protocolos nacionais e nas grandes áreas.',
@@ -324,14 +535,19 @@ const PLANOS = [
 const PROFS = PLANOS.flatMap(g => g.itens.map(p => p.sigla));
 // Recursos de cada plano no menu superior: q Questões, f Flashcards, s Simulados, r Resumos, d Diretrizes, u Atualizações.
 const RECURSOS = {
-  'ENAMED': 'qfs', 'Revalida': 'qsrd', 'R1 Acesso Direto': 'qfsr', 'R+ CLM': 'qsdu', 'R+ CIR': 'qfs', 'R+ PED': 'qfs',
+  'ENAMED/1': 'qfs', 'ENAMED/2': 'qfs', 'ENAMED/3': 'qfs', 'Revalida': 'qsrd', 'R1 Acesso Direto': 'qfsr', 'R+ CLM': 'qsdu', 'R+ CIR': 'qfs', 'R+ PED': 'qfs',
   'TECM': 'qsdu', 'TEME': 'qfsu', 'TEMI': 'qfsdu', 'TEMFC': 'qsd', 'TEGO': 'qfsdu', 'TEP': 'qfsdu',
   'TEA': 'qfsdu', 'TEOT': 'qfsdu', 'TEPsiq': 'qfsdu', 'Concursos Médicos': 'qs', 'Atualização profissional': 'qrdu'
 };
+// Menu de disciplinas de cada plano (referência: QdM_Menu_de_Disciplinas_por_Plano.docx).
+// Cada item: [rótulo, descrição, especialidade em DATA.specs quando o nome difere do rótulo].
+const MENUS = {"ENAMED/1": [{"i": [["Anatomia humana","Anatomia sistêmica, topográfica, neuroanatomia e anatomia aplicada."],["Histologia e biologia celular","Tecidos, organelas, ciclo celular, microscopia."],["Embriologia","Desenvolvimento embrionário e fetal, organogênese e malformações."],["Bioquímica e biologia molecular","Metabolismo, enzimas, proteínas, ácidos nucleicos."],["Fisiologia","Cardiovascular, respiratória, renal, endócrina, digestiva, neurofisiologia e reprodução."],["Genética médica","Hereditariedade, citogenética, genômica e aconselhamento."],["Imunologia","Imunidade inata e adaptativa, hipersensibilidade e vacinas."],["Microbiologia","Bacteriologia, virologia, micologia e resistência antimicrobiana."],["Parasitologia","Protozoários, helmintos e vetores."],["Patologia geral","Lesão celular, inflamação, reparo, hemodinâmica e neoplasias."],["Farmacologia básica","Farmacocinética, farmacodinâmica, receptores e segurança."],["Saúde coletiva e SUS","Determinantes sociais, promoção, prevenção e atenção primária."],["Epidemiologia e bioestatística","Medidas de frequência, desenho de estudos e interpretação básica."],["Habilidades médicas e humanidades","Comunicação, ética, anamnese inicial, exame físico básico e biossegurança."]]}],"ENAMED/2": [{"i": [["Semiologia e propedêutica","Anamnese, exame físico por sistemas, síndromes clínicas, raciocínio diagnóstico."],["Patologia especial e fisiopatologia","Alterações orgânicas, mecanismos de doença, correlação anatomoclínica."],["Farmacologia clínica e terapêutica","Prescrição, classes terapêuticas, interações, eventos adversos."],["Cardiologia","Hipertensão, insuficiência cardíaca, arritmias, coronariopatias, valvopatias."],["Pneumologia","Asma, DPOC, infecções pulmonares, doença intersticial, tromboembolismo."],["Gastroenterologia e hepatologia","Doença péptica, intestino, pâncreas, vias biliares, hepatopatias."],["Nefrologia e urologia clínica","Função renal, IRA, DRC, eletrólitos, equilíbrio acidobásico, doenças urinárias."],["Endocrinologia e metabolismo","Diabetes, tireoide, adrenais, hipófise, obesidade e metabolismo ósseo.","Endocrinologia e Metabologia"],["Hematologia e oncologia","Anemias, coagulação, hemopatias, neoplasias e rastreamento."],["Infectologia","Síndromes infecciosas, antimicrobianos, HIV, tuberculose e infecções tropicais."],["Reumatologia, alergia e imunologia clínica","Artrites, conectivopatias, vasculites, alergias."],["Neurologia","Cefaleia, epilepsia, AVC, doenças neuromusculares e cognitivas."],["Dermatologia, oftalmologia e otorrinolaringologia","Doenças frequentes, sinais de gravidade e encaminhamento."],["Geriatria e cuidados paliativos","Fragilidade, funcionalidade, polifarmácia, comunicação e cuidado integral."],["Psiquiatria e saúde mental","Transtornos prevalentes, psicofarmacologia e avaliação de risco.","Psiquiatria"],["Pediatria","Crescimento, desenvolvimento, puericultura, neonatologia e patologias comuns."],["Ginecologia e obstetrícia","Ciclo menstrual, contracepção, pré-natal, parto e puerpério.","Ginecologia e Obstetrícia"],["Cirurgia e anestesiologia","Avaliação pré-operatória, técnica básica, trauma, abdome agudo e pós-operatório."],["Diagnóstico complementar","Laboratório, ECG, radiologia, ultrassonografia e interpretação inicial."],["Medicina de família, saúde coletiva e evidências","APS, SUS, vigilância, prevenção, epidemiologia e leitura crítica."]]}],"ENAMED/3": [{"i": [["Clínica Médica","Cardiologia, pneumologia, gastro/hepatologia, nefrologia, endocrinologia, hematologia, oncologia, infectologia, reumatologia, neurologia, geriatria, dermatologia."],["Cirurgia Geral","Abdome agudo, trauma, perioperatório, feridas, hérnias, afecções digestivas, vascular e urológicas.","Cirurgia"],["Pediatria","Neonatologia, puericultura, vacinação, doenças prevalentes, urgências, adolescência."],["Ginecologia e Obstetrícia","Pré-natal, parto, puerpério, intercorrências obstétricas, ginecologia clínica e cirúrgica."],["Medicina de Família e Comunidade","APS, abordagem centrada na pessoa, longitudinalidade, prevenção, doenças crônicas, saúde domiciliar."],["Saúde Mental","Avaliação psiquiátrica, transtornos prevalentes, crises, dependência química, rede psicossocial.","Psiquiatria"],["Saúde Coletiva","SUS, epidemiologia, vigilância, políticas e programas, gestão e equidade.","Preventiva"],["Urgência e emergência","Triagem, ABCDE, reanimação, choque, emergências cardiovasculares, respiratórias, neurológicas, obstétricas e pediátricas."],["Medicina intensiva","Sepse, ventilação mecânica, hemodinâmica, disfunções orgânicas e segurança.","Medicina Intensiva"],["Ortopedia e traumatologia","Fraturas, luxações, dor musculoesquelética e imobilizações."],["Diagnóstico e procedimentos","ECG, imagem, exames laboratoriais, gasometria, punções e acesso vascular."],["Ética, comunicação e segurança","Consentimento, prontuário, más notícias, prescrição segura, trabalho em equipe e cuidado paliativo."],["Simulados integrados ENAMED","Questões por área, casos multidisciplinares e provas completas por edição."]]}],"Revalida": [{"i": [["Clínica Médica","Cardiologia, pneumo, gastro/hepatologia, nefro, endócrino, hemato/onco, infecto, reumato, neuro, geriatria."],["Cirurgia Geral","Trauma, abdome agudo, avaliação perioperatória, complicações e procedimentos.","Cirurgia"],["Pediatria","Neonatologia, puericultura, imunizações, doenças e urgências."],["Ginecologia e Obstetrícia","Pré-natal, obstetrícia de risco, parto, puerpério, ginecologia e planejamento reprodutivo."],["Medicina de Família e Comunidade","APS, prevenção, longitudinalidade, abordagem familiar e condições crônicas."],["Saúde Mental","Transtornos prevalentes, crises, substâncias e RAPS.","Psiquiatria"],["Saúde Coletiva","SUS, vigilância, epidemiologia, políticas e protocolos brasileiros.","Preventiva"],["Habilidades clínicas e avaliação prática","Estações de atendimento, anamnese, exame físico, conduta, comunicação e procedimentos."],["Simulados Revalida","Provas objetivas históricas e casos práticos; configurar conforme edital vigente."]]}],"R1 Acesso Direto": [{"i": [["Clínica Médica","Especialidades clínicas, diagnóstico, tratamento e prevenção."],["Cirurgia Geral","Trauma, abdome agudo, perioperatório, hérnias e afecções cirúrgicas.","Cirurgia"],["Pediatria","Puericultura, neonatologia, doenças e emergências pediátricas."],["Ginecologia e Obstetrícia","Ginecologia clínica, reprodução, gestação e parto."],["Medicina de Família e Comunidade","APS, prevenção, cuidado longitudinal e abordagem familiar."],["Saúde Mental","Psiquiatria clínica, urgências e rede de cuidado.","Psiquiatria"],["Saúde Coletiva / Preventiva","SUS, epidemiologia, vigilância, bioestatística e evidências.","Preventiva"],["Simulados R1","Filtros por banca, instituição, prova, ano e acesso direto; questões transversais em emergência."]]}],"R+ CLM": [{"i": [["Cardiologia","Insuficiência cardíaca, coronariopatias, arritmias, valvopatias, hipertensão, cardiomiopatias."],["Pneumologia","Doenças obstrutivas, intersticiais, vasculares, infecções e função pulmonar."],["Gastroenterologia","Esôfago, estômago, intestino, pâncreas, motilidade, endoscopia clínica."],["Hepatologia","Hepatites, cirrose, hipertensão portal, insuficiência hepática e transplante."],["Nefrologia","IRA, DRC, diálise, transplante, glomerulopatias, túbulo-intersticiais, eletrólitos e ácido-base."],["Endocrinologia e metabologia","Diabetes, tireoide, hipófise, adrenais, obesidade, dislipidemias, metabolismo ósseo.","Endocrinologia e Metabologia"],["Hematologia e hemoterapia","Anemias, coagulopatias, trombose, hemopatias malignas e transfusão.","Hematologia"],["Oncologia clínica","Princípios terapêuticos, tumores prevalentes, complicações e urgências oncológicas.","Oncologia Clínica"],["Infectologia","Infecções comunitárias e hospitalares, HIV, tuberculose, micoses e antimicrobianos."],["Reumatologia","Artrites, conectivopatias, vasculites, doenças autoinflamatórias e imunossupressão."],["Alergia e imunologia","Anafilaxia, alergias, imunodeficiências e doenças imunomediadas."],["Neurologia clínica","AVC, epilepsia, cefaleias, neuropatias, distúrbios do movimento e cognição.","Neurologia"],["Geriatria e paliativos","Fragilidade, síndromes geriátricas, farmacoterapia e decisões de fim de vida.","Geriatria"],["Medicina intensiva e emergência","Choque, sepse, ventilação, emergências clínicas, monitorização e suporte orgânico."],["Clínica geral e medicina hospitalar","Diagnóstico sindrômico, multimorbidade, perioperatório, segurança, MBE e prevenção."],["Provas específicas R+","Selecionar instituição, ano, especialidade de destino e pré-requisito informado no edital."]]}],"R+ CIR": [{"i": [["Cirurgia geral e técnica operatória","Princípios de assepsia, hemostasia, sutura, cicatrização, acesso e instrumentação."],["Avaliação perioperatória","Risco cirúrgico, anestesia, fluidos, nutrição, profilaxias e complicações."],["Trauma e cirurgia de emergência","Abordagem inicial, trauma torácico, abdominal, vascular, queimaduras e controle de danos."],["Cirurgia do aparelho digestivo","Esôfago, estômago, intestino delgado, obesidade e afecções digestivas."],["Cirurgia hepatobiliopancreática","Fígado, vias biliares, pâncreas e complicações."],["Coloproctologia","Doenças colorretais, proctológicas, inflamatórias e câncer."],["Cirurgia vascular","Doença arterial e venosa, aneurismas, isquemia e acesso vascular."],["Urologia","Litíase, obstrução, trauma, oncologia urológica e urgências."],["Cirurgia torácica","Pleura, pulmão, mediastino, drenagem e trauma."],["Cirurgia de cabeça e pescoço","Tireoide, paratireoide, tumores e afecções cervicais."],["Cirurgia plástica e reconstrutiva","Feridas, retalhos, enxertos e reconstrução."],["Cirurgia pediátrica","Malformações, abdome agudo, hérnias e urgências cirúrgicas da criança."],["Cirurgia oncológica","Princípios de estadiamento, margens, linfonodos e abordagem multidisciplinar."],["Hérnias e parede abdominal","Diagnóstico, técnicas, complicações e recidivas."],["Infecção e cuidados pós-operatórios","Infecção do sítio cirúrgico, sepse, fístulas, deiscências, complicações tromboembólicas."],["Minimamente invasiva e tecnologia","Laparoscopia, robótica, endoscopia e fundamentos de segurança."]]}],"R+ PED": [{"i": [["Puericultura e desenvolvimento","Crescimento, avaliação nutricional, desenvolvimento neuropsicomotor e prevenção."],["Neonatologia","Reanimação neonatal, prematuridade, icterícia, infecção, distúrbios metabólicos e seguimento."],["Cardiologia pediátrica","Cardiopatias congênitas, sopros, arritmias e insuficiência cardíaca."],["Pneumologia pediátrica","Asma, bronquiolite, pneumonias, fibrose cística e doenças respiratórias crônicas."],["Gastroenterologia e hepatologia pediátricas","Diarreia, má absorção, refluxo, constipação e hepatopatias."],["Nefrologia pediátrica","Infecção urinária, síndromes glomerulares, hipertensão, IRA, DRC e eletrólitos."],["Endocrinologia pediátrica","Distúrbios de crescimento, puberdade, diabetes, tireoide e metabolismo."],["Hematologia e oncologia pediátricas","Anemias, coagulação, leucemias, tumores e urgências."],["Infectologia e imunizações","Infecções, doenças exantemáticas, imunodeficiências e vacinação."],["Alergia e imunologia pediátricas","Alergia alimentar, asma, dermatite, anafilaxia e imunodeficiências."],["Reumatologia pediátrica","Artrite idiopática juvenil, conectivopatias e vasculites."],["Neurologia pediátrica","Epilepsia, neurodesenvolvimento, doenças neuromusculares e cefaleias."],["Medicina do adolescente","Puberdade, sexualidade, saúde mental, riscos e prevenção."],["Emergência e terapia intensiva pediátrica","Choque, sepse, insuficiência respiratória, trauma e intoxicações."],["Nutrologia e genética","Desnutrição, obesidade, erros inatos do metabolismo e síndromes genéticas."],["Proteção da criança","Violência, negligência, vulnerabilidade, ética e cuidados paliativos pediátricos."]]}],"TECM": [{"i": [["Cardiologia","Síndromes coronarianas, insuficiência cardíaca, arritmias, valvopatias e hipertensão."],["Infectologia","Infecções prevalentes, antimicrobianos, HIV, tuberculose e infecções hospitalares."],["Pneumologia","Asma, DPOC, tromboembolismo, doenças intersticiais e insuficiência respiratória."],["Gastroenterologia e hepatologia","Doenças digestivas, cirrose, hepatites, pâncreas e urgências."],["Endocrinologia","Diabetes, tireoide, hipófise, adrenais e metabolismo.","Endocrinologia e Metabologia"],["Nefrologia","IRA, DRC, glomerulopatias, diálise, eletrólitos e ácido-base."],["Hematologia/oncologia","Anemias, trombose, coagulação, neoplasias e emergências oncológicas."],["Reumatologia","Artrites, conectivopatias e vasculites."],["Neurologia","AVC, epilepsia, cefaleia, neuropatias e cognição."],["Clínica geral e geriatria","Multimorbidade, prevenção, fragilidade, farmacoterapia e cuidados paliativos."],["Competências e cenários","Ambulatório, enfermaria, urgência, UTI; diagnóstico, conduta, prevenção e seguimento; casos práticos."]]}],"TEME": [{"i": [["Abordagem inicial e reanimação","Triagem, ABCDE, via aérea, PCR, choque e monitorização."],["Emergências cardiovasculares e respiratórias","Dor torácica, arritmias, insuficiência cardíaca, dispneia e ventilação."],["Emergências neurológicas e psiquiátricas","AVC, convulsão, alteração de consciência, agitação e crises."],["Trauma e emergências cirúrgicas","Trauma, queimaduras, abdome agudo e hemorragia."],["Emergências metabólicas, infecciosas e toxicológicas","Sepse, eletrólitos, diabetes, intoxicações e acidentes ambientais."],["Emergências especiais","Pediátricas, obstétricas, geriátricas, urológicas e oftalmológicas."],["Procedimentos e ultrassom à beira-leito","Acessos, sedação, analgesia, POCUS e habilidades."],["Organização da emergência","Fluxo, transporte, segurança, desastres, comunicação e decisões éticas."]]}],"TEMI": [{"i": [["Hemodinâmica e choque","Monitorização, fluidos, drogas vasoativas e perfusão."],["Ventilação e insuficiência respiratória","Ventilação invasiva e não invasiva, SDRA, desmame e via aérea."],["Sepse e infecções","Diagnóstico, suporte, antimicrobianos e infecções relacionadas à assistência."],["Cardiologia intensiva","Arritmias, isquemia, insuficiência cardíaca e pós-PCR."],["Nefrologia intensiva e metabolismo","IRA, suporte renal, eletrólitos, gasometria e endocrinopatias."],["Neurointensivismo","Coma, trauma craniano, AVC, crises epilépticas, delirium."],["Sedação, analgesia e mobilização","Sedação, bloqueio neuromuscular, delirium, reabilitação."],["Nutrição e gastroenterologia","Nutrição enteral/parenteral, sangramento, disfunção hepática."],["Hematologia e emergências especiais","Coagulação, transfusão, intoxicação, trauma e pós-operatório."],["Gestão e ética na UTI","Segurança, qualidade, comunicação, cuidados paliativos e fluxos assistenciais."]]}],"TEPsiq": [{"i": [["Fundamentos e psicopatologia","Entrevista, exame mental, classificação, neurociências e diagnóstico diferencial."],["Transtornos do humor e ansiedade","Depressão, bipolaridade, ansiedade, TOC e trauma."],["Espectro psicótico","Esquizofrenia, outros transtornos psicóticos e catatonia."],["Transtornos por substâncias","Álcool, tabaco, outras substâncias, abstinência e dependência."],["Transtornos de personalidade, alimentares e do sono","Diagnóstico, comorbidades e manejo."],["Psiquiatria da infância, adolescência e geriátrica","Neurodesenvolvimento, comportamento, demências e particularidades etárias."],["Psicofarmacologia e tratamentos","Antidepressivos, antipsicóticos, estabilizadores, psicoterapias e neuromodulação."],["Urgências psiquiátricas","Risco suicida, agitação, intoxicações, síndrome neuroléptica maligna."],["Psiquiatria de ligação e forense","Comorbidade clínica, avaliação de capacidade, ética e perícia."],["Saúde mental coletiva","RAPS, reabilitação psicossocial e continuidade do cuidado."]]}],"TEOT": [{"i": [["Fundamentos","Anatomia, biomecânica, consolidação óssea, biomateriais e imagem musculoesquelética.","Ortopedia — Fundamentos"],["Traumatologia","Fraturas, luxações, politrauma, lesões de partes moles e complicações.","Ortopedia — Traumatologia"],["Ombro e cotovelo","Trauma, lesões degenerativas, instabilidade e tendinopatias.","Ortopedia — Ombro e cotovelo"],["Mão e punho","Fraturas, lesões tendíneas, nervosas, compressivas e degenerativas.","Ortopedia — Mão e punho"],["Coluna vertebral","Trauma, deformidades, degeneração, dor e compressões neurológicas.","Ortopedia — Coluna vertebral"],["Quadril e pelve","Fraturas, artropatias, osteonecrose e reconstrução.","Ortopedia — Quadril e pelve"],["Joelho","Trauma, ligamentos, meniscos, cartilagem e artrose.","Ortopedia — Joelho"],["Pé e tornozelo","Fraturas, deformidades, tendões e lesões esportivas.","Ortopedia — Pé e tornozelo"],["Ortopedia pediátrica","Desenvolvimento, deformidades, displasias, trauma e doenças congênitas.","Ortopedia — Ortopedia pediátrica"],["Oncologia, infecção e reabilitação","Tumores ósseos, osteomielite, artrite séptica, próteses, reabilitação.","Ortopedia — Oncologia, infecção e reabilitação"]]}],"TEP": [{"i": [["Puericultura","Crescimento, desenvolvimento, alimentação, imunização e prevenção."],["Neonatologia","Prematuridade, adaptação, icterícia, infecções e seguimento."],["Doenças infecciosas","Doenças exantemáticas, infecções respiratórias, urinárias e tropicais."],["Pneumologia e alergia","Asma, bronquiolite, pneumonias, alergias e imunodeficiências."],["Cardiologia e nefrologia","Cardiopatias, hipertensão, síndromes renais e eletrólitos."],["Gastroenterologia e nutrologia","Diarreia, constipação, doença celíaca, desnutrição, obesidade."],["Endocrinologia e genética","Crescimento, puberdade, diabetes e doenças metabólicas."],["Hematologia, oncologia e reumatologia","Anemias, hemopatias, tumores, artrites e vasculites."],["Neurologia e adolescência","Neurodesenvolvimento, epilepsia, saúde mental e sexualidade."],["Urgências e proteção","Reanimação, choque, trauma, intoxicação, violência e ética."]]}],"TEMFC": [{"i": [["Fundamentos da MFC","Atributos da APS, método clínico centrado na pessoa, integralidade e longitudinalidade."],["Abordagem familiar e comunitária","Genograma, ecomapa, contexto familiar, território e vulnerabilidades."],["Prevenção e promoção de saúde","Rastreamento, imunização, prevenção quaternária e aconselhamento."],["Condições crônicas","Hipertensão, diabetes, DRC, obesidade, dislipidemias e doenças respiratórias."],["Queixas agudas e urgências na APS","Abordagem inicial, sinais de alarme, encaminhamentos e seguimento."],["Saúde da criança e do adolescente","Puericultura, desenvolvimento, vacinação e problemas prevalentes."],["Saúde da mulher e reprodutiva","Contracepção, pré-natal habitual, puerpério, IST e climatério."],["Saúde do homem e da pessoa idosa","Prevenção, funcionalidade, fragilidade, multimorbidade."],["Saúde mental e substâncias","Transtornos comuns, crise, álcool e outras drogas, cuidado compartilhado."],["Dermatologia, musculoesquelético e queixas comuns","Manejo ambulatorial e critérios de referência."],["Infectologia na APS","IST, tuberculose, hanseníase, arboviroses e vigilância."],["Procedimentos ambulatoriais","Feridas, pequenos procedimentos, testes e interpretação de exames."],["Cuidados domiciliares e paliativos","Coordenação, reabilitação, plano de cuidado e comunicação."],["SUS e gestão da APS","Organização da ESF, equipe multiprofissional, vigilância e redes de atenção."],["Epidemiologia e medicina baseada em evidências","Testes diagnósticos, rastreamento, leitura crítica e decisão compartilhada."],["Ética, diversidade e equidade","Sigilo, autonomia, determinantes sociais e acesso."]]}],"Concursos Médicos": [{"g": "Núcleo comum","i": [["Língua portuguesa","Compreensão, gramática, redação oficial e interpretação."],["Raciocínio lógico e informática","Lógica, matemática, segurança digital e ferramentas de escritório."],["SUS e saúde pública","Constituição, leis orgânicas da saúde, políticas, vigilância e epidemiologia."],["Administração e legislação do serviço público","Princípios administrativos, regime jurídico, ética e normas do órgão; selecionar edital."],["Ética médica e legislação profissional","Código de Ética, sigilo, documentos, responsabilidade, segurança e perícia conforme o cargo."]]},{"g": "Clínica Médica","i": [["Especialidades clínicas","Cardiologia, pneumo, gastro/hepatologia, nefro, endócrino, hemato/onco, infecto, reumato, neuro, dermato.","Concurso Clínica Médica — Especialidades clínicas"],["Clínica geral e geriatria","Prevenção, comorbidades, farmacoterapia, seguimento e cuidados paliativos.","Concurso Clínica Médica — Clínica geral e geriatria"],["Urgência e emergência","Reanimação, choque, sepse, síndromes agudas, intoxicações.","Concurso Clínica Médica — Urgência e emergência"],["Propedêutica e terapêutica","ECG, imagem, laboratório, prescrição e protocolos clínicos.","Concurso Clínica Médica — Propedêutica e terapêutica"]]},{"g": "Cardiologia","i": [["Propedêutica cardiovascular","ECG, ecocardiograma, métodos de imagem, testes funcionais.","Concurso Cardiologia — Propedêutica cardiovascular"],["Doenças cardiovasculares","Hipertensão, dislipidemia, coronariopatias, insuficiência cardíaca, cardiomiopatias, valvopatias.","Concurso Cardiologia — Doenças cardiovasculares"],["Arritmias e dispositivos","Arritmias, distúrbios de condução, dispositivos e anticoagulação.","Concurso Cardiologia — Arritmias e dispositivos"],["Emergências e prevenção cardiovascular","Síndromes agudas, choque, reanimação, risco, reabilitação e seguimento.","Concurso Cardiologia — Emergências e prevenção cardiovascular"]]},{"g": "Medicina do Trabalho","i": [["Saúde ocupacional e epidemiologia","Riscos, vigilância, nexo causal e doenças relacionadas ao trabalho.","Concurso Medicina do Trabalho — Saúde ocupacional e epidemiologia"],["Normas e programas","NRs aplicáveis, PCMSO, PGR, exames ocupacionais e ASO.","Concurso Medicina do Trabalho — Normas e programas"],["Patologia ocupacional","Pneumoconioses, intoxicações, dermatoses, LER/DORT, ruído e saúde mental.","Concurso Medicina do Trabalho — Patologia ocupacional"],["Perícia, previdência e gestão","Acidente de trabalho, CAT, incapacidade, ergonomia, reabilitação e promoção.","Concurso Medicina do Trabalho — Perícia, previdência e gestão"]]},{"g": "Pediatria","i": [["Puericultura e neonatologia","Crescimento, desenvolvimento, aleitamento, alimentação, vacinação e recém-nascido.","Concurso Pediatria — Puericultura e neonatologia"],["Doenças respiratórias e infecciosas","Asma, bronquiolite, pneumonia, exantemas e infecções prevalentes.","Concurso Pediatria — Doenças respiratórias e infecciosas"],["Gastroenterologia e nutrição","Diarreia, desidratação, gastroenteropatias, obesidade e desnutrição.","Concurso Pediatria — Gastroenterologia e nutrição"],["Especialidades pediátricas","Cardio, nefro, endócrino, hemato, neuro, alergia, reumatologia e genética.","Concurso Pediatria — Especialidades pediátricas"],["Urgências pediátricas","Suporte inicial, sepse, convulsões, trauma, intoxicações.","Concurso Pediatria — Urgências pediátricas"],["Adolescência e proteção integral","Saúde mental, prevenção, violência, ética e políticas da infância.","Concurso Pediatria — Adolescência e proteção integral"]]},{"g": "Medicina de Família e Comunidade","i": [["Fundamentos da APS e ESF","Atributos, acolhimento, territorialização, coordenação e trabalho em equipe.","Concurso Medicina de Família e Comunidade — Fundamentos da APS e ESF"],["Condições clínicas prevalentes","Doenças crônicas e queixas agudas, tratamento e acompanhamento.","Concurso Medicina de Família e Comunidade — Condições clínicas prevalentes"],["Ciclos de vida","Criança, adolescente, mulher, homem, idoso e cuidado domiciliar.","Concurso Medicina de Família e Comunidade — Ciclos de vida"],["Saúde mental e vulnerabilidades","Transtornos comuns, substâncias, violência e rede de cuidado.","Concurso Medicina de Família e Comunidade — Saúde mental e vulnerabilidades"],["Prevenção e vigilância","Rastreamentos, vacinas, notificações, tuberculose, hanseníase e IST.","Concurso Medicina de Família e Comunidade — Prevenção e vigilância"],["Procedimentos e urgências na APS","Pequenos procedimentos, sinais de alarme, encaminhamento e segurança.","Concurso Medicina de Família e Comunidade — Procedimentos e urgências na APS"],["Gestão do cuidado e SUS","Regulação, rede, indicadores, planejamento e abordagem comunitária.","Concurso Medicina de Família e Comunidade — Gestão do cuidado e SUS"]]}],"Atualização profissional": [{"g": "Eletrocardiografia (ECG)","i": [["Fundamentos","Eletrofisiologia, derivações, calibração, eixo, intervalos e leitura sistemática.","Curso Eletrocardiografia (ECG) — Fundamentos"],["Ritmos e arritmias","Ritmo sinusal, ectopias, taquiarritmias, bradiarritmias e bloqueios.","Curso Eletrocardiografia (ECG) — Ritmos e arritmias"],["Sobrecargas","Hipertrofias, alterações atriais, distúrbios de condução.","Curso Eletrocardiografia (ECG) — Sobrecargas"],["Isquemia e infarto","Modificações ST-T, localização, diagnósticos diferenciais e ECG seriado.","Curso Eletrocardiografia (ECG) — Isquemia e infarto"],["Situações especiais","Eletrólitos, fármacos, pericardite, canalopatias, marcapasso e artefatos.","Curso Eletrocardiografia (ECG) — Situações especiais"],["Casos clínicos","ECG em urgência, ambulatório e enfermaria; interpretação de traçados reais autorizados.","Curso Eletrocardiografia (ECG) — Casos clínicos"]]},{"g": "Radiografia","i": [["Fundamentos","Projeções, qualidade técnica, radioproteção e leitura sistemática.","Curso Radiografia — Fundamentos"],["Radiografia de tórax","Normalidade, consolidações, atelectasias, edema, derrame, pneumotórax, mediastino.","Curso Radiografia — Radiografia de tórax"],["Radiografia de abdome","Padrões de distensão, obstrução, perfuração e calcificações.","Curso Radiografia — Radiografia de abdome"],["Ossos e articulações","Fraturas, luxações, artrose, deformidades, sinais de infecção.","Curso Radiografia — Ossos e articulações"],["Dispositivos e controle","Sondas, cateteres, tubos, pós-operatório e complicações.","Curso Radiografia — Dispositivos e controle"],["Casos e limites","Correlação clínica, artefatos, indicação de exame complementar e elaboração de descrição.","Curso Radiografia — Casos e limites"]]},{"g": "Medicina Baseada em Evidências","i": [["Pergunta clínica e busca","PICO, fontes de evidência, estratégia de pesquisa.","Curso Medicina Baseada em Evidências — Pergunta clínica e busca"],["Desenhos de estudo e vieses","Coorte, caso-controle, ensaio clínico, confundimento e validade.","Curso Medicina Baseada em Evidências — Desenhos de estudo e vieses"],["Diagnóstico e rastreamento","Sensibilidade, especificidade, razões de verossimilhança e valores preditivos.","Curso Medicina Baseada em Evidências — Diagnóstico e rastreamento"],["Resultados terapêuticos","Risco relativo, diferença absoluta, NNT/NNH, intervalos de confiança.","Curso Medicina Baseada em Evidências — Resultados terapêuticos"],["Síntese e recomendações","Revisão sistemática, metanálise, heterogeneidade, GRADE e diretrizes.","Curso Medicina Baseada em Evidências — Síntese e recomendações"],["Aplicação prática","Leitura crítica, tomada de decisão compartilhada, aplicabilidade e atualização de protocolos.","Curso Medicina Baseada em Evidências — Aplicação prática"]]},{"g": "Ética Médica","i": [["Fundamentos","Bioética, deveres profissionais, autonomia, consentimento e sigilo.","Curso Ética Médica — Fundamentos"],["Documentação e responsabilidade","Prontuário, atestados, relatórios, perícia, conflito de interesses.","Curso Ética Médica — Documentação e responsabilidade"],["Relação médico-paciente","Comunicação, publicidade, limites profissionais e conflitos.","Curso Ética Médica — Relação médico-paciente"],["Dilemas contemporâneos","Telemedicina, proteção de dados, pesquisa, IA e cuidados de fim de vida.","Curso Ética Médica — Dilemas contemporâneos"]]},{"g": "Inteligência Emocional","i": [["Autoconhecimento e autorregulação","Emoções, limites, reconhecimento de estressores e estratégias de autocuidado.","Curso Inteligência Emocional — Autoconhecimento e autorregulação"],["Comunicação e empatia","Escuta ativa, más notícias, conflitos e conversas difíceis.","Curso Inteligência Emocional — Comunicação e empatia"],["Trabalho em equipe","Liderança, feedback, segurança psicológica e gestão de desacordos.","Curso Inteligência Emocional — Trabalho em equipe"],["Bem-estar profissional","Burnout, fadiga, apoio entre pares e encaminhamento quando necessário.","Curso Inteligência Emocional — Bem-estar profissional"]]},{"g": "Gestão para Médicos","i": [["Gestão de consultório e serviços","Planejamento, processos, agenda, fluxo e experiência do paciente.","Curso Gestão para Médicos — Gestão de consultório e serviços"],["Finanças e indicadores","Custos, precificação, orçamento, fluxo de caixa e desempenho.","Curso Gestão para Médicos — Finanças e indicadores"],["Pessoas e liderança","Equipes, conflitos, delegação, seleção e desenvolvimento.","Curso Gestão para Médicos — Pessoas e liderança"],["Qualidade, segurança e compliance","Indicadores assistenciais, gestão de riscos, auditoria e processos.","Curso Gestão para Médicos — Qualidade, segurança e compliance"]]},{"g": "Informática Médica","i": [["Sistemas clínicos","Prontuário eletrônico, prescrição digital, telemedicina e fluxos de trabalho.","Curso Informática Médica — Sistemas clínicos"],["Dados e interoperabilidade","Estrutura de dados, CID, terminologias, padrões e indicadores.","Curso Informática Médica — Dados e interoperabilidade"],["Segurança e privacidade","LGPD aplicada, controles de acesso, incidentes, cópias de segurança e segurança digital.","Curso Informática Médica — Segurança e privacidade"],["IA e ferramentas digitais","Uso crítico de IA, validação, limitações, automação e planilhas.","Curso Informática Médica — IA e ferramentas digitais"]]}]};
 const planoAtual = () => S.user ? PLANOS.flatMap(g => g.itens).find(p => p.sigla === S.user.perfil) || null : null;
 const recursos = () => { const p = planoAtual(); return p ? (RECURSOS[p.sigla] || 'qfsrdu') : (EXIGIR_LOGIN ? '' : 'qfsrdu'); };
 // Especialidades do plano (plano sem áreas listadas = todas). Sem plano e sem exigir login = todas.
-const specsPlano = () => { const p = planoAtual(); const todas = DATA.specs.map((_, i) => i); if (!p || !p.areas.length) return todas; return p.areas.map(n => DATA.specs.findIndex(s => s.nome === n)).filter(i => i >= 0); };
+const itensMenu = sig => (MENUS[sig] || []).flatMap(g => g.i.map(([rot, desc, sp]) => ({ rot, desc, si: DATA.specs.findIndex(s => s.nome === (sp || rot)), g: g.g })));
+const menuItem = si => { const p = planoAtual(); return p ? itensMenu(p.sigla).find(x => x.si === si) : null; };
+const specsPlano = () => { const p = planoAtual(); const todas = DATA.specs.map((_, i) => i); if (p && MENUS[p.sigla]) return [...new Set(itensMenu(p.sigla).map(x => x.si).filter(i => i >= 0))]; if (!p || !p.areas.length) return todas; return p.areas.map(n => DATA.specs.findIndex(s => s.nome === n)).filter(i => i >= 0); };
 const noPlano = i => specsPlano().includes(i);
 const nomesPlano = () => specsPlano().map(i => DATA.specs[i].nome);
 const plId = s => 'pl-' + s.replace(/[^A-Za-z0-9]/g, '');
@@ -346,6 +562,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const KEY = 'qdm_v2';
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
+if (S.user && S.user.perfil === 'ENAMED') S.user.perfil = 'ENAMED/1';
 S.done = S.done || {}; S.fc = S.fc || {}; S.reset = S.reset || {}; S.sims = S.sims || []; S.last = new Date().toISOString();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const ui = { tab: S.user ? 'p' : 'h', spec: 0, open: { left: true, right: true }, simTotal: 10, simDist: {}, simOpen: null };
@@ -385,9 +602,14 @@ async function carregarQuestoes() {
 
 function renderNav() {
   const p = planoAtual();
-  $('#nav').innerHTML = (p ? `<p class="muted txt" style="margin:6px 8px 10px">Plano <b>${esc(p.sigla)}</b></p>` : '') + specsPlano().map(i => ({ s: DATA.specs[i], i })).sort((a, b) => a.s.nome.localeCompare(b.s.nome, 'pt-BR')).map(({ s, i }) =>
-    `<button class="${i === ui.spec && ui.tab === 'q' ? 'on' : ''}" data-act="spec" data-v="${i}"><span class="ini">${esc(s.nome.slice(0, 2).toUpperCase())}</span><span class="txt">${esc(s.nome)}</span></button>`
-  ).join('');
+  const btn = (i, rot, desc) => `<button class="${i === ui.spec && ui.tab === 'q' ? 'on' : ''}" data-act="spec" data-v="${i}"${desc ? ` title="${esc(desc)}"` : ''}><span class="ini">${esc(rot.slice(0, 2).toUpperCase())}</span><span class="txt">${esc(rot)}</span></button>`;
+  let h = p ? `<p class="muted txt" style="margin:6px 8px 10px">Plano <b>${esc(p.sigla)}</b></p>` : '';
+  if (p && MENUS[p.sigla]) {
+    h += MENUS[p.sigla].map(g => (g.g ? `<p class="nav-g txt">${esc(g.g)}</p>` : '') + g.i.map(([rot, desc, sp]) => { const i = DATA.specs.findIndex(s => s.nome === (sp || rot)); return i < 0 ? '' : btn(i, rot, desc); }).join('')).join('');
+  } else {
+    h += specsPlano().map(i => ({ s: DATA.specs[i], i })).sort((a, b) => a.s.nome.localeCompare(b.s.nome, 'pt-BR')).map(({ s, i }) => btn(i, s.nome)).join('');
+  }
+  $('#nav').innerHTML = h;
 }
 
 function renderItem(it, id) {
@@ -421,7 +643,7 @@ function renderItem(it, id) {
 
 function renderMainQ() {
   const sp = DATA.specs[ui.spec];
-  let h = '<div class="mbar"><button class="ghost" data-act="mleft">Especialidades</button><button class="ghost" data-act="mright">Painel</button></div>' + `<h2>${esc(sp.nome)}</h2><p class="muted">Lista por assunto. Responda antes de ver o gabarito.</p>` + (ui.erroCarga ? '<div class="card res no">Não foi possível carregar as questões. Verifique a conexão e recarregue a página.</div>' : '');
+  let h = '<div class="mbar"><button class="ghost" data-act="mleft">Especialidades</button><button class="ghost" data-act="mright">Painel</button></div>' + (() => { const m = menuItem(ui.spec); return (m && m.g ? `<p class="muted" style="margin:0">${esc(m.g)}</p>` : '') + `<h2>${esc(m ? m.rot : sp.nome)}</h2>` + (m && m.desc ? `<p>${esc(m.desc)}</p>` : ''); })() + `<p class="muted">Lista por assunto. Responda antes de ver o gabarito.</p>` + (ui.erroCarga ? '<div class="card res no">Não foi possível carregar as questões. Verifique a conexão e recarregue a página.</div>' : '');
   if (!sp.assuntos.length) return h + '<div class="card muted">Conteúdo em preparação. As questões desta subespecialidade serão publicadas em breve.</div>';
   sp.assuntos.forEach((a, ai) => {
     h += `<h3>${esc(a.nome)}</h3>`;
@@ -452,9 +674,10 @@ function renderMainD() {
 function renderMainH() {
   const linha = p => {
     const meu = S.user && S.user.perfil === p.sigla;
-    const areas = p.areas.length ? p.areas.join(', ') : 'todas as especialidades';
+    const mi = MENUS[p.sigla] ? MENUS[p.sigla].flatMap(g => g.g ? [g.g] : g.i.map(x => x[0])) : null;
+    const areas = mi ? (mi.length > 8 ? mi.slice(0, 8).join(', ') + ` e mais ${mi.length - 8}` : mi.join(', ')) : p.areas.length ? p.areas.join(', ') : 'todas as especialidades';
     return `<article class="pl${ui.plano === p.sigla ? ' on' : ''}" id="${plId(p.sigla)}"><h4 class="pl-sig">${esc(p.sigla)}</h4><p class="pl-nome">${esc(p.nome)}</p><p class="pl-para">${esc(p.para)}</p>` + (p.aviso ? `<p class="pl-aviso">${esc(p.aviso)}</p>` : '') +
-      `<ul>${p.inclui.map(i => `<li>${esc(i)}</li>`).join('')}</ul><p class="pl-areas"><b>Áreas:</b> ${esc(areas)}</p>` +
+      `<ul>${p.inclui.map(i => `<li>${esc(i)}</li>`).join('')}</ul><p class="pl-areas"><b>${MENUS[p.sigla] && MENUS[p.sigla][0].g ? (p.sigla.startsWith("Atual") ? "Cursos" : "Trilhas") : "Disciplinas"}:</b> ${esc(areas)}</p>` +
       `<div class="pl-pe"><span class="muted">Valor a definir</span>${meu ? '<span class="pl-meu">Seu plano</span>' : `<button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}" aria-label="Assinar ${esc(p.sigla)}">Assinar</button>`}</div></article>`;
   };
   const trilha = PLANOS.map(g => `<div class="degrau"><b>${esc(g.curto)}</b><div class="sg">${g.itens.map(p => `<button data-act="plano" data-v="${esc(p.sigla)}">${esc(p.sigla)}</button>`).join('')}</div></div>`).join('');
@@ -560,13 +783,13 @@ function renderDash() {
   const tot = Object.keys(S.done).length;
   const fcAll = DATA.specs.reduce((n, s, i) => n + (noPlano(i) ? itemsOf(i).filter(x => x.it.tipo === 'fc').length : 0), 0);
   const fcRev = Object.keys(S.fc).filter(k => !k.endsWith('_show') && noPlano(siOf(k))).length;
-  const bySpec = specs.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')).map(x => `<div><span>${esc(x.nome)}</span> <span class="muted">${x.total} resp. · ${x.p}%</span><div class="bar"><i style="width:${x.p}%"></i></div></div>`).join('');
+  const bySpec = specs.filter(x => x.total > 0).map(x => `<div><span>${esc((menuItem(x.i) || {}).rot || x.nome)}</span> <span class="muted">${x.total} resp. · ${x.p}%</span><div class="bar"><i style="width:${x.p}%"></i></div></div>`).join('');
   const panel = ui.panel === 'edit' ? editHtml() : ui.panel === 'insights' ? insightsHtml() : '';
   const last = S.last ? new Date(S.last).toLocaleString('pt-BR') : '—';
   $('#dash').innerHTML = `<b>Seu desempenho</b>
     <div class="kpi" style="margin-top:8px"><div><b>${tot}</b>questões realizadas</div><div><b>${pct}%</b>acerto no período</div><div><b>${fcRev}</b>flashcards revisados</div><div><b>${fcAll - fcRev}</b>cards pendentes</div></div>
     <p class="muted">Último acesso: ${last}</p>
-    <b>Acerto por especialidade</b>${bySpec}
+    <b>Acerto por disciplina</b>${bySpec || '<p class="muted">Responda questões para ver o acerto.</p>'}
     <div class="row" style="margin:12px 0"><button class="ghost" data-act="panel" data-v="edit">Editar estatísticas</button><button class="ghost" data-act="panel" data-v="insights">Insights de erros</button></div>${panel}`;
 }
 const REC_INFO = {
@@ -595,7 +818,7 @@ function renderMainP() {
   const porDia = dias.map(dt => Object.values(S.done).filter(v => v.t >= dt.getTime() && v.t < dt.getTime() + 864e5).length);
   const mx = Math.max(1, ...porDia);
   const sem = dias.map((dt, d) => `<div title="${porDia[d]} questões"><span>${porDia[d] || ''}</span><i style="height:${porDia[d] / mx * 70}%"></i>${dt.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '')}</div>`).join('');
-  const bySpec = specs.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')).map(x => `<div><span>${esc(x.nome)}</span> <span class="muted">${x.total} resp. · ${x.p}%</span><div class="bar"><i style="width:${x.p}%"></i></div></div>`).join('');
+  const bySpec = specs.filter(x => x.total > 0).sort((a, b) => b.total - a.total).slice(0, 8).map(x => `<div><span>${esc((menuItem(x.i) || x).rot || x.nome)}</span> <span class="muted">${x.total} resp. · ${x.p}%</span><div class="bar"><i style="width:${x.p}%"></i></div></div>`).join('') || '<p class="muted">Responda questões para ver o acerto por disciplina.</p>';
   const hist = simsF.slice(-5).reverse().map(x => `<div class="row" style="justify-content:space-between"><span>${esc(x.nome)} <span class="muted">· ${new Date(x.finalizado).toLocaleDateString('pt-BR')}</span></span><b>${x.nota}%</b></div>`).join('') || '<p class="muted">Você ainda não concluiu simulados.</p>';
   const fraca = specs.filter(x => x.n >= 3).sort((a, b) => a.p - b.p)[0];
   return `<div class="pn-top"><div><p class="muted" style="margin:0">Plano ${esc(p ? p.nome || p.sigla : '')}</p><h2>Olá, ${esc(S.user.nome)}</h2></div>
@@ -605,7 +828,7 @@ function renderMainP() {
     <div class="pn-rec">${cards}</div>
     <div class="pn-cols">
       <div class="card"><b>Últimos 7 dias</b><div class="pn-sem">${sem}</div></div>
-      <div class="card"><b>Acerto por especialidade</b>${fraca ? `<div class="gab" style="margin:8px 0"><b>Maior oportunidade:</b> ${esc(fraca.nome)}, com ${fraca.p}% de acerto.</div>` : ''}<div style="margin-top:8px">${bySpec}</div></div>
+      <div class="card"><b>Acerto por disciplina</b>${fraca ? `<div class="gab" style="margin:8px 0"><b>Maior oportunidade:</b> ${esc(fraca.nome)}, com ${fraca.p}% de acerto.</div>` : ''}<div style="margin-top:8px">${bySpec}</div></div>
       <div class="card"><b>Histórico de simulados</b><div style="margin-top:8px">${hist}</div></div>
     </div>
     <p class="muted" style="margin-top:12px"><button class="ghost" data-act="tab" data-v="h">Ver todos os pacotes</button></p>`;
@@ -685,6 +908,7 @@ document.body.addEventListener('change', e => { if (e.target.id === 'f') $('#uli
 function findItem(id) { return IDX[id] ? IDX[id].it : null; }
 
 $('#main').innerHTML = '<p class="muted">Carregando questões…</p>';
+if (S.user) ui.spec = specsPlano()[0] || 0;
 carregarQuestoes().catch(e => { console.error(e); ui.erroCarga = true; }).finally(render);
 </script>
 </body>
