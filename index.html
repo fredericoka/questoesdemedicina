@@ -260,18 +260,43 @@ footer .copy{display:block;margin-bottom:2px}
 @media (max-width:760px){.pg-top{grid-template-columns:1fr}.pg-top h2{font-size:26px}}
 .capa{position:relative;margin:-20px -20px 18px;min-height:min(620px,78vh);display:flex;align-items:flex-end;background:#0B3C5D url(hero-medica.jpg) 72% 22%/cover no-repeat;color:#fff;overflow:hidden}
 .capa::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,36,58,.94) 0%,rgba(7,36,58,.78) 38%,rgba(7,36,58,.15) 68%,rgba(7,36,58,0) 100%),linear-gradient(0deg,rgba(7,36,58,.55),rgba(7,36,58,0) 40%)}
-.capa-t{position:relative;max-width:560px;padding:48px 56px 56px}
+.capa-t{position:relative;max-width:500px;padding:40px 56px 52px}
 .capa-sobre{margin:0 0 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#F0C25A;border-left:3px solid #D9A21B;padding-left:10px}
-.capa h2{font-size:clamp(32px,4.2vw,50px);line-height:1.08;font-weight:600;letter-spacing:-.02em;margin:0 0 16px;color:#fff}
-.capa p{font-size:18px;line-height:1.5;color:rgba(255,255,255,.88);margin:0 0 26px;max-width:40ch}
+.capa h2{font-size:clamp(28px,3.3vw,42px);line-height:1.08;font-weight:600;letter-spacing:-.02em;margin:0 0 16px;color:#fff}
+.capa p{font-size:17px;line-height:1.5;color:rgba(255,255,255,.88);margin:0 0 26px;max-width:40ch}
 .capa-bt{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .capa-cta{background:#D9A21B;color:#0E2B4F;border:0;border-radius:999px;padding:15px 30px;font:600 17px Lexend,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .capa-cta:hover{background:#F0C25A}
 .capa-sec{background:none;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:14px 24px;font:500 16px Lexend,system-ui,sans-serif;cursor:pointer}
 .capa-sec:hover{background:rgba(255,255,255,.12)}
-@media (max-width:760px){.capa{margin:-12px -12px 14px;min-height:calc(100svh - 120px);background-image:url(hero-medica-m.jpg);background-position:68% 18%}
- .capa::before{background:linear-gradient(0deg,rgba(7,36,58,.96) 0%,rgba(7,36,58,.82) 38%,rgba(7,36,58,0) 70%)}
- .capa-t{padding:24px 22px 34px}.capa p{font-size:16px}}
+@media (max-width:760px){.capa{margin:-12px -12px 14px;min-height:calc(100svh - 76px);background-image:url(hero-medica-m.jpg);background-position:62% 12%}
+ .capa::before{background:linear-gradient(0deg,rgba(7,36,58,.95) 0%,rgba(7,36,58,.78) 30%,rgba(7,36,58,0) 52%)}
+ .capa-t{padding:20px 20px 26px}.capa h2{font-size:25px;margin-bottom:10px}.capa p{font-size:14.5px;margin-bottom:18px}
+ .capa-cta{padding:13px 24px;font-size:16px}.capa-sec{padding:12px 20px;font-size:15px}}
+.hamb{flex:none;width:44px;height:44px;border:1px solid var(--line);background:var(--surface);border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+.hamb span{display:block;width:20px;height:2px;border-radius:2px;background:var(--text)}
+#gaveta{position:fixed;inset:0;z-index:50}
+.gv-fundo{position:absolute;inset:0;background:rgba(7,25,40,.5)}
+.gv{position:absolute;top:0;right:0;bottom:0;width:min(380px,88vw);background:var(--surface);box-shadow:-8px 0 30px rgba(0,0,0,.25);overflow-y:auto;padding:14px 16px 28px;animation:gvIn .18s ease-out}
+@keyframes gvIn{from{transform:translateX(30px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.gv{animation:none}}
+body.gav-aberta{overflow:hidden}
+.gv-topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.gv-topo b{font-size:18px}
+.gv-x{border:0;background:none;font-size:20px;color:var(--text);cursor:pointer;width:40px;height:40px}
+.gv-ent{width:100%;margin-bottom:8px}
+.gv-tit{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:16px 0 4px}
+.gv-sec{border-bottom:1px solid var(--line)}
+.gv-cab{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;padding:14px 4px;font:500 17px Lexend,system-ui,sans-serif;color:var(--text);cursor:pointer}
+.gv-cab i{font-style:normal;font-size:22px;color:var(--gold);width:20px;text-align:center}
+.gv-sec.on .gv-cab{color:var(--navy)}:root[data-theme="dark"] .gv-sec.on .gv-cab{color:var(--accent)}
+.gv-itens{padding:0 0 12px}
+.gv-itens button{width:100%;display:flex;justify-content:space-between;gap:8px;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;font:inherit;font-size:14.5px;color:var(--text);cursor:pointer}
+.gv-itens button:hover{background:var(--tint)}.gv-itens em{font-style:normal;color:var(--muted);flex:none}
+.gv-sub{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:10px 10px 2px}
+.gv-itens .gv-mais{color:var(--navy);font-weight:600}
+.gv-pe{margin-top:18px;display:flex;flex-direction:column}
+.gv-lnk{text-align:left;background:none;border:0;padding:10px 4px;font:inherit;color:var(--text);cursor:pointer}.gv-lnk:hover{text-decoration:underline}
+@media (max-width:760px){header{flex-wrap:nowrap!important}.h-tema,.h-proto{display:none!important}header img{height:40px!important}.lema{font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -288,9 +313,11 @@ footer .copy{display:block;margin-bottom:2px}
   </nav>
   <div class="spacer"></div>
   <span id="auth"></span>
-  <button class="ghost" data-act="theme">Tema</button>
-  <span class="muted">Protótipo · conteúdo de exemplo</span>
+  <button class="ghost h-tema" data-act="theme">Tema</button>
+  <span class="muted h-proto">Protótipo · conteúdo de exemplo</span>
+  <button class="hamb" data-act="gaveta" aria-label="Abrir o menu" aria-controls="gaveta"><span></span><span></span><span></span></button>
 </header>
+<div id="gaveta" hidden></div>
 <div class="layout" id="layout">
   <aside class="left" id="left">
     <button class="ghost toggle" data-act="left" title="Recolher menu">&#9776; <span class="txt">Recolher</span></button>
@@ -1126,6 +1153,7 @@ const MENU_TOPO = [
 const produto = s => PLANOS.flatMap(g => g.itens.map(p => ({ ...p, grupo: g.grupo }))).find(p => p.sigla === s);
 const cursoEC = nome => { for (const g of MENUS['Educação Continuada'] || []) { const x = g.i.find(i => i[0] === nome); if (x) return { nome, bloco: g.g, desc: x[1], h: +((x[1].match(/(\d+)h/) || [])[1] || 0) }; } return null; };
 function renderBarra() {
+  return '';
   const m = MENU_TOPO.find(x => x.k === ui.menu);
   let painel = '';
   if (m && m.k === 'ec') {
@@ -1182,7 +1210,7 @@ function renderMainH() {
         : fim ? `<span class="muted">Assinatura até ${dataBR(fim)}</span><span class="pl-meu">Seu plano</span>`
         : `<span class="muted">1 ou 2 anos · valor a definir</span><span class="pl-bt"><button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}" data-m="12" aria-label="Assinar ${esc(p.sigla)} por 1 ano">1 ano</button><button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}" data-m="24" aria-label="Assinar ${esc(p.sigla)} por 2 anos">2 anos</button></span>`}</div></article>`;
   };
-  return `<section class="capa"><div class="capa-t"><p class="capa-sobre">Graduação · Residência · Títulos · Educação continuada</p><h2>Estude para a próxima etapa da sua carreira médica</h2><p>Questões comentadas, flashcards, simulados, diretrizes atualizadas e mentorias, organizados para cada prova.</p>
+  return `<section class="capa"><div class="capa-t"><h2>Estude para a próxima etapa da sua carreira médica</h2><p>Questões comentadas, flashcards, simulados, diretrizes atualizadas e mentorias, organizados para cada prova.</p>
     <div class="capa-bt"><button class="capa-cta" data-act="explorar">Explore nossos cursos</button>${S.user ? '' : '<button class="capa-sec" data-act="login">Já sou aluno</button>'}</div></div></section>` + renderBarra() +
     `<p class="muted" style="margin-top:16px">Os planos e valores serão definidos antes do lançamento. Esta versão é um protótipo, sem cobrança.</p>`;
 }
@@ -1507,6 +1535,22 @@ async function acaoCurso(a, v) {
   }
   render();
 }
+function renderGaveta() {
+  const g = $('#gaveta'); if (!g) return;
+  g.hidden = !ui.gaveta; document.body.classList.toggle('gav-aberta', !!ui.gaveta);
+  if (!ui.gaveta) { g.innerHTML = ''; return; }
+  const sec = x => {
+    const ab = ui.gav === x.k;
+    let itens = '';
+    if (ab) itens = x.k === 'ec' ? (MENUS['Educação Continuada'] || []).map(gr => `<p class="gv-sub">${esc(gr.g)}</p>` + gr.i.map(([n, d]) => `<button data-act="prod" data-v="${esc(n)}"><span>${esc(n)}</span><em>${(d.match(/(\d+)h/) || [])[1]}h</em></button>`).join('')).join('') + '<button class="gv-mais" data-act="tab" data-v="c">Ver o catálogo completo</button>'
+      : (x.so ? [produto(x.so)] : PLANOS[x.g].itens).map(p => `<button data-act="prod" data-v="${esc(p.sigla)}"><span><b>${esc(p.sigla)}</b> ${esc(p.nome)}</span></button>`).join('');
+    return `<div class="gv-sec${ab ? ' on' : ''}"><button class="gv-cab" data-act="gav" data-v="${x.k}" aria-expanded="${ab}">${x.rot}<i aria-hidden="true">${ab ? '−' : '+'}</i></button>${ab ? `<div class="gv-itens">${itens}</div>` : ''}</div>`;
+  };
+  g.innerHTML = `<div class="gv-fundo" data-act="gaveta"></div><aside class="gv" role="dialog" aria-label="Menu"><div class="gv-topo"><b>Menu</b><button class="gv-x" data-act="gaveta" aria-label="Fechar o menu">✕</button></div>
+    ${S.user ? `<button class="gv-lnk" data-act="tab" data-v="p">Meu painel</button>` : '<button class="primary gv-ent" data-act="login">Entrar ou criar conta</button>'}
+    <p class="gv-tit">Cursos</p>${MENU_TOPO.map(sec).join('')}
+    <div class="gv-pe"><button class="gv-lnk" data-act="theme">Alternar tema claro/escuro</button><button class="gv-lnk" data-act="tab" data-v="termos">Termos de Uso</button><button class="gv-lnk" data-act="tab" data-v="priv">Política de Privacidade</button>${S.user ? '<button class="gv-lnk" data-act="signout">Sair</button>' : ''}</div></aside>`;
+}
 function render() {
   const vis = !liberado();
   const rec = recursos();
@@ -1519,6 +1563,7 @@ function render() {
   document.body.classList.toggle('inicio', ini);
   document.querySelectorAll('header nav .tab').forEach(b => { b.hidden = b.dataset.v !== 'p' && !rec.includes(b.dataset.v); });
   renderAuth();
+  renderGaveta();
   renderNav();
   $('#main').innerHTML = (ui.aviso ? `<p class="lg-msg" role="status">${esc(ui.aviso)}</p>` : '') + (ui.login && (!S.user || ui.authModo === 'nova') ? renderLogin() : ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'c' ? renderBarra() + renderMainC() : ui.tab === 'pl' ? renderProduto() : ui.tab === 'ec' ? renderCursoEC() : ui.tab === 'termos' ? renderTermos() : ui.tab === 'priv' ? renderPrivacidade() : ui.tab === 'p' ? (planoAtual() && planoAtual().sigla === MEUS_CURSOS ? renderPainelCursos() : renderMainP()) : ui.tab === 'k' ? renderMainK() : ui.tab === 's' ? renderMainS() : renderMainU());
   if (ui.tab === 'q' || ui.tab === 'f') renderDash();
@@ -1560,7 +1605,10 @@ document.body.addEventListener('click', e => {
   if (['cpre', 'cfix', 'cfim', 'cmat', 'cini', 'cent'].includes(a)) { acaoCurso(a, v); return; }
   if (a === 'trocar') { trocar(v); return; }
   if (a === 'ctx') { ui.ctx = v; ui.spec = specsPlano()[0] || 0; ui.tab = 'p'; }
-  if (a === 'explorar') { ui.menu = 'grad'; save(); render(); const el = document.querySelector('.mbarra'); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
+  if (a === 'explorar') { ui.gaveta = true; ui.gav = 'grad'; }
+  if (a === 'gaveta') ui.gaveta = !ui.gaveta;
+  if (a === 'gav') { ui.gav = ui.gav === v ? null : v; save(); renderGaveta(); return; }
+  if (['prod', 'tab', 'login', 'signout', 'logo'].includes(a)) ui.gaveta = false;
   if (a === 'menuTopo') { ui.menu = ui.menu === v ? null : v; save(); render(); return; }
   if (a === 'prod') { ui.plano = v; ui.tab = produto(v) ? 'pl' : 'ec'; ui.login = false; scrollTo(0, 0); }
   if (a !== 'menuTopo') ui.menu = null;
@@ -1597,6 +1645,7 @@ document.body.addEventListener('click', e => {
   }
   save(); render();
 });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.gaveta) { ui.gaveta = false; render(); } });
 document.body.addEventListener('change', e => {
   if (e.target.id === 'ctxsel') { ui.ctx = e.target.value; ui.spec = specsPlano()[0] || 0; ui.tab = 'q'; render(); return; } if (e.target.id === 'f') $('#ulist').innerHTML = updList(e.target.value); if (e.target.dataset.sd !== undefined) { ui.simDist[+e.target.dataset.sd] = Math.max(0, +e.target.value || 0); render(); } });
 
