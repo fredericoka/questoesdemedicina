@@ -258,10 +258,10 @@ footer .copy{display:block;margin-bottom:2px}
 .cur-t{background:none;border:0;padding:0;text-align:left;font:600 15px Lexend,system-ui,sans-serif;color:var(--text);cursor:pointer}
 .cur-t:hover{text-decoration:underline}
 @media (max-width:760px){.pg-top{grid-template-columns:1fr}.pg-top h2{font-size:26px}}
-.capa{position:relative;margin:-20px -20px 18px;display:grid;grid-template-columns:minmax(0,520px) auto;justify-content:center;align-items:center;column-gap:clamp(32px,6vw,96px);padding:0 40px;background:radial-gradient(ellipse at 75% 40%,#14507A 0%,#0B3C5D 60%);color:#fff;overflow:hidden}
-.capa-f{align-self:end;height:min(560px,calc(100vh - 170px));min-height:400px;aspect-ratio:4/5;margin-top:36px;border-radius:20px 20px 0 0;background:url(hero-medica.jpg) 55% 30%/cover no-repeat;box-shadow:0 0 0 6px rgba(217,162,27,.9)}
+.capa{position:relative;margin:-20px -20px 18px;min-height:min(600px,76vh);display:flex;align-items:center;background:#0B3C5D;color:#fff;overflow:hidden}
+.capa::before{content:"";position:absolute;top:0;right:0;bottom:0;width:max(50%,calc(min(600px,76vh) * .7));background:linear-gradient(90deg,#0B3C5D 0%,rgba(11,60,93,.6) 14%,rgba(11,60,93,0) 34%),url(hero-medica.jpg) 58% 18%/cover no-repeat}
 .capa-t{z-index:1}
-.capa-t{position:relative;padding:40px 0 48px}
+.capa-t{position:relative;max-width:500px;padding:40px 56px 52px}
 .capa-sobre{margin:0 0 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#F0C25A;border-left:3px solid #D9A21B;padding-left:10px}
 .capa h2{font-size:clamp(28px,3.3vw,42px);line-height:1.08;font-weight:600;letter-spacing:-.02em;margin:0 0 16px;color:#fff}
 .capa p{font-size:17px;line-height:1.5;color:rgba(255,255,255,.88);margin:0 0 26px;max-width:40ch}
@@ -270,8 +270,8 @@ footer .copy{display:block;margin-bottom:2px}
 .capa-cta:hover{background:#F0C25A}
 .capa-sec{background:none;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:14px 24px;font:500 16px Lexend,system-ui,sans-serif;cursor:pointer}
 .capa-sec:hover{background:rgba(255,255,255,.12)}
-@media (max-width:760px){.capa{display:flex;padding:0;margin:-12px -12px 14px;min-height:calc(100svh - 76px);background:#0B3C5D url(hero-medica-m.jpg) 62% 12%/cover no-repeat}.capa-f{display:none}
- .capa{align-items:flex-end}.capa::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,36,58,.95) 0%,rgba(7,36,58,.78) 30%,rgba(7,36,58,0) 52%)}
+@media (max-width:760px){.capa{margin:-12px -12px 14px;min-height:calc(100svh - 76px);background:#0B3C5D url(hero-medica-m.jpg) 62% 12%/cover no-repeat}
+ .capa{align-items:flex-end}.capa::before{width:auto;left:0;background:linear-gradient(0deg,rgba(7,36,58,.95) 0%,rgba(7,36,58,.78) 30%,rgba(7,36,58,0) 52%)}
  .capa-t{padding:20px 20px 26px}.capa h2{font-size:25px;margin-bottom:10px}.capa p{font-size:14.5px;margin-bottom:18px}
  .capa-cta{padding:13px 24px;font-size:16px}.capa-sec{padding:12px 20px;font-size:15px}}
 .hamb{flex:none;width:44px;height:44px;border:1px solid var(--line);background:var(--surface);border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
@@ -1212,7 +1212,7 @@ function renderMainH() {
         : `<span class="muted">1 ou 2 anos · valor a definir</span><span class="pl-bt"><button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}" data-m="12" aria-label="Assinar ${esc(p.sigla)} por 1 ano">1 ano</button><button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}" data-m="24" aria-label="Assinar ${esc(p.sigla)} por 2 anos">2 anos</button></span>`}</div></article>`;
   };
   return `<section class="capa"><div class="capa-t"><h2>Estude para a próxima etapa da sua carreira médica</h2><p>Questões comentadas, flashcards, simulados, diretrizes atualizadas e mentorias, organizados para cada prova.</p>
-    <div class="capa-bt"><button class="capa-cta" data-act="explorar">Explore nossos cursos</button>${S.user ? '' : '<button class="capa-sec" data-act="login">Já sou aluno</button>'}</div></div><div class="capa-f" role="img" aria-label="Médica sorrindo enquanto estuda num tablet"></div></section>` + renderBarra() +
+    <div class="capa-bt"><button class="capa-cta" data-act="explorar">Explore nossos cursos</button>${S.user ? '' : '<button class="capa-sec" data-act="login">Já sou aluno</button>'}</div></div></section>` + renderBarra() +
     `<p class="muted" style="margin-top:16px">Os planos e valores serão definidos antes do lançamento. Esta versão é um protótipo, sem cobrança.</p>`;
 }
 function elig(si) { if (!noPlano(si)) return []; return itemsOf(si).filter(x => x.it.tipo !== 'fc').map(x => x.id); }
