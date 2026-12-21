@@ -258,8 +258,9 @@ footer .copy{display:block;margin-bottom:2px}
 .cur-t{background:none;border:0;padding:0;text-align:left;font:600 15px Lexend,system-ui,sans-serif;color:var(--text);cursor:pointer}
 .cur-t:hover{text-decoration:underline}
 @media (max-width:760px){.pg-top{grid-template-columns:1fr}.pg-top h2{font-size:26px}}
-.capa{position:relative;margin:-20px -20px 18px;min-height:min(620px,78vh);display:flex;align-items:flex-end;background:#0B3C5D url(hero-medica.jpg) 72% 22%/cover no-repeat;color:#fff;overflow:hidden}
-.capa::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,36,58,.94) 0%,rgba(7,36,58,.78) 38%,rgba(7,36,58,.15) 68%,rgba(7,36,58,0) 100%),linear-gradient(0deg,rgba(7,36,58,.55),rgba(7,36,58,0) 40%)}
+.capa{position:relative;margin:-20px -20px 18px;min-height:min(600px,76vh);display:flex;align-items:center;background:#0B3C5D;color:#fff;overflow:hidden}
+.capa::before{content:"";position:absolute;top:0;right:0;bottom:0;width:max(50%,calc(min(600px,76vh) * .7));background:linear-gradient(90deg,#0B3C5D 0%,rgba(11,60,93,.6) 14%,rgba(11,60,93,0) 34%),url(hero-medica.jpg) 58% 18%/cover no-repeat}
+.capa-t{z-index:1}
 .capa-t{position:relative;max-width:500px;padding:40px 56px 52px}
 .capa-sobre{margin:0 0 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#F0C25A;border-left:3px solid #D9A21B;padding-left:10px}
 .capa h2{font-size:clamp(28px,3.3vw,42px);line-height:1.08;font-weight:600;letter-spacing:-.02em;margin:0 0 16px;color:#fff}
@@ -269,8 +270,8 @@ footer .copy{display:block;margin-bottom:2px}
 .capa-cta:hover{background:#F0C25A}
 .capa-sec{background:none;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:14px 24px;font:500 16px Lexend,system-ui,sans-serif;cursor:pointer}
 .capa-sec:hover{background:rgba(255,255,255,.12)}
-@media (max-width:760px){.capa{margin:-12px -12px 14px;min-height:calc(100svh - 76px);background-image:url(hero-medica-m.jpg);background-position:62% 12%}
- .capa::before{background:linear-gradient(0deg,rgba(7,36,58,.95) 0%,rgba(7,36,58,.78) 30%,rgba(7,36,58,0) 52%)}
+@media (max-width:760px){.capa{margin:-12px -12px 14px;min-height:calc(100svh - 76px);background:#0B3C5D url(hero-medica-m.jpg) 62% 12%/cover no-repeat}
+ .capa{align-items:flex-end}.capa::before{width:auto;left:0;background:linear-gradient(0deg,rgba(7,36,58,.95) 0%,rgba(7,36,58,.78) 30%,rgba(7,36,58,0) 52%)}
  .capa-t{padding:20px 20px 26px}.capa h2{font-size:25px;margin-bottom:10px}.capa p{font-size:14.5px;margin-bottom:18px}
  .capa-cta{padding:13px 24px;font-size:16px}.capa-sec{padding:12px 20px;font-size:15px}}
 .hamb{flex:none;width:44px;height:44px;border:1px solid var(--line);background:var(--surface);border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
