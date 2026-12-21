@@ -229,6 +229,35 @@ footer .copy{display:block;margin-bottom:2px}
 .cs-cmp>div{display:grid;grid-template-columns:130px 1fr 48px;gap:10px;align-items:center;margin-top:8px}
 .cs-card b{font-size:17px}
 @media (max-width:600px){.cs-tp{width:auto}.cs-mat li{flex-wrap:wrap}}
+.mbarra{position:relative;margin:-6px 0 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.mb-l{display:flex;gap:2px;overflow-x:auto;padding:4px;scrollbar-width:none}
+.mb-l button{flex:none;background:none;border:0;border-radius:8px;padding:10px 16px;font:500 15px Lexend,system-ui,sans-serif;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:6px}
+.mb-l button i{font-style:normal;font-size:11px;color:var(--muted);transition:transform .15s}
+.mb-l button:hover,.mb-l button.on{background:var(--tint)}
+.mb-l button.on{box-shadow:inset 0 -3px 0 var(--gold)}
+.mb-l button.on i{transform:rotate(180deg)}
+.mb-painel{border-top:1px solid var(--line);padding:14px;display:grid;gap:8px}
+.mb-pl{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.mb-pl button,.pg-irm button{text-align:left;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:10px 12px;color:var(--text);font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.mb-pl button:hover,.pg-irm button:hover{border-color:var(--navy)}
+.mb-pl b,.pg-irm b{font-size:16px}.mb-pl span,.pg-irm span{font-size:14px}.mb-pl em{font-style:normal;font-size:13px;color:var(--muted)}
+.mb-ec{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.mb-ec b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:6px}
+.mb-ec button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:5px 6px;color:var(--text);font:inherit;font-size:14px;cursor:pointer}
+.mb-ec button:hover{background:var(--tint)}.mb-ec em{font-style:normal;color:var(--muted);flex:none}
+.mb-rod{grid-column:1/-1;margin:0}
+.pg-trilha{margin:0 0 2px;font-size:14px}
+.pg-top{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start;margin-bottom:8px}
+.pg-top h2{font-size:32px;margin:0}.pg-nome{font-size:18px;font-weight:500;margin:2px 0}
+.pg-compra{border-top:4px solid var(--gold)}.pg-compra .pl-bt{display:flex;gap:8px;flex-wrap:wrap}
+.pg-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.pg-cols .card,.pg-prog{margin-bottom:12px}
+.pg-prog{columns:2 320px;column-gap:28px}.pg-prog>div{break-inside:avoid;margin-bottom:8px}.pg-prog ul{margin:4px 0 0;padding-left:18px}
+.pg-rec{list-style:none;padding:0}.pg-rec li{padding:4px 0}
+.pg-irm{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-bottom:16px}
+.cur-t{background:none;border:0;padding:0;text-align:left;font:600 15px Lexend,system-ui,sans-serif;color:var(--text);cursor:pointer}
+.cur-t:hover{text-decoration:underline}
+@media (max-width:760px){.pg-top{grid-template-columns:1fr}.pg-top h2{font-size:26px}}
 </style>
 </head>
 <body>
@@ -1068,9 +1097,65 @@ function renderMainC() {
     <p class="muted">${total} cursos em ${blocos.length} áreas. Os cursos estão em produção e serão lançados ao longo do ano.</p></section>` +
     blocos.map((g, n) => `<h3 class="grupo"><i style="background:var(--s${n % 4 + 1})"></i>${esc(g.g)}</h3><div class="cat">` + g.i.map(([nome, desc]) => {
       const h = (desc.match(/(\d+)h/) || [])[1], fim = fimDe(nome);
-      return `<article class="cur"><b>${esc(nome)}</b><span class="muted">${h}h · 100% EaD</span><div class="cur-pe">${fim ? `<span class="pl-meu">Seu curso até ${dataBR(fim)}</span>` : `<span class="muted">Valor a definir</span><button class="primary assinar" data-act="comprar" data-v="${esc(nome)}" aria-label="Comprar ${esc(nome)}">Comprar</button>`}</div></article>`;
+      return `<article class="cur"><button class="cur-t" data-act="prod" data-v="${esc(nome)}">${esc(nome)}</button><span class="muted">${h}h · 100% EaD</span><div class="cur-pe">${fim ? `<span class="pl-meu">Seu curso até ${dataBR(fim)}</span>` : `<span class="muted">Valor a definir</span><button class="primary assinar" data-act="comprar" data-v="${esc(nome)}" aria-label="Comprar ${esc(nome)}">Comprar</button>`}</div></article>`;
     }).join('') + '</div>').join('') +
     `<p class="muted" style="margin-top:16px">Cursos livres não equivalem a pós-graduação nem a título de especialista.</p>`;
+}
+// ---- Menu horizontal da página inicial e páginas de cada produto ----
+const MENU_TOPO = [
+  { k: 'grad', rot: 'Graduação', g: 0 },
+  { k: 'res', rot: 'Residências', g: 1 },
+  { k: 'tit', rot: 'Provas de título', g: 2 },
+  { k: 'conc', rot: 'Concursos', so: 'Concursos Médicos' },
+  { k: 'ec', rot: 'Educação Continuada' }
+];
+const produto = s => PLANOS.flatMap(g => g.itens.map(p => ({ ...p, grupo: g.grupo }))).find(p => p.sigla === s);
+const cursoEC = nome => { for (const g of MENUS['Educação Continuada'] || []) { const x = g.i.find(i => i[0] === nome); if (x) return { nome, bloco: g.g, desc: x[1], h: +((x[1].match(/(\d+)h/) || [])[1] || 0) }; } return null; };
+function renderBarra() {
+  const m = MENU_TOPO.find(x => x.k === ui.menu);
+  let painel = '';
+  if (m && m.k === 'ec') {
+    painel = `<div class="mb-painel mb-ec">${(MENUS['Educação Continuada'] || []).map(g => `<div><b>${esc(g.g)}</b>${g.i.map(([n, d]) => `<button data-act="prod" data-v="${esc(n)}"><span>${esc(n)}</span><em>${(d.match(/(\d+)h/) || [])[1]}h</em></button>`).join('')}</div>`).join('')}<p class="mb-rod"><button class="ghost" data-act="tab" data-v="c">Ver o catálogo completo</button></p></div>`;
+  } else if (m) {
+    const itens = m.so ? [produto(m.so)] : PLANOS[m.g].itens;
+    painel = `<div class="mb-painel mb-pl">${itens.map(p => `<button data-act="prod" data-v="${esc(p.sigla)}"><b>${esc(p.sigla)}</b><span>${esc(p.nome)}</span><em>${esc(p.para)}</em></button>`).join('')}</div>`;
+  }
+  return `<nav class="mbarra" aria-label="Cursos por etapa"><div class="mb-l">${MENU_TOPO.map(x => `<button data-act="menuTopo" data-v="${x.k}" aria-expanded="${ui.menu === x.k}" class="${ui.menu === x.k ? 'on' : ''}">${x.rot}<i aria-hidden="true">▾</i></button>`).join('')}</div>${painel}</nav>`;
+}
+function botoesCompra(p) {
+  const fim = fimDe(p.sigla);
+  return fim ? `<p><span class="pl-meu">Seu plano</span> <span class="muted">Assinatura até ${dataBR(fim)}</span></p><button class="primary" data-act="ctx" data-v="${esc(p.sigla)}">Ir para o meu painel</button>`
+    : `<p class="muted">Assinatura de 1 ou 2 anos · valor a definir</p><span class="pl-bt"><button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}" data-m="12">Assinar 1 ano</button><button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}" data-m="24">Assinar 2 anos</button></span>`;
+}
+function renderProduto() {
+  const p = produto(ui.plano);
+  if (!p) return renderBarra() + '<p class="muted">Curso não encontrado.</p>';
+  const cob = COBERTURA[p.sigla] || (p.sigla.startsWith('TE') ? 'Temas previstos no edital mais recente da prova de título, atualizados a cada nova edição.' : '');
+  const prog = MENUS[p.sigla] ? MENUS[p.sigla].map(g => `<div>${g.g ? `<b>${esc(g.g)}</b>` : ''}<ul>${g.i.map(x => `<li>${esc(x[0])}${x[1] ? `<span class="muted"> — ${esc(x[1])}</span>` : ''}</li>`).join('')}</ul></div>`).join('') : p.areas.length ? `<div><ul>${p.areas.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : '';
+  const rec = (RECURSOS[p.sigla] || 'qfsrdu').split('').filter(k => REC_INFO[k]).map(k => `<li><b>${REC_INFO[k][0]}</b> <span class="muted">${REC_INFO[k][1]}</span></li>`).join('');
+  const grupo = PLANOS.find(g => g.itens.some(x => x.sigla === p.sigla));
+  const irmaos = grupo.itens.filter(x => x.sigla !== p.sigla && x.sigla !== 'Educação Continuada');
+  return renderBarra() + `<p class="pg-trilha muted">${esc(p.grupo)}</p><section class="pg-top"><div><h2>${esc(p.sigla)}</h2><p class="pg-nome">${esc(p.nome)}</p><p class="muted">${esc(p.para)}</p>${p.aviso ? `<p class="pl-aviso">${esc(p.aviso)}</p>` : ''}<p>${esc(p.desc || '')}</p></div>
+    <aside class="card pg-compra">${botoesCompra(p)}</aside></section>
+    <div class="pg-cols"><div class="card"><h3>O que está incluído</h3><ul>${p.inclui.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${cob ? `<p class="pl-areas">${esc(cob)}</p>` : ''}</div>${rec ? `<div class="card"><h3>Recursos da plataforma</h3><ul class="pg-rec">${rec}</ul></div>` : ''}</div>
+    ${prog ? `<div class="card"><h3>Programa completo</h3><div class="pg-prog">${prog}</div></div>` : ''}
+    ${irmaos.length ? `<h3>Outras preparações em ${esc(grupo.curto)}</h3><div class="pg-irm">${irmaos.map(x => `<button data-act="prod" data-v="${esc(x.sigla)}"><b>${esc(x.sigla)}</b><span>${esc(x.nome)}</span></button>`).join('')}</div>` : ''}`;
+}
+const AULAS_PUB = {};
+function renderCursoEC() {
+  const c = cursoEC(ui.plano);
+  if (!c) return renderBarra() + '<p class="muted">Curso não encontrado.</p>';
+  if (!(c.nome in AULAS_PUB)) { AULAS_PUB[c.nome] = null; sb.from('curso_aulas').select('ordem, titulo').eq('produto', c.nome).order('ordem').then(({ data }) => { AULAS_PUB[c.nome] = data || []; if (ui.tab === 'ec' && ui.plano === c.nome) render(); }); }
+  const aulas = AULAS_PUB[c.nome], fim = fimDe(c.nome);
+  const nA = aulas && aulas.length;
+  const prog = aulas === null ? '<p class="muted">Carregando…</p>' : nA ? `<ol class="pg-aulas">${aulas.map(a => `<li>${esc(a.titulo)}</li>`).join('')}</ol>` : '<p class="muted">Conteúdo programático em elaboração.</p>';
+  const irmaos = (MENUS['Educação Continuada'] || []).find(g => g.g === c.bloco).i.filter(x => x[0] !== c.nome);
+  return renderBarra() + `<p class="pg-trilha muted">Educação Continuada · ${esc(c.bloco)}</p><section class="pg-top"><div><h2>${esc(c.nome)}</h2><p class="pg-nome">Curso livre de atualização profissional</p><p class="muted">${c.h}h · 100% EaD · autoinstrucional · acesso por 12 meses</p></div>
+    <aside class="card pg-compra">${fim ? `<p><span class="pl-meu">Seu curso</span> <span class="muted">até ${dataBR(fim)}</span></p><button class="primary" data-act="curso" data-v="${esc(c.nome)}">Ir para o curso</button>` : `<p class="muted">Compra avulsa, sem assinatura · valor a definir</p><button class="primary assinar" data-act="comprar" data-v="${esc(c.nome)}">Comprar curso</button>`}</aside></section>
+    <div class="pg-cols"><div class="card"><h3>Conteúdo programático</h3>${prog}</div>
+      <div class="card"><h3>Como funciona</h3><ol class="pg-como"><li>Pré-avaliação diagnóstica, sem nota mínima.</li><li>${nA ? nA + ' aulas' : 'Aulas'} liberadas em sequência, no seu ritmo, com slides, apostila e leitura dirigida de documentos oficiais.</li><li>Cinco questões de fixação por aula, com gabarito comentado.</li><li>Avaliação final com nota mínima de 70% e nova tentativa em caso de reprovação.</li><li>Certificado digital com carga horária e código de autenticidade.</li></ol></div></div>
+    <p class="muted">Cursos livres não equivalem a pós-graduação nem a título de especialista. O aproveitamento para licença capacitação depende das normas de cada órgão.</p>
+    ${irmaos.length ? `<h3>Outros cursos em ${esc(c.bloco)}</h3><div class="pg-irm">${irmaos.map(([n, d]) => `<button data-act="prod" data-v="${esc(n)}"><b>${esc(n)}</b><span>${(d.match(/(\d+)h/) || [])[1]}h · EaD</span></button>`).join('')}</div>` : ''}`;
 }
 function renderMainH() {
   const linha = p => {
@@ -1083,10 +1168,8 @@ function renderMainH() {
         : fim ? `<span class="muted">Assinatura até ${dataBR(fim)}</span><span class="pl-meu">Seu plano</span>`
         : `<span class="muted">1 ou 2 anos · valor a definir</span><span class="pl-bt"><button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}" data-m="12" aria-label="Assinar ${esc(p.sigla)} por 1 ano">1 ano</button><button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}" data-m="24" aria-label="Assinar ${esc(p.sigla)} por 2 anos">2 anos</button></span>`}</div></article>`;
   };
-  const trilha = PLANOS.map(g => `<div class="degrau"><b>${esc(g.curto)}</b><div class="sg">${g.itens.map(p => `<button data-act="plano" data-v="${esc(p.sigla)}">${esc(p.sigla)}</button>`).join('')}</div></div>`).join('');
-  return `<section class="hero"><div><h2>Estude para a próxima etapa da sua carreira médica</h2><p>Questões comentadas, flashcards, simulados, diretrizes atualizadas e mentorias, organizados para cada prova. Escolha a sua preparação.</p></div><div class="trilha" aria-label="Preparações por etapa da carreira">${trilha}</div></section>` +
-    
-    PLANOS.map((g, n) => `<h3 class="grupo"><i style="background:var(--s${n + 1})"></i>${esc(g.grupo)}</h3><div class="plist" style="--c:var(--s${n + 1})">` + g.itens.map(linha).join('') + '</div>').join('') +
+  const trilha = PLANOS.map(g => `<div class="degrau"><b>${esc(g.curto)}</b><div class="sg">${g.itens.map(p => `<button data-act="prod" data-v="${esc(p.sigla)}">${esc(p.sigla)}</button>`).join('')}</div></div>`).join('');
+  return renderBarra() + `<section class="hero"><div><h2>Estude para a próxima etapa da sua carreira médica</h2><p>Questões comentadas, flashcards, simulados, diretrizes atualizadas e mentorias, organizados para cada prova. Escolha a sua preparação.</p></div><div class="trilha" aria-label="Preparações por etapa da carreira">${trilha}</div></section>` +
     `<p class="muted" style="margin-top:16px">Os planos e valores serão definidos antes do lançamento. Esta versão é um protótipo, sem cobrança.</p>`;
 }
 function elig(si) { if (!noPlano(si)) return []; return itemsOf(si).filter(x => x.it.tipo !== 'fc').map(x => x.id); }
@@ -1414,7 +1497,7 @@ function render() {
   const vis = !liberado();
   const rec = recursos();
   if (ui.tab === 'p' && vis) ui.tab = 'h';
-  const PUB = ['h', 'p', 'c', 'termos', 'priv'];
+  const PUB = ['h', 'p', 'c', 'pl', 'ec', 'termos', 'priv'];
   if (!PUB.includes(ui.tab) && !rec.includes(ui.tab)) ui.tab = 'h';
   if (!noPlano(ui.spec)) ui.spec = specsPlano()[0] || 0;
   const ini = PUB.includes(ui.tab);
@@ -1423,7 +1506,7 @@ function render() {
   document.querySelectorAll('header nav .tab').forEach(b => { b.hidden = b.dataset.v !== 'p' && !rec.includes(b.dataset.v); });
   renderAuth();
   renderNav();
-  $('#main').innerHTML = (ui.aviso ? `<p class="lg-msg" role="status">${esc(ui.aviso)}</p>` : '') + (ui.login && (!S.user || ui.authModo === 'nova') ? renderLogin() : ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'c' ? renderMainC() : ui.tab === 'termos' ? renderTermos() : ui.tab === 'priv' ? renderPrivacidade() : ui.tab === 'p' ? (planoAtual() && planoAtual().sigla === MEUS_CURSOS ? renderPainelCursos() : renderMainP()) : ui.tab === 'k' ? renderMainK() : ui.tab === 's' ? renderMainS() : renderMainU());
+  $('#main').innerHTML = (ui.aviso ? `<p class="lg-msg" role="status">${esc(ui.aviso)}</p>` : '') + (ui.login && (!S.user || ui.authModo === 'nova') ? renderLogin() : ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'c' ? renderBarra() + renderMainC() : ui.tab === 'pl' ? renderProduto() : ui.tab === 'ec' ? renderCursoEC() : ui.tab === 'termos' ? renderTermos() : ui.tab === 'priv' ? renderPrivacidade() : ui.tab === 'p' ? (planoAtual() && planoAtual().sigla === MEUS_CURSOS ? renderPainelCursos() : renderMainP()) : ui.tab === 'k' ? renderMainK() : ui.tab === 's' ? renderMainS() : renderMainU());
   if (ui.tab === 'q' || ui.tab === 'f') renderDash();
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.v === ui.tab));
   $('#dash').parentElement.style.display = ui.tab === 'q' || ui.tab === 'f' ? '' : 'none';
@@ -1437,10 +1520,10 @@ function render() {
 }
 
 document.body.addEventListener('click', e => {
-  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const b = e.target.closest('[data-act]'); if (!b && ui.menu && !e.target.closest('.mbarra')) { ui.menu = null; render(); return; } if (!b || b.disabled) return;
   const a = b.dataset.act, v = b.dataset.v, id = b.dataset.id;
   if (a !== 'assinar' && a !== 'comprar') ui.aviso = '';
-  if (!liberado() && ((a === 'tab' && !['h', 'c', 'termos', 'priv'].includes(v)) || a === 'spec')) { ui.login = true; save(); render(); return; }
+  if (!liberado() && ((a === 'tab' && !['h', 'c', 'pl', 'ec', 'termos', 'priv'].includes(v)) || a === 'spec')) { ui.login = true; save(); render(); return; }
   if (a === 'tab') { if (ui.tab !== v) scrollTo(0, 0); ui.tab = v; if (v === 'termos' || v === 'priv') ui.login = false; }
   if (a === 'logo') ui.tab = S.user ? 'p' : 'h';
   if (a === 'spec') { ui.spec = +v; ui.tab = 'q'; document.body.classList.remove('m-left', 'm-right'); }
@@ -1463,6 +1546,9 @@ document.body.addEventListener('click', e => {
   if (['cpre', 'cfix', 'cfim', 'cmat', 'cini', 'cent'].includes(a)) { acaoCurso(a, v); return; }
   if (a === 'trocar') { trocar(v); return; }
   if (a === 'ctx') { ui.ctx = v; ui.spec = specsPlano()[0] || 0; ui.tab = 'p'; }
+  if (a === 'menuTopo') { ui.menu = ui.menu === v ? null : v; save(); render(); return; }
+  if (a === 'prod') { ui.plano = v; ui.tab = produto(v) ? 'pl' : 'ec'; ui.login = false; scrollTo(0, 0); }
+  if (a !== 'menuTopo') ui.menu = null;
   if (a === 'plano') ui.plano = ui.plano === v ? null : v;
   if (a === 'simTotal') { ui.simTotal = +v; ui.simDist = {}; }
   if (a === 'simAuto') {
@@ -1495,7 +1581,6 @@ document.body.addEventListener('click', e => {
     S.done[id] = { ans: it.tipo === 'mc' ? +v : +v, ok, spec: siOf(id), t: Date.now() };
   }
   save(); render();
-  if (a === 'plano' && ui.plano) { const el = document.getElementById(plId(ui.plano)); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); }
 });
 document.body.addEventListener('change', e => {
   if (e.target.id === 'ctxsel') { ui.ctx = e.target.value; ui.spec = specsPlano()[0] || 0; ui.tab = 'q'; render(); return; } if (e.target.id === 'f') $('#ulist').innerHTML = updList(e.target.value); if (e.target.dataset.sd !== undefined) { ui.simDist[+e.target.dataset.sd] = Math.max(0, +e.target.value || 0); render(); } });
