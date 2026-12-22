@@ -16,18 +16,18 @@ from enviar_supabase import executar, sql_txt  # noqa: E402
 
 REF = 'xpxwigkpbypavytxrvxl'
 
-AREA = {'Clínica Médica': 'Clínica Médica', 'Cirurgia': 'Cirurgia Geral', 'Pediatria': 'Pediatria',
+AREA = {'Clínica Médica': 'Clínica Médica', 'Cirurgia': 'Cirurgia', 'Pediatria': 'Pediatria',
         'Ginecologia e Obstetrícia': 'Ginecologia e Obstetrícia',
-        'Medicina Preventiva e Social': 'Saúde Coletiva / Preventiva'}
+        'Medicina Preventiva e Social': 'Preventiva'}
 
 SUB = {
     # Clínica Médica
     'Cardiologia': 'Cardiologia', 'Pneumologia': 'Pneumologia', 'Gastroenterologia': 'Gastroenterologia',
     'Nefrologia': 'Nefrologia', 'Infectologia': 'Infectologia', 'Reumatologia': 'Reumatologia',
-    'Neurologia': 'Neurologia clínica', 'Hematologia': 'Hematologia e hemoterapia',
-    'Oncologia Clínica': 'Oncologia clínica', 'Endocrinologia': 'Endocrinologia e metabologia',
-    'Alergia e Imunologia': 'Alergia e imunologia', 'Geriatria': 'Geriatria e paliativos',
-    'Cuidados Paliativos': 'Geriatria e paliativos', 'Terapia Intensiva': 'Medicina intensiva e emergência',
+    'Neurologia': 'Neurologia', 'Hematologia': 'Hematologia',
+    'Oncologia Clínica': 'Oncologia Clínica', 'Endocrinologia': 'Endocrinologia e Metabologia',
+    'Alergia e Imunologia': 'Alergia e imunologia', 'Geriatria': 'Geriatria',
+    'Cuidados Paliativos': 'Geriatria', 'Terapia Intensiva': 'Medicina intensiva e emergência',
     'Medicina de Emergência': 'Medicina intensiva e emergência', 'Toxicologia Clínica': 'Medicina intensiva e emergência',
     'Dermatologia': 'Dermatologia, oftalmologia e otorrinolaringologia',
     'Oftalmologia': 'Dermatologia, oftalmologia e otorrinolaringologia',

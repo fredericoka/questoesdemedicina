@@ -130,6 +130,8 @@ footer .lnk{color:inherit}
 .alt.ok{border-color:var(--green);background:var(--oktint)}
 .alt.no{border-color:var(--bad);background:var(--notint)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.enun{white-space:pre-line}.q-img{display:block;max-width:100%;height:auto;margin:12px 0;border-radius:8px;border:1px solid var(--line,#ddd)}
+.bq-fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}.bq-f{display:flex;flex-direction:column;gap:4px;font-size:13px}.bq-f select{width:100%;padding:8px;border-radius:8px}
 .gab{margin-top:12px;padding:12px 14px;border-left:3px solid var(--gold);background:var(--goldtint);border-radius:0 8px 8px 0;font-size:14px;line-height:1.65;max-width:78ch}
 .res{font-weight:700;margin-top:8px}
 .res.ok{color:var(--green)}.res.no{color:var(--bad)}
@@ -873,7 +875,7 @@ const MOSTRAR_PENDENTES = true;
 // Visitante sem login vê só a página inicial (portfólio). Questões, flashcards etc. exigem login.
 const EXIGIR_LOGIN = true;
 const liberado = () => !EXIGIR_LOGIN || !!S.user;
-function limparQuestoes() { DATA.specs.forEach(sp => { sp.assuntos = []; }); Object.keys(IDX).forEach(k => delete IDX[k]); }
+function limparQuestoes() { DATA.specs.forEach(sp => { sp.assuntos = []; }); Object.keys(IDX).forEach(k => delete IDX[k]); BQ.res = {}; BQ.f = {}; BQ.fim = {}; }
 // As questões vêm do Supabase. O banco só entrega as especialidades do plano do aluno logado.
 async function carregarQuestoes() {
   const linhas = [];
@@ -892,18 +894,55 @@ async function carregarQuestoes() {
     const sp = DATA.specs[si];
     f.questoes.forEach(q => {
       if (!q.revisor && !MOSTRAR_PENDENTES) return;
-      let a = sp.assuntos.find(x => x.nome === q.assunto);
-      if (!a) sp.assuntos.push(a = { nome: q.assunto, itens: [] });
-      const it = { id: q.id, tipo: q.tipo, fonte: q.fonte || '', revisao: q.revisor ? 'revisado por ' + q.revisor + (q.data_revisao ? ' em ' + q.data_revisao : '') : 'pendente de revisão médica' };
-      if (q.tipo === 'fc') { it.frente = q.frente; it.verso = q.verso; }
-      else {
-        it.enunciado = q.enunciado; it.comentario = q.comentario || '';
-        if (q.tipo === 'mc') { it.alts = q.alternativas; it.gab = q.gabarito.toUpperCase().charCodeAt(0) - 65; }
-        else it.gab = q.gabarito.toUpperCase() === 'C';
-      }
-      a.itens.push(it); IDX[q.id] = { it, si, assunto: a.nome };
+      incluirItem(si, q);
     });
   });
+}
+function incluirItem(si, q, imgs) {
+  const sp = DATA.specs[si];
+  let a = sp.assuntos.find(x => x.nome === q.assunto);
+  if (!a) sp.assuntos.push(a = { nome: q.assunto || 'Geral', itens: [] });
+  const it = { id: q.id, tipo: q.tipo, fonte: q.fonte || '', revisao: q.revisor ? 'revisado por ' + q.revisor + (q.data_revisao ? ' em ' + q.data_revisao : '') : 'pendente de revisão médica' };
+  if (q.tipo === 'fc') { it.frente = q.frente; it.verso = q.verso; }
+  else {
+    it.enunciado = q.enunciado; it.comentario = q.comentario || '';
+    if (q.tipo === 'mc') { it.alts = q.alternativas; it.gab = q.gabarito.toUpperCase().charCodeAt(0) - 65; }
+    else it.gab = q.gabarito.toUpperCase() === 'C';
+  }
+  if (imgs && imgs.length) it.imgs = imgs;
+  a.itens.push(it); IDX[q.id] = { it, si, assunto: a.nome };
+}
+// Banco de provas: lido do Supabase sob demanda, em blocos sorteados, com filtros.
+const BQ = { res: {}, f: {}, fim: {}, busy: false, erro: false };
+async function bqResumo(nome) {
+  BQ.res[nome] = 'carregando';
+  const { data, error } = await sb.rpc('banco_resumo', { p_esp: nome });
+  BQ.res[nome] = error ? { total: 0, erro: true } : data;
+  render();
+}
+async function bqMais(si) {
+  const nome = DATA.specs[si].nome, f = BQ.f[nome] || {};
+  BQ.busy = true; BQ.erro = false; render();
+  const excluir = [...new Set([...itemsOf(si).map(x => x.id), ...Object.keys(S.done).filter(k => k.startsWith('QB-'))])].slice(-3000);
+  const { data, error } = await sb.rpc('banco_bloco', { p_esp: nome, p_sub: f.sub || null, p_assunto: f.assunto || null, p_instituicao: f.inst || null, p_ano: f.ano ? +f.ano : null, p_exame: f.exame || null, p_n: 20, p_excluir: excluir });
+  if (error) { console.error(error); BQ.busy = false; BQ.erro = true; render(); return; }
+  const paths = data.flatMap(q => q.imagens || []), urls = {};
+  if (paths.length) { const { data: s } = await sb.storage.from('questoes-img').createSignedUrls(paths, 6 * 3600); (s || []).forEach(x => { if (x.signedUrl) urls[x.path] = x.signedUrl; }); }
+  data.forEach(q => { if (!IDX[q.id] && (q.revisor || MOSTRAR_PENDENTES)) incluirItem(si, q, (q.imagens || []).map(p => urls[p]).filter(Boolean)); });
+  BQ.fim[nome] = data.length < 20; BQ.busy = false; render();
+}
+function renderBQ(sp) {
+  const r = BQ.res[sp.nome];
+  if (r === undefined) { bqResumo(sp.nome); return '<div class="card muted">Carregando o banco de questões…</div>'; }
+  if (r === 'carregando') return '<div class="card muted">Carregando o banco de questões…</div>';
+  if (r.erro) return '<div class="card res no">Não foi possível consultar o banco de questões. Recarregue a página.</div>';
+  if (!r.total) return '';
+  const f = BQ.f[sp.nome] || {};
+  const sel = (k, rot, lista) => `<label class="bq-f"><span class="muted">${rot}</span><select data-bq="${k}"><option value="">Todos</option>${lista.map(([v, n]) => `<option value="${esc(v)}"${String(f[k] || '') === String(v) ? ' selected' : ''}>${esc(v)} (${n.toLocaleString('pt-BR')})</option>`).join('')}</select></label>`;
+  return `<div class="card bq"><b>Questões de provas</b> <span class="muted">· ${r.total.toLocaleString('pt-BR')} disponíveis</span>
+    <div class="bq-fs">${(r.especialidades || []).length ? sel('sub', 'Subespecialidade', r.especialidades) : ''}${sel('assunto', 'Assunto', r.assuntos)}${sel('inst', 'Instituição', r.instituicoes)}${sel('ano', 'Ano', r.anos)}${sel('exame', 'Prova', r.exames)}</div>
+    <div class="row"><button class="primary" data-act="bqmais"${BQ.busy ? ' disabled' : ''}>${BQ.busy ? 'Carregando…' : 'Carregar 20 questões'}</button></div>
+    ${BQ.fim[sp.nome] ? '<p class="muted">Não há mais questões novas com esses filtros.</p>' : ''}${BQ.erro ? '<p class="res no">Não foi possível carregar. Tente de novo.</p>' : ''}</div>`;
 }
 
 const PROGRESSO = ['done', 'fc', 'reset', 'sims'];
@@ -914,7 +953,7 @@ async function entrarComSessao(session) {
   PROGRESSO.forEach(k => { S[k] = k === 'sims' ? [] : {}; });
   if (!sbUser) { S.user = null; CUR.aulas = {}; CUR.ev = []; CUR.provas = []; CUR.qs = {}; save(); return; }
   const [{ data: perfil }, { data: prog }, { data: mats }] = await Promise.all([
-    sb.from('perfis').select('nome, plano').eq('id', sbUser.id).maybeSingle(),
+    sb.from('perfis').select('nome').eq('id', sbUser.id).maybeSingle(),
     sb.from('progresso').select('dados').eq('user_id', sbUser.id).maybeSingle(),
     sb.from('matriculas').select('produto, inicio, fim, criado_em, trocado_de').gte('fim', new Date().toISOString().slice(0, 10))
   ]);
@@ -1019,7 +1058,7 @@ function renderItem(it, id) {
       else h += `<p class="muted">Marcado como: ${st === 'k' ? 'sabia' : 'não sabia'}</p>`;
     }
   } else {
-    h += `<div>${esc(it.enunciado)}</div>`;
+    h += `<div class="enun">${esc(it.enunciado)}</div>` + (it.imgs || []).map(u => `<img class="q-img" src="${esc(u)}" alt="Imagem da questão" loading="lazy">`).join('');
     const opts = it.tipo === 'mc' ? it.alts.map((a, k) => ({ l: String.fromCharCode(65 + k), t: a, k })) : [{ l: 'C', t: 'Certo', k: true }, { l: 'E', t: 'Errado', k: false }];
     opts.forEach(o => {
       let cls = '';
@@ -1029,7 +1068,7 @@ function renderItem(it, id) {
     if (d) {
       h += `<div class="res ${d.ok ? 'ok' : 'no'}">${d.ok ? 'Acertou' : 'Errou'}</div>`;
       const gl = it.tipo === 'mc' ? String.fromCharCode(65 + it.gab) : (it.gab ? 'Certo' : 'Errado');
-      h += `<div class="gab"><b>Gabarito: ${gl}</b><br>${esc(it.comentario)}<div class="muted">Fonte: ${esc(it.fonte)} · ${esc(it.revisao)}</div></div>`;
+      h += `<div class="gab"><b>Gabarito: ${gl}</b><br>${esc(it.comentario || 'Comentário em elaboração.')}<div class="muted">Fonte: ${esc(it.fonte)} · ${esc(it.revisao)}</div></div>`;
     }
   }
   return h + '</div>';
@@ -1038,7 +1077,9 @@ function renderItem(it, id) {
 function renderMainQ() {
   const sp = DATA.specs[ui.spec];
   let h = '<div class="mbar"><button class="ghost" data-act="mleft">Especialidades</button><button class="ghost" data-act="mright">Painel</button></div>' + (() => { const m = menuItem(ui.spec); return (m && m.g ? `<p class="muted" style="margin:0">${esc(m.g)}</p>` : '') + `<h2>${esc(m ? m.rot : sp.nome)}</h2>` + (m && m.desc ? `<p>${esc(m.desc)}</p>` : ''); })() + `<p class="muted">Lista por assunto. Responda antes de ver o gabarito.</p>` + (ui.erroCarga ? '<div class="card res no">Não foi possível carregar as questões. Verifique a conexão e recarregue a página.</div>' : '');
-  if (!sp.assuntos.length) return h + '<div class="card muted">Conteúdo em preparação. As questões desta subespecialidade serão publicadas em breve.</div>';
+  const bq = renderBQ(sp), r = BQ.res[sp.nome];
+  h += bq;
+  if (!sp.assuntos.length) return h + (r && r.total ? '<div class="card muted">Escolha os filtros, se quiser, e carregue um bloco de questões.</div>' : bq ? '' : '<div class="card muted">Conteúdo em preparação. As questões desta subespecialidade serão publicadas em breve.</div>');
   sp.assuntos.forEach((a, ai) => {
     h += `<h3>${esc(a.nome)}</h3>`;
     a.itens.forEach(it => { h += renderItem(it, it.id); });
@@ -1587,6 +1628,7 @@ document.body.addEventListener('click', e => {
   if (!liberado() && ((a === 'tab' && !['h', 'c', 'pl', 'ec', 'termos', 'priv'].includes(v)) || a === 'spec')) { ui.login = true; save(); render(); return; }
   if (a === 'tab') { if (ui.tab !== v) scrollTo(0, 0); ui.tab = v; if (v === 'termos' || v === 'priv') ui.login = false; }
   if (a === 'logo') ui.tab = S.user ? 'p' : 'h';
+  if (a === 'bqmais') { bqMais(ui.spec); return; }
   if (a === 'spec') { ui.spec = +v; ui.tab = 'q'; document.body.classList.remove('m-left', 'm-right'); }
   if (a === 'left') { if (matchMedia('(max-width:900px)').matches) document.body.classList.toggle('m-left'); else ui.open.left = !ui.open.left; }
   if (a === 'right') { if (matchMedia('(max-width:900px)').matches) document.body.classList.toggle('m-right'); else ui.open.right = !ui.open.right; }
@@ -1649,7 +1691,7 @@ document.body.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.gaveta) { ui.gaveta = false; render(); } });
 document.body.addEventListener('change', e => {
-  if (e.target.id === 'ctxsel') { ui.ctx = e.target.value; ui.spec = specsPlano()[0] || 0; ui.tab = 'q'; render(); return; } if (e.target.id === 'f') $('#ulist').innerHTML = updList(e.target.value); if (e.target.dataset.sd !== undefined) { ui.simDist[+e.target.dataset.sd] = Math.max(0, +e.target.value || 0); render(); } });
+  if (e.target.dataset.bq) { const n = DATA.specs[ui.spec].nome; (BQ.f[n] = BQ.f[n] || {})[e.target.dataset.bq] = e.target.value; BQ.fim[n] = false; return; } if (e.target.id === 'ctxsel') { ui.ctx = e.target.value; ui.spec = specsPlano()[0] || 0; ui.tab = 'q'; render(); return; } if (e.target.id === 'f') $('#ulist').innerHTML = updList(e.target.value); if (e.target.dataset.sd !== undefined) { ui.simDist[+e.target.dataset.sd] = Math.max(0, +e.target.value || 0); render(); } });
 
 function findItem(id) { return IDX[id] ? IDX[id].it : null; }
 
