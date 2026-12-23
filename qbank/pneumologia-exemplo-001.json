@@ -10,11 +10,31 @@
       "subtopico": "Initial controller therapy (GINA Track 1)",
       "enunciado": "A 24-year-old woman comes to the office for follow-up of asthma diagnosed 2 years ago. She uses an albuterol (salbutamol) inhaler as needed, about 3 times a week, and wakes at night with cough and wheeze about twice a month. Last winter she needed a 5-day course of oral prednisone for an exacerbation. She does not smoke. Inhaler technique is correct. Lung examination is normal today. Spirometry shows an FEV1 of 84% of predicted with a 14% increase after bronchodilator. Which of the following is the most appropriate change in her treatment?",
       "alternativas": [
-        { "letra": "A", "texto": "Continue as-needed albuterol alone and reassess in 3 months", "explicacao": "SABA-only treatment is no longer recommended for adults or adolescents at any step: it does not treat airway inflammation and regular SABA use is associated with more severe exacerbations and asthma deaths." },
-        { "letra": "B", "texto": "Replace albuterol with as-needed low-dose budesonide-formoterol", "explicacao": "Correct. This is the preferred (Track 1) anti-inflammatory reliever regimen for Steps 1–2: each dose for symptoms delivers ICS, which reduces severe exacerbations compared with SABA alone." },
-        { "letra": "C", "texto": "Add montelukast to as-needed albuterol", "explicacao": "Leukotriene receptor antagonists are less effective than ICS-containing regimens and carry a boxed warning for neuropsychiatric effects; they are not a preferred controller." },
-        { "letra": "D", "texto": "Add daily salmeterol to as-needed albuterol", "explicacao": "LABA monotherapy without ICS is contraindicated in asthma because it increases the risk of severe exacerbations and asthma-related death." },
-        { "letra": "E", "texto": "Start daily oral prednisone 10 mg", "explicacao": "Maintenance oral corticosteroids are a last-resort option for severe asthma (Step 5) because of cumulative adverse effects; this patient has mild-to-moderate asthma." }
+        {
+          "letra": "A",
+          "texto": "Continue as-needed albuterol alone and reassess in 3 months",
+          "explicacao": "SABA-only treatment is no longer recommended for adults or adolescents at any step: it does not treat airway inflammation and regular SABA use is associated with more severe exacerbations and asthma deaths."
+        },
+        {
+          "letra": "B",
+          "texto": "Replace albuterol with as-needed low-dose budesonide-formoterol",
+          "explicacao": "Correct. This is the preferred (Track 1) anti-inflammatory reliever regimen for Steps 1–2: each dose for symptoms delivers ICS, which reduces severe exacerbations compared with SABA alone."
+        },
+        {
+          "letra": "C",
+          "texto": "Add montelukast to as-needed albuterol",
+          "explicacao": "Leukotriene receptor antagonists are less effective than ICS-containing regimens and carry a boxed warning for neuropsychiatric effects; they are not a preferred controller."
+        },
+        {
+          "letra": "D",
+          "texto": "Add daily salmeterol to as-needed albuterol",
+          "explicacao": "LABA monotherapy without ICS is contraindicated in asthma because it increases the risk of severe exacerbations and asthma-related death."
+        },
+        {
+          "letra": "E",
+          "texto": "Start daily oral prednisone 10 mg",
+          "explicacao": "Maintenance oral corticosteroids are a last-resort option for severe asthma (Step 5) because of cumulative adverse effects; this patient has mild-to-moderate asthma."
+        }
       ],
       "gabarito": "B",
       "explicacao": "This patient has **asthma that is not well controlled** (symptoms ≥3 times/week, night waking) and a **risk factor for exacerbation** (oral corticosteroid burst in the past year), while using **SABA alone**.\n\nGINA divides treatment for adults and adolescents into two tracks:\n\n| | Track 1 (preferred) | Track 2 (alternative) |\n|---|---|---|\n| Reliever | As-needed low-dose ICS-formoterol (anti-inflammatory reliever, AIR) | As-needed SABA, or ICS-SABA |\n| Steps 1–2 | As-needed ICS-formoterol only | Daily low-dose ICS (or ICS taken whenever SABA is taken) |\n| Step 3 | Low-dose maintenance-and-reliever therapy (MART) with ICS-formoterol | Low-dose ICS-LABA + SABA |\n| Step 4 | Medium-dose MART | Medium/high-dose ICS-LABA |\n\nTrack 1 is preferred because, with the same reliever the patient already uses for symptoms, every dose delivers ICS exactly when inflammation flares. In randomized trials, as-needed budesonide-formoterol reduced severe exacerbations by roughly two-thirds compared with SABA alone and was non-inferior to daily low-dose ICS, with much lower total steroid exposure.\n\nThe 2026 report reinforces that **SABA-only treatment should not be used**, and adds ICS-SABA as a Track 2 reliever option.",
@@ -25,11 +45,27 @@
         "An oral corticosteroid burst in the past year is a major risk factor for future exacerbations.",
         "Never give LABA without ICS in asthma."
       ],
-      "diferenciais": ["Vocal cord dysfunction (inducible laryngeal obstruction)", "Chronic rhinosinusitis with postnasal drip", "Gastroesophageal reflux disease"],
+      "diferenciais": [
+        "Vocal cord dysfunction (inducible laryngeal obstruction)",
+        "Chronic rhinosinusitis with postnasal drip",
+        "Gastroesophageal reflux disease"
+      ],
       "referencias": [
-        { "citacao": "Global Initiative for Asthma. Global Strategy for Asthma Management and Prevention, 2026 update. Fontana (WI): GINA; 2026.", "doi_ou_url": "https://ginasthma.org/2026-gina-strategy-report/", "ano": 2026 },
-        { "citacao": "O'Byrne PM, FitzGerald JM, Bateman ED, et al. Inhaled combined budesonide-formoterol as needed in mild asthma. N Engl J Med. 2018;378(20):1865-1876.", "doi_ou_url": "https://doi.org/10.1056/NEJMoa1715274", "ano": 2018 },
-        { "citacao": "Beasley R, Holliday M, Reddel HK, et al. Controlled trial of budesonide-formoterol as needed for mild asthma. N Engl J Med. 2019;380(21):2020-2030.", "doi_ou_url": "https://doi.org/10.1056/NEJMoa1901963", "ano": 2019 }
+        {
+          "citacao": "Global Initiative for Asthma. Global Strategy for Asthma Management and Prevention, 2026 update. Fontana (WI): GINA; 2026.",
+          "doi_ou_url": "https://ginasthma.org/2026-gina-strategy-report/",
+          "ano": 2026
+        },
+        {
+          "citacao": "O'Byrne PM, FitzGerald JM, Bateman ED, et al. Inhaled combined budesonide-formoterol as needed in mild asthma. N Engl J Med. 2018;378(20):1865-1876.",
+          "doi_ou_url": "https://doi.org/10.1056/NEJMoa1715274",
+          "ano": 2018
+        },
+        {
+          "citacao": "Beasley R, Holliday M, Reddel HK, et al. Controlled trial of budesonide-formoterol as needed for mild asthma. N Engl J Med. 2019;380(21):2020-2030.",
+          "doi_ou_url": "https://doi.org/10.1056/NEJMoa1901963",
+          "ano": 2019
+        }
       ],
       "dificuldade": 2,
       "competencia": "management",
@@ -44,11 +80,31 @@
       "subtopico": "Acute exacerbation in the emergency department",
       "enunciado": "A 31-year-old man with asthma comes to the emergency department with 2 days of worsening dyspnea after an upper respiratory infection. He speaks in short phrases and is sitting upright. Respiratory rate is 28/min, pulse is 118/min, and blood pressure is 128/76 mm Hg. Pulse oximetry on room air shows 89%. There is diffuse expiratory wheezing with use of accessory muscles. He is alert and oriented. Peak expiratory flow is 40% of his personal best. Repeated inhaled albuterol with ipratropium and a dose of oral prednisolone are ordered. Which of the following is the most appropriate approach to oxygen therapy?",
       "alternativas": [
-        { "letra": "A", "texto": "No oxygen, because hypoxemia in asthma reflects only hypoventilation", "explicacao": "Hypoxemia in acute asthma is mainly due to ventilation–perfusion mismatch, and saturation below 92% is an indication for supplemental oxygen." },
-        { "letra": "B", "texto": "100% oxygen by non-rebreather mask regardless of saturation", "explicacao": "Uncontrolled high-concentration oxygen can raise PaCO2 in severe asthma (by worsening V/Q matching and the Haldane effect) and is associated with worse outcomes than titrated oxygen." },
-        { "letra": "C", "texto": "Titrated oxygen to keep saturation between 92% and 95%", "explicacao": "Correct. Controlled, titrated oxygen corrects hypoxemia while avoiding the hypercapnia and worse outcomes associated with hyperoxia." },
-        { "letra": "D", "texto": "Titrated oxygen to keep saturation between 88% and 92%", "explicacao": "This lower target is used for patients at risk of hypercapnic respiratory failure, such as COPD; it is not the asthma target." },
-        { "letra": "E", "texto": "Immediate endotracheal intubation", "explicacao": "He is alert and maintaining oxygenation; intubation is reserved for drowsiness, confusion, silent chest, exhaustion or worsening despite treatment." }
+        {
+          "letra": "A",
+          "texto": "No oxygen, because hypoxemia in asthma reflects only hypoventilation",
+          "explicacao": "Hypoxemia in acute asthma is mainly due to ventilation–perfusion mismatch, and saturation below 92% is an indication for supplemental oxygen."
+        },
+        {
+          "letra": "B",
+          "texto": "100% oxygen by non-rebreather mask regardless of saturation",
+          "explicacao": "Uncontrolled high-concentration oxygen can raise PaCO2 in severe asthma (by worsening V/Q matching and the Haldane effect) and is associated with worse outcomes than titrated oxygen."
+        },
+        {
+          "letra": "C",
+          "texto": "Titrated oxygen to keep saturation between 92% and 95%",
+          "explicacao": "Correct. Controlled, titrated oxygen corrects hypoxemia while avoiding the hypercapnia and worse outcomes associated with hyperoxia."
+        },
+        {
+          "letra": "D",
+          "texto": "Titrated oxygen to keep saturation between 88% and 92%",
+          "explicacao": "This lower target is used for patients at risk of hypercapnic respiratory failure, such as COPD; it is not the asthma target."
+        },
+        {
+          "letra": "E",
+          "texto": "Immediate endotracheal intubation",
+          "explicacao": "He is alert and maintaining oxygenation; intubation is reserved for drowsiness, confusion, silent chest, exhaustion or worsening despite treatment."
+        }
       ],
       "gabarito": "C",
       "explicacao": "This is a **severe asthma exacerbation**: accessory muscle use, tachycardia, **PEF ≤50% of best** and **saturation <90%**. He has no features of a life-threatening attack (drowsiness, confusion, silent chest).\n\nThe 2026 GINA report substantially revised acute asthma care, including oxygen therapy. Oxygen should be given when saturation is **below 92%** and **titrated to 92–95%** in adults, adolescents and children 6–11 years. High-concentration uncontrolled oxygen increases PaCO2 and is associated with worse outcomes than titrated oxygen.\n\n| Severity (adults) | Features |\n|---|---|\n| Mild–moderate | Talks in phrases, prefers sitting, not agitated; pulse 100–120/min; SpO2 90–95%; PEF >50% |\n| Severe | Talks in words, sits hunched, agitated; RR >30/min; accessory muscles; pulse >120/min; SpO2 <90%; PEF ≤50% |\n| Life-threatening | Drowsy, confused or silent chest |\n\nOther elements of initial treatment are inhaled SABA (plus ipratropium in severe exacerbations), **systemic corticosteroids within 1 hour**, and IV magnesium sulfate for patients who do not respond to initial treatment. Pulse oximetry may overestimate saturation in people with darker skin, so check arterial blood gases when in doubt.",
@@ -59,10 +115,23 @@
         "Uncontrolled high-flow oxygen raises PaCO2 in severe asthma.",
         "A normal or rising PaCO2 in a severe attack signals impending respiratory failure."
       ],
-      "diferenciais": ["Pneumothorax", "Anaphylaxis", "Acute COPD exacerbation", "Inducible laryngeal obstruction"],
+      "diferenciais": [
+        "Pneumothorax",
+        "Anaphylaxis",
+        "Acute COPD exacerbation",
+        "Inducible laryngeal obstruction"
+      ],
       "referencias": [
-        { "citacao": "Global Initiative for Asthma. Global Strategy for Asthma Management and Prevention, 2026 update. Fontana (WI): GINA; 2026. Chapter on management of worsening and acute asthma.", "doi_ou_url": "https://ginasthma.org/2026-gina-strategy-report/", "ano": 2026 },
-        { "citacao": "Perrin K, Wijesinghe M, Healy B, et al. Randomised controlled trial of high concentration versus titrated oxygen therapy in severe exacerbations of asthma. Thorax. 2011;66(11):937-941.", "doi_ou_url": "https://doi.org/10.1136/thx.2010.155259", "ano": 2011 }
+        {
+          "citacao": "Global Initiative for Asthma. Global Strategy for Asthma Management and Prevention, 2026 update. Fontana (WI): GINA; 2026. Chapter on management of worsening and acute asthma.",
+          "doi_ou_url": "https://ginasthma.org/2026-gina-strategy-report/",
+          "ano": 2026
+        },
+        {
+          "citacao": "Perrin K, Wijesinghe M, Healy B, et al. Randomised controlled trial of high concentration versus titrated oxygen therapy in severe exacerbations of asthma. Thorax. 2011;66(11):937-941.",
+          "doi_ou_url": "https://doi.org/10.1136/thx.2010.155259",
+          "ano": 2011
+        }
       ],
       "dificuldade": 3,
       "competencia": "management",
@@ -77,11 +146,31 @@
       "subtopico": "GOLD ABE assessment and initial therapy",
       "enunciado": "A 62-year-old man is evaluated for chronic cough and morning sputum. He has smoked 1 pack of cigarettes daily for 40 years. He becomes short of breath only when hurrying on level ground (mMRC grade 1), and his COPD Assessment Test (CAT) score is 8. Seven months ago he had an episode of increased dyspnea and purulent sputum treated as an outpatient with oral prednisone and an antibiotic; he was not hospitalized. Post-bronchodilator spirometry shows FEV1/FVC of 0.61 and FEV1 of 64% of predicted. Blood eosinophil count is 180/μL. In addition to smoking cessation and vaccination, which of the following is the most appropriate initial pharmacologic therapy?",
       "alternativas": [
-        { "letra": "A", "texto": "As-needed short-acting bronchodilator only", "explicacao": "A short-acting bronchodilator alone is not adequate maintenance therapy for a patient who has already had an exacerbation; long-acting bronchodilation reduces future exacerbations." },
-        { "letra": "B", "texto": "Long-acting muscarinic antagonist (LAMA) alone", "explicacao": "Single long-acting bronchodilator therapy is used for group A. Because of his exacerbation, he is now classified as group E, where dual bronchodilation is preferred." },
-        { "letra": "C", "texto": "LABA + LAMA", "explicacao": "Correct. Under GOLD 2026, one moderate exacerbation in the past year places him in group E; LABA+LAMA is the initial therapy when eosinophils are below 300/μL." },
-        { "letra": "D", "texto": "LABA + inhaled corticosteroid (ICS)", "explicacao": "LABA+ICS is not encouraged in COPD. If an ICS is indicated, LABA+LAMA+ICS is preferred because it is superior to LABA+ICS." },
-        { "letra": "E", "texto": "LABA + LAMA + ICS", "explicacao": "Initial triple therapy in group E is considered when blood eosinophils are ≥300/μL (or with concomitant asthma); at 180/μL, LABA+LAMA is preferred." }
+        {
+          "letra": "A",
+          "texto": "As-needed short-acting bronchodilator only",
+          "explicacao": "A short-acting bronchodilator alone is not adequate maintenance therapy for a patient who has already had an exacerbation; long-acting bronchodilation reduces future exacerbations."
+        },
+        {
+          "letra": "B",
+          "texto": "Long-acting muscarinic antagonist (LAMA) alone",
+          "explicacao": "Single long-acting bronchodilator therapy is used for group A. Because of his exacerbation, he is now classified as group E, where dual bronchodilation is preferred."
+        },
+        {
+          "letra": "C",
+          "texto": "LABA + LAMA",
+          "explicacao": "Correct. Under GOLD 2026, one moderate exacerbation in the past year places him in group E; LABA+LAMA is the initial therapy when eosinophils are below 300/μL."
+        },
+        {
+          "letra": "D",
+          "texto": "LABA + inhaled corticosteroid (ICS)",
+          "explicacao": "LABA+ICS is not encouraged in COPD. If an ICS is indicated, LABA+LAMA+ICS is preferred because it is superior to LABA+ICS."
+        },
+        {
+          "letra": "E",
+          "texto": "LABA + LAMA + ICS",
+          "explicacao": "Initial triple therapy in group E is considered when blood eosinophils are ≥300/μL (or with concomitant asthma); at 180/μL, LABA+LAMA is preferred."
+        }
       ],
       "gabarito": "C",
       "explicacao": "The diagnosis of COPD is confirmed by **post-bronchodilator FEV1/FVC <0.70**. FEV1 64% of predicted is **GOLD 2** airflow obstruction.\n\nInitial therapy is chosen by the **ABE tool**, which combines symptoms and exacerbation history. The key **2026 change** is that group E now includes patients with **one or more moderate or severe exacerbations** in the previous year. The previous threshold was ≥2 moderate exacerbations or ≥1 leading to hospitalization. A moderate exacerbation is one treated with oral corticosteroids and/or antibiotics.\n\n| Group | Exacerbations in past year | Symptoms | Initial therapy |\n|---|---|---|---|\n| A | None | mMRC 0–1 and CAT <10 | A bronchodilator (long-acting preferred) |\n| B | None | mMRC ≥2 or CAT ≥10 | LABA + LAMA |\n| E | ≥1 moderate or severe (2026) | Any | LABA + LAMA; consider LABA + LAMA + ICS if eosinophils ≥300/μL |\n\nWith few symptoms (mMRC 1, CAT 8), this patient would have been **group A** under earlier reports and received a single bronchodilator. With one exacerbation he is now **group E**. Because his eosinophil count is below 300/μL, **LABA+LAMA** is the appropriate start.\n\nNon-pharmacologic measures remain essential: smoking cessation, vaccination (influenza, pneumococcal, COVID-19, RSV, Tdap) and pulmonary rehabilitation when symptomatic.",
@@ -92,9 +181,17 @@
         "Group E: start LABA+LAMA; consider triple therapy if eosinophils ≥300/μL.",
         "LABA+ICS without LAMA is not encouraged in COPD."
       ],
-      "diferenciais": ["Asthma with fixed airflow obstruction", "Bronchiectasis", "Heart failure"],
+      "diferenciais": [
+        "Asthma with fixed airflow obstruction",
+        "Bronchiectasis",
+        "Heart failure"
+      ],
       "referencias": [
-        { "citacao": "Global Initiative for Chronic Obstructive Lung Disease. Global Strategy for the Diagnosis, Management, and Prevention of Chronic Obstructive Pulmonary Disease: 2026 Report (v1.3). GOLD; 2025.", "doi_ou_url": "https://goldcopd.org/wp-content/uploads/2026/01/GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf", "ano": 2026 }
+        {
+          "citacao": "Global Initiative for Chronic Obstructive Lung Disease. Global Strategy for the Diagnosis, Management, and Prevention of Chronic Obstructive Pulmonary Disease: 2026 Report (v1.3). GOLD; 2025.",
+          "doi_ou_url": "https://goldcopd.org/wp-content/uploads/2026/01/GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf",
+          "ano": 2026
+        }
       ],
       "dificuldade": 3,
       "competencia": "management",
@@ -109,11 +206,31 @@
       "subtopico": "Follow-up therapy after exacerbation on dual bronchodilators",
       "enunciado": "A 68-year-old woman with COPD comes for follow-up 4 weeks after hospitalization for an exacerbation that required systemic corticosteroids and antibiotics. She has used tiotropium-olodaterol daily for 18 months with correct technique and good adherence. She quit smoking 3 years ago. Before admission she had 1 other outpatient-treated exacerbation this year. She has mild daily dyspnea but no chronic sputum production. Post-bronchodilator FEV1 is 46% of predicted. Blood eosinophil count, measured when she was stable before admission, was 240/μL. Which of the following is the most appropriate next step in pharmacologic management?",
       "alternativas": [
-        { "letra": "A", "texto": "Add an inhaled corticosteroid (LABA + LAMA + ICS)", "explicacao": "Correct. For exacerbations on LABA+LAMA with blood eosinophils ≥100/μL, escalation to triple therapy is recommended; benefit increases with the eosinophil count." },
-        { "letra": "B", "texto": "Switch to LABA + ICS", "explicacao": "Stopping the LAMA would remove effective bronchodilation; LABA+ICS is inferior to triple therapy and is not encouraged in COPD." },
-        { "letra": "C", "texto": "Add roflumilast", "explicacao": "Roflumilast is considered for patients with FEV1 <50% and chronic bronchitis (chronic cough and sputum), usually after triple therapy; she has no chronic sputum and is not yet on ICS." },
-        { "letra": "D", "texto": "Add dupilumab", "explicacao": "Dupilumab is reserved for patients who continue to exacerbate on triple therapy with eosinophils ≥300/μL and chronic bronchitis." },
-        { "letra": "E", "texto": "Continue the current regimen and add as-needed albuterol only", "explicacao": "Two exacerbations, one requiring hospitalization, on optimized dual bronchodilation indicate the need to escalate maintenance therapy." }
+        {
+          "letra": "A",
+          "texto": "Add an inhaled corticosteroid (LABA + LAMA + ICS)",
+          "explicacao": "Correct. For exacerbations on LABA+LAMA with blood eosinophils ≥100/μL, escalation to triple therapy is recommended; benefit increases with the eosinophil count."
+        },
+        {
+          "letra": "B",
+          "texto": "Switch to LABA + ICS",
+          "explicacao": "Stopping the LAMA would remove effective bronchodilation; LABA+ICS is inferior to triple therapy and is not encouraged in COPD."
+        },
+        {
+          "letra": "C",
+          "texto": "Add roflumilast",
+          "explicacao": "Roflumilast is considered for patients with FEV1 <50% and chronic bronchitis (chronic cough and sputum), usually after triple therapy; she has no chronic sputum and is not yet on ICS."
+        },
+        {
+          "letra": "D",
+          "texto": "Add dupilumab",
+          "explicacao": "Dupilumab is reserved for patients who continue to exacerbate on triple therapy with eosinophils ≥300/μL and chronic bronchitis."
+        },
+        {
+          "letra": "E",
+          "texto": "Continue the current regimen and add as-needed albuterol only",
+          "explicacao": "Two exacerbations, one requiring hospitalization, on optimized dual bronchodilation indicate the need to escalate maintenance therapy."
+        }
       ],
       "gabarito": "A",
       "explicacao": "The aim of follow-up treatment in COPD is to target the dominant **treatable trait**: persistent dyspnea or **exacerbations**. Before escalating, always confirm inhaler technique and adherence and review non-pharmacologic measures (smoking, rehabilitation, vaccines).\n\nFor **exacerbations on LABA+LAMA**, GOLD recommends:\n\n| Blood eosinophils | Next step |\n|---|---|\n| ≥100/μL | Escalate to **LABA + LAMA + ICS** |\n| <100/μL | Consider roflumilast (FEV1 <50% and chronic bronchitis) or azithromycin (preferably in former smokers) |\n\nIf exacerbations persist on **triple therapy**, options are roflumilast, azithromycin, and biologics: **dupilumab** (eosinophils ≥300/μL with chronic bronchitis) and, new in the 2026 report, **mepolizumab** (eosinophilic phenotype).\n\nBlood eosinophils predict ICS response along a continuum: little benefit below 100/μL and greatest benefit at ≥300/μL. The 2026 report also explicitly discourages **withdrawing ICS** in patients with eosinophils ≥300/μL. The main adverse effect to monitor is **pneumonia**, especially in patients with low eosinophils, prior pneumonia or very low BMI.",
@@ -124,16 +241,41 @@
         "Biologics (dupilumab, mepolizumab) are for persistent exacerbations on triple therapy with an eosinophilic phenotype.",
         "ICS increase pneumonia risk; avoid ICS withdrawal when eosinophils ≥300/μL."
       ],
-      "diferenciais": ["Pulmonary embolism mimicking exacerbation", "Heart failure decompensation", "Bronchiectasis"],
+      "diferenciais": [
+        "Pulmonary embolism mimicking exacerbation",
+        "Heart failure decompensation",
+        "Bronchiectasis"
+      ],
       "referencias": [
-        { "citacao": "Global Initiative for Chronic Obstructive Lung Disease. Global Strategy for the Diagnosis, Management, and Prevention of Chronic Obstructive Pulmonary Disease: 2026 Report (v1.3). GOLD; 2025.", "doi_ou_url": "https://goldcopd.org/wp-content/uploads/2026/01/GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf", "ano": 2026 },
-        { "citacao": "Lipson DA, Barnhart F, Brealey N, et al. Once-daily single-inhaler triple versus dual therapy in patients with COPD. N Engl J Med. 2018;378(18):1671-1680.", "doi_ou_url": "https://doi.org/10.1056/NEJMoa1713901", "ano": 2018 },
-        { "citacao": "Bhatt SP, Rabe KF, Hanania NA, et al. Dupilumab for COPD with type 2 inflammation indicated by eosinophil counts. N Engl J Med. 2023;389(3):205-214.", "doi_ou_url": "https://doi.org/10.1056/NEJMoa2303951", "ano": 2023 }
+        {
+          "citacao": "Global Initiative for Chronic Obstructive Lung Disease. Global Strategy for the Diagnosis, Management, and Prevention of Chronic Obstructive Pulmonary Disease: 2026 Report (v1.3). GOLD; 2025.",
+          "doi_ou_url": "https://goldcopd.org/wp-content/uploads/2026/01/GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf",
+          "ano": 2026
+        },
+        {
+          "citacao": "Lipson DA, Barnhart F, Brealey N, et al. Once-daily single-inhaler triple versus dual therapy in patients with COPD. N Engl J Med. 2018;378(18):1671-1680.",
+          "doi_ou_url": "https://doi.org/10.1056/NEJMoa1713901",
+          "ano": 2018
+        },
+        {
+          "citacao": "Bhatt SP, Rabe KF, Hanania NA, et al. Dupilumab for COPD with type 2 inflammation indicated by eosinophil counts. N Engl J Med. 2023;389(3):205-214.",
+          "doi_ou_url": "https://doi.org/10.1056/NEJMoa2303951",
+          "ano": 2023
+        }
       ],
       "dificuldade": 3,
       "competencia": "management",
       "status": "rascunho",
-      "teste": true
+      "teste": true,
+      "midias": [
+        {
+          "tipo": "algoritmo",
+          "arquivo": "copd-exacerbation-escalation.svg",
+          "legenda": "COPD follow-up treatment for persistent exacerbations, based on the GOLD 2026 Report.",
+          "momento": "explicacao",
+          "credito": "Original illustration, QdMD."
+        }
+      ]
     }
   ]
 }
