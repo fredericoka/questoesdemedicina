@@ -1128,7 +1128,7 @@ function renderTermos() {
     ['1. Quem somos', [`O QdM (Questões de Medicina) é uma plataforma de estudo e atualização para estudantes de Medicina e profissionais de saúde, operada por ${EMPRESA}. Contato: ${CONTATO}.`]],
     ['2. Cadastro', ['Para usar os recursos é preciso criar uma conta com dados verdadeiros. A conta é pessoal e intransferível; você é responsável por manter sua senha em sigilo e por tudo o que for feito com ela.', 'O compartilhamento de acesso com outras pessoas pode levar à suspensão da conta.']],
     ['3. Assinaturas e cursos', ['Os preparatórios são oferecidos como assinaturas de 1 ou 2 anos. Os cursos de Educação Continuada são vendidos individualmente ou em combos, com acesso por 12 meses a partir da compra.', 'Preços, formas de pagamento, renovação e cancelamento serão informados antes da contratação. Nas compras pela internet, você pode desistir em até 7 dias, conforme o Código de Defesa do Consumidor.']],
-    ['3a. Troca e desistência', ['Desistência: em até 7 dias da compra, você pode desistir e receber o reembolso integral, conforme o art. 49 do Código de Defesa do Consumidor.', 'Troca: em até 7 dias da compra, você pode trocar, uma única vez, a assinatura por outra assinatura ou o curso por outro curso, de valor igual ou menor, na sua área do aluno. A validade continua contando da compra original. Troca para produto de maior valor exige o pagamento da diferença.', 'Após 7 dias, não há troca nem reembolso, salvo situações avaliadas pela equipe ou previstas em lei.']],
+    ['3a. Troca e desistência', ['Desistência: em até 7 dias da compra, você pode desistir e receber o reembolso integral, conforme o art. 49 do Código de Defesa do Consumidor.', 'Troca: em até 7 dias da compra, você pode trocar, uma única vez, a assinatura por outra assinatura ou o curso por outro curso, de valor igual ou menor, pedindo à equipe pelos canais de contato. A validade continua contando da compra original. Troca para produto de maior valor exige o pagamento da diferença.', 'Após 7 dias, não há troca nem reembolso, salvo situações avaliadas pela equipe ou previstas em lei.']],
     ['4. Natureza do conteúdo', ['O conteúdo tem finalidade educacional. Não substitui o julgamento clínico, as diretrizes vigentes nem a avaliação de cada caso, e não deve ser usado para decisões assistenciais.', 'Os cursos de Educação Continuada são cursos livres: não equivalem a pós-graduação, residência ou título de especialista. A aceitação de certificados para fins de licença ou progressão depende das regras de cada órgão.', 'Questões ainda não revisadas por médico são identificadas como "pendente de revisão médica".']],
     ['5. Propriedade intelectual', ['Textos, questões, comentários, imagens e a marca QdM são protegidos. É proibido copiar, reproduzir, distribuir ou extrair o conteúdo, inclusive por meios automatizados, sem autorização por escrito.']],
     ['6. Conduta', ['Não é permitido tentar burlar a segurança da plataforma, acessar dados de outros usuários ou usar o serviço para fins ilícitos.']],
@@ -1421,7 +1421,7 @@ function renderMainP() {
       <div class="card"><b>Acerto por disciplina</b>${fraca ? `<div class="gab" style="margin:8px 0"><b>Maior oportunidade:</b> ${esc(fraca.nome)}, com ${fraca.p}% de acerto.</div>` : ''}<div style="margin-top:8px">${bySpec}</div></div>
       <div class="card"><b>Histórico de simulados</b><div style="margin-top:8px">${hist}</div></div>
     </div>
-    ${renderTroca()}<p class="muted" style="margin-top:12px"><button class="ghost" data-act="tab" data-v="h">Ver todos os pacotes</button></p>`;
+    <p class="muted" style="margin-top:12px"><button class="ghost" data-act="tab" data-v="h">Ver todos os pacotes</button></p>`;
 }
 // ---- Cursos de atualização (Educação Continuada) ----
 const CUR = { aulas: {}, ev: [], provas: [], qs: {}, sit: {}, prova: null, res: null };
@@ -1488,7 +1488,7 @@ function renderPainelCursos() {
       <button class="primary" data-act="curso" data-v="${esc(sig)}" data-ver="${ver}">${esc(rot)}</button> <button class="ghost" data-act="curso" data-v="${esc(sig)}">Ver o curso</button></div>`;
   }).join('');
   return `<div class="pn-top"><div><p class="muted" style="margin:0">Meus cursos de Educação Continuada</p><h2>Olá, ${esc(S.user.nome)}</h2></div></div>${renderCtxTroca()}
-    <h3>Meus cursos</h3>${cards}<p class="muted" style="margin-top:12px"><button class="ghost" data-act="tab" data-v="c">Ver o catálogo de cursos</button></p>${renderTroca()}`;
+    <h3>Meus cursos</h3>${cards}<p class="muted" style="margin-top:12px"><button class="ghost" data-act="tab" data-v="c">Ver o catálogo de cursos</button></p>`;
 }
 function renderCtxTroca() {
   const p = planoAtual(), ctxs = contextos();
