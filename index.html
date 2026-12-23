@@ -300,6 +300,16 @@ body.gav-aberta{overflow:hidden}
 .gv-itens button:hover{background:var(--tint)}.gv-itens em{font-style:normal;color:var(--muted);flex:none}
 .gv-sub{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:10px 10px 2px}
 .gv-itens .gv-mais{color:var(--navy);font-weight:600}
+.gv-er{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:14px 8px 6px;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer;color:var(--text);font:inherit}
+.gv-er:hover{background:var(--tint);border-radius:8px}.gv-er img{height:30px;width:auto;flex:none}.gv-er .er-d{display:none}
+:root[data-theme="dark"] .gv-er .er-l{display:none}:root[data-theme="dark"] .gv-er .er-d{display:block}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .gv-er .er-l{display:none}:root:not([data-theme="light"]) .gv-er .er-d{display:block}}
+.gv-er b{display:block;font-size:17px;color:#002147}.gv-er b span{color:#BB133E}:root[data-theme="dark"] .gv-er b{color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .gv-er b{color:#fff}}
+.gv-er small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.er-pg{max-width:760px;margin:24px auto;text-align:center}.er-pg img{width:min(440px,90%)}.er-pg .er-d{display:none}
+:root[data-theme="dark"] .er-pg .er-l{display:none}:root[data-theme="dark"] .er-pg .er-d{display:inline}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .er-pg .er-l{display:none}:root:not([data-theme="light"]) .er-pg .er-d{display:inline}}
 .gv-pe{margin-top:18px;display:flex;flex-direction:column}
 .gv-lnk{text-align:left;background:none;border:0;padding:10px 4px;font:inherit;color:var(--text);cursor:pointer}.gv-lnk:hover{text-decoration:underline}
 @media (max-width:760px){header{flex-wrap:nowrap!important}.h-tema,.h-proto{display:none!important}header img{height:40px!important}.lema{font-size:10.5px}}
@@ -1598,6 +1608,12 @@ async function acaoCurso(a, v) {
   }
   render();
 }
+function renderER() {
+  return `<section class="er-pg"><img class="er-l" src="marca/evolve-rise-full-light.png" alt="QdMD Evolve & Rise — Challenge your limits."><img class="er-d" src="marca/evolve-rise-full-dark.png" alt="QdMD Evolve & Rise — Challenge your limits.">
+  <h2>Questões clínicas comentadas, em inglês</h2>
+  <p class="muted">Para quem se prepara para o USMLE e para quem quer estudar medicina em inglês. Casos clínicos autorais, com explicação de cada alternativa e referências primárias.</p>
+  <p><b>Em breve.</b></p></section>`;
+}
 function renderGaveta() {
   const g = $('#gaveta'); if (!g) return;
   g.hidden = !ui.gaveta; document.body.classList.toggle('gav-aberta', !!ui.gaveta);
@@ -1612,13 +1628,14 @@ function renderGaveta() {
   g.innerHTML = `<div class="gv-fundo" data-act="gaveta"></div><aside class="gv" role="dialog" aria-label="Menu"><div class="gv-topo"><b>Menu</b><button class="gv-x" data-act="gaveta" aria-label="Fechar o menu">✕</button></div>
     ${S.user ? `<button class="gv-lnk" data-act="tab" data-v="p">Meu painel</button>` : '<button class="primary gv-ent" data-act="login">Entrar ou criar conta</button>'}
     <p class="gv-tit">Cursos</p>${MENU_TOPO.map(sec).join('')}
+    <button class="gv-er" data-act="tab" data-v="er"><img class="er-l" src="marca/evolve-rise-compact-light.png" alt=""><img class="er-d" src="marca/evolve-rise-compact-dark.png" alt=""><span><b>Evolve <span>&amp;</span> Rise</b><small>Questões comentadas em inglês · USMLE</small></span></button>
     <div class="gv-pe"><button class="gv-lnk" data-act="theme">Alternar tema claro/escuro</button><button class="gv-lnk" data-act="tab" data-v="termos">Termos de Uso</button><button class="gv-lnk" data-act="tab" data-v="priv">Política de Privacidade</button>${S.user ? '<button class="gv-lnk" data-act="signout">Sair</button>' : ''}</div></aside>`;
 }
 function render() {
   const vis = !liberado();
   const rec = recursos();
   if (ui.tab === 'p' && vis) ui.tab = 'h';
-  const PUB = ['h', 'p', 'c', 'pl', 'ec', 'termos', 'priv'];
+  const PUB = ['h', 'p', 'c', 'pl', 'ec', 'termos', 'priv', 'er'];
   if (!PUB.includes(ui.tab) && !rec.includes(ui.tab)) ui.tab = 'h';
   if (!noPlano(ui.spec)) ui.spec = specsPlano()[0] || 0;
   const ini = PUB.includes(ui.tab);
@@ -1628,7 +1645,7 @@ function render() {
   renderAuth();
   renderGaveta();
   renderNav();
-  $('#main').innerHTML = (ui.aviso ? `<p class="lg-msg" role="status">${esc(ui.aviso)}</p>` : '') + (ui.login && (!S.user || ui.authModo === 'nova') ? renderLogin() : ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'c' ? renderBarra() + renderMainC() : ui.tab === 'pl' ? renderProduto() : ui.tab === 'ec' ? renderCursoEC() : ui.tab === 'termos' ? renderTermos() : ui.tab === 'priv' ? renderPrivacidade() : ui.tab === 'p' ? (planoAtual() && planoAtual().sigla === MEUS_CURSOS ? renderPainelCursos() : renderMainP()) : ui.tab === 'k' ? renderMainK() : ui.tab === 's' ? renderMainS() : renderMainU());
+  $('#main').innerHTML = (ui.aviso ? `<p class="lg-msg" role="status">${esc(ui.aviso)}</p>` : '') + (ui.login && (!S.user || ui.authModo === 'nova') ? renderLogin() : ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'c' ? renderBarra() + renderMainC() : ui.tab === 'pl' ? renderProduto() : ui.tab === 'ec' ? renderCursoEC() : ui.tab === 'er' ? renderER() : ui.tab === 'termos' ? renderTermos() : ui.tab === 'priv' ? renderPrivacidade() : ui.tab === 'p' ? (planoAtual() && planoAtual().sigla === MEUS_CURSOS ? renderPainelCursos() : renderMainP()) : ui.tab === 'k' ? renderMainK() : ui.tab === 's' ? renderMainS() : renderMainU());
   if (ui.tab === 'q' || ui.tab === 'f') renderDash();
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.v === ui.tab));
   $('#dash').parentElement.style.display = ui.tab === 'q' || ui.tab === 'f' ? '' : 'none';
@@ -1646,7 +1663,7 @@ document.body.addEventListener('click', e => {
   const a = b.dataset.act, v = b.dataset.v, id = b.dataset.id;
   if (a === 'ans' && arrastou) return;
   if (a !== 'assinar' && a !== 'comprar') ui.aviso = '';
-  if (!liberado() && ((a === 'tab' && !['h', 'c', 'pl', 'ec', 'termos', 'priv'].includes(v)) || a === 'spec')) { ui.login = true; save(); render(); return; }
+  if (!liberado() && ((a === 'tab' && !['h', 'c', 'pl', 'ec', 'termos', 'priv', 'er'].includes(v)) || a === 'spec')) { ui.login = true; save(); render(); return; }
   if (a === 'tab') { if (ui.tab !== v) scrollTo(0, 0); ui.tab = v; if (v === 'termos' || v === 'priv') ui.login = false; }
   if (a === 'logo') ui.tab = S.user ? 'p' : 'h';
   if (a === 'bqmais') { bqMais(ui.spec); return; }
