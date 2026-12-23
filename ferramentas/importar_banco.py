@@ -102,7 +102,8 @@ def converter(d):
         saida.append({
             'id': qid, 'area': area, 'especialidade': sub or area, 'assunto': tema if sub is None else (foco or tema),
             'subassunto': subfoco, 'exame': q.get('exame'), 'instituicao': q.get('instituicao'), 'ano': q.get('ano'),
-            'prova': q.get('caderno'), 'tipo': 'ce' if ce else 'mc', 'enunciado': q['enunciado'],
+            'prova': q.get('caderno'), 'focos': list(dict.fromkeys(([tema] if sub is None and tema else []) + (q.get('focos') or []))),
+            'topicos': q.get('subfocos') or [], 'tipo': 'ce' if ce else 'mc', 'enunciado': q['enunciado'],
             'alternativas': None if ce else [a['texto'] for a in alts],
             'gabarito': ('C' if corretas[0] == 0 else 'E') if ce else 'ABCDE'[corretas[0]],
             'imagens': imgs, 'fonte': 'Prova: ' + fonte,
@@ -125,14 +126,14 @@ def enviar_lote(lote):
         v1.append('(' + ','.join([sql_txt(q['id']), sql_txt(q['area']), sql_txt(q['especialidade']), sql_txt(q['assunto']),
                                   sql_txt(q['subassunto']), sql_txt(q['exame']), sql_txt(q['instituicao']), ano,
                                   sql_txt(q['prova']), sql_txt(q['tipo']), sql_txt(q['enunciado']), alts,
-                                  sql_txt(q['gabarito']), arr([i['destino'] for i in q['imagens']]), sql_txt(q['fonte'])]) + ')')
+                                  sql_txt(q['gabarito']), arr([i['destino'] for i in q['imagens']]), sql_txt(q['fonte']), arr(q['focos']), arr(q['topicos'])]) + ')')
         v2.append(f"({sql_txt(q['id'])},{sql_txt(q['ref'])},{sql_txt(json.dumps(q['origem'], ensure_ascii=False))}::jsonb)")
     executar('insert into public.banco_questoes (id,area,especialidade,assunto,subassunto,exame,instituicao,ano,prova,tipo,'
-             'enunciado,alternativas,gabarito,imagens,fonte) values ' + ','.join(v1) +
+             'enunciado,alternativas,gabarito,imagens,fonte,focos,topicos) values ' + ','.join(v1) +
              ' on conflict (id) do update set area=excluded.area, especialidade=excluded.especialidade, assunto=excluded.assunto,'
              ' subassunto=excluded.subassunto, exame=excluded.exame, instituicao=excluded.instituicao, ano=excluded.ano,'
              ' prova=excluded.prova, tipo=excluded.tipo, enunciado=excluded.enunciado, alternativas=excluded.alternativas,'
-             ' gabarito=excluded.gabarito, imagens=excluded.imagens, fonte=excluded.fonte, atualizado_em=now();'
+             ' gabarito=excluded.gabarito, imagens=excluded.imagens, fonte=excluded.fonte, focos=excluded.focos, topicos=excluded.topicos, atualizado_em=now();'
              'insert into public.banco_origem (id,ref,dados) values ' + ','.join(v2) +
              ' on conflict (id) do update set ref=excluded.ref, dados=excluded.dados;')
 
