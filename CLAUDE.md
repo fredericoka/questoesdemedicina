@@ -41,7 +41,8 @@ Domínio: www.questoesdemedicina.com.br (DNS na Vercel). Todo push em `main` pub
 - Nome público: **Evolve & Rise** (assinatura "Challenge your limits."). Não usar "QBank" em textos do site
   (termo genérico, usado por concorrentes); "qbank"/`qb_` fica só nos nomes internos do código e do banco.
 - Identidade Evolve & Rise (marca-mãe QdM): azul #002147, vermelho #BB133E, branco #FFFFFF; azul complementar
-  #487DB5 no modo escuro. Logos em `marca/evolve-rise-{full,compact}-{light,dark}.png` (light = para fundo claro,
+  #487DB5 no modo escuro. Logo: "QdMD" (Qd azul/branco + MD vermelho = QdM e MD) com três setas, em Lexend 800.
+  Logos em `marca/evolve-rise-{full,compact}-{light,dark}.png` (geradas de `marca/fonte-logo.html`) (light = para fundo claro,
   dark = para fundo escuro; fundo transparente). No menu, símbolo compacto + o nome "Evolve & Rise" em HTML (não na imagem).
   Vermelho só como identidade, nunca para indicar resposta errada.
 - Plano em `QDM_QBANK_SPEC.md` (aprovado; fases 1 a 6, cada uma vai à prévia antes de publicar).
