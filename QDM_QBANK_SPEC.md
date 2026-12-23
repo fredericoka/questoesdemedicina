@@ -2,6 +2,8 @@
 
 Versão 0.2 · 23/12/2026 · Plano aprovado em 23/12/2026. Fase 1 em andamento.
 
+> **Nome público (23/12/2026): Evolve & Rise** — "Challenge your limits." O termo "QBank" não aparece para o aluno (é genérico e usado por concorrentes); continua só nos nomes internos (`qb_questoes`, `js/qbank/`).
+>
 > **Decisão de idioma (23/12/2026).** O QBank é um produto **em inglês**, com **questões e comentários autorais**.
 > Público: médicos e estudantes brasileiros que vão fazer o USMLE e brasileiros que querem treinar a matéria das provas daqui em inglês.
 > O acervo comprado de provas brasileiras **continua em português** e **não será traduzido**: ele fica na área de provas que já existe.
