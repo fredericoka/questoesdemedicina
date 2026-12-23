@@ -53,6 +53,17 @@ Domínio: www.questoesdemedicina.com.br (DNS na Vercel). Todo push em `main` pub
   A importação nunca aprova nem publica; só `revisor_medico`/`admin` (campo `perfis.papel`) aprovam.
 - Cada resposta do aluno vira uma linha em `respostas` (só inclusão). Estrutura em `supabase/010_qbank_fundacao.sql`.
 
+## Concursos médicos (decidido em 23/12/2026)
+- Pacotes por edital, montados com módulos reaproveitáveis (ex.: Legislação do SUS, Saúde pública, Português,
+  Direito Administrativo/Constitucional, Informática, Raciocínio lógico, Medicina legal, Direito Penal) + o que é
+  próprio do edital (legislação local, pesos, conteúdo programático como lista de conferência).
+- Conteúdo não médico: no início, questões AUTORAIS geradas e comentadas com IA a partir das leis e normas
+  (fontes primárias), sempre revisadas por pessoa antes de publicar (área jurídica revisada por quem for da área).
+  Depois: acervo licenciado ou parceria com professores.
+- Painel de concursos médicos (previsto → autorizado → edital → inscrições → prova → resultado) só com fontes
+  oficiais e abertas (diários oficiais, DOU, sites das bancas); nunca copiar agregadores. Conferência humana
+  antes de publicar cada concurso.
+
 ## Próximos passos combinados
 Impressão digital (passkey do Supabase, experimental) ligada em 23/12/2026, ainda em teste: só aparece no domínio
 oficial para quem abre `/?digital=1` uma vez (chave `qdm_pk`); ao liberar para todos, tirar essa condição de `PK_OK`.
