@@ -38,5 +38,7 @@ Domínio: www.questoesdemedicina.com.br (DNS na Vercel). Todo push em `main` pub
 - `cursos/` não é publicado (`.vercelignore`).
 
 ## Próximos passos combinados
-E-mail próprio via Resend (plano grátis) para o login, depois pagamentos: assinaturas de 1 ou 2 anos
+E-mail próprio via Resend (plano grátis) para o login, junto com login por impressão digital (passkey do
+Supabase, ainda experimental: manter e-mail e senha como alternativa, fixar a versão do supabase-js e ligar
+Authentication › Passkeys no painel), depois pagamentos: assinaturas de 1 ou 2 anos
 nos preparatórios e cursos avulsos/combos na Educação Continuada.
