@@ -310,6 +310,7 @@ body.gav-aberta{overflow:hidden}
 .er-pg{max-width:760px;margin:24px auto;text-align:center}.er-pg img{width:min(440px,90%)}.er-pg .er-d{display:none}
 :root[data-theme="dark"] .er-pg .er-l{display:none}:root[data-theme="dark"] .er-pg .er-d{display:inline}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .er-pg .er-l{display:none}:root:not([data-theme="light"]) .er-pg .er-d{display:inline}}
+.pk-of{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:14px 16px;margin:12px auto;max-width:720px}.pk-of p{margin:4px 0 10px;color:var(--muted)}.pk-of .row{display:flex;gap:8px}
 .gv-pe{margin-top:18px;display:flex;flex-direction:column}
 .gv-lnk{text-align:left;background:none;border:0;padding:10px 4px;font:inherit;color:var(--text);cursor:pointer}.gv-lnk:hover{text-decoration:underline}
 @media (max-width:760px){header{flex-wrap:nowrap!important}.h-tema,.h-proto{display:none!important}header img{height:40px!important}.lema{font-size:10.5px}}
@@ -1045,7 +1046,7 @@ function renderLogin() {
   if (m === 'cadastrar') h += `<label class="lg-ck"><input type="checkbox" id="lgtermos"> <span>Li e aceito os <button type="button" class="lnk" data-act="tab" data-v="termos">Termos de Uso</button> e a <button type="button" class="lnk" data-act="tab" data-v="priv">Política de Privacidade</button>.</span></label>
     <label class="lg-ck"><input type="checkbox" id="lgnov"> <span>Quero receber novidades e ofertas do QdM por e-mail (opcional; posso cancelar quando quiser).</span></label>`;
   h += `<button class="primary" type="submit"${ui.authOcupado ? ' disabled' : ''}>${{ entrar: 'Entrar', cadastrar: 'Criar conta', esqueci: 'Enviar link', nova: 'Salvar senha' }[m]}</button></form><p class="lg-links">`;
-  if (m === 'entrar' && PK_OK()) h += `<button class="ghost pk-ent" data-act="pkentrar"${ui.authOcupado ? ' disabled' : ''}>Entrar com impressão digital</button>`;
+  if (m === 'entrar' && PK_OK() && localStorage.getItem('qdm_pk_ativo')) h += `<button class="ghost pk-ent" data-act="pkentrar"${ui.authOcupado ? ' disabled' : ''}>Entrar com impressão digital</button>`;
   if (m === 'entrar') h += '<button class="ghost" data-act="authModo" data-v="cadastrar">Criar conta</button><button class="ghost" data-act="authModo" data-v="esqueci">Esqueci a senha</button>';
   else if (m !== 'nova') h += '<button class="ghost" data-act="authModo" data-v="entrar">Já tenho conta</button>';
   return h + '</p></section>';
@@ -1074,7 +1075,7 @@ async function enviarLogin() {
   if (m === 'cadastrar' && !r.data.session) ui.authMsg = `Enviamos um link de confirmação para ${email}. Abra o e-mail e clique no link para ativar sua conta.`;
   else if (m === 'esqueci') ui.authMsg = `Se houver uma conta com ${email}, você vai receber um link para criar uma nova senha.`;
   else if (m === 'nova') { ui.authMsg = ''; ui.login = false; ui.aviso = 'Senha alterada.'; }
-  else ui.authMsg = '';
+  else { ui.authMsg = ''; if (m === 'entrar' && PK_OK() && !localStorage.getItem('qdm_pk_ativo') && !localStorage.getItem('qdm_pk_nao')) ui.pkOferta = true; }
   render();
 }
 
@@ -1663,7 +1664,7 @@ function render() {
   renderAuth();
   renderGaveta();
   renderNav();
-  $('#main').innerHTML = (ui.aviso ? `<p class="lg-msg" role="status">${esc(ui.aviso)}</p>` : '') + (ui.login && (!S.user || ui.authModo === 'nova') ? renderLogin() : ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'c' ? renderBarra() + renderMainC() : ui.tab === 'pl' ? renderProduto() : ui.tab === 'ec' ? renderCursoEC() : ui.tab === 'er' ? renderER() : ui.tab === 'termos' ? renderTermos() : ui.tab === 'priv' ? renderPrivacidade() : ui.tab === 'p' ? (planoAtual() && planoAtual().sigla === MEUS_CURSOS ? renderPainelCursos() : renderMainP()) : ui.tab === 'k' ? renderMainK() : ui.tab === 's' ? renderMainS() : renderMainU());
+  $('#main').innerHTML = (ui.pkOferta && S.user ? `<div class="pk-of" role="dialog" aria-label="Impressão digital"><b>Entrar mais rápido da próxima vez?</b><p>Use a impressão digital ou o reconhecimento de rosto deste celular em vez da senha.</p><div class="row"><button class="primary" data-act="pkativar">Ativar</button><button class="ghost" data-act="pknao">Agora não</button></div></div>` : '') + (ui.aviso ? `<p class="lg-msg" role="status">${esc(ui.aviso)}</p>` : '') + (ui.login && (!S.user || ui.authModo === 'nova') ? renderLogin() : ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'c' ? renderBarra() + renderMainC() : ui.tab === 'pl' ? renderProduto() : ui.tab === 'ec' ? renderCursoEC() : ui.tab === 'er' ? renderER() : ui.tab === 'termos' ? renderTermos() : ui.tab === 'priv' ? renderPrivacidade() : ui.tab === 'p' ? (planoAtual() && planoAtual().sigla === MEUS_CURSOS ? renderPainelCursos() : renderMainP()) : ui.tab === 'k' ? renderMainK() : ui.tab === 's' ? renderMainS() : renderMainU());
   if (ui.tab === 'q' || ui.tab === 'f') renderDash();
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.v === ui.tab));
   $('#dash').parentElement.style.display = ui.tab === 'q' || ui.tab === 'f' ? '' : 'none';
@@ -1736,7 +1737,8 @@ document.body.addEventListener('click', e => {
   if (a === 'login') { ui.login = true; ui.authModo = 'entrar'; ui.authMsg = ''; }
   if (a === 'authModo') { ui.authModo = v; ui.authMsg = ''; }
   if (a === 'pkentrar') return pkEntrar();
-  if (a === 'pkativar') return pkAtivar();
+  if (a === 'pkativar') { ui.pkOferta = false; return pkAtivar(); }
+  if (a === 'pknao') { ui.pkOferta = false; localStorage.setItem('qdm_pk_nao', '1'); }
   if (a === 'signout') { ui.login = false; ui.tab = 'h'; sb.auth.signOut(); }
   if (a === 'show') { S.fc[id + '_show'] = 1; }
   if (a === 'panel') ui.panel = ui.panel === v ? null : v;
