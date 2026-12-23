@@ -1,0 +1,37 @@
+{
+  "lote": "demo-cardiology-001",
+  "autor": "QdM (demo)",
+  "questoes": [
+    {
+      "id": "QA-CARD-0001",
+      "area": "Internal Medicine",
+      "especialidade": "Cardiology",
+      "topico": "Acute coronary syndrome",
+      "subtopico": "Right ventricular infarction",
+      "enunciado": "A 63-year-old man is brought to the emergency department with 1 hour of substernal chest pressure and diaphoresis. Blood pressure is 118/74 mm Hg and heart rate is 64/min. ECG shows ST-segment elevation in leads II, III and aVF. Sublingual nitroglycerin is given, and 10 minutes later he becomes lightheaded; blood pressure is now 78/50 mm Hg. Jugular venous pressure is elevated, and the lungs are clear to auscultation. A right-sided ECG shows 1.5-mm ST elevation in V4R. The catheterization laboratory has been activated. Which of the following is the most appropriate next step in management?",
+      "alternativas": [
+        { "letra": "A", "texto": "Intravenous furosemide", "explicacao": "Elevated jugular pressure here reflects right ventricular failure, not volume overload with pulmonary congestion; diuresis would further reduce RV preload and worsen hypotension." },
+        { "letra": "B", "texto": "Intravenous isotonic fluid bolus", "explicacao": "Correct. In RV infarction, cardiac output depends on adequate RV preload; hypotension with clear lungs is treated first with volume loading while reperfusion is arranged." },
+        { "letra": "C", "texto": "Repeat sublingual nitroglycerin", "explicacao": "Nitrates are venodilators that reduce preload; they should be avoided in suspected RV infarction and in hypotension, and they caused this patient's deterioration." },
+        { "letra": "D", "texto": "Intravenous morphine", "explicacao": "Morphine causes venodilation and can worsen preload-dependent hypotension; it does not address the hemodynamic problem." },
+        { "letra": "E", "texto": "Intravenous metoprolol", "explicacao": "Beta-blockers are contraindicated in hypotension and signs of low output; they would further depress RV function and heart rate." }
+      ],
+      "gabarito": "B",
+      "explicacao": "Inferior STEMI with ST elevation in V4R indicates **right ventricular (RV) involvement**, usually from proximal right coronary artery occlusion. The ischemic RV is stiff and preload dependent, so venodilators (nitrates, morphine) and diuretics can precipitate marked hypotension. The classic triad is **hypotension, elevated jugular venous pressure and clear lungs**. Initial management is maintenance of RV preload with intravenous volume, avoidance of nitrates and diuretics, and prompt reperfusion. If hypotension persists after adequate volume, inotropic support is considered, and atrioventricular synchrony should be maintained when bradyarrhythmias occur.",
+      "objetivo_educacional": "Recognize right ventricular infarction in inferior STEMI and choose preload-preserving initial management.",
+      "pontos_chave": [
+        "Inferior STEMI: obtain right-sided leads; ST elevation ≥1 mm in V4R suggests RV involvement.",
+        "Triad: hypotension, elevated JVP, clear lungs.",
+        "Give IV fluids; avoid nitrates, morphine and diuretics; reperfuse promptly."
+      ],
+      "diferenciais": ["Cardiac tamponade", "Acute pulmonary embolism", "Cardiogenic shock from LV failure"],
+      "referencias": [
+        { "citacao": "O'Gara PT, Kushner FG, Ascheim DD, et al. 2013 ACCF/AHA guideline for the management of ST-elevation myocardial infarction. Circulation. 2013;127(4):e362-e425.", "doi_ou_url": "https://doi.org/10.1161/CIR.0b013e3182742cf6", "ano": 2013 }
+      ],
+      "dificuldade": 2,
+      "competencia": "management",
+      "status": "rascunho",
+      "teste": true
+    }
+  ]
+}

@@ -980,6 +980,12 @@ async function entrarComSessao(session) {
   ui.spec = specsPlano()[0] || 0;
   save();
 }
+// Cada resposta vira uma linha em public.respostas (base do painel, do caderno de erros e das estatísticas).
+function registrarResposta(qid, alternativa, correta, modo, extra = {}) {
+  if (!sbUser) return;
+  const eliminadas = Object.keys(ui.risc || {}).filter(k => ui.risc[k] && k.startsWith(qid + ':')).map(k => k.slice(qid.length + 1));
+  sb.from('respostas').insert({ questao_id: qid, alternativa, correta, modo, eliminadas, ...extra }).then(({ error }) => { if (error) console.error(error); });
+}
 function salvarNoServidor() {
   if (!sbUser) return;
   clearTimeout(salvarT);
@@ -1690,7 +1696,7 @@ document.body.addEventListener('click', e => {
   }
   if (a === 'simOpenId') ui.simOpen = id;
   if (a === 'simBack') ui.simOpen = null;
-  if (a === 'simAns') { const sim = S.sims.find(x => x.id === id); const q = b.dataset.q; if (sim && !sim.finalizado && !sim.resp[q]) { const it = findItem(q); const val = +v; sim.resp[q] = { ans: val, ok: Number(val) === Number(it.gab) }; } }
+  if (a === 'simAns') { const sim = S.sims.find(x => x.id === id); const q = b.dataset.q; if (sim && !sim.finalizado && !sim.resp[q]) { const it = findItem(q); const val = +v; sim.resp[q] = { ans: val, ok: Number(val) === Number(it.gab) }; registrarResposta(q, it.tipo === 'mc' ? String.fromCharCode(65 + val) : (val ? 'C' : 'E'), sim.resp[q].ok, 'prova'); } }
   if (a === 'simFinish') { const sim = S.sims.find(x => x.id === id); if (sim && !sim.finalizado) { const oks = Object.values(sim.resp).filter(r => r.ok).length; sim.finalizado = new Date().toISOString(); sim.nota = Math.round(oks / sim.total * 100); } }
   if (a === 'login') { ui.login = true; ui.authModo = 'entrar'; ui.authMsg = ''; }
   if (a === 'authModo') { ui.authModo = v; ui.authMsg = ''; }
@@ -1704,6 +1710,7 @@ document.body.addEventListener('click', e => {
     const val = it.tipo === 'mc' ? +v : !!+v;
     const ok = it.tipo === 'mc' ? val === it.gab : val === it.gab;
     S.done[id] = { ans: it.tipo === 'mc' ? +v : +v, ok, spec: siOf(id), t: Date.now() };
+    registrarResposta(id, it.tipo === 'mc' ? String.fromCharCode(65 + +v) : (+v ? 'C' : 'E'), ok, 'lista');
   }
   save(); render();
 });

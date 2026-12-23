@@ -1,6 +1,11 @@
 # QdM QBank — Especificação e plano de implementação
 
-Versão 0.1 · 23/12/2026 · **Planejamento para aprovação. Nada aqui foi implementado.**
+Versão 0.2 · 23/12/2026 · Plano aprovado em 23/12/2026. Fase 1 em andamento.
+
+> **Decisão de idioma (23/12/2026).** O QBank é um produto **em inglês**, com **questões e comentários autorais**.
+> Público: médicos e estudantes brasileiros que vão fazer o USMLE e brasileiros que querem treinar a matéria das provas daqui em inglês.
+> O acervo comprado de provas brasileiras **continua em português** e **não será traduzido**: ele fica na área de provas que já existe.
+> O restante do site (página inicial, planos, painel geral) continua em português. Só a área do QBank (menus, botões, questões, comentários e resultados) fica em inglês.
 
 O QBank é a evolução do banco de questões do QdM para uma plataforma de treino focada em raciocínio clínico.
 A inspiração pedagógica vem dos grandes bancos internacionais, mas o produto é autoral, com identidade própria do QdM.
@@ -59,11 +64,11 @@ Este documento descreve primeiro o que já existe, para aproveitar o que funcion
 ### 2.1 Princípios
 
 1. **Evoluir, não reescrever.** O site continua estático, sem build e na Vercel. O Supabase continua sendo o backend.
-2. **Dividir o `index.html` em módulos** com JavaScript nativo (`<script type="module">`), sem ferramenta de build:
+2. **Código novo em módulos.** Todo o QBank nasce em arquivos separados (`js/qbank/…`). A divisão do `index.html` atual em módulos fica para o início da Fase 2, sem mudar o visual. A divisão em módulos usa JavaScript nativo (`<script type="module">`), sem ferramenta de build:
    - `js/qbank/sessao.js`, `js/qbank/player.js`, `js/qbank/painel.js` e `js/admin/*.js`.
    - O CSS fica em `css/`.
    - Feito por etapas, sem mudar o visual.
-3. **Um único modelo de questão** para as questões autorais e as de provas. O campo `origem` (`autoral` | `prova`) diferencia as duas.
+3. **Tabela própria para o QBank** (`qb_questoes`, em inglês e autoral), separada do acervo de provas (`banco_questoes`, em português). As tabelas de estudo (`sessoes`, `respostas`, `marcacoes`, `relatos_erro`) servem às duas.
 4. **Cada resposta vira uma linha** numa tabela própria, em vez de ficar no JSON de progresso. Isso viabiliza o painel, o caderno de erros, a psicometria e a IA.
 5. **Regras de acesso no banco** (RLS e funções `security definer` com checagem única de matrícula), como já é feito hoje.
 6. **O servidor fica no Supabase.** IA, correção do Modo Prova e tarefas de administração rodam em Edge Functions ou funções SQL. Não há servidor próprio.
@@ -86,7 +91,7 @@ Admin (admin.html, só para editores e revisores) → mesmo Supabase, com papéi
 
 ## 3. Modelo de dados
 
-O banco de provas atual (`banco_questoes`) passa a ser a tabela única de questões, com colunas novas. As 29 questões autorais migram para ela.
+As questões do QBank ficam em `qb_questoes`, criada na Fase 1 (`supabase/010_qbank_fundacao.sql`). O acervo de provas continua em `banco_questoes`, sem mudanças. O acesso ao QBank vem de uma matrícula no produto `QBank`.
 
 ### 3.1 Questão
 
@@ -272,17 +277,22 @@ No Modo Prova, o gabarito não vai para o navegador antes da entrega. Para isso,
 
 Cada fase vai para a prévia e só é publicada após aprovação.
 
-### Fase 1 — Fundação
-- Colunas editoriais em `banco_questoes`, migração das 29 questões autorais e campo `papel`.
-- Tabelas `sessoes`, `respostas`, `marcacoes` e `relatos_erro`, com RLS, e cópia do progresso atual.
-- Divisão do `index.html` em módulos, sem mudar o visual.
-- `QDM_QUESTION_SCHEMA.json` (formato de importação) e `QDM_EDITORIAL_STANDARD.md` (padrão científico e pedagógico).
+### Fase 1 — Fundação (feita na prévia em 23/12/2026)
+- [x] `qb_questoes` (inglês, autoral), com fluxo editorial, `qb_versoes` (versão automática a cada aprovação) e `qb_revisoes`.
+- [x] Campo `perfis.papel` (o aluno não troca o próprio papel) e produto `QBank` com acesso por matrícula.
+- [x] Tabelas `sessoes`, `respostas` (só inclusão; o servidor marca a primeira tentativa), `marcacoes` e `relatos_erro`, todas com RLS.
+- [x] Cópia do progresso antigo para `respostas`. O site já grava cada resposta, com as alternativas eliminadas.
+- [x] `QDM_QUESTION_SCHEMA.json` e `ferramentas/qbank_importar.py` (valida e importa; nunca aprova nem publica; recusa fontes de cursinho).
+- [x] Questão de demonstração `QA-CARD-0001`, marcada como teste, em rascunho.
+- [ ] `QDM_EDITORIAL_STANDARD.md`: a ser escrito com o responsável e o ChatGPT.
+- [ ] Divisão do `index.html` em módulos: movida para o início da Fase 2.
 
 **Aceite:**
-- O site funciona igual a hoje.
-- Cada resposta grava uma linha em `respostas`.
-- O aluno A não lê dados do aluno B (teste automatizado).
-- O progresso antigo aparece no painel.
+- O site funciona igual a hoje. ✔
+- Cada resposta grava uma linha em `respostas`. ✔
+- O aluno A não lê dados do aluno B (teste automatizado). ✔
+- Aluno não cria questão, não troca o papel e não altera nem apaga respostas. ✔
+- O progresso antigo aparece no novo painel (verificado na Fase 3).
 
 ### Fase 2 — QBank: player e modos
 - Montar sessão, player de uma questão por tela e comentário completo.
@@ -332,7 +342,7 @@ Cada fase vai para a prévia e só é publicada após aprovação.
 | Item do MVP | Fase |
 |---|---|
 | Banco estruturado e importação estruturada | 1 e 4 |
-| Interface de resolução, Modo Tutor e Modo Prova | 2 |
+| Interface de resolução (em inglês), Modo Tutor e Modo Prova | 2 |
 | Filtros por especialidade e assunto | Já existem; entram na tela "Montar sessão" (2) |
 | Comentários completos das alternativas | Estrutura na 1; exibição na 2; produção contínua (equipe médica) |
 | Dashboard básico e caderno de erros | 3 |

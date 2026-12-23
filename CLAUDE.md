@@ -37,6 +37,15 @@ Domínio: www.questoesdemedicina.com.br (DNS na Vercel). Todo push em `main` pub
   (`iniciar_prova`/`entregar_prova`); o banco da prova final não é legível pelo aluno.
 - `cursos/` não é publicado (`.vercelignore`).
 
+## QdM QBank (em inglês)
+- Plano em `QDM_QBANK_SPEC.md` (aprovado; fases 1 a 6, cada uma vai à prévia antes de publicar).
+- Produto em inglês, só com questões e comentários AUTORAIS (`qb_questoes`). O acervo de provas comprado
+  continua em português (`banco_questoes`) e não é traduzido. Só a área do QBank fica em inglês; o resto do site, em português.
+- Formato de importação: `QDM_QUESTION_SCHEMA.json`; lotes em `qbank/*.json`; importar com
+  `python3 ferramentas/qbank_importar.py qbank/lote.json --verificar` e depois `SUPABASE_TOKEN=... python3 ferramentas/qbank_importar.py qbank/lote.json`.
+  A importação nunca aprova nem publica; só `revisor_medico`/`admin` (campo `perfis.papel`) aprovam.
+- Cada resposta do aluno vira uma linha em `respostas` (só inclusão). Estrutura em `supabase/010_qbank_fundacao.sql`.
+
 ## Próximos passos combinados
 E-mail próprio via Resend (plano grátis) para o login, junto com login por impressão digital (passkey do
 Supabase, ainda experimental: manter e-mail e senha como alternativa, fixar a versão do supabase-js e ligar
