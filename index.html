@@ -301,6 +301,16 @@ body.gav-aberta{overflow:hidden}
 .gv-itens button:hover{background:var(--tint)}.gv-itens em{font-style:normal;color:var(--muted);flex:none}
 .gv-sub{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:10px 10px 2px}
 .gv-itens .gv-mais{color:var(--navy);font-weight:600}
+.cc-pg{max-width:980px;margin:0 auto;padding:24px 16px}.cc-pg h1{margin:0 0 6px}.cc-pg h2{margin:28px 0 4px}
+.cc-tipos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.cc-tipos div{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.cc-tipos small{color:var(--muted)}.cc-tipos p{margin:6px 0;font-size:14px}.cc-tipos em{font-style:normal;font-size:12px;font-weight:600;color:var(--accent)}
+.cc-filtros{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.cc-filtros select,.cc-filtros input,.cc-c select{font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text)}.cc-filtros input{flex:1;min-width:200px}
+.cc-lista{display:grid;gap:10px}.cc-c{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:12px 14px}
+.cc-c h3{margin:6px 0 2px;font-size:17px}.cc-c p{margin:2px 0}.cc-topo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
+.cc-st{font-weight:600;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--line)}.st-inscricoes{border-left-color:#1E8E5A}.st-inscricoes .cc-st{background:#1E8E5A;color:#fff}
+.st-edital{border-left-color:var(--gold)}.st-edital .cc-st{background:var(--gold);color:#1b1b1b}.st-autorizado{border-left-color:#487DB5}.st-autorizado .cc-st{background:#487DB5;color:#fff}
+.cc-d{font-size:14px}.cc-f{font-size:13px}.cc-tr{margin:8px 0;padding:8px 10px;border-left:3px solid var(--gold);background:var(--bg);font-size:13px}.cc-vazio{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
 .gv-er .er-cab{display:flex;align-items:center;gap:8px}.gv-er .er-cab img{height:24px;width:auto}.gv-er .er-d{display:none}
 :root[data-theme="dark"] .gv-er .er-l{display:none}:root[data-theme="dark"] .gv-er .er-d{display:block}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .gv-er .er-l{display:none}:root:not([data-theme="light"]) .gv-er .er-d{display:block}}
@@ -1625,6 +1635,62 @@ async function acaoCurso(a, v) {
   }
   render();
 }
+
+// ---- Concursos médicos: pacotes por edital + painel (coleta automática, conferência humana) ----
+const CC_ST = { previsto: 'Previsto', autorizado: 'Autorizado', edital: 'Edital publicado', inscricoes: 'Inscrições abertas', prova: 'Prova marcada', resultado: 'Resultado', encerrado: 'Encerrado' };
+const CC_TIPOS = [
+  ['Médico assistencial', 'Prefeituras, estados e hospitais públicos', 'Legislação do SUS · Saúde pública · Clínica ou especialidade do cargo · Português · Legislação local'],
+  ['Legislativo e Judiciário', 'Tribunais, Câmaras, Assembleias, MP', 'Direito Constitucional e Administrativo · Informática · Raciocínio lógico · Português · Medicina do trabalho e perícia'],
+  ['Médico perito', 'Polícia científica, IML', 'Medicina legal · Direito Penal e Processual Penal · Criminologia · Direitos humanos · Clínica'],
+  ['Perícia previdenciária', 'INSS e regimes próprios', 'Perícia médica · Legislação previdenciária · Direito Administrativo · Clínica']
+];
+let CC = { lista: null, erro: false, eq: false, conf: false };
+async function carregarCC() {
+  CC.eq = !!(sbUser && (await sb.rpc('meu_papel')).data in { editor: 1, admin: 1 });
+  let q = sb.from('concursos').select('*').order('atualizado_em', { ascending: false }).limit(500);
+  if (!CC.conf) q = q.eq('situacao', 'publicado');
+  const { data, error } = await q;
+  CC.erro = !!error; CC.lista = data || []; if (ui.tab === 'cc') render();
+}
+const ccData = d => d ? d.split('-').reverse().join('/') : '';
+function ccCard(c) {
+  const loc = [c.municipio, c.uf].filter(Boolean).join(' – ');
+  const conf = CC.conf && c.situacao !== 'publicado';
+  return `<article class="cc-c st-${c.status}"><div class="cc-topo"><span class="cc-st">${CC_ST[c.status] || c.status}</span>${loc ? `<span class="muted">${esc(loc)}</span>` : ''}</div>
+    <h3>${esc(c.orgao)}</h3>${c.cargo ? `<p>${esc(c.cargo)}</p>` : ''}
+    <p class="cc-d muted">${[c.banca && 'Banca: ' + esc(c.banca), c.vagas && c.vagas + ' vaga' + (c.vagas > 1 ? 's' : ''), c.salario && 'R$ ' + Number(c.salario).toLocaleString('pt-BR'),
+      c.inscricoes_fim && 'Inscrições até ' + ccData(c.inscricoes_fim), c.data_prova && 'Prova: ' + ccData(c.data_prova)].filter(Boolean).join(' · ')}</p>
+    <p class="cc-f">${c.link_edital ? `<a href="${esc(c.link_edital)}" target="_blank" rel="noopener">Edital</a> · ` : ''}Fonte: <a href="${esc(c.fonte_url)}" target="_blank" rel="noopener">${esc(c.fonte_nome)}</a>${c.fonte_data ? ' de ' + ccData(c.fonte_data) : ''}</p>
+    ${conf ? `${c.trecho ? `<blockquote class="cc-tr">${esc(c.trecho)}</blockquote>` : ''}<div class="row"><select data-cc-st="${c.id}">${Object.entries(CC_ST).map(([k, v]) => `<option value="${k}"${k === c.status ? ' selected' : ''}>${v}</option>`).join('')}</select>
+      <button class="primary" data-act="ccpub" data-v="${c.id}">Conferido: publicar</button><button class="ghost" data-act="ccdesc" data-v="${c.id}">Descartar</button></div>` : ''}</article>`;
+}
+function renderCC() {
+  if (CC.lista === null) { carregarCC(); }
+  const f = ui.ccf || {};
+  let l = (CC.lista || []).filter(c => CC.conf ? c.situacao === 'pendente' : true);
+  if (f.st) l = l.filter(c => c.status === f.st);
+  if (f.esf) l = l.filter(c => c.esfera === f.esf);
+  if (f.uf) l = l.filter(c => c.uf === f.uf);
+  if (f.t) { const t = f.t.toLowerCase(); l = l.filter(c => [c.orgao, c.cargo, c.municipio, c.banca].join(' ').toLowerCase().includes(t)); }
+  const ufs = [...new Set((CC.lista || []).map(c => c.uf).filter(Boolean))].sort();
+  const sel = (k, op, rot) => `<select data-ccf="${k}" aria-label="${rot}"><option value="">${rot}</option>${op.map(([v, n]) => `<option value="${v}"${f[k] === v ? ' selected' : ''}>${n}</option>`).join('')}</select>`;
+  return `<section class="cc-pg"><h1>Concursos médicos</h1>
+    <p class="muted">Preparação por edital: cada concurso cobra um conjunto diferente de matérias. Os pacotes juntam módulos comuns com o que é próprio de cada edital.</p>
+    <div class="cc-tipos">${CC_TIPOS.map(([n, o, m]) => `<div><b>${n}</b><small>${o}</small><p>${m}</p><em>Em breve</em></div>`).join('')}</div>
+    <h2>Painel de concursos</h2>
+    <p class="muted">Concursos com vagas para médicos, acompanhados em fontes oficiais (diários oficiais e sites das bancas) e conferidos pela nossa equipe antes de entrar aqui. Confirme sempre as datas no edital.</p>
+    ${CC.eq ? `<p><button class="ghost" data-act="ccconf">${CC.conf ? 'Ver o painel publicado' : 'Conferir novos concursos'}</button></p>` : ''}
+    <div class="cc-filtros">${sel('st', Object.entries(CC_ST).filter(([k]) => k !== 'encerrado'), 'Situação')}${sel('esf', [['municipal', 'Municipal'], ['estadual', 'Estadual'], ['federal', 'Federal'], ['militar', 'Militar']], 'Esfera')}${sel('uf', ufs.map(u => [u, u]), 'Estado')}
+      <input data-ccf="t" type="search" placeholder="Buscar órgão, cidade ou banca" value="${esc(f.t || '')}"></div>
+    <div class="cc-lista">${CC.lista === null ? '<p class="muted">Carregando…</p>' : CC.erro ? '<p class="muted">Não foi possível carregar o painel agora.</p>'
+      : l.length ? l.map(ccCard).join('') : `<p class="cc-vazio">${CC.conf ? 'Nenhum concurso aguardando conferência.' : (CC.lista.length ? 'Nenhum concurso com esses filtros.' : 'O painel está sendo montado. Em breve, os concursos com vagas para médicos aparecem aqui.')}</p>`}</div></section>`;
+}
+async function ccMarcar(id, situacao) {
+  const st = document.querySelector(`[data-cc-st="${id}"]`);
+  const { error } = await sb.from('concursos').update({ situacao, status: st ? st.value : undefined, conferido_por: sbUser.id, conferido_em: new Date().toISOString(), atualizado_em: new Date().toISOString() }).eq('id', id);
+  if (error) { alert('Não foi possível salvar.'); return; }
+  carregarCC();
+}
 function renderER() {
   return `<section class="er-pg"><img class="er-l" src="marca/evolve-rise-full-light.png" alt="QdMD Evolve & Rise — Challenge your limits."><img class="er-d" src="marca/evolve-rise-full-dark.png" alt="QdMD Evolve & Rise — Challenge your limits.">
   <h2>Questões clínicas comentadas, em inglês</h2>
@@ -1639,7 +1705,7 @@ function renderGaveta() {
     const ab = ui.gav === x.k;
     let itens = '';
     if (ab) itens = x.k === 'ec' ? (MENUS['Educação Continuada'] || []).map(gr => `<p class="gv-sub">${esc(gr.g)}</p>` + gr.i.map(([n, d]) => `<button data-act="prod" data-v="${esc(n)}"><span>${esc(n)}</span><em>${(d.match(/(\d+)h/) || [])[1]}h</em></button>`).join('')).join('') + '<button class="gv-mais" data-act="tab" data-v="c">Ver o catálogo completo</button>'
-      : (x.so ? [produto(x.so)] : PLANOS[x.g].itens).map(p => `<button data-act="prod" data-v="${esc(p.sigla)}"><span><b>${esc(p.sigla)}</b> ${esc(p.nome)}</span></button>`).join('');
+      : (x.k === 'conc' ? '<button data-act="tab" data-v="cc"><span><b>Painel de concursos</b> Previstos, editais e inscrições abertas</span></button>' : '') + (x.so ? [produto(x.so)] : PLANOS[x.g].itens).map(p => `<button data-act="prod" data-v="${esc(p.sigla)}"><span><b>${esc(p.sigla)}</b> ${esc(p.nome)}</span></button>`).join('');
     return `<div class="gv-sec${ab ? ' on' : ''}"><button class="gv-cab" data-act="gav" data-v="${x.k}" aria-expanded="${ab}">${x.rot}<i aria-hidden="true">${ab ? '−' : '+'}</i></button>${ab ? `<div class="gv-itens">${itens}</div>` : ''}</div>`;
   };
   g.innerHTML = `<div class="gv-fundo" data-act="gaveta"></div><aside class="gv" role="dialog" aria-label="Menu"><div class="gv-topo"><b>Menu</b><button class="gv-x" data-act="gaveta" aria-label="Fechar o menu">✕</button></div>
@@ -1652,7 +1718,7 @@ function render() {
   const vis = !liberado();
   const rec = recursos();
   if (ui.tab === 'p' && vis) ui.tab = 'h';
-  const PUB = ['h', 'p', 'c', 'pl', 'ec', 'termos', 'priv', 'er'];
+  const PUB = ['h', 'p', 'c', 'pl', 'ec', 'termos', 'priv', 'er', 'cc'];
   if (!PUB.includes(ui.tab) && !rec.includes(ui.tab)) ui.tab = 'h';
   if (!noPlano(ui.spec)) ui.spec = specsPlano()[0] || 0;
   const ini = PUB.includes(ui.tab);
@@ -1662,7 +1728,7 @@ function render() {
   renderAuth();
   renderGaveta();
   renderNav();
-  $('#main').innerHTML = (ui.pkOferta && S.user ? `<div class="pk-of" role="dialog" aria-label="Impressão digital"><b>Entrar mais rápido da próxima vez?</b><p>Use a impressão digital ou o reconhecimento de rosto deste celular em vez da senha.</p><div class="row"><button class="primary" data-act="pkativar">Ativar</button><button class="ghost" data-act="pknao">Agora não</button></div></div>` : '') + (ui.aviso ? `<p class="lg-msg" role="status">${esc(ui.aviso)}</p>` : '') + (ui.login && (!S.user || ui.authModo === 'nova') ? renderLogin() : ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'c' ? renderBarra() + renderMainC() : ui.tab === 'pl' ? renderProduto() : ui.tab === 'ec' ? renderCursoEC() : ui.tab === 'er' ? renderER() : ui.tab === 'termos' ? renderTermos() : ui.tab === 'priv' ? renderPrivacidade() : ui.tab === 'p' ? (planoAtual() && planoAtual().sigla === MEUS_CURSOS ? renderPainelCursos() : renderMainP()) : ui.tab === 'k' ? renderMainK() : ui.tab === 's' ? renderMainS() : renderMainU());
+  $('#main').innerHTML = (ui.pkOferta && S.user ? `<div class="pk-of" role="dialog" aria-label="Impressão digital"><b>Entrar mais rápido da próxima vez?</b><p>Use a impressão digital ou o reconhecimento de rosto deste celular em vez da senha.</p><div class="row"><button class="primary" data-act="pkativar">Ativar</button><button class="ghost" data-act="pknao">Agora não</button></div></div>` : '') + (ui.aviso ? `<p class="lg-msg" role="status">${esc(ui.aviso)}</p>` : '') + (ui.login && (!S.user || ui.authModo === 'nova') ? renderLogin() : ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'c' ? renderBarra() + renderMainC() : ui.tab === 'pl' ? renderProduto() : ui.tab === 'ec' ? renderCursoEC() : ui.tab === 'cc' ? renderCC() : ui.tab === 'er' ? renderER() : ui.tab === 'termos' ? renderTermos() : ui.tab === 'priv' ? renderPrivacidade() : ui.tab === 'p' ? (planoAtual() && planoAtual().sigla === MEUS_CURSOS ? renderPainelCursos() : renderMainP()) : ui.tab === 'k' ? renderMainK() : ui.tab === 's' ? renderMainS() : renderMainU());
   if (ui.tab === 'q' || ui.tab === 'f') renderDash();
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.v === ui.tab));
   $('#dash').parentElement.style.display = ui.tab === 'q' || ui.tab === 'f' ? '' : 'none';
@@ -1680,7 +1746,7 @@ document.body.addEventListener('click', e => {
   const a = b.dataset.act, v = b.dataset.v, id = b.dataset.id;
   if (a === 'ans' && arrastou) return;
   if (a !== 'assinar' && a !== 'comprar') ui.aviso = '';
-  if (!liberado() && ((a === 'tab' && !['h', 'c', 'pl', 'ec', 'termos', 'priv', 'er'].includes(v)) || a === 'spec')) { ui.login = true; save(); render(); return; }
+  if (!liberado() && ((a === 'tab' && !['h', 'c', 'pl', 'ec', 'termos', 'priv', 'er', 'cc'].includes(v)) || a === 'spec')) { ui.login = true; save(); render(); return; }
   if (a === 'tab') { if (ui.tab !== v) scrollTo(0, 0); ui.tab = v; if (v === 'termos' || v === 'priv') ui.login = false; }
   if (a === 'logo') ui.tab = S.user ? 'p' : 'h';
   if (a === 'bqmais') { bqMais(ui.spec); return; }
@@ -1709,6 +1775,8 @@ document.body.addEventListener('click', e => {
   if (a === 'ctx') { ui.ctx = v; ui.spec = specsPlano()[0] || 0; ui.tab = 'p'; }
   if (a === 'explorar') { ui.gaveta = true; ui.gav = 'grad'; }
   if (a === 'gaveta') ui.gaveta = !ui.gaveta;
+  if (a === 'ccconf') { CC.conf = !CC.conf; CC.lista = null; render(); return; }
+  if (a === 'ccpub' || a === 'ccdesc') { ccMarcar(v, a === 'ccpub' ? 'publicado' : 'descartado'); return; }
   if (a === 'gav') { ui.gav = ui.gav === v ? null : v; save(); renderGaveta(); return; }
   if (['prod', 'tab', 'login', 'signout', 'logo'].includes(a)) ui.gaveta = false;
   if (a === 'menuTopo') { ui.menu = ui.menu === v ? null : v; save(); render(); return; }
@@ -1758,7 +1826,11 @@ let toque = null, arrastou = false;
 document.body.addEventListener('touchstart', e => { const b = e.target.closest('.alt[data-l]:not([disabled])'); toque = b ? { b, x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
 document.body.addEventListener('touchend', e => { if (!toque) return; const t = e.changedTouches[0], dx = t.clientX - toque.x, dy = t.clientY - toque.y; if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) { riscar(toque.b); arrastou = true; setTimeout(() => { arrastou = false; }, 400); } toque = null; }, { passive: true });
 document.body.addEventListener('contextmenu', e => { const b = e.target.closest('.alt[data-l]:not([disabled])'); if (b) { e.preventDefault(); riscar(b); } });
+document.body.addEventListener('input', e => {
+  if (e.target.dataset.ccf === 't') { ui.ccf = { ...(ui.ccf || {}), t: e.target.value }; const l = document.querySelector('.cc-lista'); if (l) { const pos = e.target.selectionStart; render(); const i = document.querySelector('[data-ccf=t]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } } }
+});
 document.body.addEventListener('change', e => {
+  if (e.target.dataset.ccf && e.target.dataset.ccf !== 't') { ui.ccf = { ...(ui.ccf || {}), [e.target.dataset.ccf]: e.target.value }; render(); return; }
   if (e.target.dataset.bq) { const n = DATA.specs[ui.spec].nome, k = e.target.dataset.bq, f = (BQ.f[n] = BQ.f[n] || {}); f[k] = e.target.value; BQ.fim[n] = false; if (k === 'assunto') { f.topico = ''; render(); } return; } if (e.target.id === 'ctxsel') { ui.ctx = e.target.value; ui.spec = specsPlano()[0] || 0; ui.tab = 'q'; render(); return; } if (e.target.id === 'f') $('#ulist').innerHTML = updList(e.target.value); if (e.target.dataset.sd !== undefined) { ui.simDist[+e.target.dataset.sd] = Math.max(0, +e.target.value || 0); render(); } });
 
 function findItem(id) { return IDX[id] ? IDX[id].it : null; }
