@@ -54,7 +54,7 @@ Domínio: www.questoesdemedicina.com.br (DNS na Vercel). Todo push em `main` pub
 - Cada resposta do aluno vira uma linha em `respostas` (só inclusão). Estrutura em `supabase/010_qbank_fundacao.sql`.
 
 ## Próximos passos combinados
-E-mail próprio via Resend (plano grátis) para o login, junto com login por impressão digital (passkey do
-Supabase, ainda experimental: manter e-mail e senha como alternativa, fixar a versão do supabase-js e ligar
-Authentication › Passkeys no painel), depois pagamentos: assinaturas de 1 ou 2 anos
+Impressão digital (passkey do Supabase, experimental) ligada em 23/12/2026, ainda em teste: só aparece no domínio
+oficial para quem abre `/?digital=1` uma vez (chave `qdm_pk`); ao liberar para todos, tirar essa condição de `PK_OK`.
+E-mail e senha continuam como alternativa. Próximo: e-mail próprio via Resend (plano grátis) para o login, depois pagamentos: assinaturas de 1 ou 2 anos
 nos preparatórios e cursos avulsos/combos na Educação Continuada.
