@@ -1010,6 +1010,23 @@ const ERROS_AUTH = {
   'User already registered': 'Já existe uma conta com este e-mail. Use "Entrar" ou "Esqueci a senha".'
 };
 const erroAuth = e => ERROS_AUTH[e.message] || (/at least|characters/i.test(e.message) ? 'A senha precisa ter pelo menos 8 caracteres.' : /rate limit|seconds/i.test(e.message) ? 'Muitas tentativas. Aguarde alguns minutos e tente de novo.' : /valid email|invalid/i.test(e.message) ? 'Confira o e-mail informado.' : 'Não foi possível concluir. Tente novamente.');
+// Impressão digital (passkey). Em teste: só aparece no domínio oficial e com ?digital=1 (fica gravado no aparelho).
+if (/[?&]digital=1/.test(location.search)) localStorage.setItem('qdm_pk', '1');
+const PK_OK = () => !!window.PublicKeyCredential && /(^|\.)questoesdemedicina\.com\.br$/.test(location.hostname) && localStorage.getItem('qdm_pk') === '1';
+async function pkEntrar() {
+  ui.authOcupado = true; ui.authMsg = ''; render();
+  const r = await sb.auth.signInWithPasskey();
+  ui.authOcupado = false;
+  if (r.error) { ui.authMsg = 'Não foi possível entrar com a impressão digital. Use e-mail e senha.'; ui.authErro = true; console.error(r.error); }
+  else { ui.authMsg = ''; ui.authErro = false; }
+  render();
+}
+async function pkAtivar() {
+  const r = await sb.auth.registerPasskey();
+  if (r.error) { console.error(r.error); ui.aviso = 'Não foi possível ativar a impressão digital neste aparelho.'; }
+  else { localStorage.setItem('qdm_pk_ativo', '1'); ui.aviso = 'Pronto! Na próxima vez, toque em "Entrar com impressão digital".'; }
+  ui.gaveta = false; render();
+}
 function renderLogin() {
   const m = ui.authModo || 'entrar';
   const tit = { entrar: 'Entrar no QdM', cadastrar: 'Criar conta', esqueci: 'Recuperar senha', nova: 'Criar nova senha' }[m];
@@ -1028,6 +1045,7 @@ function renderLogin() {
   if (m === 'cadastrar') h += `<label class="lg-ck"><input type="checkbox" id="lgtermos"> <span>Li e aceito os <button type="button" class="lnk" data-act="tab" data-v="termos">Termos de Uso</button> e a <button type="button" class="lnk" data-act="tab" data-v="priv">Política de Privacidade</button>.</span></label>
     <label class="lg-ck"><input type="checkbox" id="lgnov"> <span>Quero receber novidades e ofertas do QdM por e-mail (opcional; posso cancelar quando quiser).</span></label>`;
   h += `<button class="primary" type="submit"${ui.authOcupado ? ' disabled' : ''}>${{ entrar: 'Entrar', cadastrar: 'Criar conta', esqueci: 'Enviar link', nova: 'Salvar senha' }[m]}</button></form><p class="lg-links">`;
+  if (m === 'entrar' && PK_OK()) h += `<button class="ghost pk-ent" data-act="pkentrar"${ui.authOcupado ? ' disabled' : ''}>Entrar com impressão digital</button>`;
   if (m === 'entrar') h += '<button class="ghost" data-act="authModo" data-v="cadastrar">Criar conta</button><button class="ghost" data-act="authModo" data-v="esqueci">Esqueci a senha</button>';
   else if (m !== 'nova') h += '<button class="ghost" data-act="authModo" data-v="entrar">Já tenho conta</button>';
   return h + '</p></section>';
@@ -1629,7 +1647,7 @@ function renderGaveta() {
     ${S.user ? `<button class="gv-lnk" data-act="tab" data-v="p">Meu painel</button>` : '<button class="primary gv-ent" data-act="login">Entrar ou criar conta</button>'}
     <p class="gv-tit">Cursos</p>${MENU_TOPO.map(sec).join('')}
     <button class="gv-er" data-act="tab" data-v="er"><img class="er-l" src="marca/evolve-rise-compact-light.png" alt=""><img class="er-d" src="marca/evolve-rise-compact-dark.png" alt=""><span><b>Evolve <span>&amp;</span> Rise</b><small>Questões comentadas em inglês · USMLE</small></span></button>
-    <div class="gv-pe"><button class="gv-lnk" data-act="theme">Alternar tema claro/escuro</button><button class="gv-lnk" data-act="tab" data-v="termos">Termos de Uso</button><button class="gv-lnk" data-act="tab" data-v="priv">Política de Privacidade</button>${S.user ? '<button class="gv-lnk" data-act="signout">Sair</button>' : ''}</div></aside>`;
+    <div class="gv-pe">${S.user && PK_OK() ? `<button class="gv-lnk" data-act="pkativar">${localStorage.getItem('qdm_pk_ativo') ? 'Cadastrar a impressão digital de novo' : 'Ativar entrada por impressão digital'}</button>` : ''}<button class="gv-lnk" data-act="theme">Alternar tema claro/escuro</button><button class="gv-lnk" data-act="tab" data-v="termos">Termos de Uso</button><button class="gv-lnk" data-act="tab" data-v="priv">Política de Privacidade</button>${S.user ? '<button class="gv-lnk" data-act="signout">Sair</button>' : ''}</div></aside>`;
 }
 function render() {
   const vis = !liberado();
@@ -1717,6 +1735,8 @@ document.body.addEventListener('click', e => {
   if (a === 'simFinish') { const sim = S.sims.find(x => x.id === id); if (sim && !sim.finalizado) { const oks = Object.values(sim.resp).filter(r => r.ok).length; sim.finalizado = new Date().toISOString(); sim.nota = Math.round(oks / sim.total * 100); } }
   if (a === 'login') { ui.login = true; ui.authModo = 'entrar'; ui.authMsg = ''; }
   if (a === 'authModo') { ui.authModo = v; ui.authMsg = ''; }
+  if (a === 'pkentrar') return pkEntrar();
+  if (a === 'pkativar') return pkAtivar();
   if (a === 'signout') { ui.login = false; ui.tab = 'h'; sb.auth.signOut(); }
   if (a === 'show') { S.fc[id + '_show'] = 1; }
   if (a === 'panel') ui.panel = ui.panel === v ? null : v;
