@@ -13,7 +13,7 @@ import sys, os, re, json
 sys.path.insert(0, os.path.dirname(__file__))
 from enviar_supabase import executar
 
-PROIBIDAS = re.compile(r'medgrupo|medcurso|medcel|afya|estrat[ée]gia|sanar|medcof|aristo|eu m[ée]dico residente|j\.?j\.? ?medicina|'
+PROIBIDAS = re.compile(r'medgrupo|medcurso|medcel|afya|estrat[ée]gia ?(med|concursos|educacional)|estrategia\.com|sanar|medcof|aristo|eu m[ée]dico residente|j\.?j\.? ?medicina|'
                        r'wikip[ée]dia|blog|resumo|passei direto|brainly|qconcursos|mediciner|uworld|amboss', re.I)
 PROIBIDAS_TEXTO = re.compile(r'medgrupo|medcurso|medcel|afya|estrat[ée]gia med|sanar|medcof|aristo|mediciner|uworld|amboss', re.I)
 lit = lambda s: 'null' if s is None else "'" + str(s).replace("'", "''") + "'"
