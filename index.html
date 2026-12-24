@@ -1104,7 +1104,7 @@ async function gMontar() {
   const bruto = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(24))));
   const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(bruto)))).map(b => b.toString(16).padStart(2, '0')).join('');
   gNonce = bruto;
-  google.accounts.id.initialize({ client_id: G_CLIENTE, nonce: hash, use_fedcm_for_prompt: true, cancel_on_tap_outside: true, callback: async r => {
+  google.accounts.id.initialize({ client_id: G_CLIENTE, nonce: hash, auto_select: false, callback: async r => {
     ui.authOcupado = true; ui.authMsg = ''; render();
     const { error } = await sb.auth.signInWithIdToken({ provider: 'google', token: r.credential, nonce: gNonce });
     ui.authOcupado = false;
@@ -1113,7 +1113,6 @@ async function gMontar() {
   const f = $('#lgform'), w = Math.min(400, Math.max(220, f ? f.clientWidth : 320));
   google.accounts.id.renderButton(el, { theme: 'outline', size: 'large', shape: 'rectangular', text: el.dataset.t, locale: 'pt-BR', width: w, logo_alignment: 'center' });
   if (el.nextElementSibling) el.nextElementSibling.style.display = 'none';
-  if ((ui.authModo || 'entrar') === 'entrar' && !ui.gPrompt) { ui.gPrompt = true; google.accounts.id.prompt(); }
 }
 // Reserva: o botão próprio só aparece se o script do Google não carregou (o redirecionamento pelo Supabase foi desligado no Google).
 function entrarGoogle() {
