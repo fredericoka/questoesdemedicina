@@ -310,7 +310,8 @@ body.gav-aberta{overflow:hidden}
 .cc-c h3{margin:6px 0 2px;font-size:17px}.cc-c p{margin:2px 0}.cc-topo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
 .cc-st{font-weight:600;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--line)}.st-inscricoes{border-left-color:#1E8E5A}.st-inscricoes .cc-st{background:#1E8E5A;color:#fff}
 .st-edital{border-left-color:var(--gold)}.st-edital .cc-st{background:var(--gold);color:#1b1b1b}.st-autorizado{border-left-color:#487DB5}.st-autorizado .cc-st{background:#487DB5;color:#fff}
-.cc-d{font-size:14px}.cc-f{font-size:13px}.cc-tr{margin:8px 0;padding:8px 10px;border-left:3px solid var(--gold);background:var(--bg);font-size:13px}.cc-pub{font-size:14px;font-weight:500}.cc-form{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:14px;margin:8px 0 16px;display:grid;gap:10px}.cc-form h3{margin:0}
+.cc-d{font-size:14px}.cc-f{font-size:13px}.cc-tr{margin:8px 0;padding:8px 10px;border-left:3px solid var(--gold);background:var(--bg);font-size:13px}.cc-pub{font-size:14px;font-weight:500}.md p{margin:8px 0}.md ul{margin:6px 0;padding-left:20px}.md li{margin:3px 0}.md-tab{overflow-x:auto;margin:8px 0}.md table{border-collapse:collapse;font-size:14px;min-width:100%}.md th,.md td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.md th{background:var(--bg)}
+.cc-form{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:14px;margin:8px 0 16px;display:grid;gap:10px}.cc-form h3{margin:0}
 .cc-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);flex:1;min-width:120px}.cc-form input,.cc-form select{font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
 .cc-l2{display:flex;flex-wrap:wrap;gap:10px}.cc-form .cc-chk{flex-direction:row;align-items:center;gap:8px;color:var(--text);font-size:15px}
 .cc-vazio{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
@@ -922,6 +923,31 @@ async function carregarQuestoes() {
     });
   });
 }
+// Markdown simples e seguro para os comentários (negrito, itálico, listas, tabelas, parágrafos).
+function mdCom(t) {
+  if (!t) return '';
+  const inl = x => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, '$1<i>$2</i>');
+  const out = []; const ls = t.replace(/\r/g, '').split('\n'); let i = 0;
+  while (i < ls.length) {
+    const l = ls[i];
+    if (/^\s*\|.*\|\s*$/.test(l)) {
+      const rows = []; while (i < ls.length && /^\s*\|.*\|\s*$/.test(ls[i])) rows.push(ls[i++]);
+      const cel = r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      const corpo = rows.filter(r => !/^\s*\|?\s*:?-{2,}/.test(r));
+      out.push('<div class="md-tab"><table>' + corpo.map((r, k) => '<tr>' + cel(r).map(c => k === 0 ? `<th>${inl(c)}</th>` : `<td>${inl(c)}</td>`).join('') + '</tr>').join('') + '</table></div>');
+      continue;
+    }
+    if (/^\s*[-*]\s+/.test(l)) {
+      const it = []; while (i < ls.length && /^\s*[-*]\s+/.test(ls[i])) it.push(ls[i++].replace(/^\s*[-*]\s+/, ''));
+      out.push('<ul>' + it.map(x => `<li>${inl(x)}</li>`).join('') + '</ul>'); continue;
+    }
+    if (/^#{1,4}\s/.test(l)) { out.push(`<p><b>${inl(l.replace(/^#+\s*/, ''))}</b></p>`); i++; continue; }
+    if (!l.trim()) { i++; continue; }
+    const par = []; while (i < ls.length && ls[i].trim() && !/^\s*([-*]\s|\|)/.test(ls[i]) && !/^#{1,4}\s/.test(ls[i])) par.push(ls[i++]);
+    out.push('<p>' + par.map(inl).join('<br>') + '</p>');
+  }
+  return '<div class="md">' + out.join('') + '</div>';
+}
 function incluirItem(si, q, imgs) {
   const sp = DATA.specs[si];
   let a = sp.assuntos.find(x => x.nome === q.assunto);
@@ -1128,7 +1154,7 @@ function renderItem(it, id) {
     if (d) {
       h += `<div class="res ${d.ok ? 'ok' : 'no'}">${d.ok ? 'Acertou' : 'Errou'}</div>`;
       const gl = it.tipo === 'mc' ? String.fromCharCode(65 + it.gab) : (it.gab ? 'Certo' : 'Errado');
-      h += `<div class="gab"><b>Gabarito: ${gl}</b><br>${esc(it.comentario || 'Comentário em elaboração.')}<div class="muted">Fonte: ${esc(it.fonte)} · ${esc(it.revisao)}</div></div>`;
+      h += `<div class="gab"><b>Gabarito: ${gl}</b>${it.comentario ? mdCom(it.comentario) : '<br>Comentário em elaboração.'}<div class="muted">Fonte: ${esc(it.fonte)} · ${esc(it.revisao)}</div></div>`;
     }
   }
   return h + '</div>';
@@ -1329,7 +1355,7 @@ function renderSimItem(sim, x, n) {
   });
   if (r) h += `<div class="res ${r.ok ? 'ok' : 'no'}">${r.ok ? 'Acertou' : 'Errou'}</div>`;
   else if (sim.finalizado) h += '<div class="res no">Não respondida</div>';
-  if (r || sim.finalizado) h += `<div class="gab"><b>Gabarito: ${it.tipo === 'mc' ? String.fromCharCode(65 + it.gab) : (it.gab ? 'Certo' : 'Errado')}</b><br>${esc(it.comentario)}<div class="muted">Fonte: ${esc(it.fonte)} · ${esc(it.revisao)}</div></div>`;
+  if (r || sim.finalizado) h += `<div class="gab"><b>Gabarito: ${it.tipo === 'mc' ? String.fromCharCode(65 + it.gab) : (it.gab ? 'Certo' : 'Errado')}</b>${it.comentario ? mdCom(it.comentario) : ''}<div class="muted">Fonte: ${esc(it.fonte)} · ${esc(it.revisao)}</div></div>`;
   return h + '</div>';
 }
 function renderSim(sim) {
