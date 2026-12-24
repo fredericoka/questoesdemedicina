@@ -986,7 +986,7 @@ async function bqTemas(nome, cond) {
 }
 async function bqResumo(nome) {
   BQ.res[nome] = 'carregando';
-  const { data, error } = await sb.rpc('banco_resumo', { p_esp: nome, p_v: 2 });
+  const { data, error } = await sb.rpc('banco_resumo', { p_esp: nome, p_v: 3 });
   BQ.res[nome] = error ? { total: 0, erro: true } : data;
   render();
 }
