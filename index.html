@@ -1115,10 +1115,9 @@ async function gMontar() {
   if (el.nextElementSibling) el.nextElementSibling.style.display = 'none';
   if ((ui.authModo || 'entrar') === 'entrar' && !ui.gPrompt) { ui.gPrompt = true; google.accounts.id.prompt(); }
 }
-async function entrarGoogle() {
-  ui.authOcupado = true; ui.authMsg = ''; render();
-  const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: 'select_account' } } });
-  if (error) { ui.authOcupado = false; ui.authMsg = 'Não foi possível abrir o login do Google. Tente de novo.'; ui.authErro = true; render(); }
+// Reserva: o botão próprio só aparece se o script do Google não carregou (o redirecionamento pelo Supabase foi desligado no Google).
+function entrarGoogle() {
+  ui.authMsg = 'Não foi possível carregar o login do Google agora. Recarregue a página ou entre com e-mail e senha.'; ui.authErro = true; render();
 }
 // Quem entrou pelo Google ainda não informou perfil nem aceitou os termos: tela curta na primeira entrada.
 function renderCompletar() {
