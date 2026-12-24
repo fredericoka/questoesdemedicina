@@ -75,6 +75,7 @@ Domínio: www.questoesdemedicina.com.br (DNS na Vercel). Todo push em `main` pub
 - Formato atual (24/12/2026): lista automática dos editais federais para médico (coletor `supabase/functions/coletar-concursos`,
   diário às 07:20 via pg_cron, some após 90 dias) + planilha semanal do Frederico (`ferramentas/modelo-concursos.xlsx`),
   importada com `python3 ferramentas/concursos_planilha.py planilha.xlsx --verificar` e depois `SUPABASE_TOKEN=... python3 ferramentas/concursos_planilha.py planilha.xlsx`.
+- 24/12/2026: esfera "distrital" (DF) acrescentada; no cadastro manual e na planilha, fonte oficial e link passaram a ser opcionais (decisão do Frederico). Sem link, o cartão não mostra "Ver a publicação oficial".
 
 ## Próximos passos combinados
 Impressão digital (passkey do Supabase, experimental) liberada para todos no domínio oficial em 24/12/2026 (antes só com `/?digital=1`). E-mail e senha continuam como alternativa. E-mail do login já sai pelo Resend (SMTP no Supabase: smtp.resend.com, remetente nao-responda@questoesdemedicina.com.br, DNS na Vercel; conferido em 24/12/2026). Próximo: pagamentos: assinaturas de 1 ou 2 anos

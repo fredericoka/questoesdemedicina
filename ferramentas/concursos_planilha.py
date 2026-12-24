@@ -14,7 +14,7 @@ COLS = ['Órgão', 'Cargo', 'Esfera', 'UF', 'Município', 'Situação', 'Banca',
         'Inscrições de', 'Inscrições até', 'Data da prova', 'Link do edital', 'Fonte oficial', 'Link da fonte', 'Data da publicação']
 SIT = {'previsto': 'previsto', 'autorizado': 'autorizado', 'edital publicado': 'edital', 'inscricoes abertas': 'inscricoes',
        'prova marcada': 'prova', 'resultado': 'resultado', 'encerrado': 'encerrado'}
-ESF = {'municipal', 'estadual', 'federal', 'militar'}
+ESF = {'municipal', 'estadual', 'distrital', 'federal', 'militar'}
 
 def sem_acento(t): return ''.join(c for c in unicodedata.normalize('NFD', str(t or '')) if unicodedata.category(c) != 'Mn').lower().strip()
 def data(v):
@@ -43,7 +43,6 @@ def ler(arq):
             if not sit: raise ValueError(f"situação inválida: {r['Situação']} (use: {', '.join(k.capitalize() for k in SIT)})")
             esf = sem_acento(r['Esfera']) or None
             if esf and esf not in ESF: raise ValueError(f"esfera inválida: {r['Esfera']}")
-            if not r['Fonte oficial'] or not r['Link da fonte']: raise ValueError('falta a fonte oficial e o link dela')
             cargo = str(r['Cargo'] or '').strip() or None
             linhas.append({
                 'chave': 'pl:' + re.sub(r'[^a-z0-9]+', '-', sem_acento(org + ' ' + (cargo or ''))).strip('-'),
@@ -51,8 +50,8 @@ def ler(arq):
                 'municipio': (str(r['Município'] or '').strip() or None), 'status': sit, 'banca': (str(r['Banca'] or '').strip() or None),
                 'vagas': int(num(r['Vagas'])) if num(r['Vagas']) is not None else None, 'salario': num(r['Salário (R$)']),
                 'inscricoes_ini': data(r['Inscrições de']), 'inscricoes_fim': data(r['Inscrições até']), 'data_prova': data(r['Data da prova']),
-                'link_edital': (str(r['Link do edital'] or '').strip() or None), 'fonte_nome': str(r['Fonte oficial']).strip(),
-                'fonte_url': str(r['Link da fonte']).strip(), 'fonte_data': data(r['Data da publicação']), 'situacao': 'publicado'})
+                'link_edital': (str(r['Link do edital'] or '').strip() or None), 'fonte_nome': (str(r['Fonte oficial'] or '').strip() or None),
+                'fonte_url': (str(r['Link da fonte'] or '').strip() or None), 'fonte_data': data(r['Data da publicação']), 'situacao': 'publicado'})
         except Exception as e:
             erros.append(f'Linha {n}: {e}')
     return linhas, erros
