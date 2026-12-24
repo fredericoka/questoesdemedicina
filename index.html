@@ -131,7 +131,7 @@ footer .lnk{color:inherit}
 .alt.ok{border-color:var(--green);background:var(--oktint)}
 .alt.no{border-color:var(--bad);background:var(--notint)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.enun{white-space:pre-line}.q-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}.q-top .badge{margin:0}.q-cab{font-size:13px;font-weight:600;color:var(--blue,#0B3C5D);letter-spacing:.01em}
+.enun{white-space:pre-line;text-align:justify;hyphens:auto}.gab .md p,.gab .md li{text-align:justify;hyphens:auto}.q-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}.q-top .badge{margin:0}.q-cab{font-size:13px;font-weight:600;color:var(--blue,#0B3C5D);letter-spacing:.01em}
 .alt.risc{text-decoration:line-through;opacity:.55;border-style:dashed}.alt{touch-action:pan-y}
 .bq-anos{margin:4px 0 12px;font-size:13px}.bq-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chip{padding:5px 11px;border-radius:999px;border:1px solid var(--line,#ccd);background:transparent;font:inherit;font-size:13px;cursor:pointer;color:inherit}.chip.on{background:#0B3C5D;color:#fff;border-color:#0B3C5D}.bq-dica{font-size:12px;margin:10px 0 0}.q-img{display:block;max-width:100%;height:auto;margin:12px 0;border-radius:8px;border:1px solid var(--line,#ddd)}
 .bq-fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}.bq-f{display:flex;flex-direction:column;gap:4px;font-size:13px}.bq-f select{width:100%;padding:8px;border-radius:8px}
@@ -958,7 +958,7 @@ function incluirItem(si, q, imgs) {
   const sp = DATA.specs[si];
   let a = sp.assuntos.find(x => x.nome === q.assunto);
   if (!a) sp.assuntos.push(a = { nome: q.assunto || 'Geral', itens: [] });
-  const it = { id: q.id, tipo: q.tipo, fonte: q.fonte || '', revisao: q.revisor ? 'revisado por ' + q.revisor + (q.data_revisao ? ' em ' + q.data_revisao : '') : (String(q.id).startsWith('QB-') && q.comentario ? '' : 'pendente de revisão médica') };
+  const it = { id: q.id, tipo: q.tipo, fonte: q.fonte || '', revisao: q.revisor ? 'revisado por ' + q.revisor + (q.data_revisao ? ' em ' + q.data_revisao : '') : '' };
   if (q.tipo === 'fc') { it.frente = q.frente; it.verso = q.verso; }
   else {
     it.enunciado = q.enunciado; it.comentario = q.comentario || '';
@@ -1207,7 +1207,7 @@ function renderTermos() {
     ['2. Cadastro', ['Para usar os recursos é preciso criar uma conta com dados verdadeiros. A conta é pessoal e intransferível; você é responsável por manter sua senha em sigilo e por tudo o que for feito com ela.', 'O compartilhamento de acesso com outras pessoas pode levar à suspensão da conta.']],
     ['3. Assinaturas e cursos', ['Os preparatórios são oferecidos como assinaturas de 1 ou 2 anos. Os cursos de Educação Continuada são vendidos individualmente ou em combos, com acesso por 12 meses a partir da compra.', 'Preços, formas de pagamento, renovação e cancelamento serão informados antes da contratação. Nas compras pela internet, você pode desistir em até 7 dias, conforme o Código de Defesa do Consumidor.']],
     ['3a. Troca e desistência', ['Desistência: em até 7 dias da compra, você pode desistir e receber o reembolso integral, conforme o art. 49 do Código de Defesa do Consumidor.', 'Troca: em até 7 dias da compra, você pode trocar, uma única vez, a assinatura por outra assinatura ou o curso por outro curso, de valor igual ou menor, pedindo à equipe pelos canais de contato. A validade continua contando da compra original. Troca para produto de maior valor exige o pagamento da diferença.', 'Após 7 dias, não há troca nem reembolso, salvo situações avaliadas pela equipe ou previstas em lei.']],
-    ['4. Natureza do conteúdo', ['O conteúdo tem finalidade educacional. Não substitui o julgamento clínico, as diretrizes vigentes nem a avaliação de cada caso, e não deve ser usado para decisões assistenciais.', 'Os cursos de Educação Continuada são cursos livres: não equivalem a pós-graduação, residência ou título de especialista. A aceitação de certificados para fins de licença ou progressão depende das regras de cada órgão.', 'Parte dos comentários é elaborada pela equipe QdM com apoio de inteligência artificial, a partir de fontes primárias. Se algo parecer errado ou confuso, use "Pedir revisão deste comentário": a equipe verifica e corrige quando necessário. Questões sem comentário revisado ou elaborado pela equipe aparecem como "pendente de revisão médica".']],
+    ['4. Natureza do conteúdo', ['O conteúdo tem finalidade educacional. Não substitui o julgamento clínico, as diretrizes vigentes nem a avaliação de cada caso, e não deve ser usado para decisões assistenciais.', 'Os cursos de Educação Continuada são cursos livres: não equivalem a pós-graduação, residência ou título de especialista. A aceitação de certificados para fins de licença ou progressão depende das regras de cada órgão.', 'Parte dos comentários é elaborada pela equipe QdM com apoio de inteligência artificial, a partir de fontes primárias. Se algo parecer errado ou confuso, use "Pedir revisão deste comentário": a equipe verifica e corrige quando necessário.']],
     ['5. Propriedade intelectual', ['Textos, questões, comentários, imagens e a marca QdM são protegidos. É proibido copiar, reproduzir, distribuir ou extrair o conteúdo, inclusive por meios automatizados, sem autorização por escrito.']],
     ['6. Conduta', ['Não é permitido tentar burlar a segurança da plataforma, acessar dados de outros usuários ou usar o serviço para fins ilícitos.']],
     ['7. Disponibilidade e alterações', ['Buscamos manter o serviço disponível, mas pode haver interrupções para manutenção. Estes termos podem ser atualizados; mudanças relevantes serão avisadas, e o uso continuado depende do novo aceite quando exigido.']],
@@ -1352,7 +1352,7 @@ function renderMainH() {
 function elig(si) { if (!noPlano(si)) return []; return itemsOf(si).filter(x => x.it.tipo !== 'fc').map(x => x.id); }
 function renderSimItem(sim, x, n) {
   const it = findItem(x.q), r = sim.resp[x.q];
-  let h = `<div class="card"><span class="badge">${n}. ${esc(DATA.specs[x.sp].nome)} · ${it.tipo === 'mc' ? 'Múltipla escolha' : 'Certo ou errado'}</span><div>${esc(it.enunciado)}</div>`;
+  let h = `<div class="card"><span class="badge">${n}. ${esc(DATA.specs[x.sp].nome)} · ${it.tipo === 'mc' ? 'Múltipla escolha' : 'Certo ou errado'}</span><div class="enun">${esc(it.enunciado)}</div>`;
   const opts = it.tipo === 'mc' ? it.alts.map((a, k) => ({ l: String.fromCharCode(65 + k), t: a, v: k })) : [{ l: 'C', t: 'Certo', v: 1 }, { l: 'E', t: 'Errado', v: 0 }];
   opts.forEach(o => {
     let cls = '';

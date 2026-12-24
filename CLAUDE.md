@@ -7,8 +7,8 @@ Domínio: www.questoesdemedicina.com.br (DNS na Vercel). Todo push em `main` pub
 - Textos do site e mensagens ao responsável em português do Brasil, com acentuação.
 - Mudanças visuais grandes vão primeiro para um ramo separado (prévia na Vercel) e só entram em `main` após aprovação.
 - A lista de especialidades (`DATA.specs` em `index.html`) só cresce no fim.
-- Conteúdo médico: toda questão tem fonte. Sem `revisor`, aparece como "pendente de revisão médica".
-  No lançamento, mudar `MOSTRAR_PENDENTES` para `false`.
+- Conteúdo médico: toda questão tem fonte. Não se mostra mais "pendente de revisão médica" (decisão de 24/12/2026);
+  o aluno pode pedir revisão do comentário.
 - Visual: seguir a skill `.claude/skills/frontend-design` e a identidade atual (Lexend; azul #0B3C5D e dourado #D9A21B da logo; trajetória em degraus na página inicial).
 
 ## Banco de questões
@@ -32,7 +32,7 @@ Domínio: www.questoesdemedicina.com.br (DNS na Vercel). Todo push em `main` pub
 - Gerados no claude.ai (Projeto "QdM – Comentários", instruções em `comentarios/INSTRUCOES_CLAUDE.md`), passo a passo em `comentarios/COMO_USAR.md`.
 - Lote: `SUPABASE_TOKEN=... python3 ferramentas/comentarios_lote.py --responsavel Nome` (reserva em `comentario_lotes`; prioridade 2025–2027, bancas principais, sem imagem).
 - Importar: `python3 ferramentas/comentarios_importar.py resposta.txt --verificar` e depois `SUPABASE_TOKEN=... ... --autor Nome`.
-- `comentarios/lotes/` e `comentarios/respostas/` têm texto licenciado: fora do git e do site. Comentário do banco (`QB-`) sem revisor não mostra aviso no comentário; o apoio de IA consta só nos Termos de Uso (decisão de 24/12/2026); o aluno pode "Pedir revisão deste comentário" (tabela `pedidos_revisao`, `supabase/014_pedidos_revisao.sql`).
+- `comentarios/lotes/` e `comentarios/respostas/` têm texto licenciado: fora do git e do site. Comentário sem revisor não mostra aviso no comentário; o apoio de IA consta só nos Termos de Uso (decisão de 24/12/2026); o aluno pode "Pedir revisão deste comentário" (tabela `pedidos_revisao`, `supabase/014_pedidos_revisao.sql`).
 
 ## Cursos de atualização (Educação Continuada)
 - Conteúdo em `cursos/<pasta>/curso.json` (aulas, materiais, prazo mínimo, nº de questões da prova final)
