@@ -94,6 +94,9 @@ h3{margin:24px 0 8px;font-size:17px;font-weight:600;color:var(--text)}
 .lg-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
 .lg-msg{background:var(--oktint);border-radius:10px;padding:10px 12px;margin:0 0 12px}
 .lg-msg.no{background:var(--notint)}
+.lg-g{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#1f1f1f;font:inherit;font-size:16px;font-weight:500;cursor:pointer}.lg-g:hover{background:#f6f8fb}
+.lg-ou{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:14px 0}.lg-ou::before,.lg-ou::after{content:'';flex:1;border-top:1px solid var(--line)}
+.lg select{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:16px}
 .pl-bt{display:flex;gap:6px}
 .cat-top{max-width:760px;margin-bottom:8px}
 .cat{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
@@ -1034,13 +1037,14 @@ async function entrarComSessao(session) {
   PROGRESSO.forEach(k => { S[k] = k === 'sims' ? [] : {}; });
   if (!sbUser) { S.user = null; CUR.aulas = {}; CUR.ev = []; CUR.provas = []; CUR.qs = {}; save(); return; }
   const [{ data: perfil }, { data: prog }, { data: mats }] = await Promise.all([
-    sb.from('perfis').select('nome').eq('id', sbUser.id).maybeSingle(),
+    sb.from('perfis').select('nome, perfil_profissional, termos_versao').eq('id', sbUser.id).maybeSingle(),
     sb.from('progresso').select('dados').eq('user_id', sbUser.id).maybeSingle(),
     sb.from('matriculas').select('produto, inicio, fim, criado_em, trocado_de').gte('fim', new Date().toISOString().slice(0, 10))
   ]);
   if (prog && prog.dados) PROGRESSO.forEach(k => { if (prog.dados[k]) S[k] = prog.dados[k]; });
   const hoje = new Date().toISOString().slice(0, 10);
-  S.user = { nome: (perfil && perfil.nome) || sbUser.email.split('@')[0], email: sbUser.email, produtos: (mats || []).filter(m => m.inicio <= hoje) };
+  S.user = { nome: (perfil && perfil.nome) || sbUser.email.split('@')[0], email: sbUser.email, produtos: (mats || []).filter(m => m.inicio <= hoje),
+    completar: !!perfil && !perfil.termos_versao, nomeG: (perfil && perfil.nome) || '' };
   const c = contextos(); if (!c.some(p => p.sigla === ui.ctx)) ui.ctx = c[0] ? c[0].sigla : null;
   ui.erroCarga = false;
   if (S.user.produtos.length) { try { await carregarQuestoes(); } catch (e) { console.error(e); ui.erroCarga = true; } }
@@ -1087,6 +1091,37 @@ async function pkAtivar() {
   else { localStorage.setItem('qdm_pk_ativo', '1'); ui.aviso = 'Pronto! Na próxima vez, toque em "Entrar com impressão digital".'; }
   ui.gaveta = false; render();
 }
+const G_ICONE = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+async function entrarGoogle() {
+  ui.authOcupado = true; ui.authMsg = ''; render();
+  const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: 'select_account' } } });
+  if (error) { ui.authOcupado = false; ui.authMsg = 'Não foi possível abrir o login do Google. Tente de novo.'; ui.authErro = true; render(); }
+}
+// Quem entrou pelo Google ainda não informou perfil nem aceitou os termos: tela curta na primeira entrada.
+function renderCompletar() {
+  const v = ui.cpv || {};
+  return `<section class="lg"><h2>Falta pouco</h2><p class="muted" style="margin:0 0 12px">Complete seu cadastro para começar a usar o QdM.</p>
+  ${ui.cpMsg ? `<p class="lg-msg no" role="status">${esc(ui.cpMsg)}</p>` : ''}<form id="cpform" novalidate>
+  <label class="lg-c"><span>Nome completo</span><input id="cpnome" autocomplete="name" value="${esc(v.nome != null ? v.nome : S.user.nomeG)}"></label>
+  <label class="lg-c"><span>Você é</span><select id="cpperfil"><option value="">Selecione</option>${[['estudante', 'Estudante de Medicina'], ['medico', 'Médico(a)'], ['outro', 'Outro profissional de saúde']].map(([k, t]) => `<option value="${k}"${v.perfil === k ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+  <label class="lg-c"><span>Celular com DDD (opcional)</span><input id="cpcel" type="tel" autocomplete="tel" value="${esc(v.cel || '')}"></label>
+  <label class="lg-ck"><input type="checkbox" id="cptermos"> <span>Li e aceito os <button type="button" class="lnk" data-act="tab" data-v="termos">Termos de Uso</button> e a <button type="button" class="lnk" data-act="tab" data-v="priv">Política de Privacidade</button>.</span></label>
+  <label class="lg-ck"><input type="checkbox" id="cpnov"> <span>Quero receber novidades e ofertas do QdM por e-mail (opcional; posso cancelar quando quiser).</span></label>
+  <button class="primary" type="submit">Continuar</button></form><p class="lg-links"><button class="ghost" data-act="signout">Sair</button></p></section>`;
+}
+async function enviarCompletar() {
+  const val = id => ($('#' + id) || {}).value || '';
+  const nome = val('cpnome').trim().replace(/\s+/g, ' '), perfil = val('cpperfil'), cel = val('cpcel').replace(/\D/g, '');
+  ui.cpv = { nome, perfil, cel: val('cpcel') };
+  const falha = m => { ui.cpMsg = m; render(); };
+  if (nome.split(' ').length < 2) return falha('Informe seu nome completo (nome e sobrenome).');
+  if (!perfil) return falha('Selecione se você é estudante, médico(a) ou outro profissional de saúde.');
+  if (cel && !/^\d{10,11}$/.test(cel)) return falha('Confira o celular: informe DDD e número, só com dígitos.');
+  if (!$('#cptermos').checked) return falha('Para continuar, é preciso aceitar os Termos de Uso e a Política de Privacidade.');
+  const { error } = await sb.rpc('completar_cadastro', { p_nome: nome, p_perfil: perfil, p_celular: cel || null, p_termos: TERMOS_VERSAO, p_novidades: $('#cpnov').checked });
+  if (error) return falha('Não foi possível salvar agora. Tente de novo.');
+  S.user.completar = false; S.user.nome = nome; ui.cpMsg = ''; ui.cpv = null; ui.tab = 'p'; render();
+}
 function renderLogin() {
   const m = ui.authModo || 'entrar';
   const tit = { entrar: 'Entrar no QdM', cadastrar: 'Criar conta', esqueci: 'Recuperar senha', nova: 'Criar nova senha' }[m];
@@ -1105,6 +1140,7 @@ function renderLogin() {
   if (m === 'cadastrar') h += `<label class="lg-ck"><input type="checkbox" id="lgtermos"> <span>Li e aceito os <button type="button" class="lnk" data-act="tab" data-v="termos">Termos de Uso</button> e a <button type="button" class="lnk" data-act="tab" data-v="priv">Política de Privacidade</button>.</span></label>
     <label class="lg-ck"><input type="checkbox" id="lgnov"> <span>Quero receber novidades e ofertas do QdM por e-mail (opcional; posso cancelar quando quiser).</span></label>`;
   h += `<button class="primary" type="submit"${ui.authOcupado ? ' disabled' : ''}>${{ entrar: 'Entrar', cadastrar: 'Criar conta', esqueci: 'Enviar link', nova: 'Salvar senha' }[m]}</button></form><p class="lg-links">`;
+  if (m === 'entrar' || m === 'cadastrar') h = h.replace('<form id="lgform"', `<button type="button" class="lg-g" data-act="google"${ui.authOcupado ? ' disabled' : ''}>${G_ICONE}<span>${m === 'cadastrar' ? 'Criar conta com Google' : 'Entrar com Google'}</span></button><p class="lg-ou"><span>ou</span></p><form id="lgform"`);
   if (m === 'entrar' && PK_OK() && localStorage.getItem('qdm_pk_ativo')) h += `<button class="ghost pk-ent" data-act="pkentrar"${ui.authOcupado ? ' disabled' : ''}>Entrar com impressão digital</button>`;
   if (m === 'entrar') h += '<button class="ghost" data-act="authModo" data-v="cadastrar">Criar conta</button><button class="ghost" data-act="authModo" data-v="esqueci">Esqueci a senha</button>';
   else if (m !== 'nova') h += '<button class="ghost" data-act="authModo" data-v="entrar">Já tenho conta</button>';
@@ -1237,7 +1273,7 @@ function renderTermos() {
 function renderPrivacidade() {
   return legal('Política de Privacidade', [
     ['1. Controlador', [`${EMPRESA}, responsável pelo QdM. Para exercer seus direitos ou tirar dúvidas: ${CONTATO}.`]],
-    ['2. Dados que coletamos', ['No cadastro: nome completo, e-mail, senha (guardada de forma criptografada), perfil (estudante, médico ou outro profissional de saúde) e, se você informar, celular.', 'No uso: respostas, desempenho, flashcards, simulados e datas de acesso, para mostrar seu progresso.', 'Na primeira compra: CPF e os dados exigidos pelo meio de pagamento e pela emissão de nota fiscal. Os dados do cartão são tratados pelo meio de pagamento, não pelo QdM.']],
+    ['2. Dados que coletamos', ['No cadastro: nome completo, e-mail, senha (guardada de forma criptografada), perfil (estudante, médico ou outro profissional de saúde) e, se você informar, celular.', 'Se você entrar com sua conta Google, recebemos do Google apenas seu nome, e-mail e foto de perfil. Não temos acesso à sua senha do Google, nem a e-mails, arquivos ou contatos.', 'No uso: respostas, desempenho, flashcards, simulados e datas de acesso, para mostrar seu progresso.', 'Na primeira compra: CPF e os dados exigidos pelo meio de pagamento e pela emissão de nota fiscal. Os dados do cartão são tratados pelo meio de pagamento, não pelo QdM.']],
     ['3. Para que usamos', ['Criar e manter sua conta; liberar o conteúdo contratado; mostrar seu desempenho; emitir recibos, notas fiscais e certificados; dar suporte; cumprir obrigações legais; e, somente com sua autorização, enviar novidades e ofertas.']],
     ['4. Bases legais (LGPD)', ['Execução de contrato (conta, conteúdo, progresso e certificados), cumprimento de obrigação legal (dados fiscais), legítimo interesse (segurança e prevenção de fraudes) e consentimento (novidades e ofertas por e-mail).']],
     ['5. Compartilhamento', ['Usamos fornecedores que tratam dados em nosso nome: hospedagem do site, banco de dados e autenticação (Supabase, com servidores em São Paulo), envio de e-mails (Resend) e, quando houver, meio de pagamento. Não vendemos seus dados.']],
@@ -1797,7 +1833,7 @@ function render() {
   renderAuth();
   renderGaveta();
   renderNav();
-  $('#main').innerHTML = (ui.pkOferta && S.user ? `<div class="pk-of" role="dialog" aria-label="Impressão digital"><b>Entrar mais rápido da próxima vez?</b><p>Use a impressão digital ou o reconhecimento de rosto deste celular em vez da senha.</p><div class="row"><button class="primary" data-act="pkativar">Ativar</button><button class="ghost" data-act="pknao">Agora não</button></div></div>` : '') + (ui.aviso ? `<p class="lg-msg" role="status">${esc(ui.aviso)}</p>` : '') + (ui.login && (!S.user || ui.authModo === 'nova') ? renderLogin() : ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'c' ? renderBarra() + renderMainC() : ui.tab === 'pl' ? renderProduto() : ui.tab === 'ec' ? renderCursoEC() : ui.tab === 'cc' ? renderCC() : ui.tab === 'er' ? renderER() : ui.tab === 'termos' ? renderTermos() : ui.tab === 'priv' ? renderPrivacidade() : ui.tab === 'p' ? (planoAtual() && planoAtual().sigla === MEUS_CURSOS ? renderPainelCursos() : renderMainP()) : ui.tab === 'k' ? renderMainK() : ui.tab === 's' ? renderMainS() : renderMainU());
+  $('#main').innerHTML = (ui.pkOferta && S.user ? `<div class="pk-of" role="dialog" aria-label="Impressão digital"><b>Entrar mais rápido da próxima vez?</b><p>Use a impressão digital ou o reconhecimento de rosto deste celular em vez da senha.</p><div class="row"><button class="primary" data-act="pkativar">Ativar</button><button class="ghost" data-act="pknao">Agora não</button></div></div>` : '') + (ui.aviso ? `<p class="lg-msg" role="status">${esc(ui.aviso)}</p>` : '') + (ui.login && (!S.user || ui.authModo === 'nova') ? renderLogin() : S.user && S.user.completar && ui.tab !== 'termos' && ui.tab !== 'priv' ? renderCompletar() : ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'c' ? renderBarra() + renderMainC() : ui.tab === 'pl' ? renderProduto() : ui.tab === 'ec' ? renderCursoEC() : ui.tab === 'cc' ? renderCC() : ui.tab === 'er' ? renderER() : ui.tab === 'termos' ? renderTermos() : ui.tab === 'priv' ? renderPrivacidade() : ui.tab === 'p' ? (planoAtual() && planoAtual().sigla === MEUS_CURSOS ? renderPainelCursos() : renderMainP()) : ui.tab === 'k' ? renderMainK() : ui.tab === 's' ? renderMainS() : renderMainU());
   if (ui.tab === 'q' || ui.tab === 'f') renderDash();
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.v === ui.tab));
   $('#dash').parentElement.style.display = ui.tab === 'q' || ui.tab === 'f' ? '' : 'none';
@@ -1807,6 +1843,7 @@ function render() {
   $('#right').classList.toggle('collapsed', !ui.open.right);
   if (ui.login && !ui.authMsg) { const n = $('#lgform input'); if (n && !n.value && document.activeElement !== n) n.focus(); }
   const lf = $('#lgform'); if (lf) lf.onsubmit = ev => { ev.preventDefault(); enviarLogin(); };
+  const cf = $('#cpform'); if (cf) cf.onsubmit = ev => { ev.preventDefault(); enviarCompletar(); };
   const f = $('#f'); if (f) f.onchange = () => { $('#ulist').innerHTML = updList(f.value); };
 }
 
@@ -1876,6 +1913,7 @@ document.body.addEventListener('click', e => {
   if (a === 'authModo') { ui.authModo = v; ui.authMsg = ''; }
   if (a === 'pkentrar') return pkEntrar();
   if (a === 'pkativar') { ui.pkOferta = false; return pkAtivar(); }
+  if (a === 'google') return entrarGoogle();
   if (a === 'pknao') { ui.pkOferta = false; localStorage.setItem('qdm_pk_nao', '1'); }
   if (a === 'signout') { ui.login = false; ui.tab = 'h'; sb.auth.signOut(); }
   if (a === 'show') { S.fc[id + '_show'] = 1; }
