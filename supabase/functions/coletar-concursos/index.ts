@@ -13,12 +13,15 @@ function statusPorTexto(t: string): string {
   if (/autoriza/.test(s)) return 'autorizado';
   return 'edital';
 }
-const ehMedico = (t: string) => /m[ée]dic[oa]s?\b/i.test(t) && /concurso|processo seletivo/i.test(t) && !/veterin/i.test(t);
+// Só cargos de MÉDICO (não professor de medicina, não veterinário, não a "junta médica" da posse).
+const CARGO_MEDICO = /(cargo|emprego|fun[çc][ãa]o)\s+(p[úu]blico\s+)?de\s+m[ée]dic|m[ée]dic[oa]s?\s*[-–(/:]\s*[a-zçãéêíóú]|m[ée]dic[oa]s?\s+(legista|perit|especialista|cl[íi]nic|plantonista|do trabalho|da fam[íi]lia|psiquiatra|pediatra|cirurgi|anestesi|ginecolog|intensivista|radiolog|ortoped|cardiolog|generalista|auditor|regulador)|perit[oa]s?\s+m[ée]dic|m[ée]dic[oa]\s+legista/i;
+const NAO = /veterin|docente|magist[ée]rio|professor|m[ée]dic[oa]\s+oficial|junta\s+m[ée]dica|inspe[çc][ãa]o\s+m[ée]dica|atestado\s+m[ée]dico|per[íi]cia\s+m[ée]dica\s+oficial/i;
+const ehMedico = (t: string) => /concurso|processo seletivo/i.test(t) && CARGO_MEDICO.test(t.replace(NAO, ' ')) && !/docente|magist[ée]rio|professor/i.test(t.slice(0, 250));
 
 // Diário Oficial da União, seção 3 (editais), busca pública da Imprensa Nacional.
 async function dou(): Promise<any[]> {
   const out: any[] = [];
-  for (const q of ['"cargo de médico"', 'edital concurso médico', 'processo seletivo médico']) {
+  for (const q of ['"cargo de médico"', 'edital concurso médico', 'processo seletivo médico', '"médico legista"', '"perito médico"', '"médico especialista" concurso']) {
     const u = `https://www.in.gov.br/consulta/-/buscar/dou?q=${encodeURIComponent(q)}&s=do3&exactDate=semana&sortType=0&delta=50`;
     const r = await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0 (QdM painel de concursos)' } });
     diag.push('dou ' + r.status);
