@@ -531,3 +531,16 @@ begin
   into r;
   return r;
 end $$;
+
+-- Ajustes de 24/12/2026: manifestações genéricas e condições de outra área
+insert into public.banco_cond_oculta values
+('Gastroenterologia', 'Febre'),
+('Gastroenterologia', 'Choque'),
+('Gastroenterologia', 'Ingestão de cáusticos'),
+('Gastroenterologia', 'Anemias carenciais'),
+('Cirurgia do aparelho digestivo', 'Febre'),
+('Oncologia Clínica', 'Febre'),
+('Medicina do adolescente', 'Febre'),
+('Medicina intensiva e emergência', 'Febre'),
+('Infectologia', 'Choque')
+on conflict do nothing;
