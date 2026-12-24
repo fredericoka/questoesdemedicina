@@ -32,7 +32,7 @@ Domínio: www.questoesdemedicina.com.br (DNS na Vercel). Todo push em `main` pub
 - Gerados no claude.ai (Projeto "QdM – Comentários", instruções em `comentarios/INSTRUCOES_CLAUDE.md`), passo a passo em `comentarios/COMO_USAR.md`.
 - Lote: `SUPABASE_TOKEN=... python3 ferramentas/comentarios_lote.py --responsavel Nome` (reserva em `comentario_lotes`; prioridade 2025–2027, bancas principais, sem imagem).
 - Importar: `python3 ferramentas/comentarios_importar.py resposta.txt --verificar` e depois `SUPABASE_TOKEN=... ... --autor Nome`.
-- `comentarios/lotes/` e `comentarios/respostas/` têm texto licenciado: fora do git e do site. Comentário do banco (`QB-`) sem revisor aparece como "elaborado pela equipe QdM com apoio de IA" (decisão de 24/12/2026); o aluno pode "Pedir revisão deste comentário" (tabela `pedidos_revisao`, `supabase/014_pedidos_revisao.sql`).
+- `comentarios/lotes/` e `comentarios/respostas/` têm texto licenciado: fora do git e do site. Comentário do banco (`QB-`) sem revisor não mostra aviso no comentário; o apoio de IA consta só nos Termos de Uso (decisão de 24/12/2026); o aluno pode "Pedir revisão deste comentário" (tabela `pedidos_revisao`, `supabase/014_pedidos_revisao.sql`).
 
 ## Cursos de atualização (Educação Continuada)
 - Conteúdo em `cursos/<pasta>/curso.json` (aulas, materiais, prazo mínimo, nº de questões da prova final)

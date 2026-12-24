@@ -958,7 +958,7 @@ function incluirItem(si, q, imgs) {
   const sp = DATA.specs[si];
   let a = sp.assuntos.find(x => x.nome === q.assunto);
   if (!a) sp.assuntos.push(a = { nome: q.assunto || 'Geral', itens: [] });
-  const it = { id: q.id, tipo: q.tipo, fonte: q.fonte || '', revisao: q.revisor ? 'revisado por ' + q.revisor + (q.data_revisao ? ' em ' + q.data_revisao : '') : (String(q.id).startsWith('QB-') && q.comentario ? 'comentário elaborado pela equipe QdM com apoio de IA' : 'pendente de revisão médica') };
+  const it = { id: q.id, tipo: q.tipo, fonte: q.fonte || '', revisao: q.revisor ? 'revisado por ' + q.revisor + (q.data_revisao ? ' em ' + q.data_revisao : '') : (String(q.id).startsWith('QB-') && q.comentario ? '' : 'pendente de revisão médica') };
   if (q.tipo === 'fc') { it.frente = q.frente; it.verso = q.verso; }
   else {
     it.enunciado = q.enunciado; it.comentario = q.comentario || '';
@@ -1144,7 +1144,7 @@ function renderItem(it, id) {
     h += `<div class="flip">${esc(it.frente)}</div>`;
     if (!st && !S.fc[id + '_show']) h += `<div class="row"><button class="ghost" data-act="show" data-id="${id}">Mostrar verso</button></div>`;
     else {
-      h += `<div class="gab">${esc(it.verso)}<div class="muted">Fonte: ${esc(it.fonte)} · ${esc(it.revisao)}${it.comentario ? pedRevHtml(it.id) : ''}</div></div>`;
+      h += `<div class="gab">${esc(it.verso)}<div class="muted">Fonte: ${esc(it.fonte)}${it.revisao ? ' · ' + esc(it.revisao) : ''}${it.comentario ? pedRevHtml(it.id) : ''}</div></div>`;
       if (!st) h += `<div class="row"><button class="primary" data-act="fc" data-id="${id}" data-v="k">Sabia</button><button class="ghost" data-act="fc" data-id="${id}" data-v="n">Não sabia</button></div>`;
       else h += `<p class="muted">Marcado como: ${st === 'k' ? 'sabia' : 'não sabia'}</p>`;
     }
@@ -1160,7 +1160,7 @@ function renderItem(it, id) {
     if (d) {
       h += `<div class="res ${d.ok ? 'ok' : 'no'}">${d.ok ? 'Acertou' : 'Errou'}</div>`;
       const gl = it.tipo === 'mc' ? String.fromCharCode(65 + it.gab) : (it.gab ? 'Certo' : 'Errado');
-      h += `<div class="gab"><b>Gabarito: ${gl}</b>${it.comentario ? mdCom(it.comentario) : '<br>Comentário em elaboração.'}<div class="muted">Fonte: ${esc(it.fonte)} · ${esc(it.revisao)}${it.comentario ? pedRevHtml(it.id) : ''}</div></div>`;
+      h += `<div class="gab"><b>Gabarito: ${gl}</b>${it.comentario ? mdCom(it.comentario) : '<br>Comentário em elaboração.'}<div class="muted">Fonte: ${esc(it.fonte)}${it.revisao ? ' · ' + esc(it.revisao) : ''}${it.comentario ? pedRevHtml(it.id) : ''}</div></div>`;
     }
   }
   return h + '</div>';
@@ -1207,7 +1207,7 @@ function renderTermos() {
     ['2. Cadastro', ['Para usar os recursos é preciso criar uma conta com dados verdadeiros. A conta é pessoal e intransferível; você é responsável por manter sua senha em sigilo e por tudo o que for feito com ela.', 'O compartilhamento de acesso com outras pessoas pode levar à suspensão da conta.']],
     ['3. Assinaturas e cursos', ['Os preparatórios são oferecidos como assinaturas de 1 ou 2 anos. Os cursos de Educação Continuada são vendidos individualmente ou em combos, com acesso por 12 meses a partir da compra.', 'Preços, formas de pagamento, renovação e cancelamento serão informados antes da contratação. Nas compras pela internet, você pode desistir em até 7 dias, conforme o Código de Defesa do Consumidor.']],
     ['3a. Troca e desistência', ['Desistência: em até 7 dias da compra, você pode desistir e receber o reembolso integral, conforme o art. 49 do Código de Defesa do Consumidor.', 'Troca: em até 7 dias da compra, você pode trocar, uma única vez, a assinatura por outra assinatura ou o curso por outro curso, de valor igual ou menor, pedindo à equipe pelos canais de contato. A validade continua contando da compra original. Troca para produto de maior valor exige o pagamento da diferença.', 'Após 7 dias, não há troca nem reembolso, salvo situações avaliadas pela equipe ou previstas em lei.']],
-    ['4. Natureza do conteúdo', ['O conteúdo tem finalidade educacional. Não substitui o julgamento clínico, as diretrizes vigentes nem a avaliação de cada caso, e não deve ser usado para decisões assistenciais.', 'Os cursos de Educação Continuada são cursos livres: não equivalem a pós-graduação, residência ou título de especialista. A aceitação de certificados para fins de licença ou progressão depende das regras de cada órgão.', 'Parte dos comentários é elaborada pela equipe QdM com apoio de inteligência artificial, a partir de fontes primárias, e identificada como tal. Se algo parecer errado ou confuso, use "Pedir revisão deste comentário": a equipe verifica e corrige quando necessário. Questões sem comentário revisado ou elaborado pela equipe aparecem como "pendente de revisão médica".']],
+    ['4. Natureza do conteúdo', ['O conteúdo tem finalidade educacional. Não substitui o julgamento clínico, as diretrizes vigentes nem a avaliação de cada caso, e não deve ser usado para decisões assistenciais.', 'Os cursos de Educação Continuada são cursos livres: não equivalem a pós-graduação, residência ou título de especialista. A aceitação de certificados para fins de licença ou progressão depende das regras de cada órgão.', 'Parte dos comentários é elaborada pela equipe QdM com apoio de inteligência artificial, a partir de fontes primárias. Se algo parecer errado ou confuso, use "Pedir revisão deste comentário": a equipe verifica e corrige quando necessário. Questões sem comentário revisado ou elaborado pela equipe aparecem como "pendente de revisão médica".']],
     ['5. Propriedade intelectual', ['Textos, questões, comentários, imagens e a marca QdM são protegidos. É proibido copiar, reproduzir, distribuir ou extrair o conteúdo, inclusive por meios automatizados, sem autorização por escrito.']],
     ['6. Conduta', ['Não é permitido tentar burlar a segurança da plataforma, acessar dados de outros usuários ou usar o serviço para fins ilícitos.']],
     ['7. Disponibilidade e alterações', ['Buscamos manter o serviço disponível, mas pode haver interrupções para manutenção. Estes termos podem ser atualizados; mudanças relevantes serão avisadas, e o uso continuado depende do novo aceite quando exigido.']],
@@ -1361,7 +1361,7 @@ function renderSimItem(sim, x, n) {
   });
   if (r) h += `<div class="res ${r.ok ? 'ok' : 'no'}">${r.ok ? 'Acertou' : 'Errou'}</div>`;
   else if (sim.finalizado) h += '<div class="res no">Não respondida</div>';
-  if (r || sim.finalizado) h += `<div class="gab"><b>Gabarito: ${it.tipo === 'mc' ? String.fromCharCode(65 + it.gab) : (it.gab ? 'Certo' : 'Errado')}</b>${it.comentario ? mdCom(it.comentario) : ''}<div class="muted">Fonte: ${esc(it.fonte)} · ${esc(it.revisao)}${it.comentario ? pedRevHtml(it.id) : ''}</div></div>`;
+  if (r || sim.finalizado) h += `<div class="gab"><b>Gabarito: ${it.tipo === 'mc' ? String.fromCharCode(65 + it.gab) : (it.gab ? 'Certo' : 'Errado')}</b>${it.comentario ? mdCom(it.comentario) : ''}<div class="muted">Fonte: ${esc(it.fonte)}${it.revisao ? ' · ' + esc(it.revisao) : ''}${it.comentario ? pedRevHtml(it.id) : ''}</div></div>`;
   return h + '</div>';
 }
 function renderSim(sim) {
