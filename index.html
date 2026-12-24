@@ -310,7 +310,10 @@ body.gav-aberta{overflow:hidden}
 .cc-c h3{margin:6px 0 2px;font-size:17px}.cc-c p{margin:2px 0}.cc-topo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
 .cc-st{font-weight:600;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--line)}.st-inscricoes{border-left-color:#1E8E5A}.st-inscricoes .cc-st{background:#1E8E5A;color:#fff}
 .st-edital{border-left-color:var(--gold)}.st-edital .cc-st{background:var(--gold);color:#1b1b1b}.st-autorizado{border-left-color:#487DB5}.st-autorizado .cc-st{background:#487DB5;color:#fff}
-.cc-d{font-size:14px}.cc-f{font-size:13px}.cc-tr{margin:8px 0;padding:8px 10px;border-left:3px solid var(--gold);background:var(--bg);font-size:13px}.cc-vazio{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+.cc-d{font-size:14px}.cc-f{font-size:13px}.cc-tr{margin:8px 0;padding:8px 10px;border-left:3px solid var(--gold);background:var(--bg);font-size:13px}.cc-form{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:14px;margin:8px 0 16px;display:grid;gap:10px}.cc-form h3{margin:0}
+.cc-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);flex:1;min-width:120px}.cc-form input,.cc-form select{font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.cc-l2{display:flex;flex-wrap:wrap;gap:10px}.cc-form .cc-chk{flex-direction:row;align-items:center;gap:8px;color:var(--text);font-size:15px}
+.cc-vazio{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
 .gv-er .er-cab{display:flex;align-items:center;gap:8px}.gv-er .er-cab img{height:24px;width:auto}.gv-er .er-d{display:none}
 :root[data-theme="dark"] .gv-er .er-l{display:none}:root[data-theme="dark"] .gv-er .er-d{display:block}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .gv-er .er-l{display:none}:root:not([data-theme="light"]) .gv-er .er-d{display:block}}
@@ -1679,11 +1682,32 @@ function renderCC() {
     <div class="cc-tipos">${CC_TIPOS.map(([n, o, m]) => `<div><b>${n}</b><small>${o}</small><p>${m}</p><em>Em breve</em></div>`).join('')}</div>
     <h2>Painel de concursos</h2>
     <p class="muted">Concursos com vagas para médicos, acompanhados em fontes oficiais (diários oficiais e sites das bancas) e conferidos pela nossa equipe antes de entrar aqui. Confirme sempre as datas no edital.</p>
-    ${CC.eq ? `<p><button class="ghost" data-act="ccconf">${CC.conf ? 'Ver o painel publicado' : 'Conferir novos concursos'}</button></p>` : ''}
+    ${CC.eq ? `<p class="row"><button class="ghost" data-act="ccconf">${CC.conf ? 'Ver o painel publicado' : 'Conferir novos concursos'}</button><button class="ghost" data-act="ccnovo">${ui.ccNovo ? 'Fechar cadastro' : 'Cadastrar concurso'}</button></p>${ui.ccNovo ? ccForm() : ''}` : ''}
     <div class="cc-filtros">${sel('st', Object.entries(CC_ST).filter(([k]) => k !== 'encerrado'), 'Situação')}${sel('esf', [['municipal', 'Municipal'], ['estadual', 'Estadual'], ['federal', 'Federal'], ['militar', 'Militar']], 'Esfera')}${sel('uf', ufs.map(u => [u, u]), 'Estado')}
       <input data-ccf="t" type="search" placeholder="Buscar órgão, cidade ou banca" value="${esc(f.t || '')}"></div>
     <div class="cc-lista">${CC.lista === null ? '<p class="muted">Carregando…</p>' : CC.erro ? '<p class="muted">Não foi possível carregar o painel agora.</p>'
       : l.length ? l.map(ccCard).join('') : `<p class="cc-vazio">${CC.conf ? 'Nenhum concurso aguardando conferência.' : (CC.lista.length ? 'Nenhum concurso com esses filtros.' : 'O painel está sendo montado. Em breve, os concursos com vagas para médicos aparecem aqui.')}</p>`}</div></section>`;
+}
+function ccForm() {
+  const sel = (n, op) => `<select name="${n}">${op.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>`;
+  return `<form class="cc-form" data-cc-form><h3>Cadastrar concurso</h3><p class="muted">Use sempre o edital ou a publicação oficial como fonte. Agregadores (PCI, Gran etc.) só servem de alerta.</p>
+    <label>Órgão*<input name="orgao" required placeholder="Ex.: Prefeitura de Campinas"></label><label>Cargo<input name="cargo" placeholder="Ex.: Médico clínico geral – 20h"></label>
+    <div class="cc-l2"><label>Esfera${sel('esfera', [['municipal', 'Municipal'], ['estadual', 'Estadual'], ['federal', 'Federal'], ['militar', 'Militar']])}</label><label>UF<input name="uf" maxlength="2" placeholder="SP"></label><label>Município<input name="municipio"></label></div>
+    <div class="cc-l2"><label>Situação${sel('status', Object.entries(CC_ST))}</label><label>Banca<input name="banca"></label><label>Vagas<input name="vagas" type="number" min="0"></label><label>Salário (R$)<input name="salario" type="number" min="0" step="0.01"></label></div>
+    <div class="cc-l2"><label>Inscrições de<input name="inscricoes_ini" type="date"></label><label>até<input name="inscricoes_fim" type="date"></label><label>Prova<input name="data_prova" type="date"></label></div>
+    <label>Link do edital<input name="link_edital" type="url" placeholder="https://"></label>
+    <div class="cc-l2"><label>Fonte oficial*<input name="fonte_nome" required placeholder="Ex.: Diário Oficial do Município"></label><label>Link da fonte*<input name="fonte_url" type="url" required placeholder="https://"></label><label>Data da publicação<input name="fonte_data" type="date"></label></div>
+    <label class="cc-chk"><input type="checkbox" name="pub" checked> Conferi no edital: publicar já</label>
+    <div class="row"><button class="primary" type="submit">Salvar</button><button class="ghost" type="button" data-act="ccnovo">Cancelar</button></div></form>`;
+}
+async function ccSalvar(f) {
+  const d = Object.fromEntries(new FormData(f)); const pub = !!d.pub; delete d.pub;
+  for (const k in d) if (d[k] === '') d[k] = null;
+  if (d.uf) d.uf = d.uf.toUpperCase();
+  const agora = new Date().toISOString();
+  const { error } = await sb.from('concursos').insert({ ...d, chave: 'man:' + crypto.randomUUID(), situacao: pub ? 'publicado' : 'pendente', ...(pub ? { conferido_por: sbUser.id, conferido_em: agora } : {}) });
+  if (error) { alert('Não foi possível salvar: ' + error.message); return; }
+  ui.ccNovo = false; carregarCC();
 }
 async function ccMarcar(id, situacao) {
   const st = document.querySelector(`[data-cc-st="${id}"]`);
@@ -1775,6 +1799,7 @@ document.body.addEventListener('click', e => {
   if (a === 'ctx') { ui.ctx = v; ui.spec = specsPlano()[0] || 0; ui.tab = 'p'; }
   if (a === 'explorar') { ui.gaveta = true; ui.gav = 'grad'; }
   if (a === 'gaveta') ui.gaveta = !ui.gaveta;
+  if (a === 'ccnovo') { ui.ccNovo = !ui.ccNovo; render(); return; }
   if (a === 'ccconf') { CC.conf = !CC.conf; CC.lista = null; render(); return; }
   if (a === 'ccpub' || a === 'ccdesc') { ccMarcar(v, a === 'ccpub' ? 'publicado' : 'descartado'); return; }
   if (a === 'gav') { ui.gav = ui.gav === v ? null : v; save(); renderGaveta(); return; }
@@ -1826,6 +1851,7 @@ let toque = null, arrastou = false;
 document.body.addEventListener('touchstart', e => { const b = e.target.closest('.alt[data-l]:not([disabled])'); toque = b ? { b, x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
 document.body.addEventListener('touchend', e => { if (!toque) return; const t = e.changedTouches[0], dx = t.clientX - toque.x, dy = t.clientY - toque.y; if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) { riscar(toque.b); arrastou = true; setTimeout(() => { arrastou = false; }, 400); } toque = null; }, { passive: true });
 document.body.addEventListener('contextmenu', e => { const b = e.target.closest('.alt[data-l]:not([disabled])'); if (b) { e.preventDefault(); riscar(b); } });
+document.body.addEventListener('submit', e => { if (e.target.matches('[data-cc-form]')) { e.preventDefault(); ccSalvar(e.target); } });
 document.body.addEventListener('input', e => {
   if (e.target.dataset.ccf === 't') { ui.ccf = { ...(ui.ccf || {}), t: e.target.value }; const l = document.querySelector('.cc-lista'); if (l) { const pos = e.target.selectionStart; render(); const i = document.querySelector('[data-ccf=t]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } } }
 });

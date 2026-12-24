@@ -29,3 +29,8 @@ grant select on public.concursos to anon, authenticated;
 grant update (orgao,cargo,esfera,uf,municipio,banca,vagas,salario,status,inscricoes_ini,inscricoes_fim,data_prova,link_edital,situacao,conferido_por,conferido_em,atualizado_em)
   on public.concursos to authenticated;
 -- inclusão só pelo coletor (service_role)
+-- Cadastro manual pela equipe (a partir do edital oficial)
+drop policy if exists conc_incluir_eq on public.concursos;
+create policy conc_incluir_eq on public.concursos for insert to authenticated with check (public.meu_papel() in ('editor','admin'));
+grant insert on public.concursos to authenticated;
+grant select, insert, update on public.concursos to service_role;
