@@ -1712,7 +1712,7 @@ function ccCard(c) {
     <h3>${esc(c.orgao)}</h3>${c.fonte_nome ? `<p class="cc-pub">${esc(c.fonte_nome)}</p>` : ''}${det ? `<p class="cc-d muted">${det}</p>` : ''}
     ${c.trecho ? `<p class="cc-tr">${esc(c.trecho.slice(0, 280))}${c.trecho.length > 280 ? '…' : ''}</p>` : ''}
     ${c.link_edital || c.fonte_url ? `<p class="cc-f"><a href="${esc(c.link_edital || c.fonte_url)}" target="_blank" rel="noopener">Ver a publicação oficial</a></p>` : ''}
-    ${CC.eq ? `<p><button class="ghost" data-act="ccdesc" data-v="${c.id}">Ocultar (não é para médico)</button></p>` : ''}</article>`;
+    ${!CC.eq ? '' : String(ui.ccEdit) === String(c.id) ? ccForm(c) : man ? `<p class="row"><button class="ghost" data-act="ccedit" data-v="${c.id}">Editar</button><button class="ghost" data-act="ccrem" data-v="${c.id}">Remover</button></p>` : `<p><button class="ghost" data-act="ccdesc" data-v="${c.id}">Ocultar (não é para médico)</button></p>`}</article>`;
 }
 function renderCC() {
   if (CC.lista === null) { carregarCC(); }
@@ -1728,9 +1728,10 @@ function renderCC() {
     <div class="cc-lista">${CC.lista === null ? '<p class="muted">Carregando…</p>' : CC.erro ? '<p class="muted">Não foi possível carregar a lista agora.</p>'
       : l.length ? l.map(ccCard).join('') : `<p class="cc-vazio">${CC.lista.length ? 'Nada encontrado com essa busca.' : 'Nenhum concurso para médicos na lista agora. Ela é atualizada todos os dias.'}</p>`}</div></section>`;
 }
-function ccForm() {
-  const sel = (n, op) => `<select name="${n}">${op.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>`;
-  return `<form class="cc-form" data-cc-form><h3>Cadastrar concurso</h3><p class="muted">Use sempre o edital ou a publicação oficial como fonte. Agregadores (PCI, Gran etc.) só servem de alerta.</p>
+function ccForm(c) {
+  c = c || {};
+  const sel = (n, op) => `<select name="${n}">${op.map(([v, t]) => `<option value="${v}"${c[n] === v ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
+  return `<form class="cc-form" data-cc-form${c.id ? ` data-id="${c.id}"` : ''}><h3>${c.id ? 'Editar concurso' : 'Cadastrar concurso'}</h3><p class="muted">Use sempre o edital ou a publicação oficial como fonte. Agregadores (PCI, Gran etc.) só servem de alerta.</p>
     <label>Órgão*<input name="orgao" required placeholder="Ex.: Prefeitura de Campinas"></label><label>Cargo<input name="cargo" placeholder="Ex.: Médico clínico geral – 20h"></label>
     <div class="cc-l2"><label>Esfera${sel('esfera', [['municipal', 'Municipal'], ['estadual', 'Estadual'], ['distrital', 'Distrital'], ['federal', 'Federal'], ['militar', 'Militar']])}</label><label>UF<input name="uf" maxlength="2" placeholder="SP"></label><label>Município<input name="municipio"></label></div>
     <div class="cc-l2"><label>Situação${sel('status', Object.entries(CC_ST))}</label><label>Banca<input name="banca"></label><label>Vagas<input name="vagas" type="number" min="0"></label><label>Salário (R$)<input name="salario" type="number" min="0" step="0.01"></label></div>
@@ -1738,16 +1739,18 @@ function ccForm() {
     <label>Link do edital<input name="link_edital" type="url" placeholder="https://"></label>
     <div class="cc-l2"><label>Fonte oficial<input name="fonte_nome" placeholder="Ex.: Diário Oficial do Município"></label><label>Link da fonte<input name="fonte_url" type="url" placeholder="https://"></label><label>Data da publicação<input name="fonte_data" type="date"></label></div>
     
-    <div class="row"><button class="primary" type="submit">Salvar</button><button class="ghost" type="button" data-act="ccnovo">Cancelar</button></div></form>`;
+    <div class="row"><button class="primary" type="submit">Salvar</button><button class="ghost" type="button" data-act="${c.id ? 'ccedit' : 'ccnovo'}">Cancelar</button></div></form>`.replace(/<(input|select) name="(\w+)"/g, (m, t, n) => t === 'input' && c[n] != null ? `${m} value="${esc(String(c[n]))}"` : m);
 }
 async function ccSalvar(f) {
   const d = Object.fromEntries(new FormData(f)); const pub = true;
   for (const k in d) if (d[k] === '') d[k] = null;
   if (d.uf) d.uf = d.uf.toUpperCase();
   const agora = new Date().toISOString();
-  const { error } = await sb.from('concursos').insert({ ...d, chave: 'man:' + crypto.randomUUID(), situacao: pub ? 'publicado' : 'pendente', ...(pub ? { conferido_por: sbUser.id, conferido_em: agora } : {}) });
+  const id = f.dataset.id;
+  const { error } = id ? await sb.from('concursos').update({ ...d, conferido_por: sbUser.id, conferido_em: agora, atualizado_em: agora }).eq('id', id)
+    : await sb.from('concursos').insert({ ...d, chave: 'man:' + crypto.randomUUID(), situacao: pub ? 'publicado' : 'pendente', ...(pub ? { conferido_por: sbUser.id, conferido_em: agora } : {}) });
   if (error) { alert('Não foi possível salvar: ' + error.message); return; }
-  ui.ccNovo = false; carregarCC();
+  ui.ccNovo = false; ui.ccEdit = null; carregarCC();
 }
 async function ccMarcar(id, situacao) {
   const st = document.querySelector(`[data-cc-st="${id}"]`);
@@ -1841,6 +1844,8 @@ document.body.addEventListener('click', e => {
   if (a === 'gaveta') ui.gaveta = !ui.gaveta;
   if (a === 'pedrev') { if (v && !sbUser) { ui.aviso = 'Entre na sua conta para pedir revisão de um comentário.'; render(); return; } ui.pedRev = v || null; ui.pedRevOk = null; render(); return; }
   if (a === 'ccnovo') { ui.ccNovo = !ui.ccNovo; render(); return; }
+  if (a === 'ccedit') { ui.ccEdit = ui.ccEdit === v ? null : v; render(); return; }
+  if (a === 'ccrem') { if (confirm('Remover este concurso da lista?')) ccMarcar(v, 'descartado'); return; }
   if (a === 'ccpub' || a === 'ccdesc') { ccMarcar(v, a === 'ccpub' ? 'publicado' : 'descartado'); return; }
   if (a === 'gav') { ui.gav = ui.gav === v ? null : v; save(); renderGaveta(); return; }
   if (['prod', 'tab', 'login', 'signout', 'logo'].includes(a)) ui.gaveta = false;
