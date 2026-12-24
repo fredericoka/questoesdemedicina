@@ -95,6 +95,7 @@ h3{margin:24px 0 8px;font-size:17px;font-weight:600;color:var(--text)}
 .lg-msg{background:var(--oktint);border-radius:10px;padding:10px 12px;margin:0 0 12px}
 .lg-msg.no{background:var(--notint)}
 .lg-g{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#1f1f1f;font:inherit;font-size:16px;font-weight:500;cursor:pointer}.lg-g:hover{background:#f6f8fb}
+.lg-gb{display:flex;justify-content:center;min-height:0}.lg-gb:empty{display:none}
 .lg-ou{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:14px 0}.lg-ou::before,.lg-ou::after{content:'';flex:1;border-top:1px solid var(--line)}
 .lg select{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:16px}
 .pl-bt{display:flex;gap:6px}
@@ -364,6 +365,7 @@ body.gav-aberta{overflow:hidden}
 <footer><span class="copy">© 2026 Questões de Medicina (QdM). Todos os direitos reservados. <button class="lnk" data-act="tab" data-v="termos">Termos de Uso</button> · <button class="lnk" data-act="tab" data-v="priv">Política de Privacidade</button></span><span>QdM é uma plataforma de treinamento e atualização médica. Não se destina a consultas teóricas com finalidade assistencial. As informações não substituem o julgamento clínico nem as diretrizes vigentes para cada caso.</span></footer>
 
 <script src="vendor/supabase-2.120.1.js"></script>
+<script src="https://accounts.google.com/gsi/client" async></script>
 <script>
 // Supabase: a chave publicável pode ficar no código; quem protege os dados são as regras (RLS) do banco.
 const sb = supabase.createClient('https://xpxwigkpbypavytxrvxl.supabase.co', 'sb_publishable_wTHJBWYdxm7Ky7hjQ5eQcg_cjEwSdUc');
@@ -1092,6 +1094,27 @@ async function pkAtivar() {
   ui.gaveta = false; render();
 }
 const G_ICONE = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+// Botão oficial do Google (a janela mostra questoesdemedicina.com.br, não o endereço do Supabase).
+// Sem o script do Google (bloqueado, offline), fica o botão próprio, que usa o redirecionamento pelo Supabase.
+const G_CLIENTE = '855633941905-b230s155fiphtp8s35o9e19bk0npcmb7.apps.googleusercontent.com';
+let gNonce = null;
+async function gMontar() {
+  const el = $('#gbtn'); if (!el || !(window.google && google.accounts && google.accounts.id) || el.dataset.ok) return;
+  el.dataset.ok = '1';
+  const bruto = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(24))));
+  const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(bruto)))).map(b => b.toString(16).padStart(2, '0')).join('');
+  gNonce = bruto;
+  google.accounts.id.initialize({ client_id: G_CLIENTE, nonce: hash, use_fedcm_for_prompt: true, cancel_on_tap_outside: true, callback: async r => {
+    ui.authOcupado = true; ui.authMsg = ''; render();
+    const { error } = await sb.auth.signInWithIdToken({ provider: 'google', token: r.credential, nonce: gNonce });
+    ui.authOcupado = false;
+    if (error) { ui.authMsg = 'Não foi possível entrar com o Google. Tente de novo.'; ui.authErro = true; render(); }
+  } });
+  const f = $('#lgform'), w = Math.min(400, Math.max(220, f ? f.clientWidth : 320));
+  google.accounts.id.renderButton(el, { theme: 'outline', size: 'large', shape: 'rectangular', text: el.dataset.t, locale: 'pt-BR', width: w, logo_alignment: 'center' });
+  if (el.nextElementSibling) el.nextElementSibling.style.display = 'none';
+  if ((ui.authModo || 'entrar') === 'entrar' && !ui.gPrompt) { ui.gPrompt = true; google.accounts.id.prompt(); }
+}
 async function entrarGoogle() {
   ui.authOcupado = true; ui.authMsg = ''; render();
   const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: 'select_account' } } });
@@ -1140,7 +1163,7 @@ function renderLogin() {
   if (m === 'cadastrar') h += `<label class="lg-ck"><input type="checkbox" id="lgtermos"> <span>Li e aceito os <button type="button" class="lnk" data-act="tab" data-v="termos">Termos de Uso</button> e a <button type="button" class="lnk" data-act="tab" data-v="priv">Política de Privacidade</button>.</span></label>
     <label class="lg-ck"><input type="checkbox" id="lgnov"> <span>Quero receber novidades e ofertas do QdM por e-mail (opcional; posso cancelar quando quiser).</span></label>`;
   h += `<button class="primary" type="submit"${ui.authOcupado ? ' disabled' : ''}>${{ entrar: 'Entrar', cadastrar: 'Criar conta', esqueci: 'Enviar link', nova: 'Salvar senha' }[m]}</button></form><p class="lg-links">`;
-  if (m === 'entrar' || m === 'cadastrar') h = h.replace('<form id="lgform"', `<button type="button" class="lg-g" data-act="google"${ui.authOcupado ? ' disabled' : ''}>${G_ICONE}<span>${m === 'cadastrar' ? 'Criar conta com Google' : 'Entrar com Google'}</span></button><p class="lg-ou"><span>ou</span></p><form id="lgform"`);
+  if (m === 'entrar' || m === 'cadastrar') h = h.replace('<form id="lgform"', `<div id="gbtn" class="lg-gb" data-t="${m === 'cadastrar' ? 'signup_with' : 'signin_with'}"></div><button type="button" class="lg-g" data-act="google"${ui.authOcupado ? ' disabled' : ''}>${G_ICONE}<span>${m === 'cadastrar' ? 'Criar conta com Google' : 'Entrar com Google'}</span></button><p class="lg-ou"><span>ou</span></p><form id="lgform"`);
   if (m === 'entrar' && PK_OK() && localStorage.getItem('qdm_pk_ativo')) h += `<button class="ghost pk-ent" data-act="pkentrar"${ui.authOcupado ? ' disabled' : ''}>Entrar com impressão digital</button>`;
   if (m === 'entrar') h += '<button class="ghost" data-act="authModo" data-v="cadastrar">Criar conta</button><button class="ghost" data-act="authModo" data-v="esqueci">Esqueci a senha</button>';
   else if (m !== 'nova') h += '<button class="ghost" data-act="authModo" data-v="entrar">Já tenho conta</button>';
@@ -1843,6 +1866,7 @@ function render() {
   $('#right').classList.toggle('collapsed', !ui.open.right);
   if (ui.login && !ui.authMsg) { const n = $('#lgform input'); if (n && !n.value && document.activeElement !== n) n.focus(); }
   const lf = $('#lgform'); if (lf) lf.onsubmit = ev => { ev.preventDefault(); enviarLogin(); };
+  gMontar();
   const cf = $('#cpform'); if (cf) cf.onsubmit = ev => { ev.preventDefault(); enviarCompletar(); };
   const f = $('#f'); if (f) f.onchange = () => { $('#ulist').innerHTML = updList(f.value); };
 }
