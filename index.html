@@ -891,6 +891,8 @@ try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
 S.done = S.done || {}; S.fc = S.fc || {}; S.reset = S.reset || {}; S.sims = S.sims || []; S.last = new Date().toISOString();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} salvarNoServidor(); };
 const ui = { tab: S.user ? 'p' : 'h', spec: 0, open: { left: true, right: true }, simTotal: 10, simDist: {}, simOpen: null };
+// Endereços diretos para os documentos (usados também na tela de permissão do Google): /#termos e /#privacidade.
+{ const h = { '#termos': 'termos', '#privacidade': 'priv' }[location.hash]; if (h) ui.tab = h; }
 
 function itemsOf(si) { return DATA.specs[si].assuntos.flatMap(a => a.itens.map(it => ({ it, id: it.id, assunto: a.nome }))); }
 const IDX = {};
@@ -1923,8 +1925,9 @@ sb.auth.onAuthStateChange((ev, session) => {
     const novo = session ? session.user.id : null;
     if (ev === 'INITIAL_SESSION' || (sbUser ? sbUser.id : null) !== novo) {
       await entrarComSessao(session);
-      if (novo && ui.authModo !== 'nova') { ui.login = false; ui.tab = 'p'; }
-      if (!novo) ui.tab = 'h';
+      const doc = ev === 'INITIAL_SESSION' && (ui.tab === 'termos' || ui.tab === 'priv');
+      if (novo && ui.authModo !== 'nova') { ui.login = false; if (!doc) ui.tab = 'p'; }
+      if (!novo && !doc) ui.tab = 'h';
     }
     render();
   }, 0);
