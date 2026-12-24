@@ -949,11 +949,16 @@ function mdCom(t) {
   }
   return '<div class="md">' + out.join('') + '</div>';
 }
+function pedRevHtml(id) {
+  if (ui.pedRev === id) return `<form class="pedrev" data-pedrev="${esc(id)}" style="margin-top:8px"><textarea name="m" rows="3" required minlength="3" maxlength="2000" placeholder="O que parece errado ou confuso neste comentário?" style="width:100%"></textarea><div style="margin-top:6px"><button class="btn" type="submit">Enviar pedido</button> <button class="lnk" type="button" data-act="pedrev" data-v="">Cancelar</button></div></form>`;
+  if (ui.pedRevOk === id) return ' · <b>Pedido enviado. Obrigado! A equipe vai verificar.</b>';
+  return ` · <button class="lnk" type="button" data-act="pedrev" data-v="${esc(id)}">Pedir revisão deste comentário</button>`;
+}
 function incluirItem(si, q, imgs) {
   const sp = DATA.specs[si];
   let a = sp.assuntos.find(x => x.nome === q.assunto);
   if (!a) sp.assuntos.push(a = { nome: q.assunto || 'Geral', itens: [] });
-  const it = { id: q.id, tipo: q.tipo, fonte: q.fonte || '', revisao: q.revisor ? 'revisado por ' + q.revisor + (q.data_revisao ? ' em ' + q.data_revisao : '') : 'pendente de revisão médica' };
+  const it = { id: q.id, tipo: q.tipo, fonte: q.fonte || '', revisao: q.revisor ? 'revisado por ' + q.revisor + (q.data_revisao ? ' em ' + q.data_revisao : '') : (String(q.id).startsWith('QB-') && q.comentario ? 'comentário elaborado pela equipe QdM com apoio de IA' : 'pendente de revisão médica') };
   if (q.tipo === 'fc') { it.frente = q.frente; it.verso = q.verso; }
   else {
     it.enunciado = q.enunciado; it.comentario = q.comentario || '';
@@ -1139,7 +1144,7 @@ function renderItem(it, id) {
     h += `<div class="flip">${esc(it.frente)}</div>`;
     if (!st && !S.fc[id + '_show']) h += `<div class="row"><button class="ghost" data-act="show" data-id="${id}">Mostrar verso</button></div>`;
     else {
-      h += `<div class="gab">${esc(it.verso)}<div class="muted">Fonte: ${esc(it.fonte)} · ${esc(it.revisao)}</div></div>`;
+      h += `<div class="gab">${esc(it.verso)}<div class="muted">Fonte: ${esc(it.fonte)} · ${esc(it.revisao)}${it.comentario ? pedRevHtml(it.id) : ''}</div></div>`;
       if (!st) h += `<div class="row"><button class="primary" data-act="fc" data-id="${id}" data-v="k">Sabia</button><button class="ghost" data-act="fc" data-id="${id}" data-v="n">Não sabia</button></div>`;
       else h += `<p class="muted">Marcado como: ${st === 'k' ? 'sabia' : 'não sabia'}</p>`;
     }
@@ -1155,7 +1160,7 @@ function renderItem(it, id) {
     if (d) {
       h += `<div class="res ${d.ok ? 'ok' : 'no'}">${d.ok ? 'Acertou' : 'Errou'}</div>`;
       const gl = it.tipo === 'mc' ? String.fromCharCode(65 + it.gab) : (it.gab ? 'Certo' : 'Errado');
-      h += `<div class="gab"><b>Gabarito: ${gl}</b>${it.comentario ? mdCom(it.comentario) : '<br>Comentário em elaboração.'}<div class="muted">Fonte: ${esc(it.fonte)} · ${esc(it.revisao)}</div></div>`;
+      h += `<div class="gab"><b>Gabarito: ${gl}</b>${it.comentario ? mdCom(it.comentario) : '<br>Comentário em elaboração.'}<div class="muted">Fonte: ${esc(it.fonte)} · ${esc(it.revisao)}${it.comentario ? pedRevHtml(it.id) : ''}</div></div>`;
     }
   }
   return h + '</div>';
@@ -1202,7 +1207,7 @@ function renderTermos() {
     ['2. Cadastro', ['Para usar os recursos é preciso criar uma conta com dados verdadeiros. A conta é pessoal e intransferível; você é responsável por manter sua senha em sigilo e por tudo o que for feito com ela.', 'O compartilhamento de acesso com outras pessoas pode levar à suspensão da conta.']],
     ['3. Assinaturas e cursos', ['Os preparatórios são oferecidos como assinaturas de 1 ou 2 anos. Os cursos de Educação Continuada são vendidos individualmente ou em combos, com acesso por 12 meses a partir da compra.', 'Preços, formas de pagamento, renovação e cancelamento serão informados antes da contratação. Nas compras pela internet, você pode desistir em até 7 dias, conforme o Código de Defesa do Consumidor.']],
     ['3a. Troca e desistência', ['Desistência: em até 7 dias da compra, você pode desistir e receber o reembolso integral, conforme o art. 49 do Código de Defesa do Consumidor.', 'Troca: em até 7 dias da compra, você pode trocar, uma única vez, a assinatura por outra assinatura ou o curso por outro curso, de valor igual ou menor, pedindo à equipe pelos canais de contato. A validade continua contando da compra original. Troca para produto de maior valor exige o pagamento da diferença.', 'Após 7 dias, não há troca nem reembolso, salvo situações avaliadas pela equipe ou previstas em lei.']],
-    ['4. Natureza do conteúdo', ['O conteúdo tem finalidade educacional. Não substitui o julgamento clínico, as diretrizes vigentes nem a avaliação de cada caso, e não deve ser usado para decisões assistenciais.', 'Os cursos de Educação Continuada são cursos livres: não equivalem a pós-graduação, residência ou título de especialista. A aceitação de certificados para fins de licença ou progressão depende das regras de cada órgão.', 'Questões ainda não revisadas por médico são identificadas como "pendente de revisão médica".']],
+    ['4. Natureza do conteúdo', ['O conteúdo tem finalidade educacional. Não substitui o julgamento clínico, as diretrizes vigentes nem a avaliação de cada caso, e não deve ser usado para decisões assistenciais.', 'Os cursos de Educação Continuada são cursos livres: não equivalem a pós-graduação, residência ou título de especialista. A aceitação de certificados para fins de licença ou progressão depende das regras de cada órgão.', 'Parte dos comentários é elaborada pela equipe QdM com apoio de inteligência artificial, a partir de fontes primárias, e identificada como tal. Se algo parecer errado ou confuso, use "Pedir revisão deste comentário": a equipe verifica e corrige quando necessário. Questões sem comentário revisado ou elaborado pela equipe aparecem como "pendente de revisão médica".']],
     ['5. Propriedade intelectual', ['Textos, questões, comentários, imagens e a marca QdM são protegidos. É proibido copiar, reproduzir, distribuir ou extrair o conteúdo, inclusive por meios automatizados, sem autorização por escrito.']],
     ['6. Conduta', ['Não é permitido tentar burlar a segurança da plataforma, acessar dados de outros usuários ou usar o serviço para fins ilícitos.']],
     ['7. Disponibilidade e alterações', ['Buscamos manter o serviço disponível, mas pode haver interrupções para manutenção. Estes termos podem ser atualizados; mudanças relevantes serão avisadas, e o uso continuado depende do novo aceite quando exigido.']],
@@ -1356,7 +1361,7 @@ function renderSimItem(sim, x, n) {
   });
   if (r) h += `<div class="res ${r.ok ? 'ok' : 'no'}">${r.ok ? 'Acertou' : 'Errou'}</div>`;
   else if (sim.finalizado) h += '<div class="res no">Não respondida</div>';
-  if (r || sim.finalizado) h += `<div class="gab"><b>Gabarito: ${it.tipo === 'mc' ? String.fromCharCode(65 + it.gab) : (it.gab ? 'Certo' : 'Errado')}</b>${it.comentario ? mdCom(it.comentario) : ''}<div class="muted">Fonte: ${esc(it.fonte)} · ${esc(it.revisao)}</div></div>`;
+  if (r || sim.finalizado) h += `<div class="gab"><b>Gabarito: ${it.tipo === 'mc' ? String.fromCharCode(65 + it.gab) : (it.gab ? 'Certo' : 'Errado')}</b>${it.comentario ? mdCom(it.comentario) : ''}<div class="muted">Fonte: ${esc(it.fonte)} · ${esc(it.revisao)}${it.comentario ? pedRevHtml(it.id) : ''}</div></div>`;
   return h + '</div>';
 }
 function renderSim(sim) {
@@ -1818,6 +1823,7 @@ document.body.addEventListener('click', e => {
   if (a === 'ctx') { ui.ctx = v; ui.spec = specsPlano()[0] || 0; ui.tab = 'p'; }
   if (a === 'explorar') { ui.gaveta = true; ui.gav = 'grad'; }
   if (a === 'gaveta') ui.gaveta = !ui.gaveta;
+  if (a === 'pedrev') { if (v && !sbUser) { ui.aviso = 'Entre na sua conta para pedir revisão de um comentário.'; render(); return; } ui.pedRev = v || null; ui.pedRevOk = null; render(); return; }
   if (a === 'ccnovo') { ui.ccNovo = !ui.ccNovo; render(); return; }
   if (a === 'ccpub' || a === 'ccdesc') { ccMarcar(v, a === 'ccpub' ? 'publicado' : 'descartado'); return; }
   if (a === 'gav') { ui.gav = ui.gav === v ? null : v; save(); renderGaveta(); return; }
@@ -1870,6 +1876,14 @@ document.body.addEventListener('touchstart', e => { const b = e.target.closest('
 document.body.addEventListener('touchend', e => { if (!toque) return; const t = e.changedTouches[0], dx = t.clientX - toque.x, dy = t.clientY - toque.y; if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) { riscar(toque.b); arrastou = true; setTimeout(() => { arrastou = false; }, 400); } toque = null; }, { passive: true });
 document.body.addEventListener('contextmenu', e => { const b = e.target.closest('.alt[data-l]:not([disabled])'); if (b) { e.preventDefault(); riscar(b); } });
 document.body.addEventListener('submit', e => { if (e.target.matches('[data-cc-form]')) { e.preventDefault(); ccSalvar(e.target); } });
+document.body.addEventListener('submit', async e => {
+  const f = e.target; if (!f.matches('[data-pedrev]')) return; e.preventDefault();
+  const id = f.dataset.pedrev, motivo = f.m.value.trim(); if (motivo.length < 3) return;
+  const b = f.querySelector('button[type=submit]'); b.disabled = true;
+  const { error } = await sb.from('pedidos_revisao').insert({ questao_id: id, motivo });
+  if (error) { b.disabled = false; alert('Não foi possível enviar agora. Tente de novo.'); return; }
+  ui.pedRev = null; ui.pedRevOk = id; render();
+});
 document.body.addEventListener('input', e => {
   if (e.target.dataset.ccf === 't') { ui.ccf = { ...(ui.ccf || {}), t: e.target.value }; const l = document.querySelector('.cc-lista'); if (l) { const pos = e.target.selectionStart; render(); const i = document.querySelector('[data-ccf=t]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } } }
 });
