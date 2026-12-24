@@ -1066,9 +1066,8 @@ const ERROS_AUTH = {
   'User already registered': 'Já existe uma conta com este e-mail. Use "Entrar" ou "Esqueci a senha".'
 };
 const erroAuth = e => ERROS_AUTH[e.message] || (/at least|characters/i.test(e.message) ? 'A senha precisa ter pelo menos 8 caracteres.' : /rate limit|seconds/i.test(e.message) ? 'Muitas tentativas. Aguarde alguns minutos e tente de novo.' : /valid email|invalid/i.test(e.message) ? 'Confira o e-mail informado.' : 'Não foi possível concluir. Tente novamente.');
-// Impressão digital (passkey). Em teste: só aparece no domínio oficial e com ?digital=1 (fica gravado no aparelho).
-if (/[?&]digital=1/.test(location.search)) localStorage.setItem('qdm_pk', '1');
-const PK_OK = () => !!window.PublicKeyCredential && /(^|\.)questoesdemedicina\.com\.br$/.test(location.hostname) && localStorage.getItem('qdm_pk') === '1';
+// Impressão digital (passkey do Supabase): liberada para todos no domínio oficial; e-mail e senha continuam como alternativa.
+const PK_OK = () => !!window.PublicKeyCredential && /(^|\.)questoesdemedicina\.com\.br$/.test(location.hostname);
 async function pkEntrar() {
   ui.authOcupado = true; ui.authMsg = ''; render();
   const r = await sb.auth.signInWithPasskey();

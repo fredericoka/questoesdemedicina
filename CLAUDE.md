@@ -77,7 +77,5 @@ Domínio: www.questoesdemedicina.com.br (DNS na Vercel). Todo push em `main` pub
   importada com `python3 ferramentas/concursos_planilha.py planilha.xlsx --verificar` e depois `SUPABASE_TOKEN=... python3 ferramentas/concursos_planilha.py planilha.xlsx`.
 
 ## Próximos passos combinados
-Impressão digital (passkey do Supabase, experimental) ligada em 23/12/2026, ainda em teste: só aparece no domínio
-oficial para quem abre `/?digital=1` uma vez (chave `qdm_pk`); ao liberar para todos, tirar essa condição de `PK_OK`.
-E-mail e senha continuam como alternativa. Próximo: e-mail próprio via Resend (plano grátis) para o login, depois pagamentos: assinaturas de 1 ou 2 anos
+Impressão digital (passkey do Supabase, experimental) liberada para todos no domínio oficial em 24/12/2026 (antes só com `/?digital=1`). E-mail e senha continuam como alternativa. Próximo: e-mail próprio via Resend (plano grátis) para o login, depois pagamentos: assinaturas de 1 ou 2 anos
 nos preparatórios e cursos avulsos/combos na Educação Continuada.
