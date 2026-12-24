@@ -1078,7 +1078,10 @@ async function pkEntrar() {
 }
 async function pkAtivar() {
   const r = await sb.auth.registerPasskey();
-  if (r.error) { console.error(r.error); ui.aviso = 'Não foi possível ativar a impressão digital neste aparelho.'; }
+  const nome = r.error && ((r.error.cause && r.error.cause.name) || r.error.name || ''), msg = r.error ? String(r.error.message || '') : '';
+  if (r.error && (/InvalidState/.test(nome) || /already registered|excludeCredentials|InvalidState/i.test(msg))) { localStorage.setItem('qdm_pk_ativo', '1'); ui.aviso = 'A impressão digital já está ativa neste celular. Na próxima vez, toque em "Entrar com impressão digital".'; }
+  else if (r.error && (/NotAllowed|Abort/.test(nome) || /not allowed|cancel|timed out/i.test(msg))) { console.error(r.error); ui.aviso = 'A ativação foi cancelada ou o tempo acabou. Você pode tentar de novo pelo menu ☰.'; }
+  else if (r.error) { console.error(r.error); ui.aviso = 'Não foi possível ativar a impressão digital neste aparelho (' + (nome || msg || 'erro desconhecido').slice(0, 60) + '). Continue entrando com e-mail e senha.'; }
   else { localStorage.setItem('qdm_pk_ativo', '1'); ui.aviso = 'Pronto! Na próxima vez, toque em "Entrar com impressão digital".'; }
   ui.gaveta = false; render();
 }
