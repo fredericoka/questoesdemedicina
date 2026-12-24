@@ -1184,7 +1184,11 @@ function renderMainQ() {
   const bq = renderBQ(sp), r = BQ.res[sp.nome];
   h += bq;
   if (!sp.assuntos.length) return h + (r && r.total ? '<div class="card muted">Escolha os filtros, se quiser, e carregue um bloco de questões.</div>' : bq ? '' : '<div class="card muted">Conteúdo em preparação. As questões desta subespecialidade serão publicadas em breve.</div>');
-  sp.assuntos.forEach((a, ai) => {
+  const fc = (BQ.f[sp.nome] || {}).cond, norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const casa = a => !fc || fc === '-' || (fc === '+' ? a.itens.some(it => (it.condicoes || []).length > 1) : (norm(a.nome).includes(norm(fc)) || norm(fc).includes(norm(a.nome)) || a.itens.some(it => (it.condicoes || []).some(c => norm(c) === norm(fc)))));
+  const vis = sp.assuntos.filter(casa);
+  if (vis.length) h += `<h2 class="qdm-sec">Questões QdM${fc ? ` · ${esc(fc === '+' ? 'integradas' : fc)}` : ''}</h2><p class="muted">Questões próprias do QdM, separadas das questões de provas acima.</p>`;
+  vis.forEach((a, ai) => {
     h += `<h3>${esc(a.nome)}</h3>`;
     a.itens.forEach(it => { h += renderItem(it, it.id); });
   });
