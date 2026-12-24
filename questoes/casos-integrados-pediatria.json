@@ -1,0 +1,120 @@
+{
+ "especialidade": "Pediatria",
+ "questoes": [
+  {
+   "id": "INT-PED-001",
+   "condicoes": [
+    "Desnutrição",
+    "Diarreia aguda",
+    "Desidratação"
+   ],
+   "assunto": "Casos integrados QdM",
+   "tipo": "mc",
+   "enunciado": "Criança de 14 meses, com peso para estatura abaixo de -3 escores Z e edema bilateral de pés, tem diarreia aquosa há 4 dias. Está irritada, com olhos fundos, sede e sinal da prega lento. Sem choque. Qual é a conduta inicial correta?",
+   "alternativas": [
+    "Plano A ambulatorial, com soro de reidratação oral comum e retorno em 48 horas",
+    "Furosemida para tratar o edema",
+    "Dieta hipercalórica plena desde o primeiro dia, para recuperar o peso",
+    "Reidratação oral lenta com solução própria para desnutridos (ReSoMal), além de tratar e prevenir hipoglicemia, hipotermia e infecção (antibiótico de rotina), com início cuidadoso da alimentação",
+    "Soro fisiológico 20 mL/kg em bolus repetido até a melhora"
+   ],
+   "gabarito": "D",
+   "comentario": "> **Conceito-chave:** na desnutrição grave com desidratação, a reidratação é lenta e por via oral (ReSoMal), e a estabilização segue os 10 passos da OMS; expansões rápidas podem levar à insuficiência cardíaca.\n\nSão três condições ligadas: desnutrição aguda grave (peso para estatura abaixo de -3 Z e edema, forma edematosa ou kwashiorkor), diarreia aguda e desidratação. A criança desnutrida tem reserva cardíaca pequena, sódio corporal aumentado e potássio baixo. A avaliação clínica da desidratação é pouco confiável, e a hidratação rápida pode precipitar insuficiência cardíaca.\n\nO Ministério da Saúde e a OMS orientam:\n- **reidratação:** ReSoMal por via oral ou sonda, 5 mL/kg a cada 30 minutos nas 2 primeiras horas e depois 5 a 10 mL/kg/h, com reavaliação frequente. A via venosa fica reservada ao choque, com volumes menores e mais lentos;\n- **demais passos:** tratar e prevenir hipoglicemia e hipotermia; antibiótico de amplo espectro de rotina, porque a infecção costuma ser silenciosa; corrigir micronutrientes, sem dar ferro na fase inicial;\n- **alimentação:** iniciar com fórmula F-75, em pequenos volumes e com frequência.\n\n**Por que não as outras:**\n- **A:** desnutrição grave com complicação exige internação.\n- **B:** o edema do kwashiorkor não se trata com diurético; ele melhora com a recuperação nutricional.\n- **C:** realimentação plena precoce provoca síndrome de realimentação (hipofosfatemia, arritmia, insuficiência cardíaca).\n- **E:** bolus repetidos são perigosos fora do choque.\n\n**Integração:** diarreia, desnutrição e infecção se alimentam umas às outras, num ciclo. Romper o ciclo exige tratar os três ao mesmo tempo, no ritmo do organismo debilitado.",
+   "fonte": "Ministério da Saúde, Manual de atendimento da criança com desnutrição grave em nível hospitalar (2005); WHO, Guideline: updates on the management of severe acute malnutrition in infants and children (2013)",
+   "revisor": null,
+   "data_revisao": null
+  },
+  {
+   "id": "INT-PED-002",
+   "condicoes": [
+    "Asma",
+    "Pneumonia adquirida na comunidade",
+    "Bronquiolite viral aguda"
+   ],
+   "assunto": "Casos integrados QdM",
+   "tipo": "mc",
+   "enunciado": "Menino de 6 anos com asma persistente moderada, em uso irregular de corticoide inalatório, chega com tosse, febre de 39 °C há 2 dias, sibilos difusos e crepitações localizadas em base esquerda. FR 40 irpm, tiragem subcostal, SpO₂ 91%. Após 3 doses de salbutamol inalatório, persistem a febre, as crepitações localizadas e uma SpO₂ de 92%. Qual é a melhor conduta?",
+   "alternativas": [
+    "Alta com salbutamol, pois o quadro é só crise asmática",
+    "Antibiótico de amplo espectro endovenoso sem corticoide, pois o corticoide piora infecções",
+    "Tratar a crise (broncodilatador e corticoide sistêmico), pedir radiografia de tórax e, confirmada a pneumonia, iniciar amoxicilina; internar pela hipoxemia e tiragem",
+    "Apenas oseltamivir, pela suspeita de influenza",
+    "Fisioterapia respiratória com tapotagem como medida principal"
+   ],
+   "gabarito": "C",
+   "comentario": "> **Conceito-chave:** a infecção respiratória é o principal desencadeante da crise asmática; febre persistente com crepitações localizadas após broncodilatador sugere pneumonia associada, que deve ser confirmada e tratada junto com a crise.\n\nSão três problemas sobrepostos: asma mal controlada (adesão irregular), crise moderada a grave e provável pneumonia comunitária. Na crise pura, os achados costumam ser difusos e simétricos e melhoram com broncodilatador. Febre alta, crepitações localizadas e hipoxemia persistente apontam para consolidação.\n\n**Conduta:**\n- **crise asmática:** broncodilatador de curta ação repetido e corticoide sistêmico precoce (prednisolona 1 a 2 mg/kg/dia), oxigênio para manter SpO₂ ≥ 94%;\n- **pneumonia:** radiografia de tórax pela gravidade; amoxicilina é o antibiótico de primeira escolha para pneumonia típica nessa idade (SBP);\n- **internação:** indicada por hipoxemia (SpO₂ < 92-94%), tiragem e taquipneia importante;\n- **na alta:** rever a técnica inalatória, a adesão e o degrau de tratamento de manutenção (GINA).\n\n**Por que não as outras:**\n- **A:** ignora a hipoxemia e a provável pneumonia.\n- **B:** o corticoide sistêmico é essencial na crise e não está contraindicado na pneumonia; o espectro deve ser o adequado, não o mais amplo.\n- **D:** oseltamivir pode ser indicado na sazonalidade de influenza em asmático grave, mas não substitui o tratamento da crise e da pneumonia.\n- **E:** fisioterapia com tapotagem não é recomendada na crise asmática.\n\n**Integração:** bronquiolite viral repetida no lactente e asma são entidades diferentes; aqui, aos 6 anos, a asma já está estabelecida, e cada infecção é oportunidade de rever o controle.",
+   "fonte": "Global Initiative for Asthma (GINA) 2024; Sociedade Brasileira de Pediatria, Documento científico Pneumonia adquirida na comunidade na infância (2018)",
+   "revisor": null,
+   "data_revisao": null
+  },
+  {
+   "id": "INT-PED-003",
+   "condicoes": [
+    "Diabetes mellitus tipo 1",
+    "Cetoacidose diabética",
+    "Distúrbios do potássio"
+   ],
+   "assunto": "Casos integrados QdM",
+   "tipo": "mc",
+   "enunciado": "Menina de 9 anos, sem diagnóstico prévio, chega com poliúria, perda de peso, vômitos e respiração de Kussmaul. Glicemia 520 mg/dL, pH 7,08, bicarbonato 6 mEq/L, potássio 3,1 mEq/L, cetonemia positiva. Peso 28 kg. Após a expansão inicial com soro fisiológico 10 mL/kg, qual é a conduta correta?",
+   "alternativas": [
+    "Insulina regular endovenosa 0,1 U/kg/h imediatamente, sem repor potássio",
+    "Bicarbonato de sódio endovenoso pelo pH abaixo de 7,1",
+    "Bolus de insulina 0,1 U/kg seguido de infusão",
+    "Hidratação rápida de 60 mL/kg na primeira hora para corrigir a desidratação",
+    "Repor potássio antes de iniciar a insulina e iniciar insulina em infusão contínua (0,05-0,1 U/kg/h) só quando o K estiver acima de 3,5 mEq/L, com hidratação em 24-48 horas"
+   ],
+   "gabarito": "E",
+   "comentario": "> **Conceito-chave:** na cetoacidose diabética com potássio baixo, a insulina só deve ser iniciada após repor o potássio, pois ela desloca o K para dentro das células e pode provocar hipocalemia grave e arritmia.\n\nO caso junta a abertura de diabetes tipo 1, a cetoacidose grave (pH < 7,1, bicarbonato < 5-10) e o potássio sérico baixo, que indica déficit corporal total muito grande.\n\nPelo protocolo da ISPAD (2022), adotado pela SBP:\n- **hidratação:** expansão inicial de 10 a 20 mL/kg, depois reposição do déficit em 24 a 48 horas, para reduzir o risco de edema cerebral;\n- **potássio:** se o K estiver baixo, repor antes da insulina; se estiver normal, acrescentar 40 mEq/L ao soro assim que houver diurese;\n- **insulina:** infusão contínua de 0,05 a 0,1 U/kg/h, sem bolus, iniciada pelo menos 1 hora após o começo da hidratação;\n- **controle:** glicemia de hora em hora e eletrólitos e gasometria a cada 2 a 4 horas; acrescentar glicose ao soro quando a glicemia cair abaixo de 250-300 mg/dL.\n\n**Por que não as outras:**\n- **A:** insulina com K de 3,1 provoca hipocalemia potencialmente fatal.\n- **B:** o bicarbonato não melhora o desfecho e aumenta o risco de edema cerebral; reserva-se a casos raros de acidose com instabilidade cardíaca.\n- **C:** bolus de insulina não é recomendado em crianças.\n- **D:** hidratação rápida e excessiva é fator de risco para edema cerebral.\n\n**Integração:** cefaleia, bradicardia, hipertensão ou alteração do nível de consciência durante o tratamento sugerem edema cerebral e pedem manitol ou salina hipertônica imediatos.",
+   "fonte": "ISPAD Clinical Practice Consensus Guidelines 2022: Diabetic ketoacidosis and hyperglycemic hyperosmolar state; Sociedade Brasileira de Diabetes, Diretriz 2024 (Cetoacidose diabética na criança)",
+   "revisor": null,
+   "data_revisao": null
+  },
+  {
+   "id": "INT-PED-004",
+   "condicoes": [
+    "Infecção do trato urinário",
+    "Refluxo vesicoureteral",
+    "Febre sem sinais localizatórios"
+   ],
+   "assunto": "Casos integrados QdM",
+   "tipo": "mc",
+   "enunciado": "Lactente de 4 meses, sexo masculino, com febre de 39 °C há 2 dias sem foco aparente. Bom estado geral, aceitando bem a mamada. Urina por sondagem: leucocitúria e nitrito positivo; urocultura em andamento. Não há história de infecção urinária prévia. Qual é a melhor conduta?",
+   "alternativas": [
+    "Antibiótico oral (por exemplo, cefalosporina) por 7 a 14 dias, com reavaliação em 48 horas, e ultrassonografia renal e de vias urinárias; uretrocistografia se a ultrassonografia estiver alterada ou houver recorrência",
+    "Aguardar a urocultura antes de iniciar o antibiótico",
+    "Urina por saco coletor para confirmar o diagnóstico antes de tratar",
+    "Antibiótico oral e profilaxia contínua por 1 ano em todos os casos",
+    "Internar para antibiótico endovenoso e uretrocistografia miccional na mesma internação"
+   ],
+   "gabarito": "A",
+   "comentario": "> **Conceito-chave:** no primeiro episódio de ITU febril do lactente em bom estado, o antibiótico oral é tão eficaz quanto o venoso; a ultrassonografia é o exame inicial, e a uretrocistografia fica para os casos com ultrassonografia alterada ou recorrência.\n\nO caso liga febre sem sinais localizatórios, infecção urinária febril (provável pielonefrite) e investigação de refluxo vesicoureteral. Em lactentes com febre sem foco, a ITU é a infecção bacteriana grave mais comum.\n\nA coleta por sondagem ou punção suprapúbica é obrigatória no lactente sem controle esfincteriano, porque o saco coletor contamina com frequência. O tratamento deve começar logo após a coleta, porque o atraso aumenta a cicatriz renal.\n\nSegundo a Academia Americana de Pediatria e a SBP:\n- **antibiótico:** oral (cefalosporina de 1ª, 2ª ou 3ª geração, ou amoxicilina-clavulanato, conforme a resistência local), por 7 a 14 dias, se a criança tiver mais de 2-3 meses, bom estado geral e aceitar a via oral;\n- **ultrassonografia:** renal e de vias urinárias após o primeiro episódio febril;\n- **uretrocistografia miccional:** se a ultrassonografia mostrar hidronefrose, cicatriz ou outra alteração, ou na ITU febril recorrente.\n\n**Por que não as outras:**\n- **B:** atrasar o tratamento aumenta o risco de lesão renal.\n- **C:** coleta por saco não serve para confirmar o diagnóstico.\n- **D:** profilaxia contínua é reservada a casos selecionados (refluxo de alto grau, ITU recorrente).\n- **E:** antibiótico venoso só é necessário em toxemia, intolerância oral ou menos de 2 meses; uretrocistografia de rotina no primeiro episódio não é mais recomendada.\n\n**Integração:** a febre sem foco no lactente sempre inclui o exame de urina; a ITU é a porta de entrada para descobrir malformações do trato urinário.",
+   "fonte": "American Academy of Pediatrics, Urinary Tract Infection: Clinical Practice Guideline (Pediatrics, 2011, reafirmada em 2016); Sociedade Brasileira de Pediatria, Documento científico Infecção do trato urinário (2021)",
+   "revisor": null,
+   "data_revisao": null
+  },
+  {
+   "id": "INT-PED-005",
+   "condicoes": [
+    "Doença falciforme",
+    "Pneumonia adquirida na comunidade",
+    "Febre"
+   ],
+   "assunto": "Casos integrados QdM",
+   "tipo": "mc",
+   "enunciado": "Criança de 3 anos, com anemia falciforme (HbSS), em uso de penicilina profilática, chega com febre de 39,5 °C, tosse, dor torácica e SpO₂ de 90%. Radiografia: novo infiltrado em lobo inferior direito. Hemoglobina 6,2 g/dL (basal 8,0). Qual é o diagnóstico e a conduta principal?",
+   "alternativas": [
+    "Hidratação venosa vigorosa de 2 vezes a manutenção para reduzir a falcização",
+    "Sequestro esplênico: esplenectomia de urgência",
+    "Pneumonia comum: amoxicilina oral e alta",
+    "Crise vaso-oclusiva simples: só analgesia com opioide",
+    "Síndrome torácica aguda: internar, oxigênio, analgesia adequada, hidratação sem excesso, antibiótico que cubra germes típicos e atípicos (cefalosporina mais macrolídeo) e transfusão de concentrado de hemácias pela queda da hemoglobina e hipoxemia"
+   ],
+   "gabarito": "E",
+   "comentario": "> **Conceito-chave:** na doença falciforme, febre com infiltrado pulmonar novo e sintomas respiratórios é síndrome torácica aguda, emergência com alta mortalidade que exige internação, antibiótico de amplo espectro e, em geral, transfusão.\n\nSão três condições sobrepostas: anemia falciforme, infecção pulmonar e febre em paciente com asplenia funcional. A síndrome torácica aguda é definida por infiltrado novo à radiografia associado a febre, dor torácica, taquipneia, tosse ou hipoxemia. Pode começar como infecção, embolia gordurosa ou infarto pulmonar, e piora rápido.\n\nO Manual de Doença Falciforme do Ministério da Saúde orienta:\n- **suporte:** internar, oxigênio para SpO₂ ≥ 95%, analgesia eficaz e espirometria de incentivo, porque a dor torácica leva à hipoventilação;\n- **antibiótico:** cefalosporina de 3ª geração associada a macrolídeo, porque *Mycoplasma* e *Chlamydophila* são frequentes;\n- **transfusão:** simples, quando a hemoglobina cai mais de 1 g/dL do basal ou há hipoxemia; exsanguineotransfusão nos casos graves ou progressivos;\n- **hidratação:** criteriosa, com volume de manutenção, porque o excesso causa edema pulmonar.\n\n**Por que não as outras:**\n- **A:** hiper-hidratação piora a síndrome torácica.\n- **B:** o sequestro esplênico causa queda abrupta da hemoglobina com baço aumentado e choque, não infiltrado pulmonar.\n- **C:** tratar como pneumonia comum ignora o risco de deterioração rápida.\n- **D:** há infiltrado e hipoxemia; não é crise vaso-oclusiva isolada.\n\n**Integração:** toda febre ≥ 38,5 °C na doença falciforme é emergência, pelo risco de sepse por germes encapsulados. Após o episódio, avaliar hidroxiureia.",
+   "fonte": "Ministério da Saúde, Doença falciforme: condutas básicas para tratamento (2012) e Manual de eventos agudos em doença falciforme (2009); NHLBI, Evidence-Based Management of Sickle Cell Disease (2014)",
+   "revisor": null,
+   "data_revisao": null
+  }
+ ]
+}

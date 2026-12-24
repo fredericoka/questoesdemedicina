@@ -1,0 +1,120 @@
+{
+ "especialidade": "Ginecologia e Obstetrícia",
+ "questoes": [
+  {
+   "id": "INT-GO-001",
+   "condicoes": [
+    "Lúpus eritematoso sistêmico",
+    "Pré-eclâmpsia",
+    "Síndrome antifosfolípide"
+   ],
+   "assunto": "Casos integrados QdM",
+   "tipo": "mc",
+   "enunciado": "Primigesta de 29 anos, com lúpus eritematoso sistêmico em remissão há 1 ano (em uso de hidroxicloroquina) e anticorpos antifosfolípides persistentemente positivos (anticoagulante lúpico e anticardiolipina IgG em título alto), sem trombose ou perda gestacional prévia. Está com 8 semanas. Qual é o plano mais adequado para a gestação?",
+   "alternativas": [
+    "Indicar interrupção da gestação pelo alto risco de óbito materno",
+    "Iniciar prednisona 1 mg/kg/dia para prevenir reativação do lúpus",
+    "Suspender a hidroxicloroquina pelo risco fetal e iniciar varfarina",
+    "Não indicar profilaxia, pois não houve trombose prévia",
+    "Manter a hidroxicloroquina, iniciar ácido acetilsalicílico em baixa dose até a 12ª-16ª semana e seguir até o fim da gestação, e acompanhar pressão, proteinúria e crescimento fetal"
+   ],
+   "gabarito": "E",
+   "comentario": "> **Conceito-chave:** na gestante com lúpus e anticorpos antifosfolípides, manter a hidroxicloroquina e iniciar AAS em baixa dose antes de 16 semanas reduz o risco de reativação do lúpus e de pré-eclâmpsia.\n\nO caso junta três condições: LES, perfil antifosfolípide de alto risco (anticoagulante lúpico positivo) sem critérios clínicos de síndrome antifosfolípide e uma gestação inicial. As duas doenças aumentam o risco de pré-eclâmpsia, restrição de crescimento fetal, parto prematuro e óbito fetal.\n\nA EULAR recomenda manter a hidroxicloroquina durante a gestação: ela é segura para o feto e sua suspensão aumenta a reativação do lúpus. Para portadoras de anticorpos antifosfolípides de alto risco sem eventos prévios, a recomendação é AAS em baixa dose (75-150 mg/dia). O AAS também está indicado pela presença de LES, fator de alto risco para pré-eclâmpsia, a ser iniciado entre 12 e 16 semanas. O seguimento deve incluir pressão, proteinúria, função renal e complemento, além de ultrassonografia seriada com Doppler.\n\n**Por que não as outras:**\n- **A:** a doença em remissão não indica interrupção; o planejamento e o acompanhamento conjunto melhoram o prognóstico.\n- **B:** corticoide em dose alta, sem atividade de doença, aumenta diabetes gestacional, hipertensão e infecção.\n- **C:** a varfarina é teratogênica no primeiro trimestre (embriopatia), e a hidroxicloroquina não deve ser suspensa.\n- **D:** mesmo sem trombose, o perfil de alto risco e o LES justificam AAS.\n\n**Integração:** a heparina profilática fica reservada à SAF obstétrica ou trombótica. A melhor proteção começa antes da gestação, com doença em remissão há pelo menos 6 meses.",
+   "fonte": "EULAR recommendations for women's health and the management of family planning, pregnancy in SLE and/or APS (Ann Rheum Dis, 2017); FEBRASGO, Protocolo Pré-eclâmpsia (2023); Ministério da Saúde, Manual de Gestação de Alto Risco (2022)",
+   "revisor": null,
+   "data_revisao": null
+  },
+  {
+   "id": "INT-GO-002",
+   "condicoes": [
+    "Diabetes gestacional",
+    "Hipertensão na gestação",
+    "Macrossomia fetal"
+   ],
+   "assunto": "Casos integrados QdM",
+   "tipo": "mc",
+   "enunciado": "Gestante de 34 anos, IMC pré-gestacional 36 kg/m², com diabetes gestacional diagnosticado com 26 semanas e hipertensão arterial crônica em uso de metildopa. Com 32 semanas, mantém glicemias de jejum entre 105 e 112 mg/dL e pós-prandiais de 1 hora entre 150 e 165 mg/dL, apesar de dieta e atividade física há 3 semanas. PA 130x85 mmHg, sem proteinúria. A ultrassonografia mostra circunferência abdominal fetal acima do percentil 90. Qual é a conduta mais adequada?",
+   "alternativas": [
+    "Iniciar glibenclamida como primeira escolha",
+    "Iniciar insulina, ajustada pelo perfil glicêmico, e manter o controle da pressão e a vigilância fetal",
+    "Manter só a dieta e repetir o perfil glicêmico em 4 semanas",
+    "Trocar a metildopa por enalapril, que também protege o rim",
+    "Indicar cesárea imediata pela macrossomia"
+   ],
+   "gabarito": "B",
+   "comentario": "> **Conceito-chave:** no diabetes gestacional que não atinge as metas após 1 a 2 semanas de dieta, sobretudo com crescimento fetal acelerado, a insulina é o tratamento de escolha.\n\nO caso reúne diabetes gestacional, hipertensão crônica e obesidade, que somam riscos de pré-eclâmpsia sobreposta, macrossomia, distocia de ombro e hipoglicemia neonatal.\n\nAs metas são glicemia de jejum < 95 mg/dL e de 1 hora pós-prandial < 140 mg/dL (ou 2 horas < 120 mg/dL). A paciente está acima das duas há 3 semanas e já há sinal de efeito fetal (circunferência abdominal acima do percentil 90). As diretrizes brasileiras (SBD, FEBRASGO e Ministério da Saúde) indicam insulina como primeira escolha. A metformina é alternativa quando a insulina não é viável. A pressão está no alvo com metildopa. A vigilância fetal deve ser intensificada, e o parto programado conforme o controle e as complicações, em geral entre 37 e 39 semanas.\n\n**Por que não as outras:**\n- **A:** a glibenclamida atravessa a placenta e está associada a mais hipoglicemia neonatal e macrossomia; não é primeira escolha.\n- **C:** esperar mais 4 semanas, com metas não atingidas e feto grande, aumenta as complicações.\n- **D:** IECA e BRA são contraindicados na gestação (fetotoxicidade renal).\n- **E:** a suspeita de macrossomia com 32 semanas não indica parto imediato; antecipar o parto traz os riscos da prematuridade.\n\n**Integração:** hipertensão e diabetes na mesma gestante aumentam muito o risco de pré-eclâmpsia. O AAS em baixa dose, se não foi iniciado até 16 semanas, já não traz o mesmo benefício; isso reforça a importância do rastreio de risco no início do pré-natal.",
+   "fonte": "Diretriz da Sociedade Brasileira de Diabetes 2024 (Diabetes na gestação); OPAS/MS/FEBRASGO/SBD, Rastreamento e diagnóstico de diabetes mellitus gestacional no Brasil (2016); Ministério da Saúde, Manual de Gestação de Alto Risco (2022)",
+   "revisor": null,
+   "data_revisao": null
+  },
+  {
+   "id": "INT-GO-003",
+   "condicoes": [
+    "HIV na gestação e transmissão vertical",
+    "Sífilis na gestação",
+    "Pré-natal"
+   ],
+   "assunto": "Casos integrados QdM",
+   "tipo": "mc",
+   "enunciado": "Gestante de 22 anos, na primeira consulta de pré-natal com 14 semanas, tem teste rápido para HIV reagente (confirmado) e teste rápido para sífilis reagente, com VDRL 1:32. Não sabe quando se infectou e nega alergias. Qual é a conduta adequada?",
+   "alternativas": [
+    "Indicar cesárea eletiva com 34 semanas, independentemente da carga viral",
+    "Tratar a sífilis com dose única de penicilina benzatina 2.400.000 UI",
+    "Iniciar a terapia antirretroviral logo, sem esperar a carga viral e a genotipagem, e tratar a sífilis com penicilina benzatina 2.400.000 UI IM semanal por 3 semanas, notificando os dois agravos e tratando o parceiro",
+    "Aguardar a carga viral para decidir se inicia a terapia antirretroviral, e tratar a sífilis após o parto",
+    "Tratar a sífilis com azitromicina, para evitar interação com antirretrovirais"
+   ],
+   "gabarito": "C",
+   "comentario": "> **Conceito-chave:** na gestante com HIV, a terapia antirretroviral começa assim que possível, sem esperar exames; a sífilis de duração ignorada é tratada como tardia, com 3 doses semanais de penicilina benzatina.\n\nO caso junta duas infecções de transmissão vertical que frequentemente aparecem juntas e que o pré-natal precisa resolver ao mesmo tempo.\n\n**HIV:** o PCDT do Ministério da Saúde orienta iniciar a TARV o mais cedo possível, colhendo carga viral, CD4 e genotipagem sem aguardar os resultados. O esquema preferencial atual na gestação é tenofovir, lamivudina e dolutegravir. A meta é carga viral indetectável a partir de 34 semanas; nesse caso, a via de parto segue a indicação obstétrica.\n\n**Sífilis:** sem data da infecção, considera-se sífilis latente tardia: penicilina benzatina 2,4 milhões UI por semana, por 3 semanas (total de 7,2 milhões UI). Só a penicilina trata o feto. O VDRL deve ser repetido mensalmente; o parceiro deve ser testado e tratado. Os dois agravos são de notificação compulsória.\n\n**Por que não as outras:**\n- **A:** a cesárea eletiva é indicada pela carga viral desconhecida ou ≥ 1.000 cópias/mL perto do parto, não de rotina.\n- **B:** a dose única só vale para sífilis recente, de menos de 1 ano, documentada.\n- **D:** atrasar a TARV aumenta a transmissão; atrasar o tratamento da sífilis permite sífilis congênita.\n- **E:** a azitromicina não trata o feto e não é aceita para gestante; não há interação relevante da penicilina com a TARV.\n\n**Integração:** uma IST positiva obriga a pesquisar as outras (hepatites B e C) e a repetir as testagens no 3º trimestre e no parto.",
+   "fonte": "Ministério da Saúde, PCDT para Prevenção da Transmissão Vertical de HIV, Sífilis e Hepatites Virais (2022, atualizado); Ministério da Saúde, PCDT para Atenção Integral às Pessoas com IST (2022)",
+   "revisor": null,
+   "data_revisao": null
+  },
+  {
+   "id": "INT-GO-004",
+   "condicoes": [
+    "Síndrome dos ovários policísticos",
+    "Síndrome metabólica",
+    "Hiperplasia endometrial"
+   ],
+   "assunto": "Casos integrados QdM",
+   "tipo": "mc",
+   "enunciado": "Mulher de 31 anos, IMC 34 kg/m², com ciclos a cada 60 a 90 dias desde a menarca, hirsutismo e acantose nigricans. Ultrassonografia: ovários com mais de 20 folículos cada e endométrio de 16 mm, fora do período menstrual. Glicemia de jejum 108 mg/dL, triglicerídeos 210 mg/dL, HDL 38 mg/dL. Ela não deseja gestar agora. Qual é a conduta mais adequada?",
+   "alternativas": [
+    "Apenas orientar perda de peso e reavaliar em 1 ano",
+    "Espironolactona isolada, sem contracepção",
+    "Clomifeno para regularizar os ciclos",
+    "Mudança de estilo de vida, anticoncepcional combinado (se não houver contraindicação) para proteção endometrial e controle do hirsutismo, e investigação do endométrio espessado",
+    "Histerectomia pelo risco de câncer de endométrio"
+   ],
+   "gabarito": "D",
+   "comentario": "> **Conceito-chave:** na SOP com anovulação crônica, é preciso tratar ao mesmo tempo o risco metabólico e o endometrial; o anticoncepcional combinado protege o endométrio e reduz o hiperandrogenismo, e o endométrio espessado com sangramento irregular merece investigação.\n\nA paciente tem SOP pelos critérios de Rotterdam (oligo-ovulação, hiperandrogenismo clínico e morfologia ovariana) e componentes da síndrome metabólica (obesidade, glicemia de jejum alterada, triglicerídeos altos e HDL baixo). A anovulação crônica expõe o endométrio a estrogênio sem oposição da progesterona, o que aumenta o risco de hiperplasia e de câncer de endométrio.\n\nAs diretrizes internacionais de SOP (2023) recomendam:\n- mudança de estilo de vida: perda de 5 a 10% do peso já melhora a ovulação e o metabolismo;\n- anticoncepcional combinado como primeira linha para irregularidade menstrual e hirsutismo em quem não deseja gestar;\n- metformina associada quando há alteração glicêmica;\n- rastreio de diabetes, dislipidemia e apneia do sono.\n\nO endométrio de 16 mm, com longos períodos sem menstruar e fatores de risco (obesidade e hiperinsulinemia), justifica biópsia endometrial antes do tratamento hormonal.\n\n**Por que não as outras:**\n- **A:** só orientar deixa sem proteção endometrial e sem tratar sintomas.\n- **B:** a espironolactona é teratogênica e exige contracepção; isolada, não protege o endométrio.\n- **C:** o clomifeno induz ovulação para quem deseja gestar.\n- **E:** histerectomia não tem indicação sem diagnóstico de câncer.\n\n**Integração:** a SOP é doença endócrina, metabólica e reprodutiva; a consulta precisa cobrir as três.",
+   "fonte": "International Evidence-based Guideline for the Assessment and Management of PCOS (2023); FEBRASGO, Síndrome dos ovários policísticos (Série Orientações e Recomendações)",
+   "revisor": null,
+   "data_revisao": null
+  },
+  {
+   "id": "INT-GO-005",
+   "condicoes": [
+    "Climatério",
+    "Osteoporose",
+    "Câncer de mama"
+   ],
+   "assunto": "Casos integrados QdM",
+   "tipo": "mc",
+   "enunciado": "Mulher de 54 anos, menopausa há 3 anos, com fogachos intensos que prejudicam o sono e o trabalho. Mãe teve câncer de mama aos 48 anos; a paciente não tem o diagnóstico. Densitometria: T-score de -2,7 na coluna lombar. Mamografia recente BI-RADS 2. Não fuma e não tem trombose prévia. Qual é a melhor abordagem?",
+   "alternativas": [
+    "Apenas orientar exercício físico, sem tratamento medicamentoso",
+    "Discutir os riscos e benefícios de forma individualizada: a história familiar não contraindica a terapia hormonal; tratar a osteoporose (cálcio, vitamina D, exercícios e bisfosfonato) e manter o rastreio mamário",
+    "Tibolona associada a raloxifeno",
+    "Contraindicar formalmente qualquer terapia hormonal pela história familiar",
+    "Terapia hormonal estrogênica com progestagênio, sem tratar a osteoporose"
+   ],
+   "gabarito": "B",
+   "comentario": "> **Conceito-chave:** a história familiar de câncer de mama não é contraindicação absoluta à terapia hormonal da menopausa; a osteoporose é tratada por si, com bisfosfonato como primeira linha.\n\nSão três condições ligadas: síndrome climatérica com fogachos moderados a graves, osteoporose densitométrica (T-score ≤ -2,5) e risco familiar de câncer de mama (parente de primeiro grau antes dos 50 anos).\n\nAs contraindicações da terapia hormonal são câncer de mama atual ou prévio, doença hepática ativa, trombose prévia, sangramento sem causa e doença coronariana ou AVC. História familiar não está nesta lista. A recomendação da North American Menopause Society (2022) e da FEBRASGO é decidir de forma compartilhada. Em mulheres com menos de 60 anos ou menos de 10 anos de menopausa, o benefício costuma superar o risco, usando a menor dose eficaz. Para quem prefere não usar hormônio, há alternativas não hormonais (ISRS/IRSN, gabapentina).\n\nA osteoporose exige tratamento próprio: cálcio e vitamina D adequados, exercício resistido, prevenção de quedas e bisfosfonato (alendronato) como primeira linha.\n\n**Por que não as outras:**\n- **A:** o exercício é necessário, mas insuficiente com T-score de -2,7.\n- **C:** a tibolona não deve ser usada com SERM; o raloxifeno piora os fogachos.\n- **D:** contraindicar sem avaliar o risco individual priva a paciente de tratamento eficaz.\n- **E:** a terapia hormonal previne perda óssea, mas não é o tratamento de escolha para osteoporose já estabelecida.\n\n**Integração:** risco familiar elevado pode justificar avaliação de risco (modelo validado) e rastreio individualizado, mas não decide sozinho a conduta no climatério.",
+   "fonte": "The 2022 Hormone Therapy Position Statement of The North American Menopause Society; FEBRASGO, Consenso sobre terapêutica hormonal da menopausa; Diretriz Brasileira de Osteoporose (SBEM/ABRASSO)",
+   "revisor": null,
+   "data_revisao": null
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "especialidade": "Clínica Médica",
+ "questoes": [
+  {
+   "id": "INT-CM-001",
+   "condicoes": [
+    "Insuficiência cardíaca",
+    "Doença renal crônica",
+    "Distúrbios do potássio"
+   ],
+   "assunto": "Casos integrados QdM",
+   "tipo": "mc",
+   "enunciado": "Homem de 68 anos, com insuficiência cardíaca de fração de ejeção reduzida (FEVE 30%) e diabetes tipo 2, usa enalapril 20 mg 2x/dia, carvedilol 25 mg 2x/dia, furosemida 40 mg/dia e espironolactona 25 mg/dia. Vem ao ambulatório assintomático, em classe funcional II. Exames: creatinina 2,1 mg/dL (era 1,6 há 3 meses), TFGe 31 mL/min/1,73 m², potássio 6,1 mEq/L, ECG sem alterações agudas. Qual é a conduta mais adequada neste momento?",
+   "alternativas": [
+    "Suspender temporariamente a espironolactona, rever dieta e fármacos que elevam o potássio e repetir potássio e creatinina em poucos dias",
+    "Iniciar hemodiálise, pois TFG abaixo de 35 com hipercalemia indica terapia renal substitutiva",
+    "Manter todos os fármacos e acrescentar bicarbonato de sódio endovenoso",
+    "Trocar enalapril por sacubitril-valsartana imediatamente para proteger o rim",
+    "Suspender o carvedilol, pois betabloqueador agrava hipercalemia na doença renal"
+   ],
+   "gabarito": "A",
+   "comentario": "> **Conceito-chave:** na IC com fração reduzida e DRC, potássio acima de 6,0 mEq/L com antagonista mineralocorticoide pede suspensão temporária do antagonista e reavaliação, sem abandonar definitivamente a terapia que reduz mortalidade.\n\nO caso junta três problemas que se influenciam: IC com fração de ejeção reduzida, doença renal crônica (TFGe 31) com piora recente da creatinina e hipercalemia moderada (6,1 mEq/L) em paciente estável, sem alteração no ECG.\n\nEspironolactona, IECA e diabetes elevam o potássio. As diretrizes de IC orientam reduzir ou suspender o antagonista mineralocorticoide quando o potássio passa de 5,5 e suspender quando passa de 6,0, com nova dosagem em poucos dias. A suspensão é temporária: assim que o potássio voltar ao alvo, a dose pode ser reintroduzida, de preferência com quelante de potássio, se disponível, porque esse fármaco reduz mortalidade.\n\nTambém é preciso investigar o que pode ter contribuído: AINEs, suplementos e substitutos do sal com cloreto de potássio, desidratação e dieta rica em potássio.\n\n**Por que não as outras:**\n- **B:** diálise é indicada por hipercalemia refratária, uremia, congestão refratária ou acidose grave, não pela TFG isolada.\n- **C:** bicarbonato endovenoso fica reservado à acidose metabólica importante e não substitui a retirada da causa.\n- **D:** sacubitril-valsartana substitui o IECA em pacientes selecionados, mas exige 36 horas sem IECA, não trata a hipercalemia e não é medida de urgência.\n- **E:** o betabloqueador tem pouco efeito sobre o potássio e é pilar da terapia; não deve ser retirado neste cenário.\n\n**Integração:** em pacientes com várias doenças, a decisão deve pesar o benefício de longo prazo (fármacos que reduzem mortalidade na IC) contra o risco imediato (hipercalemia), ajustando, em vez de abandonar, a terapia.",
+   "fonte": "Diretriz Brasileira de Insuficiência Cardíaca Crônica e Aguda (SBC, 2018) e atualização 2021; KDIGO 2024 Clinical Practice Guideline for CKD",
+   "revisor": null,
+   "data_revisao": null
+  },
+  {
+   "id": "INT-CM-002",
+   "condicoes": [
+    "Diabetes mellitus tipo 2",
+    "Doença renal crônica",
+    "Insuficiência cardíaca"
+   ],
+   "assunto": "Casos integrados QdM",
+   "tipo": "mc",
+   "enunciado": "Mulher de 61 anos com diabetes tipo 2 há 12 anos, hipertensa, em uso de metformina 1 g 2x/dia e losartana 100 mg/dia. HbA1c 8,2%, TFGe 48 mL/min/1,73 m², relação albumina/creatinina urinária 410 mg/g. Teve internação por insuficiência cardíaca há 6 meses (FEVE 50%). Qual acréscimo terapêutico traz maior benefício cardiorrenal comprovado?",
+   "alternativas": [
+    "Insulina NPH ao deitar, para atingir HbA1c abaixo de 6,5%",
+    "Pioglitazona, pela redução da resistência insulínica",
+    "Inibidor de SGLT2 (por exemplo, dapagliflozina ou empagliflozina)",
+    "Glibenclamida, pela maior potência hipoglicemiante",
+    "Associar IECA à losartana para duplo bloqueio do sistema renina-angiotensina"
+   ],
+   "gabarito": "C",
+   "comentario": "> **Conceito-chave:** no diabetes tipo 2 com doença renal crônica albuminúrica e insuficiência cardíaca, o inibidor de SGLT2 é indicado pelo benefício cardiorrenal, independentemente da HbA1c.\n\nA paciente tem três condições ligadas: diabetes tipo 2 mal controlado, doença renal diabética (TFGe 48 e albuminúria muito aumentada, categoria A3) e IC com fração de ejeção levemente reduzida/preservada, com internação recente.\n\nOs inibidores de SGLT2 reduziram, em grandes ensaios clínicos (DAPA-CKD, EMPA-KIDNEY, DELIVER, EMPEROR-Preserved), a progressão da doença renal, a internação por IC e a morte cardiovascular. KDIGO e ADA recomendam iniciá-los na DRC com TFGe ≥ 20 mL/min/1,73 m², e o efeito protetor não depende da queda da glicemia. A metformina pode ser mantida com TFGe acima de 45 (entre 30 e 45, revisar a dose).\n\n**Por que não as outras:**\n- **A:** insulina pode ser necessária para controlar a glicemia, mas não traz a proteção de órgão demonstrada; a meta de HbA1c abaixo de 6,5% aumenta o risco de hipoglicemia nessa paciente.\n- **B:** a pioglitazona causa retenção de líquidos e é contraindicada na IC sintomática.\n- **D:** a glibenclamida aumenta o risco de hipoglicemia, sobretudo na DRC, e não tem benefício cardiorrenal.\n- **E:** o duplo bloqueio (IECA mais BRA) aumenta hipercalemia e lesão renal aguda sem benefício, e é contraindicado.\n\n**Integração:** quando uma mesma classe de fármaco trata mais de uma condição (rim, coração e glicemia), ela passa à frente da escolha só pelo controle glicêmico. Após iniciar, uma queda pequena da TFGe nas primeiras semanas é esperada e não justifica suspensão.",
+   "fonte": "KDIGO 2022 Clinical Practice Guideline for Diabetes Management in CKD; ADA Standards of Care in Diabetes 2025; Diretriz da Sociedade Brasileira de Diabetes 2024",
+   "revisor": null,
+   "data_revisao": null
+  },
+  {
+   "id": "INT-CM-003",
+   "condicoes": [
+    "Cirrose hepática",
+    "Peritonite bacteriana espontânea",
+    "Lesão renal aguda"
+   ],
+   "assunto": "Casos integrados QdM",
+   "tipo": "mc",
+   "enunciado": "Homem de 55 anos, com cirrose por álcool (Child-Pugh C), chega com aumento do volume abdominal, febre baixa e confusão leve. Paracentese: 480 polimorfonucleares/mm³. Creatinina 1,9 mg/dL (basal 0,9). PA 100x60 mmHg. Além de iniciar cefalosporina de terceira geração, qual medida reduz o risco de síndrome hepatorrenal e de morte?",
+   "alternativas": [
+    "Albumina humana endovenosa, 1,5 g/kg no primeiro dia e 1 g/kg no terceiro dia",
+    "Suspender a lactulose para evitar desidratação",
+    "Paracentese de grande volume sem reposição para aliviar a pressão abdominal",
+    "Furosemida endovenosa para aumentar a diurese",
+    "Norfloxacino oral isolado em vez da cefalosporina"
+   ],
+   "gabarito": "A",
+   "comentario": "> **Conceito-chave:** na peritonite bacteriana espontânea com disfunção renal ou bilirrubina elevada, a albumina endovenosa (1,5 g/kg no dia 1 e 1 g/kg no dia 3) associada ao antibiótico reduz a síndrome hepatorrenal e a mortalidade.\n\nSão três condições ligadas: cirrose descompensada, peritonite bacteriana espontânea (PMN ≥ 250/mm³ no líquido ascítico) e lesão renal aguda (creatinina dobrou), além de provável encefalopatia hepática.\n\nA infecção piora a vasodilatação esplâncnica e reduz o volume circulante efetivo, o que leva à hipoperfusão renal e à síndrome hepatorrenal. O ensaio de Sort et al. (NEJM, 1999) mostrou que a albumina somada ao antibiótico reduz insuficiência renal e mortalidade, sobretudo em pacientes com creatinina acima de 1 mg/dL, ureia acima de 30 mg/dL ou bilirrubina acima de 4 mg/dL. As diretrizes da EASL e da AASLD adotam essa conduta.\n\nAo mesmo tempo, devem-se suspender diuréticos, betabloqueador (se houver hipotensão) e nefrotóxicos, e tratar a encefalopatia com lactulose.\n\n**Por que não as outras:**\n- **B:** a lactulose trata a encefalopatia, que já se manifesta pela confusão; a dose deve ser ajustada, não suspensa.\n- **C:** paracentese de grande volume sem albumina provoca disfunção circulatória; com PBE e lesão renal, é perigosa.\n- **D:** diurético piora a hipovolemia efetiva e a lesão renal.\n- **E:** norfloxacino serve para profilaxia, não para tratar PBE com sinais de gravidade.\n\n**Integração:** em cirrótico infectado, o rim é o órgão em maior risco. Proteger a volemia com albumina é tão importante quanto escolher o antibiótico.",
+   "fonte": "EASL Clinical Practice Guidelines for decompensated cirrhosis (J Hepatol, 2018); Sort P et al. N Engl J Med 1999;341:403-9; AASLD Practice Guidance on ascites, SBP and HRS (2021)",
+   "revisor": null,
+   "data_revisao": null
+  },
+  {
+   "id": "INT-CM-004",
+   "condicoes": [
+    "Fibrilação atrial",
+    "Doença renal crônica",
+    "Anticoagulação"
+   ],
+   "assunto": "Casos integrados QdM",
+   "tipo": "mc",
+   "enunciado": "Mulher de 79 anos, 52 kg, hipertensa, diabética e com AVC isquêmico prévio, tem fibrilação atrial permanente. Creatinina 1,7 mg/dL; clearance de creatinina estimado (Cockcroft-Gault) de 24 mL/min. Não usa anticoagulante. Qual é a melhor recomendação?",
+   "alternativas": [
+    "Não anticoagular, porque a doença renal contraindica qualquer anticoagulante",
+    "Anticoagulação oral, com escolha e dose ajustadas à função renal, idade e peso (por exemplo, apixabana em dose reduzida ou varfarina com alvo de RNI 2-3)",
+    "Anticoagular apenas se o escore HAS-BLED for menor que 3",
+    "Ácido acetilsalicílico 100 mg/dia como alternativa mais segura",
+    "Dabigatrana 150 mg 2x/dia, por ser o anticoagulante de maior eficácia"
+   ],
+   "gabarito": "B",
+   "comentario": "> **Conceito-chave:** na fibrilação atrial com alto risco tromboembólico, a doença renal crônica moderada a grave não contraindica a anticoagulação; ela orienta a escolha do fármaco e o ajuste de dose.\n\nA paciente tem CHA₂DS₂-VASc de 7 (idade ≥ 75 = 2, sexo feminino = 1, hipertensão = 1, diabetes = 1, AVC = 2): risco anual de AVC muito alto. Também tem DRC com clearance de 24 mL/min, idade de 79 anos e peso de 52 kg, o que aumenta o risco de sangramento e altera a farmacocinética.\n\nA apixabana tem dose reduzida (2,5 mg 2x/dia) quando há dois de três critérios: idade ≥ 80 anos, peso ≤ 60 kg ou creatinina ≥ 1,5 mg/dL. Com clearance entre 15 e 29 mL/min, as bulas e as diretrizes europeias também orientam a dose reduzida. A varfarina, com RNI de 2 a 3 e monitoramento rigoroso, é alternativa válida, sobretudo com clearance abaixo de 15 ou em diálise.\n\n**Por que não as outras:**\n- **A:** a DRC aumenta tanto o risco de AVC quanto o de sangramento; deixar de anticoagular uma paciente com CHA₂DS₂-VASc de 7 é o maior erro.\n- **C:** o HAS-BLED serve para identificar e corrigir fatores de sangramento, não para negar a anticoagulação.\n- **D:** o AAS não previne de forma adequada o AVC na FA e sangra quase tanto quanto os anticoagulantes.\n- **E:** a dabigatrana é a mais dependente do rim e é contraindicada com clearance abaixo de 30 mL/min.\n\n**Integração:** a mesma doença, a DRC, eleva o risco nos dois sentidos. A resposta não é fugir do tratamento, mas escolher a dose certa e acompanhar a função renal pelo menos a cada 3 a 6 meses.",
+   "fonte": "2024 ESC Guidelines for the management of atrial fibrillation; Diretriz Brasileira de Fibrilação Atrial (SBC, 2016) e atualização; bula de apixabana aprovada pela ANVISA",
+   "revisor": null,
+   "data_revisao": null
+  },
+  {
+   "id": "INT-CM-005",
+   "condicoes": [
+    "DPOC",
+    "Insuficiência cardíaca",
+    "Pneumonia adquirida na comunidade"
+   ],
+   "assunto": "Casos integrados QdM",
+   "tipo": "mc",
+   "enunciado": "Homem de 72 anos, ex-tabagista (60 maços-ano), com DPOC e IC com fração reduzida em uso de bisoprolol, chega com piora da dispneia há 3 dias, tosse com escarro purulento, febre de 38,3 °C, crepitações em base direita e edema de membros inferiores. SpO₂ 86% em ar ambiente, FR 28 irpm. Radiografia: consolidação em lobo inferior direito e cefalização da trama vascular. Gasometria: pH 7,31, PaCO₂ 58 mmHg. Qual conduta inicial é a mais adequada?",
+   "alternativas": [
+    "Suspender o bisoprolol, pois é contraindicado na DPOC",
+    "Oxigênio por máscara com reservatório a 15 L/min, buscando SpO₂ de 100%",
+    "Antibiótico oral e alta, pois a pneumonia é a única causa da piora",
+    "Oxigênio titulado para SpO₂ de 88% a 92%, ventilação não invasiva, broncodilatador, corticoide sistêmico, antibiótico e diurético, mantendo o betabloqueador se não houver choque",
+    "Intubação orotraqueal imediata, sem tentar ventilação não invasiva"
+   ],
+   "gabarito": "D",
+   "comentario": "> **Conceito-chave:** quando a exacerbação da DPOC vem com pneumonia e congestão, cada causa precisa de tratamento simultâneo; oxigênio titulado (SpO₂ 88-92%) e VNI são o suporte de primeira linha na acidose respiratória hipercápnica.\n\nO paciente tem três condições que se somam: exacerbação de DPOC, pneumonia comunitária (febre, escarro purulento, consolidação) e IC descompensada (edema, cefalização). A gasometria mostra acidose respiratória hipercápnica (pH 7,31, PaCO₂ 58).\n\nO GOLD recomenda, nessa situação, VNI, que reduz intubação e mortalidade, com alvo de SpO₂ entre 88% e 92%. Devem ser associados broncodilatadores de curta ação, corticoide sistêmico por 5 dias e antibiótico (escarro purulento e pneumonia), com cobertura para germes típicos e atípicos em paciente internado. A congestão pede diurético de alça. O betabloqueador cardiosseletivo (bisoprolol) é seguro na DPOC e deve ser mantido, salvo choque ou bradicardia importante.\n\n**Por que não as outras:**\n- **A:** betabloqueadores cardiosseletivos não estão contraindicados na DPOC e reduzem mortalidade na IC.\n- **B:** oxigênio em alto fluxo sem titulação piora a hipercapnia em retentores de CO₂.\n- **C:** com hipoxemia, acidose e taquipneia, o paciente precisa ser internado; a piora tem mais de uma causa.\n- **E:** a intubação fica para falha da VNI, rebaixamento do nível de consciência, instabilidade hemodinâmica ou incapacidade de proteger a via aérea.\n\n**Integração:** no idoso com várias doenças, a dispneia raramente tem uma causa só. Tratar apenas a mais óbvia leva à falha terapêutica.",
+   "fonte": "GOLD 2025 Report (Global Initiative for Chronic Obstructive Lung Disease); Diretriz Brasileira de Insuficiência Cardíaca (SBC, 2018); Diretrizes Brasileiras para Pneumonia Adquirida na Comunidade (SBPT, 2018)",
+   "revisor": null,
+   "data_revisao": null
+  }
+ ]
+}

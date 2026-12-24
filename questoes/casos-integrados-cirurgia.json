@@ -1,0 +1,120 @@
+{
+ "especialidade": "Cirurgia",
+ "questoes": [
+  {
+   "id": "INT-CIR-001",
+   "condicoes": [
+    "Colecistite aguda",
+    "Coledocolitíase",
+    "Colangite aguda"
+   ],
+   "assunto": "Casos integrados QdM",
+   "tipo": "mc",
+   "enunciado": "Mulher de 58 anos, com dor em hipocôndrio direito há 3 dias, febre de 38,8 °C, icterícia e confusão leve. PA 85x50 mmHg após 2 litros de cristaloide. Bilirrubina total 6,8 mg/dL, leucócitos 19.000/mm³. Ultrassonografia: vesícula com paredes espessadas e cálculos, colédoco de 11 mm. Qual é a sequência de tratamento mais adequada?",
+   "alternativas": [
+    "Colangiorressonância antes de qualquer conduta",
+    "Colecistectomia laparoscópica de urgência com exploração do colédoco",
+    "Antibiótico e observação por 7 dias antes de qualquer procedimento",
+    "Colecistostomia percutânea como tratamento definitivo",
+    "Ressuscitação, antibiótico endovenoso, vasopressor se necessário e drenagem biliar urgente (CPRE com papilotomia em até 24 horas); colecistectomia na mesma internação após estabilização"
+   ],
+   "gabarito": "E",
+   "comentario": "> **Conceito-chave:** colangite grave (com disfunção orgânica) exige drenagem biliar urgente, em geral por CPRE, depois da ressuscitação e do antibiótico; a colecistectomia vem depois, na mesma internação.\n\nO caso reúne três complicações da litíase: colecistite aguda (paredes espessadas), coledocolitíase (colédoco dilatado e icterícia) e colangite aguda grave, grau III de Tóquio. A paciente tem a pêntade de Reynolds (febre, icterícia, dor, hipotensão e confusão) e hipotensão que precisa de vasopressor.\n\nAs Diretrizes de Tóquio de 2018 orientam:\n- **suporte:** ressuscitação volêmica e vasopressor, se necessário;\n- **antibiótico:** endovenoso precoce, cobrindo gram-negativos e anaeróbios, como piperacilina-tazobactam;\n- **drenagem biliar:** urgente na colangite grave, assim que houver condições, de preferência endoscópica por CPRE com papilotomia e extração dos cálculos ou prótese; a drenagem percutânea fica como alternativa;\n- **colecistectomia:** laparoscópica após o controle da sepse, de preferência na mesma internação, para reduzir a recorrência.\n\n**Por que não as outras:**\n- **A:** a colangiorressonância ajuda nos casos de dúvida diagnóstica, não deve atrasar a drenagem quando o quadro já é evidente.\n- **B:** operar a vesícula em choque séptico, sem drenar a via biliar, tem alta morbimortalidade.\n- **C:** na colangite grave, adiar a drenagem aumenta a mortalidade.\n- **D:** a colecistostomia trata a colecistite em pacientes de alto risco, mas não desobstrui o colédoco.\n\n**Integração:** a mesma doença, a litíase, produz complicações em lugares diferentes. Tratar primeiro a que ameaça a vida (a sepse biliar) e depois a origem (a vesícula) é a lógica da cirurgia em etapas.",
+   "fonte": "Tokyo Guidelines 2018 (TG18): diagnostic criteria and severity grading of acute cholangitis and flowchart for management (J Hepatobiliary Pancreat Sci, 2018); ASGE guideline on the management of choledocholithiasis (2019)",
+   "revisor": null,
+   "data_revisao": null
+  },
+  {
+   "id": "INT-CIR-002",
+   "condicoes": [
+    "Atendimento ao politraumatizado",
+    "Traumatismo cranioencefálico",
+    "Choque hemorrágico"
+   ],
+   "assunto": "Casos integrados QdM",
+   "tipo": "mc",
+   "enunciado": "Homem de 30 anos, vítima de colisão de moto, chega com Glasgow 8, PA 80x50 mmHg, FC 130 bpm e FAST positivo no espaço hepatorrenal. Pupilas isocóricas. Qual é a prioridade de manejo?",
+   "alternativas": [
+    "Hipotensão permissiva com PAS de 70 mmHg até a cirurgia",
+    "Manitol para reduzir a pressão intracraniana",
+    "Via aérea definitiva com proteção da coluna cervical, controle da hemorragia (laparotomia), transfusão com protocolo de transfusão maciça e ácido tranexâmico, evitando hipotensão e hipóxia, que agravam a lesão cerebral",
+    "Tomografia de crânio imediata, antes de qualquer outra medida",
+    "Grandes volumes de cristaloide para normalizar a pressão antes de transfundir"
+   ],
+   "gabarito": "C",
+   "comentario": "> **Conceito-chave:** no politraumatizado com TCE grave e choque hemorrágico, o ABCDE manda: via aérea, depois controle do sangramento; hipotensão e hipóxia dobram a mortalidade do TCE, e a hipotensão permissiva é contraindicada.\n\nSão três condições que interagem: politrauma, TCE grave (Glasgow ≤ 8) e choque hemorrágico classe III/IV, com fonte abdominal (FAST positivo).\n\nPela sequência do ATLS (10ª edição):\n- **Via aérea (A):** Glasgow ≤ 8 indica via aérea definitiva, com proteção cervical;\n- **Respiração (B):** oxigenação e ventilação adequadas (evitar hipóxia e hipocapnia excessiva);\n- **Circulação (C):** controle da hemorragia. Paciente instável com FAST positivo vai direto para a laparotomia, sem tomografia. A reposição segue o protocolo de transfusão maciça (concentrado de hemácias, plasma e plaquetas em proporção próxima de 1:1:1), com ácido tranexâmico nas primeiras 3 horas.\n\nNo TCE grave, a PAS deve ficar ≥ 100 mmHg (50 a 69 anos) ou ≥ 110 mmHg (15 a 49 ou acima de 70 anos), segundo a Brain Trauma Foundation. Por isso, a hipotensão permissiva usada no trauma penetrante sem TCE não se aplica.\n\n**Por que não as outras:**\n- **A:** a hipotensão permissiva reduz a perfusão cerebral e piora a lesão secundária.\n- **B:** o manitol é diurético osmótico e piora o choque; serve para sinais de herniação com o paciente estável.\n- **D:** o paciente instável não deve ir à tomografia.\n- **E:** cristaloide em excesso dilui fatores de coagulação, piora a acidose e a hipotermia (a tríade letal).\n\n**Integração:** no politrauma, uma lesão muda a meta do tratamento de outra. Aqui, o cérebro determina a pressão-alvo, e o abdome determina a urgência da cirurgia.",
+   "fonte": "American College of Surgeons, ATLS – Advanced Trauma Life Support, 10ª edição (2018); Brain Trauma Foundation, Guidelines for the Management of Severe TBI, 4ª edição (2016); CRASH-2 Trial (Lancet, 2010)",
+   "revisor": null,
+   "data_revisao": null
+  },
+  {
+   "id": "INT-CIR-003",
+   "condicoes": [
+    "Diverticulite",
+    "Câncer colorretal",
+    "Fístulas urogenitais"
+   ],
+   "assunto": "Casos integrados QdM",
+   "tipo": "mc",
+   "enunciado": "Homem de 66 anos, com dois episódios prévios de diverticulite tratados clinicamente, refere há 2 meses pneumatúria e fecalúria, sem febre. Tomografia: espessamento do sigmoide aderido à cúpula vesical, com ar na bexiga. Qual é a conduta mais adequada?",
+   "alternativas": [
+    "Antibiótico por 4 semanas e observação, pois a fístula fecha espontaneamente",
+    "Colonoscopia para excluir neoplasia e, depois, ressecção do sigmoide com anastomose e reparo da bexiga, de forma eletiva",
+    "Cistectomia radical",
+    "Colostomia definitiva sem ressecção",
+    "Apenas sondagem vesical de longa permanência"
+   ],
+   "gabarito": "B",
+   "comentario": "> **Conceito-chave:** a fístula colovesical é a fístula mais comum da diverticulite; antes da cirurgia eletiva (ressecção do segmento e reparo da bexiga), é obrigatório excluir câncer colorretal, que pode causar o mesmo quadro.\n\nO caso junta três condições: diverticulite complicada, fístula urogenital (pneumatúria e fecalúria são quase patognomônicas de fístula colovesical) e o diagnóstico diferencial com neoplasia do sigmoide, que também invade a bexiga.\n\nA diverticulite responde por cerca de dois terços das fístulas colovesicais; câncer colorretal, doença de Crohn e radiação são as outras causas. Por isso, a colonoscopia (e, se houver dúvida, cistoscopia com biópsia) deve vir antes da cirurgia. Isso muda o plano: no câncer, a ressecção segue princípios oncológicos, com margens e linfadenectomia, e pode incluir ressecção parcial da bexiga em bloco.\n\nO tratamento da fístula diverticular é cirúrgico e eletivo: sigmoidectomia com anastomose primária (pode ser laparoscópica) e fechamento ou ressecção da área vesical acometida, com sonda vesical por alguns dias. Ostomia de proteção raramente é necessária.\n\n**Por que não as outras:**\n- **A:** a fístula colovesical raramente fecha com tratamento clínico, e a infecção urinária de repetição persiste.\n- **C:** a cistectomia radical não é necessária em doença benigna.\n- **D:** colostomia sem ressecção não trata a doença e mantém o risco de recidiva da fístula.\n- **E:** a sondagem não fecha a fístula.\n\n**Integração:** um sintoma urinário pode revelar doença intestinal. Pensar em duas condições (diverticulite ou câncer) muda a sequência de exames e a técnica.",
+   "fonte": "American Society of Colon and Rectal Surgeons, Clinical Practice Guidelines for the Management of Left-sided Colonic Diverticulitis (Dis Colon Rectum, 2020); WSES guidelines for the management of acute left-sided colonic diverticulitis (2020)",
+   "revisor": null,
+   "data_revisao": null
+  },
+  {
+   "id": "INT-CIR-004",
+   "condicoes": [
+    "Avaliação pré-operatória",
+    "Perioperatório de anticoagulantes e antiagregantes",
+    "Hérnia inguinal"
+   ],
+   "assunto": "Casos integrados QdM",
+   "tipo": "mc",
+   "enunciado": "Homem de 70 anos, com stent farmacológico coronariano implantado há 4 meses por síndrome coronariana aguda, em uso de ácido acetilsalicílico e clopidogrel, tem hérnia inguinal sintomática, redutível, sem sinais de encarceramento. Deseja operar logo. Qual é a melhor conduta?",
+   "alternativas": [
+    "Adiar a herniorrafia eletiva até completar o período mínimo de dupla antiagregação (preferencialmente 6 a 12 meses após SCA), orientando sinais de encarceramento; se precisar operar antes, manter o AAS e decidir com o cardiologista",
+    "Suspender os dois antiagregantes 7 dias antes e operar na próxima semana",
+    "Operar mantendo AAS e clopidogrel, pois o risco de sangramento é irrelevante",
+    "Indicar tela por via laparoscópica imediatamente, sem avaliação cardiológica",
+    "Trocar o clopidogrel por enoxaparina na semana da cirurgia"
+   ],
+   "gabarito": "A",
+   "comentario": "> **Conceito-chave:** após stent coronariano, a interrupção precoce da dupla antiagregação aumenta muito o risco de trombose do stent; cirurgia eletiva deve ser adiada até completar o tempo mínimo, e o AAS deve ser mantido sempre que possível.\n\nO caso junta cardiopatia isquêmica com stent recente, uso de dois antiagregantes e uma cirurgia eletiva de baixo risco (herniorrafia inguinal redutível).\n\nAs diretrizes da ESC/ESA (2022) e da SBC orientam:\n- **adiar a cirurgia eletiva:** idealmente, aguardar 6 meses após stent eletivo e 12 meses após SCA. Em situação de necessidade, a cirurgia pode ocorrer a partir de 1 a 3 meses, com decisão da equipe cardiológica;\n- **manter o AAS:** no perioperatório da maioria das cirurgias, inclusive na herniorrafia;\n- **suspender o inibidor de P2Y12** (clopidogrel, 5 dias antes) só quando a cirurgia não pode esperar, reintroduzindo o mais cedo possível;\n- **não fazer ponte com heparina:** ela não protege o stent.\n\nUma hérnia redutível e sem complicação pode esperar alguns meses com orientação: procurar atendimento se houver dor, irredutibilidade ou vômitos.\n\n**Por que não as outras:**\n- **B:** suspender os dois antiagregantes 4 meses após SCA expõe a alto risco de trombose do stent e infarto.\n- **C:** operar com dupla antiagregação aumenta o sangramento e o hematoma; não há razão para correr esse risco numa cirurgia eletiva.\n- **D:** a via laparoscópica não elimina a avaliação de risco.\n- **E:** heparina não substitui a antiagregação para o stent.\n\n**Integração:** a decisão sobre quando operar depende do coração, não da hérnia. A urgência da doença cirúrgica define até onde se pode mexer na proteção cardíaca.",
+   "fonte": "2022 ESC Guidelines on cardiovascular assessment and management of patients undergoing non-cardiac surgery; 3ª Diretriz de Avaliação Cardiovascular Perioperatória da SBC (2017)",
+   "revisor": null,
+   "data_revisao": null
+  },
+  {
+   "id": "INT-CIR-005",
+   "condicoes": [
+    "Pancreatite aguda",
+    "Cirurgia bariátrica",
+    "Síndrome de realimentação"
+   ],
+   "assunto": "Casos integrados QdM",
+   "tipo": "mc",
+   "enunciado": "Mulher de 45 anos, IMC 42 kg/m², com pancreatite aguda biliar grave, está em UTI há 5 dias, em jejum, com dor controlada e íleo parcial. Tomografia: necrose pancreática de 30%, sem infecção. Ingeria pouco há 2 semanas antes da internação. Qual é a melhor estratégia nutricional?",
+   "alternativas": [
+    "Manter o jejum até a normalização da lipase",
+    "Nutrição parenteral total como primeira escolha",
+    "Nutrição enteral plena (100% do alvo) desde o primeiro dia",
+    "Nutrição enteral (por sonda nasogástrica ou nasojejunal), iniciada com metade do alvo e progressão lenta, com monitorização e reposição de fósforo, potássio, magnésio e tiamina",
+    "Dieta oral livre, pois a obesidade dá reserva energética"
+   ],
+   "gabarito": "D",
+   "comentario": "> **Conceito-chave:** na pancreatite aguda grave, a nutrição enteral precoce é superior à parenteral e ao jejum; em pacientes com ingesta reduzida antes da internação, a progressão deve ser lenta para evitar a síndrome de realimentação, mesmo em obesos.\n\nO caso junta três condições: pancreatite aguda grave com necrose, obesidade grave (provável candidata a cirurgia bariátrica no futuro, após a colecistectomia) e risco de síndrome de realimentação (2 semanas de baixa ingesta e mais 5 dias de jejum).\n\nA ESPEN e a AGA recomendam:\n- **iniciar a nutrição enteral em 24 a 72 horas:** reduz infecção da necrose, falência orgânica e mortalidade em comparação com a parenteral;\n- **via:** a sonda nasogástrica é tão segura quanto a nasojejunal na maioria dos casos;\n- **nutrição parenteral:** fica para intolerância à via enteral ou impossibilidade de atingir o alvo.\n\nObesidade não protege da desnutrição nem da realimentação. A ingesta reduzida por mais de 5 a 10 dias já é critério de risco (NICE/ASPEN). Iniciar com cerca de 50% do alvo calórico e progredir em 3 a 5 dias, com dosagem diária de fósforo, potássio e magnésio e tiamina antes da dieta, previne hipofosfatemia, arritmia e encefalopatia de Wernicke.\n\n**Por que não as outras:**\n- **A:** a lipase não guia a realimentação, e o jejum prolongado piora a translocação bacteriana.\n- **B:** a parenteral tem mais infecção e custo.\n- **C:** a meta plena desde o início aumenta o risco de realimentação.\n- **E:** dieta oral livre não é possível com íleo e dor.\n\n**Integração:** a mesma paciente pode ser obesa e estar desnutrida. A avaliação nutricional olha a ingesta recente, não só o IMC.",
+   "fonte": "ESPEN guideline on clinical nutrition in acute and chronic pancreatitis (Clin Nutr, 2020); AGA Guideline on Initial Management of Acute Pancreatitis (Gastroenterology, 2018); ASPEN Consensus Recommendations for Refeeding Syndrome (2020)",
+   "revisor": null,
+   "data_revisao": null
+  }
+ ]
+}
