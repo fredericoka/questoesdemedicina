@@ -1,5 +1,5 @@
 // Coletor diário do painel de concursos médicos (fontes oficiais).
-// Tudo entra como 'pendente': só aparece no site depois de conferido por editor/admin.
+// Publica direto (filtro só aceita cargo de médico); o site mostra só os últimos 90 dias.
 // Chamado 1x/dia pelo pg_cron com o cabeçalho x-coletor = segredo COLETOR_SEGREDO.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
@@ -39,7 +39,7 @@ async function dou(): Promise<any[]> {
         chave: 'dou:' + x.urlTitle, orgao: org[1] || org[0] || 'Órgão federal', cargo: null, esfera: 'federal',
         status: statusPorTexto(tit + ' ' + trecho), fonte_nome: 'Diário Oficial da União – ' + tit,
         fonte_url: 'https://www.in.gov.br/web/dou/-/' + x.urlTitle, fonte_data: a ? `${a}-${mm}-${d}` : null,
-        trecho: trecho.slice(0, 600), situacao: 'pendente'
+        trecho: trecho.slice(0, 600), situacao: 'publicado'
       });
     }
   }
@@ -58,7 +58,7 @@ async function queridoDiario(): Promise<any[]> {
         const trecho = limpa(g.excerpts?.[0] || '');
         if (!g.url || !ehMedico(trecho)) continue;
         out.push({ chave: 'qd:' + g.url, orgao: 'Prefeitura de ' + g.territory_name, esfera: 'municipal', uf: g.state_code, municipio: g.territory_name,
-          status: statusPorTexto(trecho), fonte_nome: 'Diário Oficial do Município', fonte_url: g.url, fonte_data: g.date, trecho: trecho.slice(0, 600), situacao: 'pendente' });
+          status: statusPorTexto(trecho), fonte_nome: 'Diário Oficial do Município', fonte_url: g.url, fonte_data: g.date, trecho: trecho.slice(0, 600), situacao: 'publicado' });
       }
     } catch (_) { /* fonte indisponível */ }
   }

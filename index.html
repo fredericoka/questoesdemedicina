@@ -310,7 +310,7 @@ body.gav-aberta{overflow:hidden}
 .cc-c h3{margin:6px 0 2px;font-size:17px}.cc-c p{margin:2px 0}.cc-topo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
 .cc-st{font-weight:600;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--line)}.st-inscricoes{border-left-color:#1E8E5A}.st-inscricoes .cc-st{background:#1E8E5A;color:#fff}
 .st-edital{border-left-color:var(--gold)}.st-edital .cc-st{background:var(--gold);color:#1b1b1b}.st-autorizado{border-left-color:#487DB5}.st-autorizado .cc-st{background:#487DB5;color:#fff}
-.cc-d{font-size:14px}.cc-f{font-size:13px}.cc-tr{margin:8px 0;padding:8px 10px;border-left:3px solid var(--gold);background:var(--bg);font-size:13px}.cc-form{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:14px;margin:8px 0 16px;display:grid;gap:10px}.cc-form h3{margin:0}
+.cc-d{font-size:14px}.cc-f{font-size:13px}.cc-tr{margin:8px 0;padding:8px 10px;border-left:3px solid var(--gold);background:var(--bg);font-size:13px}.cc-pub{font-size:14px;font-weight:500}.cc-form{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:14px;margin:8px 0 16px;display:grid;gap:10px}.cc-form h3{margin:0}
 .cc-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);flex:1;min-width:120px}.cc-form input,.cc-form select{font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
 .cc-l2{display:flex;flex-wrap:wrap;gap:10px}.cc-form .cc-chk{flex-direction:row;align-items:center;gap:8px;color:var(--text);font-size:15px}
 .cc-vazio{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
@@ -1650,43 +1650,34 @@ const CC_TIPOS = [
 let CC = { lista: null, erro: false, eq: false, conf: false };
 async function carregarCC() {
   CC.eq = !!(sbUser && (await sb.rpc('meu_papel')).data in { editor: 1, admin: 1 });
-  let q = sb.from('concursos').select('*').order('atualizado_em', { ascending: false }).limit(500);
-  if (!CC.conf) q = q.eq('situacao', 'publicado');
-  const { data, error } = await q;
+  const desde = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
+  const { data, error } = await sb.from('concursos').select('*').eq('situacao', 'publicado').or(`fonte_data.gte.${desde},fonte_data.is.null`).order('fonte_data', { ascending: false, nullsFirst: false }).limit(300);
   CC.erro = !!error; CC.lista = data || []; if (ui.tab === 'cc') render();
 }
 const ccData = d => d ? d.split('-').reverse().join('/') : '';
 function ccCard(c) {
   const loc = [c.municipio, c.uf].filter(Boolean).join(' – ');
-  const conf = CC.conf && c.situacao !== 'publicado';
-  return `<article class="cc-c st-${c.status}"><div class="cc-topo"><span class="cc-st">${CC_ST[c.status] || c.status}</span>${loc ? `<span class="muted">${esc(loc)}</span>` : ''}</div>
-    <h3>${esc(c.orgao)}</h3>${c.cargo ? `<p>${esc(c.cargo)}</p>` : ''}
-    <p class="cc-d muted">${[c.banca && 'Banca: ' + esc(c.banca), c.vagas && c.vagas + ' vaga' + (c.vagas > 1 ? 's' : ''), c.salario && 'R$ ' + Number(c.salario).toLocaleString('pt-BR'),
-      c.inscricoes_fim && 'Inscrições até ' + ccData(c.inscricoes_fim), c.data_prova && 'Prova: ' + ccData(c.data_prova)].filter(Boolean).join(' · ')}</p>
-    <p class="cc-f">${c.link_edital ? `<a href="${esc(c.link_edital)}" target="_blank" rel="noopener">Edital</a> · ` : ''}Fonte: <a href="${esc(c.fonte_url)}" target="_blank" rel="noopener">${esc(c.fonte_nome)}</a>${c.fonte_data ? ' de ' + ccData(c.fonte_data) : ''}</p>
-    ${conf ? `${c.trecho ? `<blockquote class="cc-tr">${esc(c.trecho)}</blockquote>` : ''}<div class="row"><select data-cc-st="${c.id}">${Object.entries(CC_ST).map(([k, v]) => `<option value="${k}"${k === c.status ? ' selected' : ''}>${v}</option>`).join('')}</select>
-      <button class="primary" data-act="ccpub" data-v="${c.id}">Conferido: publicar</button><button class="ghost" data-act="ccdesc" data-v="${c.id}">Descartar</button></div>` : ''}</article>`;
+  const det = [c.cargo && esc(c.cargo), c.banca && 'Banca: ' + esc(c.banca), c.vagas && c.vagas + ' vaga' + (c.vagas > 1 ? 's' : ''), c.salario && 'R$ ' + Number(c.salario).toLocaleString('pt-BR'),
+    c.inscricoes_fim && 'Inscrições até ' + ccData(c.inscricoes_fim), c.data_prova && 'Prova: ' + ccData(c.data_prova)].filter(Boolean).join(' · ');
+  return `<article class="cc-c"><div class="cc-topo">${c.fonte_data ? `<span class="cc-st">${ccData(c.fonte_data)}</span>` : ''}<span class="muted">${esc(c.esfera ? c.esfera[0].toUpperCase() + c.esfera.slice(1) : '')}${loc ? ' · ' + esc(loc) : ''}</span></div>
+    <h3>${esc(c.orgao)}</h3><p class="cc-pub">${esc(c.fonte_nome)}</p>${det ? `<p class="cc-d muted">${det}</p>` : ''}
+    ${c.trecho ? `<p class="cc-tr">${esc(c.trecho.slice(0, 280))}${c.trecho.length > 280 ? '…' : ''}</p>` : ''}
+    <p class="cc-f"><a href="${esc(c.link_edital || c.fonte_url)}" target="_blank" rel="noopener">Ver a publicação oficial</a></p>
+    ${CC.eq ? `<p><button class="ghost" data-act="ccdesc" data-v="${c.id}">Ocultar (não é para médico)</button></p>` : ''}</article>`;
 }
 function renderCC() {
   if (CC.lista === null) { carregarCC(); }
-  const f = ui.ccf || {};
-  let l = (CC.lista || []).filter(c => CC.conf ? c.situacao === 'pendente' : true);
-  if (f.st) l = l.filter(c => c.status === f.st);
-  if (f.esf) l = l.filter(c => c.esfera === f.esf);
-  if (f.uf) l = l.filter(c => c.uf === f.uf);
-  if (f.t) { const t = f.t.toLowerCase(); l = l.filter(c => [c.orgao, c.cargo, c.municipio, c.banca].join(' ').toLowerCase().includes(t)); }
-  const ufs = [...new Set((CC.lista || []).map(c => c.uf).filter(Boolean))].sort();
-  const sel = (k, op, rot) => `<select data-ccf="${k}" aria-label="${rot}"><option value="">${rot}</option>${op.map(([v, n]) => `<option value="${v}"${f[k] === v ? ' selected' : ''}>${n}</option>`).join('')}</select>`;
+  const t = ((ui.ccf || {}).t || '').toLowerCase();
+  const l = (CC.lista || []).filter(c => !t || [c.orgao, c.cargo, c.municipio, c.uf, c.fonte_nome, c.trecho].join(' ').toLowerCase().includes(t));
   return `<section class="cc-pg"><h1>Concursos médicos</h1>
     <p class="muted">Preparação por edital: cada concurso cobra um conjunto diferente de matérias. Os pacotes juntam módulos comuns com o que é próprio de cada edital.</p>
     <div class="cc-tipos">${CC_TIPOS.map(([n, o, m]) => `<div><b>${n}</b><small>${o}</small><p>${m}</p><em>Em breve</em></div>`).join('')}</div>
-    <h2>Painel de concursos</h2>
-    <p class="muted">Concursos com vagas para médicos, acompanhados em fontes oficiais (diários oficiais e sites das bancas) e conferidos pela nossa equipe antes de entrar aqui. Confirme sempre as datas no edital.</p>
-    ${CC.eq ? `<p class="row"><button class="ghost" data-act="ccconf">${CC.conf ? 'Ver o painel publicado' : 'Conferir novos concursos'}</button><button class="ghost" data-act="ccnovo">${ui.ccNovo ? 'Fechar cadastro' : 'Cadastrar concurso'}</button></p>${ui.ccNovo ? ccForm() : ''}` : ''}
-    <div class="cc-filtros">${sel('st', Object.entries(CC_ST).filter(([k]) => k !== 'encerrado'), 'Situação')}${sel('esf', [['municipal', 'Municipal'], ['estadual', 'Estadual'], ['federal', 'Federal'], ['militar', 'Militar']], 'Esfera')}${sel('uf', ufs.map(u => [u, u]), 'Estado')}
-      <input data-ccf="t" type="search" placeholder="Buscar órgão, cidade ou banca" value="${esc(f.t || '')}"></div>
-    <div class="cc-lista">${CC.lista === null ? '<p class="muted">Carregando…</p>' : CC.erro ? '<p class="muted">Não foi possível carregar o painel agora.</p>'
-      : l.length ? l.map(ccCard).join('') : `<p class="cc-vazio">${CC.conf ? 'Nenhum concurso aguardando conferência.' : (CC.lista.length ? 'Nenhum concurso com esses filtros.' : 'O painel está sendo montado. Em breve, os concursos com vagas para médicos aparecem aqui.')}</p>`}</div></section>`;
+    <h2>Editais recentes para médicos</h2>
+    <p class="muted">Lista gerada automaticamente, todos os dias, a partir do Diário Oficial da União (concursos e processos seletivos federais com cargo de médico). Cada publicação fica aqui por 90 dias. Confira sempre as regras e datas no edital oficial.</p>
+    ${CC.eq ? `<p><button class="ghost" data-act="ccnovo">${ui.ccNovo ? 'Fechar cadastro' : 'Cadastrar concurso (equipe)'}</button></p>${ui.ccNovo ? ccForm() : ''}` : ''}
+    <div class="cc-filtros"><input data-ccf="t" type="search" placeholder="Buscar órgão, cargo ou cidade" value="${esc((ui.ccf || {}).t || '')}"></div>
+    <div class="cc-lista">${CC.lista === null ? '<p class="muted">Carregando…</p>' : CC.erro ? '<p class="muted">Não foi possível carregar a lista agora.</p>'
+      : l.length ? l.map(ccCard).join('') : `<p class="cc-vazio">${CC.lista.length ? 'Nada encontrado com essa busca.' : 'Nenhum edital para médicos publicado no Diário Oficial da União nos últimos 90 dias. A lista é atualizada todos os dias.'}</p>`}</div></section>`;
 }
 function ccForm() {
   const sel = (n, op) => `<select name="${n}">${op.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>`;
@@ -1697,11 +1688,11 @@ function ccForm() {
     <div class="cc-l2"><label>Inscrições de<input name="inscricoes_ini" type="date"></label><label>até<input name="inscricoes_fim" type="date"></label><label>Prova<input name="data_prova" type="date"></label></div>
     <label>Link do edital<input name="link_edital" type="url" placeholder="https://"></label>
     <div class="cc-l2"><label>Fonte oficial*<input name="fonte_nome" required placeholder="Ex.: Diário Oficial do Município"></label><label>Link da fonte*<input name="fonte_url" type="url" required placeholder="https://"></label><label>Data da publicação<input name="fonte_data" type="date"></label></div>
-    <label class="cc-chk"><input type="checkbox" name="pub" checked> Conferi no edital: publicar já</label>
+    
     <div class="row"><button class="primary" type="submit">Salvar</button><button class="ghost" type="button" data-act="ccnovo">Cancelar</button></div></form>`;
 }
 async function ccSalvar(f) {
-  const d = Object.fromEntries(new FormData(f)); const pub = !!d.pub; delete d.pub;
+  const d = Object.fromEntries(new FormData(f)); const pub = true;
   for (const k in d) if (d[k] === '') d[k] = null;
   if (d.uf) d.uf = d.uf.toUpperCase();
   const agora = new Date().toISOString();
@@ -1729,7 +1720,7 @@ function renderGaveta() {
     const ab = ui.gav === x.k;
     let itens = '';
     if (ab) itens = x.k === 'ec' ? (MENUS['Educação Continuada'] || []).map(gr => `<p class="gv-sub">${esc(gr.g)}</p>` + gr.i.map(([n, d]) => `<button data-act="prod" data-v="${esc(n)}"><span>${esc(n)}</span><em>${(d.match(/(\d+)h/) || [])[1]}h</em></button>`).join('')).join('') + '<button class="gv-mais" data-act="tab" data-v="c">Ver o catálogo completo</button>'
-      : (x.k === 'conc' ? '<button data-act="tab" data-v="cc"><span><b>Painel de concursos</b> Previstos, editais e inscrições abertas</span></button>' : '') + (x.so ? [produto(x.so)] : PLANOS[x.g].itens).map(p => `<button data-act="prod" data-v="${esc(p.sigla)}"><span><b>${esc(p.sigla)}</b> ${esc(p.nome)}</span></button>`).join('');
+      : (x.k === 'conc' ? '<button data-act="tab" data-v="cc"><span><b>Editais recentes</b> Concursos com vagas para médicos</span></button>' : '') + (x.so ? [produto(x.so)] : PLANOS[x.g].itens).map(p => `<button data-act="prod" data-v="${esc(p.sigla)}"><span><b>${esc(p.sigla)}</b> ${esc(p.nome)}</span></button>`).join('');
     return `<div class="gv-sec${ab ? ' on' : ''}"><button class="gv-cab" data-act="gav" data-v="${x.k}" aria-expanded="${ab}">${x.rot}<i aria-hidden="true">${ab ? '−' : '+'}</i></button>${ab ? `<div class="gv-itens">${itens}</div>` : ''}</div>`;
   };
   g.innerHTML = `<div class="gv-fundo" data-act="gaveta"></div><aside class="gv" role="dialog" aria-label="Menu"><div class="gv-topo"><b>Menu</b><button class="gv-x" data-act="gaveta" aria-label="Fechar o menu">✕</button></div>
@@ -1800,7 +1791,6 @@ document.body.addEventListener('click', e => {
   if (a === 'explorar') { ui.gaveta = true; ui.gav = 'grad'; }
   if (a === 'gaveta') ui.gaveta = !ui.gaveta;
   if (a === 'ccnovo') { ui.ccNovo = !ui.ccNovo; render(); return; }
-  if (a === 'ccconf') { CC.conf = !CC.conf; CC.lista = null; render(); return; }
   if (a === 'ccpub' || a === 'ccdesc') { ccMarcar(v, a === 'ccpub' ? 'publicado' : 'descartado'); return; }
   if (a === 'gav') { ui.gav = ui.gav === v ? null : v; save(); renderGaveta(); return; }
   if (['prod', 'tab', 'login', 'signout', 'logo'].includes(a)) ui.gaveta = false;
