@@ -15,6 +15,9 @@ Domínio: www.questoesdemedicina.com.br (DNS na Vercel). Todo push em `main` pub
 - `questoes/indice.json` lista os arquivos; um JSON por especialidade, com `id` estável por questão.
   Esses arquivos são a fonte; o site lê as questões do Supabase. Depois de editar, enviar com
   `SUPABASE_TOKEN=... python3 ferramentas/enviar_supabase.py` (atualiza por `id`, sem duplicar).
+- Classificação por condição (24/12/2026): colunas `condicoes` e `temas` em `banco_questoes` (filtro Especialidade → Condição → Tema),
+  sem apagar `focos`/`topicos`. Mapa tópico/assunto → condição na tabela `banco_mapa_condicao`; questões novas:
+  `select public.banco_classificar();` e depois `vacuum analyze public.banco_questoes;`. Estrutura em `supabase/016_banco_condicoes.sql`.
 - `.vercelignore` impede que `questoes/`, `ferramentas/` e `supabase/` sejam publicados.
 - O progresso do aluno fica na tabela `progresso` do Supabase (cópia local na chave `qdm_v2`).
 - Planilha-modelo: `ferramentas/modelo-questoes.xlsx`. Para importar:

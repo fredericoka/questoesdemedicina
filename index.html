@@ -977,6 +977,12 @@ async function bqTopicos(nome, assunto) {
   const { data, error } = await sb.rpc('banco_topicos', { p_esp: nome, p_assunto: assunto });
   BQ.top[k] = error ? [] : data; render();
 }
+async function bqTemas(nome, cond) {
+  const k = nome + '#' + cond; if (BQ.top[k]) return;
+  BQ.top[k] = 'carregando';
+  const { data, error } = await sb.rpc('banco_temas', { p_esp: nome, p_condicao: cond });
+  BQ.top[k] = error ? [] : data; render();
+}
 async function bqResumo(nome) {
   BQ.res[nome] = 'carregando';
   const { data, error } = await sb.rpc('banco_resumo', { p_esp: nome });
@@ -987,7 +993,7 @@ async function bqMais(si) {
   const nome = DATA.specs[si].nome, f = BQ.f[nome] || {};
   BQ.busy = true; BQ.erro = false; render();
   const excluir = [...new Set([...itemsOf(si).map(x => x.id), ...Object.keys(S.done).filter(k => k.startsWith('QB-'))])].slice(-3000);
-  const { data, error } = await sb.rpc('banco_bloco', { p_esp: nome, p_sub: f.sub || null, p_assunto: f.assunto || null, p_topico: f.topico || null, p_instituicao: f.inst || null, p_anos: (f.anos || []).length ? f.anos : null, p_exame: f.exame || null, p_n: 20, p_excluir: excluir });
+  const { data, error } = await sb.rpc('banco_bloco', { p_esp: nome, p_sub: f.sub || null, p_assunto: f.assunto || null, p_topico: f.topico || null, p_instituicao: f.inst || null, p_anos: (f.anos || []).length ? f.anos : null, p_exame: f.exame || null, p_n: 20, p_excluir: excluir, p_condicao: f.cond || null, p_tema: f.tema || null });
   if (error) { console.error(error); BQ.busy = false; BQ.erro = true; render(); return; }
   const paths = data.flatMap(q => q.imagens || []), urls = {};
   if (paths.length) { const { data: s } = await sb.storage.from('questoes-img').createSignedUrls(paths, 6 * 3600); (s || []).forEach(x => { if (x.signedUrl) urls[x.path] = x.signedUrl; }); }
@@ -1002,11 +1008,14 @@ function renderBQ(sp) {
   if (!r.total) return '';
   const f = BQ.f[sp.nome] || {}, anos = f.anos || [];
   let top = '';
-  if (f.assunto) { const t = BQ.top[sp.nome + '|' + f.assunto]; if (t === undefined) bqTopicos(sp.nome, f.assunto); else if (Array.isArray(t) && t.length > 1) top = null; }
-  const sel = (k, rot, lista) => `<label class="bq-f"><span class="muted">${rot}</span><select data-bq="${k}"><option value="">Todos</option>${lista.map(([v, n]) => `<option value="${esc(v)}"${String(f[k] || '') === String(v) ? ' selected' : ''}>${esc(v)} (${n.toLocaleString('pt-BR')})</option>`).join('')}</select></label>`;
-  if (top === null) top = sel('topico', 'Tópico', BQ.top[sp.nome + '|' + f.assunto]);
+  const usaCond = (r.condicoes || []).length > 0;
+  if (usaCond && f.cond && f.cond !== '-') { const t = BQ.top[sp.nome + '#' + f.cond]; if (t === undefined) bqTemas(sp.nome, f.cond); else if (Array.isArray(t) && t.length > 1) top = null; }
+  else if (!usaCond && f.assunto) { const t = BQ.top[sp.nome + '|' + f.assunto]; if (t === undefined) bqTopicos(sp.nome, f.assunto); else if (Array.isArray(t) && t.length > 1) top = null; }
+  const sel = (k, rot, lista, todos = 'Todos', extra = '') => `<label class="bq-f"><span class="muted">${rot}</span><select data-bq="${k}"><option value="">${todos}</option>${lista.map(([v, n]) => `<option value="${esc(v)}"${String(f[k] || '') === String(v) ? ' selected' : ''}>${esc(v)} (${n.toLocaleString('pt-BR')})</option>`).join('')}${extra}</select></label>`;
+  if (top === null) top = usaCond ? sel('tema', 'Tema', BQ.top[sp.nome + '#' + f.cond]) : sel('topico', 'Tópico', BQ.top[sp.nome + '|' + f.assunto]);
+  const filtroAss = usaCond ? sel('cond', 'Condição', r.condicoes, 'Todas', r.sem_condicao ? `<option value="-"${f.cond === '-' ? ' selected' : ''}>Outras questões, sem condição definida (${r.sem_condicao.toLocaleString('pt-BR')})</option>` : '') : sel('assunto', 'Assunto', r.assuntos);
   return `<div class="card bq"><b>Questões de provas</b> <span class="muted">· ${r.total.toLocaleString('pt-BR')} disponíveis</span>
-    <div class="bq-fs">${(r.especialidades || []).length ? sel('sub', 'Subespecialidade', r.especialidades) : ''}${sel('assunto', 'Assunto', r.assuntos)}${top}${sel('inst', 'Instituição', r.instituicoes)}${sel('exame', 'Prova', r.exames)}</div>
+    <div class="bq-fs">${(r.especialidades || []).length ? sel('sub', 'Subespecialidade', r.especialidades) : ''}${filtroAss}${top}${sel('inst', 'Instituição', r.instituicoes)}${sel('exame', 'Prova', r.exames)}</div>
     <div class="bq-anos"><span class="muted">Anos${anos.length ? ` (${anos.length} escolhido${anos.length > 1 ? 's' : ''})` : ': todos'}</span><div class="bq-chips"><button class="chip${anos.length ? '' : ' on'}" data-act="bqano" data-v="todos">Todos</button><button class="chip" data-act="bqano" data-v="ult3">Últimos 3</button>${r.anos.map(([a]) => `<button class="chip${anos.includes(a) ? ' on' : ''}" data-act="bqano" data-v="${a}">${a}</button>`).join('')}</div></div>
     <div class="row"><button class="primary" data-act="bqmais"${BQ.busy ? ' disabled' : ''}>${BQ.busy ? 'Carregando…' : 'Carregar 20 questões'}</button></div>
     ${BQ.fim[sp.nome] ? '<p class="muted">Não há mais questões novas com esses filtros.</p>' : ''}${BQ.erro ? '<p class="res no">Não foi possível carregar. Tente de novo.</p>' : ''}<p class="muted bq-dica">Dica: arraste uma alternativa para o lado (no computador, clique com o botão direito) para descartá-la.</p></div>`;
@@ -1889,7 +1898,7 @@ document.body.addEventListener('input', e => {
 });
 document.body.addEventListener('change', e => {
   if (e.target.dataset.ccf && e.target.dataset.ccf !== 't') { ui.ccf = { ...(ui.ccf || {}), [e.target.dataset.ccf]: e.target.value }; render(); return; }
-  if (e.target.dataset.bq) { const n = DATA.specs[ui.spec].nome, k = e.target.dataset.bq, f = (BQ.f[n] = BQ.f[n] || {}); f[k] = e.target.value; BQ.fim[n] = false; if (k === 'assunto') { f.topico = ''; render(); } return; } if (e.target.id === 'ctxsel') { ui.ctx = e.target.value; ui.spec = specsPlano()[0] || 0; ui.tab = 'q'; render(); return; } if (e.target.id === 'f') $('#ulist').innerHTML = updList(e.target.value); if (e.target.dataset.sd !== undefined) { ui.simDist[+e.target.dataset.sd] = Math.max(0, +e.target.value || 0); render(); } });
+  if (e.target.dataset.bq) { const n = DATA.specs[ui.spec].nome, k = e.target.dataset.bq, f = (BQ.f[n] = BQ.f[n] || {}); f[k] = e.target.value; BQ.fim[n] = false; if (k === 'assunto') { f.topico = ''; render(); } if (k === 'cond') { f.tema = ''; render(); } return; } if (e.target.id === 'ctxsel') { ui.ctx = e.target.value; ui.spec = specsPlano()[0] || 0; ui.tab = 'q'; render(); return; } if (e.target.id === 'f') $('#ulist').innerHTML = updList(e.target.value); if (e.target.dataset.sd !== undefined) { ui.simDist[+e.target.dataset.sd] = Math.max(0, +e.target.value || 0); render(); } });
 
 function findItem(id) { return IDX[id] ? IDX[id].it : null; }
 
