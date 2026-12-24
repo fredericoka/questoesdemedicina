@@ -985,7 +985,7 @@ async function bqTemas(nome, cond) {
 }
 async function bqResumo(nome) {
   BQ.res[nome] = 'carregando';
-  const { data, error } = await sb.rpc('banco_resumo', { p_esp: nome });
+  const { data, error } = await sb.rpc('banco_resumo', { p_esp: nome, p_v: 2 });
   BQ.res[nome] = error ? { total: 0, erro: true } : data;
   render();
 }
@@ -1009,11 +1009,11 @@ function renderBQ(sp) {
   const f = BQ.f[sp.nome] || {}, anos = f.anos || [];
   let top = '';
   const usaCond = (r.condicoes || []).length > 0;
-  if (usaCond && f.cond && f.cond !== '-') { const t = BQ.top[sp.nome + '#' + f.cond]; if (t === undefined) bqTemas(sp.nome, f.cond); else if (Array.isArray(t) && t.length > 1) top = null; }
+  if (usaCond && f.cond && f.cond !== '-' && f.cond !== '+') { const t = BQ.top[sp.nome + '#' + f.cond]; if (t === undefined) bqTemas(sp.nome, f.cond); else if (Array.isArray(t) && t.length > 1) top = null; }
   else if (!usaCond && f.assunto) { const t = BQ.top[sp.nome + '|' + f.assunto]; if (t === undefined) bqTopicos(sp.nome, f.assunto); else if (Array.isArray(t) && t.length > 1) top = null; }
   const sel = (k, rot, lista, todos = 'Todos', extra = '') => `<label class="bq-f"><span class="muted">${rot}</span><select data-bq="${k}"><option value="">${todos}</option>${lista.map(([v, n]) => `<option value="${esc(v)}"${String(f[k] || '') === String(v) ? ' selected' : ''}>${esc(v)} (${n.toLocaleString('pt-BR')})</option>`).join('')}${extra}</select></label>`;
   if (top === null) top = usaCond ? sel('tema', 'Tema', BQ.top[sp.nome + '#' + f.cond]) : sel('topico', 'Tópico', BQ.top[sp.nome + '|' + f.assunto]);
-  const filtroAss = usaCond ? sel('cond', 'Condição', r.condicoes, 'Todas', r.sem_condicao ? `<option value="-"${f.cond === '-' ? ' selected' : ''}>Outras questões, sem condição definida (${r.sem_condicao.toLocaleString('pt-BR')})</option>` : '') : sel('assunto', 'Assunto', r.assuntos);
+  const filtroAss = usaCond ? sel('cond', 'Condição', r.condicoes, 'Todas', (r.integradas ? `<option value="+"${f.cond === '+' ? ' selected' : ''}>★ Questões integradas, 2 ou mais condições (${r.integradas.toLocaleString('pt-BR')})</option>` : '') + (r.sem_condicao ? `<option value="-"${f.cond === '-' ? ' selected' : ''}>Outras questões, sem condição definida (${r.sem_condicao.toLocaleString('pt-BR')})</option>` : '')) : sel('assunto', 'Assunto', r.assuntos);
   return `<div class="card bq"><b>Questões de provas</b> <span class="muted">· ${r.total.toLocaleString('pt-BR')} disponíveis</span>
     <div class="bq-fs">${(r.especialidades || []).length ? sel('sub', 'Subespecialidade', r.especialidades) : ''}${filtroAss}${top}${sel('inst', 'Instituição', r.instituicoes)}${sel('exame', 'Prova', r.exames)}</div>
     <div class="bq-anos"><span class="muted">Anos${anos.length ? ` (${anos.length} escolhido${anos.length > 1 ? 's' : ''})` : ': todos'}</span><div class="bq-chips"><button class="chip${anos.length ? '' : ' on'}" data-act="bqano" data-v="todos">Todos</button><button class="chip" data-act="bqano" data-v="ult3">Últimos 3</button>${r.anos.map(([a]) => `<button class="chip${anos.includes(a) ? ' on' : ''}" data-act="bqano" data-v="${a}">${a}</button>`).join('')}</div></div>
