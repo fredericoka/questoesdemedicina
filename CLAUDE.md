@@ -63,6 +63,9 @@ Domínio: www.questoesdemedicina.com.br (DNS na Vercel). Todo push em `main` pub
 - Painel de concursos médicos (previsto → autorizado → edital → inscrições → prova → resultado) só com fontes
   oficiais e abertas (diários oficiais, DOU, sites das bancas); nunca copiar agregadores. Conferência humana
   antes de publicar cada concurso.
+- Formato atual (24/12/2026): lista automática dos editais federais para médico (coletor `supabase/functions/coletar-concursos`,
+  diário às 07:20 via pg_cron, some após 90 dias) + planilha semanal do Frederico (`ferramentas/modelo-concursos.xlsx`),
+  importada com `python3 ferramentas/concursos_planilha.py planilha.xlsx --verificar` e depois `SUPABASE_TOKEN=... python3 ferramentas/concursos_planilha.py planilha.xlsx`.
 
 ## Próximos passos combinados
 Impressão digital (passkey do Supabase, experimental) ligada em 23/12/2026, ainda em teste: só aparece no domínio

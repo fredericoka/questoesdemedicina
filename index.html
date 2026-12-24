@@ -1651,7 +1651,7 @@ let CC = { lista: null, erro: false, eq: false, conf: false };
 async function carregarCC() {
   CC.eq = !!(sbUser && (await sb.rpc('meu_papel')).data in { editor: 1, admin: 1 });
   const desde = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
-  const { data, error } = await sb.from('concursos').select('*').eq('situacao', 'publicado').or(`fonte_data.gte.${desde},fonte_data.is.null`).order('fonte_data', { ascending: false, nullsFirst: false }).limit(300);
+  const { data, error } = await sb.from('concursos').select('*').eq('situacao', 'publicado').neq('status', 'encerrado').or(`fonte_data.gte.${desde},fonte_data.is.null,chave.like.pl:*,chave.like.man:*`).order('fonte_data', { ascending: false, nullsFirst: false }).limit(300);
   CC.erro = !!error; CC.lista = data || []; if (ui.tab === 'cc') render();
 }
 const ccData = d => d ? d.split('-').reverse().join('/') : '';
@@ -1659,7 +1659,8 @@ function ccCard(c) {
   const loc = [c.municipio, c.uf].filter(Boolean).join(' – ');
   const det = [c.cargo && esc(c.cargo), c.banca && 'Banca: ' + esc(c.banca), c.vagas && c.vagas + ' vaga' + (c.vagas > 1 ? 's' : ''), c.salario && 'R$ ' + Number(c.salario).toLocaleString('pt-BR'),
     c.inscricoes_fim && 'Inscrições até ' + ccData(c.inscricoes_fim), c.data_prova && 'Prova: ' + ccData(c.data_prova)].filter(Boolean).join(' · ');
-  return `<article class="cc-c"><div class="cc-topo">${c.fonte_data ? `<span class="cc-st">${ccData(c.fonte_data)}</span>` : ''}<span class="muted">${esc(c.esfera ? c.esfera[0].toUpperCase() + c.esfera.slice(1) : '')}${loc ? ' · ' + esc(loc) : ''}</span></div>
+  const man = /^(pl|man):/.test(c.chave || '');
+  return `<article class="cc-c${man ? ' st-' + c.status : ''}"><div class="cc-topo">${man ? `<span class="cc-st">${CC_ST[c.status] || c.status}</span>` : c.fonte_data ? `<span class="cc-st">${ccData(c.fonte_data)}</span>` : ''}<span class="muted">${esc(c.esfera ? c.esfera[0].toUpperCase() + c.esfera.slice(1) : '')}${loc ? ' · ' + esc(loc) : ''}</span></div>
     <h3>${esc(c.orgao)}</h3><p class="cc-pub">${esc(c.fonte_nome)}</p>${det ? `<p class="cc-d muted">${det}</p>` : ''}
     ${c.trecho ? `<p class="cc-tr">${esc(c.trecho.slice(0, 280))}${c.trecho.length > 280 ? '…' : ''}</p>` : ''}
     <p class="cc-f"><a href="${esc(c.link_edital || c.fonte_url)}" target="_blank" rel="noopener">Ver a publicação oficial</a></p>
@@ -1672,12 +1673,12 @@ function renderCC() {
   return `<section class="cc-pg"><h1>Concursos médicos</h1>
     <p class="muted">Preparação por edital: cada concurso cobra um conjunto diferente de matérias. Os pacotes juntam módulos comuns com o que é próprio de cada edital.</p>
     <div class="cc-tipos">${CC_TIPOS.map(([n, o, m]) => `<div><b>${n}</b><small>${o}</small><p>${m}</p><em>Em breve</em></div>`).join('')}</div>
-    <h2>Editais recentes para médicos</h2>
-    <p class="muted">Lista gerada automaticamente, todos os dias, a partir do Diário Oficial da União (concursos e processos seletivos federais com cargo de médico). Cada publicação fica aqui por 90 dias. Confira sempre as regras e datas no edital oficial.</p>
+    <h2>Concursos e editais para médicos</h2>
+    <p class="muted">Concursos acompanhados pela equipe QdM e editais federais com cargo de médico coletados automaticamente, todos os dias, do Diário Oficial da União (estes ficam aqui por 90 dias). Confira sempre as regras e datas no edital oficial.</p>
     ${CC.eq ? `<p><button class="ghost" data-act="ccnovo">${ui.ccNovo ? 'Fechar cadastro' : 'Cadastrar concurso (equipe)'}</button></p>${ui.ccNovo ? ccForm() : ''}` : ''}
     <div class="cc-filtros"><input data-ccf="t" type="search" placeholder="Buscar órgão, cargo ou cidade" value="${esc((ui.ccf || {}).t || '')}"></div>
     <div class="cc-lista">${CC.lista === null ? '<p class="muted">Carregando…</p>' : CC.erro ? '<p class="muted">Não foi possível carregar a lista agora.</p>'
-      : l.length ? l.map(ccCard).join('') : `<p class="cc-vazio">${CC.lista.length ? 'Nada encontrado com essa busca.' : 'Nenhum edital para médicos publicado no Diário Oficial da União nos últimos 90 dias. A lista é atualizada todos os dias.'}</p>`}</div></section>`;
+      : l.length ? l.map(ccCard).join('') : `<p class="cc-vazio">${CC.lista.length ? 'Nada encontrado com essa busca.' : 'Nenhum concurso para médicos na lista agora. Ela é atualizada todos os dias.'}</p>`}</div></section>`;
 }
 function ccForm() {
   const sel = (n, op) => `<select name="${n}">${op.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>`;
