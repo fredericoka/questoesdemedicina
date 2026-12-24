@@ -79,3 +79,7 @@ Domínio: www.questoesdemedicina.com.br (DNS na Vercel). Todo push em `main` pub
 ## Próximos passos combinados
 Impressão digital (passkey do Supabase, experimental) liberada para todos no domínio oficial em 24/12/2026 (antes só com `/?digital=1`). E-mail e senha continuam como alternativa. Próximo: e-mail próprio via Resend (plano grátis) para o login, depois pagamentos: assinaturas de 1 ou 2 anos
 nos preparatórios e cursos avulsos/combos na Educação Continuada.
+Depois (combinado em 24/12/2026): app. 1) site instalável de verdade (manifest, ícones, tela de abertura, service worker);
+2) Android na Play Store como TWA (Digital Asset Links em `/.well-known/assetlinks.json` para a digital funcionar; conta Google US$ 25);
+3) iPhone/App Store só depois, com pagamentos e recursos próprios. Planejar as regras de pagamento das lojas junto.
+Obs.: no atalho instalado no Android a digital falhou em 24/12/2026 (no Chrome funciona); investigar com a mensagem de erro.
