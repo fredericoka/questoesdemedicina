@@ -1329,12 +1329,11 @@ function renderProduto() {
   const prog = MENUS[p.sigla] ? MENUS[p.sigla].map(g => `<div>${g.g ? `<b>${esc(g.g)}</b>` : ''}<ul>${g.i.map(x => `<li>${esc(x[0])}${x[1] ? `<span class="muted"> — ${esc(x[1])}</span>` : ''}</li>`).join('')}</ul></div>`).join('') : p.areas.length ? `<div><ul>${p.areas.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : '';
   const rec = (RECURSOS[p.sigla] || 'qfsrdu').split('').filter(k => REC_INFO[k]).map(k => `<li><b>${REC_INFO[k][0]}</b> <span class="muted">${REC_INFO[k][1]}</span></li>`).join('');
   const grupo = PLANOS.find(g => g.itens.some(x => x.sigla === p.sigla));
-  const irmaos = grupo.itens.filter(x => x.sigla !== p.sigla && x.sigla !== 'Educação Continuada');
   return renderBarra() + `<p class="pg-trilha muted">${esc(p.grupo)}</p><section class="pg-top"><div><h2>${esc(p.sigla)}</h2><p class="pg-nome">${esc(p.nome)}</p><p class="muted">${esc(p.para)}</p>${p.aviso ? `<p class="pl-aviso">${esc(p.aviso)}</p>` : ''}<p>${esc(p.desc || '')}</p></div>
     <aside class="card pg-compra">${botoesCompra(p)}</aside></section>
     <div class="pg-cols"><div class="card"><h3>O que está incluído</h3><ul>${p.inclui.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${cob ? `<p class="pl-areas">${esc(cob)}</p>` : ''}</div>${rec ? `<div class="card"><h3>Recursos da plataforma</h3><ul class="pg-rec">${rec}</ul></div>` : ''}</div>
     ${prog ? `<div class="card"><h3>Programa completo</h3><div class="pg-prog">${prog}</div></div>` : ''}
-    ${irmaos.length ? `<h3>Outras preparações em ${esc(grupo.curto)}</h3><div class="pg-irm">${irmaos.map(x => `<button data-act="prod" data-v="${esc(x.sigla)}"><b>${esc(x.sigla)}</b><span>${esc(x.nome)}</span></button>`).join('')}</div>` : ''}`;
+    `;
 }
 const AULAS_PUB = {};
 function renderCursoEC() {
@@ -1344,13 +1343,12 @@ function renderCursoEC() {
   const aulas = AULAS_PUB[c.nome], fim = fimDe(c.nome);
   const nA = aulas && aulas.length;
   const prog = aulas === null ? '<p class="muted">Carregando…</p>' : nA ? `<ol class="pg-aulas">${aulas.map(a => `<li>${esc(a.titulo)}</li>`).join('')}</ol>` : '<p class="muted">Conteúdo programático em elaboração.</p>';
-  const irmaos = (MENUS['Educação Continuada'] || []).find(g => g.g === c.bloco).i.filter(x => x[0] !== c.nome);
   return renderBarra() + `<p class="pg-trilha muted">Educação Continuada · ${esc(c.bloco)}</p><section class="pg-top"><div><h2>${esc(c.nome)}</h2><p class="pg-nome">Curso livre de atualização profissional</p><p class="muted">${c.h}h · 100% EaD · autoinstrucional · acesso por 12 meses</p></div>
     <aside class="card pg-compra">${fim ? `<p><span class="pl-meu">Seu curso</span> <span class="muted">até ${dataBR(fim)}</span></p><button class="primary" data-act="curso" data-v="${esc(c.nome)}">Ir para o curso</button>` : `<p class="muted">Compra avulsa, sem assinatura · valor a definir</p><button class="primary assinar" data-act="comprar" data-v="${esc(c.nome)}">Comprar curso</button>`}</aside></section>
     <div class="pg-cols"><div class="card"><h3>Conteúdo programático</h3>${prog}</div>
       <div class="card"><h3>Como funciona</h3><ol class="pg-como"><li>Pré-avaliação diagnóstica, sem nota mínima.</li><li>${nA ? nA + ' aulas' : 'Aulas'} liberadas em sequência, no seu ritmo, com slides, apostila e leitura dirigida de documentos oficiais.</li><li>Cinco questões de fixação por aula, com gabarito comentado.</li><li>Avaliação final com nota mínima de 70% e nova tentativa em caso de reprovação.</li><li>Certificado digital com carga horária e código de autenticidade.</li></ol></div></div>
     <p class="muted">Cursos livres não equivalem a pós-graduação nem a título de especialista. O aproveitamento para licença capacitação depende das normas de cada órgão.</p>
-    ${irmaos.length ? `<h3>Outros cursos em ${esc(c.bloco)}</h3><div class="pg-irm">${irmaos.map(([n, d]) => `<button data-act="prod" data-v="${esc(n)}"><b>${esc(n)}</b><span>${(d.match(/(\d+)h/) || [])[1]}h · EaD</span></button>`).join('')}</div>` : ''}`;
+    `;
 }
 function renderMainH() {
   const linha = p => {
