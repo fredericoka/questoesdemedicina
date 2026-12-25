@@ -31,6 +31,10 @@ Domínio: www.questoesdemedicina.com.br (DNS na Vercel). Todo push em `main` pub
 - Se mudar menus/planos no `index.html`: `python3 ferramentas/gerar_planos_sql.py` e depois
   `SUPABASE_TOKEN=... python3 ferramentas/enviar_supabase.py`.
 
+## Questões e simulados (25/12/2026)
+- Modo "uma por vez" é o padrão nas questões e nos simulados; "Ver em lista" fica salvo no aparelho (`qdm_qmodo`).
+- Simulados montados com o banco de provas por pacote (siglas das matrículas) e especialidade, com filtro de anos; contagem em `banco_contagem` e reabertura por `banco_por_ids` (`supabase/023_simulados_banco.sql`).
+
 ## Comentários próprios do banco (kit em `comentarios/`)
 - Gerados no claude.ai (Projeto "QdM – Comentários", instruções em `comentarios/INSTRUCOES_CLAUDE.md`), passo a passo em `comentarios/COMO_USAR.md`.
 - Lote: `SUPABASE_TOKEN=... python3 ferramentas/comentarios_lote.py --responsavel Nome` (reserva em `comentario_lotes`; prioridade 2025–2027, bancas principais, sem imagem).

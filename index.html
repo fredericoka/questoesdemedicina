@@ -139,6 +139,7 @@ footer .lnk{color:inherit}
 .alt.risc{text-decoration:line-through;opacity:.55;border-style:dashed}.alt{touch-action:pan-y}
 .bq-anos{margin:4px 0 12px;font-size:13px}.bq-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chip{padding:5px 11px;border-radius:999px;border:1px solid var(--line,#ccd);background:transparent;font:inherit;font-size:13px;cursor:pointer;color:inherit}.chip.on{background:#0B3C5D;color:#fff;border-color:#0B3C5D}.bq-dica{font-size:12px;margin:10px 0 0}.q-img{display:block;max-width:100%;height:auto;margin:12px 0;border-radius:8px;border:1px solid var(--line,#ddd)}
 .bq-fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}.bq-f{display:flex;flex-direction:column;gap:4px;font-size:13px}.bq-f select{width:100%;padding:8px;border-radius:8px}
+.sim-esp{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}.sim-esp input{width:70px;padding:5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text)}.sim-cfg>b{display:block;margin-top:10px}
 .q1-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:6px 0}.q1-n{font-size:20px}.q1-ir{display:flex;gap:4px}.q1-ir input{width:70px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}.q1-lista{margin-left:auto}
 .q1-bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:8px}.q1-bar span{display:block;height:100%;background:var(--gold)}
 .q1-ass{margin:4px 0}.q1-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 4px}.q1-nav .primary{padding:11px 22px}.q1-modo{display:flex;justify-content:flex-end}
@@ -969,6 +970,10 @@ function incluirItem(si, q, imgs) {
   const sp = DATA.specs[si];
   let a = sp.assuntos.find(x => x.nome === q.assunto);
   if (!a) sp.assuntos.push(a = { nome: q.assunto || 'Geral', itens: [] });
+  const it = montarItem(q, imgs);
+  it.seq = ++QSEQ; a.itens.push(it); IDX[q.id] = { it, si, assunto: a.nome };
+}
+function montarItem(q, imgs) {
   const it = { id: q.id, tipo: q.tipo, fonte: q.fonte || '', revisao: q.revisor ? 'revisado por ' + q.revisor + (q.data_revisao ? ' em ' + q.data_revisao : '') : '' };
   if (q.tipo === 'fc') { it.frente = q.frente; it.verso = q.verso; }
   else {
@@ -978,7 +983,7 @@ function incluirItem(si, q, imgs) {
   }
   if (imgs && imgs.length) it.imgs = imgs;
   if (q.instituicao || q.ano) it.cab = [q.instituicao, q.exame && !(q.instituicao && q.exame.includes(q.instituicao)) ? q.exame : null, q.ano].filter(Boolean).join(' · ');
-  it.seq = ++QSEQ; a.itens.push(it); IDX[q.id] = { it, si, assunto: a.nome };
+  return it;
 }
 // Banco de provas: lido do Supabase sob demanda, em blocos sorteados, com filtros.
 const GRUPOS_COND = { Preventiva: { padrao: 'Doenças e cuidados na atenção primária', ordem: ["Epidemiologia e bioestatística", "SUS, políticas e gestão", "Atenção primária e Saúde da Família", "Vigilância, imunizações e notificação", "Rastreamento e prevenção", "Saúde do trabalhador, ética e medicina legal", "Doenças e cuidados na atenção primária"], mapa: {"Bioestatística: amostragem": "Epidemiologia e bioestatística", "Bioestatística: correlação": "Epidemiologia e bioestatística", "Bioestatística: estatística descritiva": "Epidemiologia e bioestatística", "Bioestatística: p-valor e intervalo de confiança": "Epidemiologia e bioestatística", "Bioestatística: testes de hipótese": "Epidemiologia e bioestatística", "Bioestatística: tipos de variáveis": "Epidemiologia e bioestatística", "Causalidade": "Epidemiologia e bioestatística", "Ensaios clínicos": "Epidemiologia e bioestatística", "Epidemiologia de doenças transmissíveis": "Epidemiologia e bioestatística", "Epidemiologia descritiva": "Epidemiologia e bioestatística", "Estudos epidemiológicos: desenhos": "Epidemiologia e bioestatística", "Estudos epidemiológicos: vieses e confundimento": "Epidemiologia e bioestatística", "Indicadores de saúde": "Epidemiologia e bioestatística", "Medicina baseada em evidências": "Epidemiologia e bioestatística", "Medidas de associação": "Epidemiologia e bioestatística", "Medidas de frequência de doenças": "Epidemiologia e bioestatística", "Mortalidade infantil": "Epidemiologia e bioestatística", "Mortalidade materna": "Epidemiologia e bioestatística", "Revisão sistemática e metanálise": "Epidemiologia e bioestatística", "Testes diagnósticos": "Epidemiologia e bioestatística", "Transição demográfica": "Epidemiologia e bioestatística", "Transição epidemiológica": "Epidemiologia e bioestatística", "Transição nutricional": "Epidemiologia e bioestatística", "Economia da saúde": "Epidemiologia e bioestatística", "Avaliação de tecnologias em saúde": "Epidemiologia e bioestatística", "Controle social no SUS": "SUS, políticas e gestão", "Determinantes sociais da saúde": "SUS, políticas e gestão", "Equidade em saúde": "SUS, políticas e gestão", "Financiamento do SUS": "SUS, políticas e gestão", "História da saúde pública no Brasil": "SUS, políticas e gestão", "Níveis de atenção à saúde": "SUS, políticas e gestão", "Planejamento e gestão do SUS": "SUS, políticas e gestão", "Políticas nacionais de saúde": "SUS, políticas e gestão", "Princípios do SUS": "SUS, políticas e gestão", "Rede de atenção psicossocial": "SUS, políticas e gestão", "Redes de atenção à saúde": "SUS, políticas e gestão", "Reforma psiquiátrica": "SUS, políticas e gestão", "Regulação em saúde": "SUS, políticas e gestão", "Saúde suplementar": "SUS, políticas e gestão", "Sistema Único de Saúde": "SUS, políticas e gestão", "Sistemas de informação em saúde": "SUS, políticas e gestão", "Sistemas de saúde": "SUS, políticas e gestão", "Assistência farmacêutica": "SUS, políticas e gestão", "Estatuto da Pessoa Idosa": "SUS, políticas e gestão", "Segurança do paciente e infecção hospitalar": "SUS, políticas e gestão", "Abordagem familiar": "Atenção primária e Saúde da Família", "Atenção domiciliar": "Atenção primária e Saúde da Família", "Atenção primária à saúde": "Atenção primária e Saúde da Família", "Atenção primária: abordagem centrada na pessoa": "Atenção primária e Saúde da Família", "Estratégia Saúde da Família": "Atenção primária e Saúde da Família", "Política Nacional de Atenção Básica": "Atenção primária e Saúde da Família", "Projeto terapêutico singular": "Atenção primária e Saúde da Família", "Territorialização": "Atenção primária e Saúde da Família", "Promoção da saúde": "Atenção primária e Saúde da Família", "Alimentação e nutrição na APS": "Atenção primária e Saúde da Família", "Comunicação de más notícias": "Atenção primária e Saúde da Família", "Cuidados paliativos": "Atenção primária e Saúde da Família", "Calendário vacinal": "Vigilância, imunizações e notificação", "Controle vetorial": "Vigilância, imunizações e notificação", "Doenças de notificação compulsória": "Vigilância, imunizações e notificação", "Eventos adversos pós-vacinação": "Vigilância, imunizações e notificação", "Imunização passiva": "Vigilância, imunizações e notificação", "Imunobiológicos especiais (CRIE)": "Vigilância, imunizações e notificação", "Investigação de surtos": "Vigilância, imunizações e notificação", "Rede de frio": "Vigilância, imunizações e notificação", "Saneamento e saúde ambiental": "Vigilância, imunizações e notificação", "Vacinas: contraindicações": "Vigilância, imunizações e notificação", "Vigilância alimentar e nutricional": "Vigilância, imunizações e notificação", "Vigilância do óbito": "Vigilância, imunizações e notificação", "Vigilância em saúde ambiental": "Vigilância, imunizações e notificação", "Vigilância epidemiológica": "Vigilância, imunizações e notificação", "Vigilância sanitária": "Vigilância, imunizações e notificação", "Declaração de óbito": "Vigilância, imunizações e notificação", "Níveis de prevenção": "Rastreamento e prevenção", "Rastreamento de câncer": "Rastreamento e prevenção", "Rastreamento do câncer colorretal": "Rastreamento e prevenção", "Rastreamento do câncer de colo uterino": "Rastreamento e prevenção", "Rastreamento do câncer de mama": "Rastreamento e prevenção", "Rastreamento do câncer de próstata": "Rastreamento e prevenção", "Rastreamento: princípios": "Rastreamento e prevenção", "Profilaxia pós-exposição": "Rastreamento e prevenção", "Profilaxia pré-exposição ao HIV": "Rastreamento e prevenção", "Prevenção de acidentes na infância": "Rastreamento e prevenção", "Risco cardiovascular": "Rastreamento e prevenção", "Tabagismo": "Rastreamento e prevenção", "Atividade física": "Rastreamento e prevenção", "Alimentação saudável": "Rastreamento e prevenção", "Acidente de trabalho": "Saúde do trabalhador, ética e medicina legal", "Atestado médico": "Saúde do trabalhador, ética e medicina legal", "Bioética e autonomia": "Saúde do trabalhador, ética e medicina legal", "Bioética: princípios": "Saúde do trabalhador, ética e medicina legal", "Burnout": "Saúde do trabalhador, ética e medicina legal", "Documentos médicos": "Saúde do trabalhador, ética e medicina legal", "Doenças ocupacionais": "Saúde do trabalhador, ética e medicina legal", "Ética em pesquisa": "Saúde do trabalhador, ética e medicina legal", "Ética médica": "Saúde do trabalhador, ética e medicina legal", "LER/DORT": "Saúde do trabalhador, ética e medicina legal", "Normas regulamentadoras (NR)": "Saúde do trabalhador, ética e medicina legal", "Perda auditiva": "Saúde do trabalhador, ética e medicina legal", "Perícia médica": "Saúde do trabalhador, ética e medicina legal", "Pneumoconioses": "Saúde do trabalhador, ética e medicina legal", "Saúde do trabalhador": "Saúde do trabalhador, ética e medicina legal", "Sigilo médico": "Saúde do trabalhador, ética e medicina legal", "Internação psiquiátrica": "Saúde do trabalhador, ética e medicina legal"} } };
@@ -1455,9 +1460,62 @@ function renderMainH() {
     `<p class="muted" style="margin-top:16px">Os planos e valores serão definidos antes do lançamento. Esta versão é um protótipo, sem cobrança.</p>`;
 }
 function elig(si) { if (!noPlano(si)) return []; return itemsOf(si).filter(x => x.it.tipo !== 'fc').map(x => x.id); }
+// Simulados: montados com o banco de provas (por pacote e especialidade) + questões próprias do QdM já carregadas.
+const SIMQ = {}, SIMC = {};
+const simNome = sp => typeof sp === 'number' ? (DATA.specs[sp] || {}).nome || '' : sp;
+const simPacotes = () => contextos().filter(p => p.sigla !== MEUS_CURSOS);
+function simSpecs(sig) {
+  const p = PLANOS.flatMap(g => g.itens).find(x => x.sigla === sig);
+  let idx = MENUS[sig] ? itensMenu(sig).map(x => x.si).filter(i => i >= 0) : p && p.areas.length ? p.areas.map(n => DATA.specs.findIndex(x => x.nome === n)).filter(i => i >= 0) : [];
+  return [...new Set(idx)].map(i => DATA.specs[i].nome);
+}
+function simAnos(a) { const y = new Date().getFullYear(); return a === '3' ? [y - 2, y - 1, y] : a === '5' ? [y - 4, y - 3, y - 2, y - 1, y] : null; }
+const simProprias = nome => { const si = DATA.specs.findIndex(x => x.nome === nome); return si < 0 ? [] : itemsOf(si).filter(x => x.it.tipo !== 'fc').map(x => x.id); };
+async function simContar(sig, anos) {
+  const k = sig + '|' + anos; if (SIMC[k]) return; SIMC[k] = 'carregando';
+  const { data, error } = await sb.rpc('banco_contagem', { p_esps: simSpecs(sig), p_anos: simAnos(anos) });
+  SIMC[k] = {}; if (!error) (data || []).forEach(r => { SIMC[k][r.esp] = r.total; }); render();
+}
+async function simUrls(rows) {
+  const paths = rows.flatMap(q => q.imagens || []), urls = {};
+  if (paths.length) { const { data: s } = await sb.storage.from('questoes-img').createSignedUrls(paths, 6 * 3600); (s || []).forEach(x => { if (x.signedUrl) urls[x.path] = x.signedUrl; }); }
+  rows.forEach(q => { if (!findItem(q.id)) SIMQ[q.id] = montarItem(q, (q.imagens || []).map(u => urls[u]).filter(Boolean)); });
+}
+async function simGerar() {
+  const c = ui.sc, k = c.pac + '|' + c.anos, cont = SIMC[k] || {}, itens = [];
+  ui.simBusy = true; ui.simErro = ''; render();
+  try {
+    const feitas = Object.keys(S.done).filter(x => x.startsWith('QB-'));
+    for (const nome of simSpecs(c.pac)) {
+      const n = c.dist[nome] || 0; if (!n) continue;
+      const got = [];
+      while (got.length < n && (cont[nome] || 0) > 0) {
+        const { data, error } = await sb.rpc('banco_bloco', { p_esp: nome, p_anos: simAnos(c.anos), p_n: Math.min(50, n - got.length), p_excluir: [...feitas, ...got.map(q => q.id)].slice(-3000), p_ordem: 'aleatoria' });
+        if (error) throw error;
+        if (!data.length) break;
+        got.push(...data.filter(q => q.revisor || MOSTRAR_PENDENTES));
+      }
+      await simUrls(got);
+      got.forEach(q => itens.push({ q: q.id, sp: nome }));
+      simProprias(nome).filter(id => !itens.some(x => x.q === id)).sort(() => Math.random() - 0.5).slice(0, n - got.length).forEach(id => itens.push({ q: id, sp: nome }));
+    }
+  } catch (e) { console.error(e); ui.simBusy = false; ui.simErro = 'Não foi possível montar o simulado agora. Tente de novo.'; render(); return; }
+  ui.simBusy = false;
+  if (!itens.length) { ui.simErro = 'Não há questões com essas opções.'; render(); return; }
+  const esc1 = Object.keys(c.dist).filter(n => c.dist[n] > 0);
+  const sim = { id: 's' + Date.now(), nome: `${c.pac}${esc1.length === 1 ? ' · ' + esc1[0] : ''} · ${itens.length} questões`, pac: c.pac, total: itens.length, itens, resp: {}, pos: 0, criado: new Date().toISOString(), finalizado: null, nota: null };
+  S.sims.push(sim); ui.simOpen = sim.id; ui.sc.dist = {}; save(); render(); scrollTo(0, 0);
+}
+async function simGarantir(sim) {
+  const falta = sim.itens.map(x => x.q).filter(q => !findItem(q) && /^QB-/.test(q));
+  if (!falta.length || ui.simCarr === sim.id) return;
+  ui.simCarr = sim.id;
+  const { data } = await sb.rpc('banco_por_ids', { p_ids: falta });
+  await simUrls(data || []); ui.simCarr = 'ok:' + sim.id; render();
+}
 function renderSimItem(sim, x, n) {
   const it = findItem(x.q), r = sim.resp[x.q];
-  let h = `<div class="card"><span class="badge">${n}. ${esc(DATA.specs[x.sp].nome)} · ${it.tipo === 'mc' ? 'Múltipla escolha' : 'Certo ou errado'}</span><div class="enun">${esc(it.enunciado)}</div>`;
+  let h = `<div class="card"><div class="q-top"><span class="badge">${n}. ${esc(simNome(x.sp))} · ${it.tipo === 'mc' ? 'Múltipla escolha' : 'Certo ou errado'}</span>${it.cab ? `<span class="q-cab">${esc(it.cab)}</span>` : ''}</div><div class="enun">${esc(it.enunciado)}</div>` + (it.imgs || []).map(u => `<img class="q-img" src="${esc(u)}" alt="Imagem da questão" loading="lazy">`).join('');
   const opts = it.tipo === 'mc' ? it.alts.map((a, k) => ({ l: String.fromCharCode(65 + k), t: a, v: k })) : [{ l: 'C', t: 'Certo', v: 1 }, { l: 'E', t: 'Errado', v: 0 }];
   opts.forEach(o => {
     let cls = '';
@@ -1470,30 +1528,54 @@ function renderSimItem(sim, x, n) {
   return h + '</div>';
 }
 function renderSim(sim) {
-  const respN = Object.keys(sim.resp).length;
+  simGarantir(sim);
+  const L = sim.itens.filter(x => findItem(x.q)), n = L.length, respN = Object.keys(sim.resp).length;
   let h = `<button class="ghost" data-act="simBack">← Voltar</button><h2 style="margin-top:12px">${esc(sim.nome)}</h2><p class="muted">${respN} de ${sim.total} respondidas${sim.finalizado ? ` · nota ${sim.nota}%` : ''}</p>`;
-  h += sim.itens.filter(x => findItem(x.q)).map((x, n) => renderSimItem(sim, x, n + 1)).join('');
+  if (!n) return h + `<div class="card muted">${ui.simCarr === 'ok:' + sim.id ? 'As questões deste simulado não estão mais disponíveis no seu plano.' : 'Carregando as questões…'}</div>`;
+  if (qModo() === 'uma') {
+    const i = Math.max(0, Math.min(n - 1, sim.pos || 0));
+    const fim = !sim.finalizado ? `<button class="${i === n - 1 ? 'primary' : 'ghost'}" data-act="simFinish" data-id="${sim.id}">Finalizar simulado</button>` : '';
+    h += `<div class="q1" id="q1"><div class="q1-top"><span class="q1-n"><b>${i + 1}</b> de ${n}</span>
+      <form class="q1-ir" data-simir="${sim.id}"><input name="n" type="number" min="1" max="${n}" inputmode="numeric" placeholder="Nº" aria-label="Ir para a questão"><button class="ghost" type="submit">Ir</button></form>
+      <button class="ghost q1-lista" data-act="qmodo" data-v="lista">Ver em lista</button></div>
+      <div class="q1-bar"><span style="width:${Math.round((i + 1) / n * 100)}%"></span></div>
+      ${renderSimItem(sim, L[i], i + 1)}
+      <div class="q1-nav"><button class="ghost" data-act="simNav" data-id="${sim.id}" data-v="${i - 1}"${i ? '' : ' disabled'}>‹ Anterior</button>${i < n - 1 ? `<button class="primary" data-act="simNav" data-id="${sim.id}" data-v="${i + 1}">Próxima ›</button>` : fim}</div>
+      ${i < n - 1 && fim ? `<p style="text-align:right;margin:8px 0 0">${fim}</p>` : ''}</div>`;
+    return h;
+  }
+  h += `<div class="q1-modo"><button class="ghost" data-act="qmodo" data-v="uma">Ver uma por vez</button></div>` + L.map((x, k) => renderSimItem(sim, x, k + 1)).join('');
   if (!sim.finalizado) h += `<button class="primary" data-act="simFinish" data-id="${sim.id}">Finalizar simulado</button>`;
   return h;
 }
 function renderMainS() {
   if (!S.user) return '<h2>Simulados</h2><div class="card">Entre para montar e arquivar seus simulados. Use o botão "Entrar" no topo.</div>';
   if (ui.simOpen) { const sim = S.sims.find(x => x.id === ui.simOpen); if (sim) return renderSim(sim); ui.simOpen = null; }
-  const T = ui.simTotal, dist = ui.simDist;
-  const soma = DATA.specs.reduce((a, _, i) => a + (dist[i] || 0), 0);
-  const ok = soma === T && DATA.specs.every((_, i) => (dist[i] || 0) <= elig(i).length);
-  let h = '<h2>Simulados</h2><p class="muted">Escolha o total e quantas questões quer de cada especialidade. O simulado fica arquivado na sua conta.</p>';
-  const disp = DATA.specs.reduce((a, _, i) => a + elig(i).length, 0);
-  const comQ = DATA.specs.map((s, i) => ({ s, i, n: elig(i).length })).filter(x => x.n > 0).sort((a, b) => a.s.nome.localeCompare(b.s.nome, 'pt-BR'));
-  h += '<div class="card"><b>Total de questões</b><div class="row">' + [10, 20, 30, 50, 70, 100].map(t => `<button class="${t === T ? 'primary' : 'ghost'}" data-act="simTotal" data-v="${t}" ${t > disp ? 'disabled title="Ainda não há questões suficientes no banco"' : ''}>${t}</button>`).join('') + '</div>';
-  h += `<p class="muted">${disp} questões disponíveis no banco até agora. Os totais maiores ficam disponíveis conforme o banco cresce.</p>`;
-  h += `<div class="row" style="justify-content:space-between;align-items:center;margin-top:12px"><b>Questões por especialidade</b><button class="ghost" data-act="simAuto">Distribuir automaticamente</button></div>`;
-  h += '<div>' + comQ.map(({ s, i, n }) => `<div class="row" style="justify-content:space-between;align-items:center;margin:6px 0"><span>${esc(s.nome)} <span class="muted">(${n} disponíveis)</span></span><input type="number" min="0" max="${n}" value="${dist[i] || 0}" data-sd="${i}" aria-label="Questões de ${esc(s.nome)}" style="width:70px;padding:5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text)"></div>`).join('') + '</div>';
-  h += '<p class="muted">As demais especialidades aparecem aqui quando tiverem questões publicadas.</p>';
-  h += `<p class="${soma === T ? '' : 'res no'}"><b>Soma: ${soma} de ${T}</b>${soma !== T ? ' · ajuste os números ou use "Distribuir automaticamente"' : ''}</p>`;
-  h += `<button class="primary" data-act="simGen" ${ok ? '' : 'disabled'}>Gerar simulado</button></div>`;
-  h += '<h3>Meus simulados</h3>' + (S.sims.length ? S.sims.slice().reverse().map(sim => `<div class="card"><b>${esc(sim.nome)}</b><div class="muted">${new Date(sim.criado).toLocaleString('pt-BR')} · ${sim.total} questões · ${sim.finalizado ? 'concluído: nota ' + sim.nota + '%' : 'em andamento'}</div><div class="row"><button class="ghost" data-act="simOpenId" data-id="${sim.id}">Abrir</button></div></div>`).join('') : '<div class="card muted">Nenhum simulado ainda.</div>');
-  return h;
+  const pacs = simPacotes();
+  let h = '<h2>Simulados</h2><p class="muted">Monte o simulado com as questões de provas do seu pacote: escolha o total, os anos e quantas questões quer de cada especialidade. Ele fica arquivado na sua conta.</p>';
+  if (!pacs.length) return h + '<div class="card muted">Os simulados usam as especialidades do seu pacote. Quando você tiver um pacote ativo, ele aparece aqui.</div>' + simLista();
+  const c = ui.sc = ui.sc || {}; if (!pacs.some(p => p.sigla === c.pac)) { c.pac = (planoAtual() && pacs.some(p => p.sigla === planoAtual().sigla)) ? planoAtual().sigla : pacs[0].sigla; c.dist = {}; }
+  c.dist = c.dist || {}; c.anos = c.anos || 'todos'; c.total = c.total || 20;
+  const k = c.pac + '|' + c.anos;
+  if (!SIMC[k]) simContar(c.pac, c.anos);
+  const cont = SIMC[k];
+  const specs = simSpecs(c.pac), disp = n => (cont && cont !== 'carregando' ? cont[n] || 0 : 0) + simProprias(n).length;
+  const total = specs.reduce((a, n) => a + disp(n), 0), soma = specs.reduce((a, n) => a + (c.dist[n] || 0), 0);
+  const ok = soma === c.total && specs.every(n => (c.dist[n] || 0) <= disp(n)) && !ui.simBusy;
+  h += '<div class="card sim-cfg">';
+  if (pacs.length > 1) h += `<label class="bq-f"><span class="muted">Pacote</span><select data-sc="pac">${pacs.map(p => `<option value="${esc(p.sigla)}"${p.sigla === c.pac ? ' selected' : ''}>${esc(p.sigla)} · ${esc(p.nome)}</option>`).join('')}</select></label>`;
+  else h += `<p><b>Pacote:</b> ${esc(c.pac)} · ${esc(pacs[0].nome)}</p>`;
+  h += '<b>Total de questões</b><div class="row">' + [10, 20, 30, 50, 70, 100].map(t => `<button class="${t === c.total ? 'primary' : 'ghost'}" data-act="scTotal" data-v="${t}"${t > total && cont !== 'carregando' ? ' disabled' : ''}>${t}</button>`).join('') + '</div>';
+  h += '<b>Anos das provas</b><div class="bq-chips" style="margin:6px 0 12px">' + [['todos', 'Todos'], ['5', 'Últimos 5 anos'], ['3', 'Últimos 3 anos']].map(([v, t]) => `<button class="chip${c.anos === v ? ' on' : ''}" data-act="scAnos" data-v="${v}">${t}</button>`).join('') + '</div>';
+  h += `<div class="row" style="justify-content:space-between;align-items:center"><b>Questões por especialidade</b><button class="ghost" data-act="scAuto">Distribuir entre todas</button></div>`;
+  h += cont === 'carregando' ? '<p class="muted">Contando as questões disponíveis…</p>' : '<div>' + specs.map(n => { const d = disp(n); return `<div class="sim-esp${d ? '' : ' muted'}"><span>${esc(n)} <span class="muted">(${d.toLocaleString('pt-BR')} disponíveis)</span></span><span class="row" style="gap:6px;flex-wrap:nowrap">${d ? `<button class="lnk" data-act="scSo" data-v="${esc(n)}">Só esta</button>` : ''}<input type="number" min="0" max="${d}" value="${c.dist[n] || 0}" data-scn="${esc(n)}" aria-label="Questões de ${esc(n)}"${d ? '' : ' disabled'}></span></div>`; }).join('') + '</div>';
+  h += `<p class="${soma === c.total ? '' : 'res no'}"><b>Soma: ${soma} de ${c.total}</b>${soma !== c.total ? ' · ajuste os números, use "Só esta" ou "Distribuir entre todas"' : ''}</p>`;
+  if (ui.simErro) h += `<p class="res no">${esc(ui.simErro)}</p>`;
+  h += `<button class="primary" data-act="simGen"${ok ? '' : ' disabled'}>${ui.simBusy ? 'Montando o simulado…' : 'Gerar simulado'}</button></div>`;
+  return h + simLista();
+}
+function simLista() {
+  return '<h3>Meus simulados</h3>' + (S.sims.length ? S.sims.slice().reverse().map(sim => `<div class="card"><b>${esc(sim.nome)}</b><div class="muted">${new Date(sim.criado).toLocaleString('pt-BR')} · ${sim.total} questões · ${sim.finalizado ? 'concluído: nota ' + sim.nota + '%' : 'em andamento'}</div><div class="row"><button class="ghost" data-act="simOpenId" data-id="${sim.id}">Abrir</button></div></div>`).join('') : '<div class="card muted">Nenhum simulado ainda.</div>');
 }
 function renderMainU() {
   return `<h2>Atualizações</h2><p class="muted">Diretrizes e artigos recentes, com link para a fonte original.</p>
@@ -1946,19 +2028,17 @@ document.body.addEventListener('click', e => {
   if (a === 'prod') { ui.plano = v; ui.tab = produto(v) ? 'pl' : 'ec'; ui.login = false; scrollTo(0, 0); }
   if (a !== 'menuTopo') ui.menu = null;
   if (a === 'plano') ui.plano = ui.plano === v ? null : v;
-  if (a === 'simTotal') { ui.simTotal = +v; ui.simDist = {}; }
-  if (a === 'simAuto') {
-    const cap = DATA.specs.map((_, i) => elig(i).length), d = {};
-    let falta = ui.simTotal, mudou = true;
-    while (falta > 0 && mudou) { mudou = false; cap.forEach((c, i) => { if (falta > 0 && (d[i] || 0) < c) { d[i] = (d[i] || 0) + 1; falta--; mudou = true; } }); }
-    ui.simDist = d;
+  if (a === 'scTotal') { ui.sc.total = +v; ui.sc.dist = {}; }
+  if (a === 'scAnos') { ui.sc.anos = v; ui.sc.dist = {}; }
+  if (a === 'scSo') { ui.sc.dist = { [v]: ui.sc.total }; }
+  if (a === 'scAuto') {
+    const c = ui.sc, cont = SIMC[c.pac + '|' + c.anos] || {}, specs = simSpecs(c.pac), cap = specs.map(n => (cont[n] || 0) + simProprias(n).length), d = {};
+    let falta = c.total, mudou = true;
+    while (falta > 0 && mudou) { mudou = false; specs.forEach((n, i) => { if (falta > 0 && (d[n] || 0) < cap[i]) { d[n] = (d[n] || 0) + 1; falta--; mudou = true; } }); }
+    c.dist = d;
   }
-  if (a === 'simGen') {
-    const itens = [];
-    DATA.specs.forEach((s, i) => { const n = ui.simDist[i] || 0; if (!n) return; elig(i).sort(() => Math.random() - 0.5).slice(0, n).forEach(q => itens.push({ q, sp: i })); });
-    const sim = { id: 's' + Date.now(), nome: 'Simulado de ' + ui.simTotal + ' questões', total: ui.simTotal, itens, resp: {}, criado: new Date().toISOString(), finalizado: null, nota: null };
-    S.sims.push(sim); ui.simOpen = sim.id; ui.simDist = {};
-  }
+  if (a === 'simGen') { simGerar(); return; }
+  if (a === 'simNav') { const sim = S.sims.find(x => x.id === id); if (sim) { sim.pos = +v; save(); render(); const q = $('#q1'); if (q && q.getBoundingClientRect().top < 0) q.scrollIntoView({ block: 'start' }); } return; }
   if (a === 'simOpenId') ui.simOpen = id;
   if (a === 'simBack') ui.simOpen = null;
   if (a === 'simAns') { const sim = S.sims.find(x => x.id === id); const q = b.dataset.q; if (sim && !sim.finalizado && !sim.resp[q]) { const it = findItem(q); const val = +v; sim.resp[q] = { ans: val, ok: Number(val) === Number(it.gab) }; registrarResposta(q, it.tipo === 'mc' ? String.fromCharCode(65 + val) : (val ? 'C' : 'E'), sim.resp[q].ok, 'prova'); } }
@@ -1987,10 +2067,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.gaveta)
 // No computador, as setas passam as questões no modo "uma por vez".
 document.addEventListener('keydown', e => {
   if (!$('#q1') || /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName || '') || e.altKey || e.ctrlKey || e.metaKey) return;
-  const b = e.key === 'ArrowRight' ? $('.q1-nav [data-act="qnav"]:last-child') : e.key === 'ArrowLeft' ? $('.q1-nav [data-act="qnav"]') : null;
-  if (b && !b.disabled && (e.key === 'ArrowLeft' || b.dataset.v > 0)) { e.preventDefault(); b.click(); }
+  const bs = [...document.querySelectorAll('.q1-nav [data-act="qnav"], .q1-nav [data-act="simNav"]')];
+  const b = e.key === 'ArrowLeft' ? bs[0] : e.key === 'ArrowRight' && bs.length > 1 ? bs[bs.length - 1] : null;
+  if (b && !b.disabled) { e.preventDefault(); b.click(); }
 });
-document.body.addEventListener('submit', e => { if (e.target.matches('[data-qir]')) { e.preventDefault(); const n = +new FormData(e.target).get('n'); if (n >= 1 && ui.qLista) { qIr(ui.qLista.k, Math.min(ui.qLista.n, n) - 1); render(); } } });
+document.body.addEventListener('submit', e => { if (e.target.matches('[data-simir]')) { e.preventDefault(); const sim = S.sims.find(x => x.id === e.target.dataset.simir), n = +new FormData(e.target).get('n'); if (sim && n >= 1) { sim.pos = Math.min(sim.itens.length, n) - 1; save(); render(); } return; } if (e.target.matches('[data-qir]')) { e.preventDefault(); const n = +new FormData(e.target).get('n'); if (n >= 1 && ui.qLista) { qIr(ui.qLista.k, Math.min(ui.qLista.n, n) - 1); render(); } } });
 // Descartar alternativa: arrastar para o lado (celular) ou botão direito (computador).
 function riscar(b) { const card = b.closest('.card'), any = card && card.querySelector('[data-act="ans"]'); if (!any) return; const id = any.dataset.id; ui.risc = ui.risc || {}; const k = id + ':' + b.dataset.l; ui.risc[k] = !ui.risc[k]; b.classList.toggle('risc', ui.risc[k]); }
 let toque = null, arrastou = false;
@@ -2011,9 +2092,9 @@ document.body.addEventListener('input', e => {
 });
 document.body.addEventListener('change', e => {
   if (e.target.dataset.ccf && e.target.dataset.ccf !== 't') { ui.ccf = { ...(ui.ccf || {}), [e.target.dataset.ccf]: e.target.value }; render(); return; }
-  if (e.target.dataset.bq) { const n = DATA.specs[ui.spec].nome, k = e.target.dataset.bq, f = (BQ.f[n] = BQ.f[n] || {}); f[k] = e.target.value; BQ.fim[n] = false; if (k === 'assunto') { f.topico = ''; render(); } if (k === 'cond') { f.tema = ''; render(); } return; } if (e.target.id === 'ctxsel') { ui.ctx = e.target.value; ui.spec = specsPlano()[0] || 0; ui.tab = 'q'; render(); return; } if (e.target.id === 'f') $('#ulist').innerHTML = updList(e.target.value); if (e.target.dataset.sd !== undefined) { ui.simDist[+e.target.dataset.sd] = Math.max(0, +e.target.value || 0); render(); } });
+  if (e.target.dataset.bq) { const n = DATA.specs[ui.spec].nome, k = e.target.dataset.bq, f = (BQ.f[n] = BQ.f[n] || {}); f[k] = e.target.value; BQ.fim[n] = false; if (k === 'assunto') { f.topico = ''; render(); } if (k === 'cond') { f.tema = ''; render(); } return; } if (e.target.id === 'ctxsel') { ui.ctx = e.target.value; ui.spec = specsPlano()[0] || 0; ui.tab = 'q'; render(); return; } if (e.target.id === 'f') $('#ulist').innerHTML = updList(e.target.value); if (e.target.dataset.scn !== undefined) { ui.sc.dist[e.target.dataset.scn] = Math.max(0, +e.target.value || 0); render(); } if (e.target.dataset.sc === 'pac') { ui.sc = { pac: e.target.value, dist: {}, anos: ui.sc.anos, total: ui.sc.total }; render(); } });
 
-function findItem(id) { return IDX[id] ? IDX[id].it : null; }
+function findItem(id) { return IDX[id] ? IDX[id].it : SIMQ[id] || null; }
 
 $('#main').innerHTML = '<p class="muted">Carregando questões…</p>';
 S.user = null;
