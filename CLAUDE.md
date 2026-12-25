@@ -87,4 +87,5 @@ nos preparatórios e cursos avulsos/combos na Educação Continuada.
 Depois (combinado em 24/12/2026): app. 1) site instalável de verdade (manifest, ícones, tela de abertura, service worker);
 2) Android na Play Store como TWA (Digital Asset Links em `/.well-known/assetlinks.json` para a digital funcionar; conta Google US$ 25);
 3) iPhone/App Store só depois, com pagamentos e recursos próprios. Planejar as regras de pagamento das lojas junto.
+Ideias em incubação (25/12/2026): caderno de revisão e erros personalizado (o aluno inclui a questão com um clique, sobretudo as erradas); simulado com cronômetro e filtro por instituição.
 Obs.: no atalho instalado no Android a digital falhou em 24/12/2026 (no Chrome funciona); investigar com a mensagem de erro.
