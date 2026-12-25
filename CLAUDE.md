@@ -18,6 +18,9 @@ Domínio: www.questoesdemedicina.com.br (DNS na Vercel). Todo push em `main` pub
 - Classificação por condição (24/12/2026): colunas `condicoes` e `temas` em `banco_questoes` (filtro Especialidade → Condição → Tema),
   sem apagar `focos`/`topicos`. Mapa tópico/assunto → condição na tabela `banco_mapa_condicao`; questões novas:
   `select public.banco_classificar();` e depois `vacuum analyze public.banco_questoes;`. Estrutura em `supabase/016_banco_condicoes.sql`.
+- 25/12/2026: a tabela `banco_origem` (dados brutos da compra, com `comentario_ia`) saiu do banco para liberar espaço (plano grátis, 500 MB).
+  Cópia em `arquivo-interno/banco_origem-2026-12-25.jsonl.gz` (armazenamento privado do Supabase, 88.818 linhas, `dados` como texto JSON) e com o Frederico.
+  Para reimportar, recriar a tabela (`supabase/007_banco.sql`) e carregar o arquivo.
 - `.vercelignore` impede que `questoes/`, `ferramentas/` e `supabase/` sejam publicados.
 - O progresso do aluno fica na tabela `progresso` do Supabase (cópia local na chave `qdm_v2`).
 - Planilha-modelo: `ferramentas/modelo-questoes.xlsx`. Para importar:
