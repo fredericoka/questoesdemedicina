@@ -148,8 +148,8 @@
    "tipo": "ce",
    "enunciado": "O resfriamento cadavérico obedece a uma redução térmica linear e constante desde o instante da morte, permitindo a utilização universal de uma taxa horária fixa, independentemente da massa corporal, das vestimentas e da temperatura ambiental.",
    "gabarito": "E",
-   "comentario": "A perda de calor corporal é influenciada pelo gradiente térmico, isolamento, massa corporal, ventilação e condições do ambiente. A curva de resfriamento não apresenta comportamento linear universal, podendo inclusive existir um platô térmico inicial. Métodos de estimativa cronotanatognóstica devem incorporar variáveis relevantes e expressar suas margens de incerteza.",
-   "fonte": "StatPearls, Methods of Estimation of Time Since Death."
+   "comentario": "O resfriamento não é linear. Logo após a morte pode haver um platô térmico, em que a temperatura central quase não cai por algum tempo. Como referência didática dos tratados nacionais, admite-se queda de cerca de 0,5 °C por hora nas primeiras 3 horas e de cerca de 1 °C por hora nas horas seguintes, até o corpo se equilibrar com a temperatura do ambiente (em geral, entre 18 e 24 horas). Esses valores são aproximados e servem só como orientação. A velocidade varia com: temperatura, umidade e ventilação do ambiente; meio em que o corpo está (na água o resfriamento é mais rápido que no ar); massa corporal e gordura subcutânea; roupas e cobertas; temperatura do corpo no momento da morte (febre, hipotermia, esforço físico, convulsões, intermação); e idade (crianças e idosos esfriam mais depressa). Por isso a estimativa usa a temperatura retal ou central com fatores de correção, como no nomograma de Henssge, e é sempre expressa como intervalo, com margem de erro. Afirmar uma taxa fixa e universal, independente de massa, roupas e ambiente, está errado.",
+   "fonte": "StatPearls, Methods of Estimation of Time Since Death; Henssge C, Madea B. Estimation of the time since death in the early post-mortem period. Forensic Sci Int. 2004;144(2-3):167-75; França GV. Medicina Legal (tanatologia)."
   },
   {
    "id": "ML-PCDF-016",
