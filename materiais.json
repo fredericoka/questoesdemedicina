@@ -1,0 +1,546 @@
+[
+ {
+  "tipo": "diretriz",
+  "area": "Cardiologia e medicina vascular",
+  "titulo": "Diretriz Brasileira de Hipertensão Arterial — SBC, SBN e SBH",
+  "ano": "2025",
+  "escopo": "Nacional",
+  "texto": "A diretriz mantém o diagnóstico de hipertensão arterial no consultório a partir de pressão sistólica ≥140 mmHg ou diastólica ≥90 mmHg, confirmada em ocasiões distintas. Classifica como pré-hipertensão os valores de pressão sistólica entre 120 e 139 mmHg ou diastólica entre 80 e 89 mmHg. Recomenda-se utilizar MAPA ou MRPA, sempre que possível, para confirmar o diagnóstico e identificar hipertensão mascarada e do avental branco. A meta terapêutica geral é inferior a 130/80 mmHg, respeitando tolerabilidade, fragilidade e hipotensão ortostática. A associação inicial de dois medicamentos é recomendada para a maioria dos hipertensos, preferencialmente combinando IECA ou BRA com bloqueador dos canais de cálcio ou diurético tiazídico. A monoterapia permanece uma opção em idosos muito longevos, pacientes frágeis e determinadas situações de menor risco. A avaliação periódica de lesões de órgãos-alvo e do risco cardiovascular integra o acompanhamento.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://journals.cardiol.br/article/diretriz-brasileira-de-hipertensao-arterial-2025/"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Cardiologia e medicina vascular",
+  "titulo": "Guideline for High Blood Pressure — AHA/ACC",
+  "ano": "2025",
+  "escopo": "Internacional",
+  "texto": "Diferentemente da diretriz brasileira, a classificação norte-americana mantém a hipertensão estágio 1 a partir de pressão sistólica de 130 mmHg ou diastólica de 80 mmHg, e estágio 2 a partir de 140 mmHg ou 90 mmHg, respectivamente. A meta geral é inferior a 130/80 mmHg. Uma das principais novidades é a equação PREVENT para estimar o risco cardiovascular em dez anos. O tratamento farmacológico é recomendado a partir de 140/90 mmHg e, a partir de 130/80 mmHg, em pacientes com doença cardiovascular, diabetes, DRC ou risco cardiovascular estimado de pelo menos 7,5% em dez anos. Nos pacientes de menor risco, recomenda-se iniciar medicamentos se intervenções não farmacológicas durante três a seis meses não forem suficientes para atingir a meta. A diretriz reforça a monitorização domiciliar, o tratamento combinado e a atuação multiprofissional. A hipertensão grave sem lesão aguda de órgão-alvo deve ser diferenciada da emergência hipertensiva.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://professional.heart.org/en/science-news/2025-high-blood-pressure-guideline/top-things-to-know"
+   },
+   {
+    "t": "DOI do artigo",
+    "u": "https://doi.org/10.1161/CIR.0000000000001356"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Cardiologia e medicina vascular",
+  "titulo": "Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose — SBC",
+  "ano": "2025",
+  "escopo": "Nacional",
+  "texto": "A atualização brasileira estabelece cinco categorias de risco cardiovascular, incluindo a categoria de risco extremo. As metas de LDL-colesterol são inferiores a 115 mg/dL para baixo risco, 100 mg/dL para risco intermediário, 70 mg/dL para alto risco, 50 mg/dL para risco muito alto e 40 mg/dL para risco extremo. Nos três últimos grupos, recomenda-se redução de pelo menos 50% em relação ao LDL basal. A estratificação considera fatores agravantes, aterosclerose subclínica, diabetes, doença renal crônica e eventos cardiovasculares prévios. A lipoproteína(a), a apolipoproteína B e o colesterol não HDL ganham importância na avaliação do risco residual. As estatinas permanecem como base farmacológica, com associação de ezetimiba e, quando indicado, outras terapias hipolipemiantes, como os inibidores de PCSK9. A diretriz favorece a intensificação precoce do tratamento quando a probabilidade de alcançar a meta com monoterapia é pequena.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://abccardiol.org/wp-content/uploads/articles_xml/0066-782X-abc-122-09-e20250640/0066-782X-abc-122-09-e20250640.pdf#page=53"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Cardiologia e medicina vascular",
+  "titulo": "Guideline on the Management of Dyslipidemia — AHA/ACC",
+  "ano": "2026",
+  "escopo": "Internacional",
+  "texto": "Substitui a diretriz norte-americana de colesterol de 2018, ampliando a abordagem para outras lipoproteínas aterogênicas. Introduz as equações PREVENT-ASCVD para estimar o risco aterosclerótico em dez anos e, em determinados adultos jovens, em 30 anos. Na prevenção primária, em adultos elegíveis para essa estratificação, a terapia hipolipemiante é recomendada para risco estimado em dez anos igual ou superior a 5% e pode ser considerada entre 3% e menos de 5%, após discussão individualizada. Uma mudança importante é o retorno das metas explícitas de LDL-colesterol e não HDL, com objetivos progressivamente menores conforme o risco cardiovascular. Recomenda-se dosar a lipoproteína(a) pelo menos uma vez na vida, utilizar seletivamente a ApoB e ampliar o emprego do escore de cálcio coronariano quando houver incerteza na estratificação de risco. A escolha dos medicamentos deve considerar a magnitude de redução necessária, a presença de doença aterosclerótica estabelecida e as comorbidades.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://professional.heart.org/en/science-news/2026-guideline-on-the-management-of-dyslipidemia"
+   },
+   {
+    "t": "PREVENT-ASCVD",
+    "u": "https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/t/Top-Take-Home-Messages-for-Clinicians-Using-PREVENT-ASCVD-Equations.pdf#page=1"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Cardiologia e medicina vascular",
+  "titulo": "Guideline for Acute Coronary Syndromes — AHA/ACC",
+  "ano": "2025",
+  "escopo": "Internacional",
+  "texto": "A diretriz atualiza conjuntamente a abordagem do infarto com e sem supradesnivelamento do segmento ST e da angina instável. Recomenda dupla antiagregação plaquetária com AAS e inibidor P2Y12 durante pelo menos 12 meses como estratégia padrão nos pacientes sem alto risco hemorrágico. Ticagrelor ou prasugrel são preferidos ao clopidogrel em muitos pacientes submetidos à intervenção coronariana percutânea. A duração e a composição do esquema antitrombótico devem ser individualizadas quando coexistir indicação de anticoagulação oral. Reforça-se a utilização de estatinas de alta intensidade, com associação de outros hipolipemiantes se necessário. A via radial é favorecida nas intervenções percutâneas, e a revascularização completa deve ser considerada conforme anatomia coronariana e condição clínica. A diretriz também enfatiza reabilitação cardíaca, prevenção secundária, tratamento dos fatores de risco e planejamento da alta hospitalar.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://www.jacc.org/doi/10.1016/j.jacc.2024.11.009"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Cardiologia e medicina vascular",
+  "titulo": "Guidelines for the Management of Valvular Heart Disease — ESC/EACTS",
+  "ano": "2025",
+  "escopo": "Internacional",
+  "texto": "A atualização europeia amplia as indicações de intervenções transcateter e reforça a avaliação multidisciplinar das valvopatias pelo Heart Team. Na estenose aórtica grave com valva tricúspide, o limite etário que favorece a substituição valvar transcateter (TAVI), quando anatomicamente apropriada, foi reduzido de 75 para 70 anos. A escolha entre TAVI e cirurgia continua dependente da expectativa de vida, anatomia, risco cirúrgico e durabilidade da prótese. Na insuficiência mitral primária, a cirurgia reparadora permanece a opção preferencial quando é possível obter resultado duradouro, inclusive em determinados pacientes assintomáticos que preencham critérios específicos. A diretriz também diferencia a insuficiência mitral secundária ventricular da atrial e amplia a discussão sobre intervenções cirúrgicas e transcateter. A avaliação ecocardiográfica detalhada, o acompanhamento de pacientes assintomáticos e o momento adequado da intervenção são centrais para evitar disfunção ventricular irreversível.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://www.eacts.org/clinical-practice-guideline/2025-esc-eacts-guidelines-for-the-management-of-valvular-heart-disease-developed-by-the-task-force-for-the-management-of-valvular-heart-disease-of-the-european-society-of-cardiology-esc-and-the-eur/"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Cardiologia e medicina vascular",
+  "titulo": "Guideline for Acute Pulmonary Embolism in Adults — AHA/ACC",
+  "ano": "2026",
+  "escopo": "Internacional",
+  "texto": "A nova diretriz de tromboembolismo pulmonar (TEP) introduz uma classificação clínica em cinco categorias, de A a E, que correlaciona gravidade, prognóstico e necessidade de intervenção. A categoria A compreende pacientes assintomáticos; B, sintomáticos de baixo risco; C, pacientes sintomáticos com maior gravidade clínica, podendo apresentar disfunção ventricular direita ou elevação de biomarcadores; D, insuficiência cardiopulmonar incipiente; e E, insuficiência cardiopulmonar estabelecida, incluindo hipotensão persistente. Pacientes das categorias A e B podem ser candidatos ao tratamento ambulatorial, conforme critérios de segurança, enquanto C, D e E geralmente necessitam de hospitalização. A anticoagulação permanece o fundamento do tratamento, com preferência pelos anticoagulantes orais diretos nos pacientes elegíveis. Terapias de reperfusão, incluindo trombólise e intervenções por cateter, são reservadas para situações selecionadas de maior gravidade. O seguimento deve investigar sintomas persistentes e possíveis complicações tromboembólicas crônicas.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://professional.heart.org/en/science-news/2026-guideline-for-the-evaluation-and-management-of-acute-pulmonary-embolism-in-adults"
+   },
+   {
+    "t": "DOI do artigo",
+    "u": "https://doi.org/10.1161/CIR.0000000000001415"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Emergência e terapia intensiva",
+  "titulo": "Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care — AHA",
+  "ano": "2025",
+  "escopo": "Internacional",
+  "texto": "A atualização mantém como intervenções fundamentais na parada cardiorrespiratória as compressões torácicas de alta qualidade, na frequência de 100 a 120 por minuto, com mínimas interrupções, e a desfibrilação precoce dos ritmos chocáveis. Uma novidade é a adoção de uma cadeia universal de sobrevivência para adultos e crianças, nos ambientes intra e extra-hospitalar. O acesso intravenoso deve ser tentado inicialmente, recorrendo-se ao intraósseo quando necessário. Na obstrução grave das vias aéreas por corpo estranho em adultos conscientes, passa-se a recomendar a alternância de cinco golpes dorsais e cinco compressões abdominais. Após o retorno da circulação espontânea, o controle da temperatura deve ser mantido por pelo menos 36 horas nos adultos que não respondem a comandos verbais. A utilidade da desfibrilação sequencial dupla não está estabelecida e seu uso não é recomendado rotineiramente. A diretriz também atualiza recomendações sobre ética, prognóstico neurológico e cuidados pós-parada.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://professional.heart.org/en/science-news/2025-aha-guidelines-for-cpr-and-ecc/top-things-to-know"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Emergência e terapia intensiva",
+  "titulo": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock",
+  "ano": "2026",
+  "escopo": "Internacional",
+  "texto": "A revisão de 2026 substitui a edição de 2021 e apresenta 129 recomendações, incluindo 46 novas. Nos casos de choque séptico ou sepse provável ou confirmada, recomenda-se antibioticoterapia imediata, idealmente na primeira hora. Na possível sepse sem choque, admite-se investigação rápida e início do antimicrobiano em até três horas, caso persista a suspeita de infecção. Sugere-se administrar inicialmente 30 mL/kg de cristaloides nas primeiras três horas na hipoperfusão induzida pela sepse ou no choque, individualizando o volume e reavaliando frequentemente a resposta e o risco de sobrecarga. Soluções balanceadas são preferidas. A noradrenalina permanece como vasopressor de primeira escolha, podendo ser iniciada simultaneamente à reposição volêmica no choque instável. A meta inicial de pressão arterial média é geralmente 65 mmHg, admitindo-se menor alvo inicial em determinados idosos. Reforçam-se o controle precoce do foco infeccioso, a avaliação do lactato, do enchimento capilar e da responsividade a fluidos, além do descalonamento antimicrobiano.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+   },
+   {
+    "t": "Antibioticoterapia",
+    "u": "https://survivingsepsis.org/SCCM/media/SCCM/PDFs/SSC-Adult-Antibiotic-Timing-Framework-Infographic-2026.pdf#page=1"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Neurologia",
+  "titulo": "Guideline for the Early Management of Patients With Acute Ischemic Stroke — AHA/ASA",
+  "ano": "2026",
+  "escopo": "Internacional",
+  "texto": "A nova diretriz amplia as indicações das terapias de reperfusão no acidente vascular cerebral isquêmico agudo. A tenecteplase e a alteplase são alternativas para trombólise intravenosa dentro da janela de 4,5 horas, respeitados os critérios de elegibilidade. Pacientes selecionados com horário de início desconhecido ou entre 4,5 e 9 horas podem ser submetidos à trombólise mediante critérios avançados de neuroimagem. A trombectomia mecânica passa a abranger determinados pacientes com maior área de infarto estabelecido e oclusão da artéria basilar, inclusive em janela de até 24 horas e conforme critérios clínicos e radiológicos. Nos AVCs menores com déficits não incapacitantes, a dupla antiagregação é preferida à trombólise em pacientes elegíveis para essa estratégia. A redução intensiva da pressão sistólica para valores inferiores a 140 mmHg após trombólise ou determinadas trombectomias não é recomendada. A diretriz também aborda hiperglicemia, organização das redes de atendimento e recomendações específicas para AVC isquêmico pediátrico.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://professional.heart.org/en/science-news/2026-guideline-for-the-early-management-of-patients-with-acute-ischemic-stroke"
+   },
+   {
+    "t": "DOI do artigo",
+    "u": "https://doi.org/10.1161/STR.0000000000000513"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Pneumologia",
+  "titulo": "Global Strategy for Prevention, Diagnosis and Management of COPD — GOLD",
+  "ano": "2026",
+  "escopo": "Internacional",
+  "texto": "A edição de 2026 mantém o diagnóstico espirométrico da DPOC mediante relação VEF1/CVF pós-broncodilatador inferior a 0,70, no contexto clínico apropriado. A principal mudança é a revisão da classificação A, B e E: uma única exacerbação moderada ou grave no último ano já é suficiente para enquadrar o paciente no grupo E, na avaliação para tratamento inicial. Anteriormente, eram necessárias duas exacerbações moderadas ou pelo menos uma com hospitalização. Para o grupo A, recomenda-se um broncodilatador; para os grupos B e E, a associação LABA/LAMA é geralmente preferida. No grupo E, pode-se considerar terapia tripla com LABA/LAMA/corticoide inalatório quando os eosinófilos sanguíneos forem iguais ou superiores a 300 células/µL. O tratamento de seguimento considera dispneia e exacerbações separadamente. Reforçam-se cessação do tabagismo, reabilitação pulmonar, atividade física, vacinação e prevenção de novas exacerbações.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://goldcopd.org/2026-gold-report-and-pocket-guide/"
+   },
+   {
+    "t": "Relatório completo",
+    "u": "https://goldcopd.org/wp-content/uploads/2026/01/GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf#page=5"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Pneumologia",
+  "titulo": "Global Strategy for Asthma Management and Prevention — GINA",
+  "ano": "2026",
+  "escopo": "Internacional",
+  "texto": "A GINA mantém a recomendação de que adultos e adolescentes com asma recebam tratamento contendo corticoide inalatório, evitando o uso isolado de SABA como estratégia terapêutica. A via preferencial (Track 1) utiliza corticoide inalatório associado ao formoterol sob demanda nas etapas iniciais e o mesmo esquema como manutenção e resgate (MART) nas etapas mais avançadas, conforme gravidade. Antes de intensificar o tratamento, devem ser avaliados adesão, técnica inalatória, exposição ambiental e comorbidades. Na asma grave, recomenda-se caracterização fenotípica e consideração de imunobiológicos específicos. Entre as novidades de 2026, destacam-se novos fluxogramas de manejo das exacerbações em atenção primária e emergência, com critérios padronizados de gravidade. Foram revistos os limiares para oxigenoterapia nas crises, não sendo recomendado oxigênio suplementar de rotina quando a saturação é ≥92%, observadas as condições clínicas e critérios da diretriz. Na coexistência de asma aguda e anafilaxia, a administração de adrenalina tem prioridade.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://ginasthma.org/2026-gina-strategy-report/"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Pneumologia",
+  "titulo": "Diagnosis and Management of Community-Acquired Pneumonia — ATS",
+  "ano": "2025/2026",
+  "escopo": "Internacional",
+  "texto": "Publicada inicialmente em 2025 e na edição de janeiro de 2026 do periódico da ATS, a diretriz atualiza quatro questões sobre pneumonia adquirida na comunidade. A ultrassonografia pulmonar passa a ser aceita como alternativa à radiografia torácica em serviços com profissionais capacitados. Em pacientes ambulatoriais sem comorbidades, com etiologia viral identificada e baixa suspeita de coinfecção bacteriana, sugere-se não utilizar antibióticos empíricos. Em pacientes com doença não grave que alcançam estabilidade clínica, o tratamento antibacteriano pode durar menos de cinco dias, com mínimo de três dias, desde que não existam complicações ou indicações específicas de tratamento prolongado. Na pneumonia grave, recomenda-se tratamento por cinco dias ou mais. Corticoides sistêmicos podem ser considerados na pneumonia grave hospitalizada, mas não na pneumonia não grave, observando-se exceções como influenza. A IDSA não endossou a atualização, particularmente devido a divergências sobre antibioticoterapia com testes virais positivos.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://pubmed.ncbi.nlm.nih.gov/40679934/"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Nefrologia",
+  "titulo": "Clinical Practice Guideline for Anemia in Chronic Kidney Disease — KDIGO",
+  "ano": "2026",
+  "escopo": "Internacional",
+  "texto": "A nova diretriz atualiza o diagnóstico e o tratamento da anemia em todos os estágios da DRC. Nos pacientes em hemodiálise, sugere-se iniciar ferro quando a ferritina for ≤500 ng/mL e a saturação de transferrina (TSAT) ≤30%, preferindo-se ferro intravenoso e estratégia de manutenção proativa. Na DRC não dialítica e na diálise peritoneal, os critérios são ferritina <100 ng/mL com TSAT <40%, ou ferritina entre 100 e menos de 300 ng/mL com TSAT <25%. Considera-se suspender a administração rotineira de ferro quando a ferritina ultrapassar 700 ng/mL ou a TSAT atingir 40%. Os agentes estimuladores da eritropoiese permanecem como primeira escolha em relação aos HIF-PHIs, após correção de causas reversíveis. Em diálise, sugere-se iniciá-los quando a hemoglobina estiver ≤9–10 g/dL, com limiar individualizado. Em adultos tratados com esses agentes, a meta de hemoglobina deve permanecer abaixo de 11,5 g/dL.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2026-Anemia-in-CKD-Guideline.pdf#page=24"
+   },
+   {
+    "t": "Resumo KDIGO",
+    "u": "https://kdigo.org/wp-content/uploads/2026/03/KDIGO-2026-Anemia-Guideline-Key-Takeaways-for-HCPs.pdf#page=1"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Nefrologia",
+  "titulo": "Clinical Practice Guideline for IgA Nephropathy and IgA Vasculitis — KDIGO",
+  "ano": "2025",
+  "escopo": "Internacional",
+  "texto": "A atualização recomenda considerar biópsia renal mais precocemente em adultos com suspeita de nefropatia por IgA e proteinúria igual ou superior a 0,5 g/dia. A estratificação prognóstica utiliza dados clínicos, função renal, proteinúria, classificação histológica MEST-C e ferramentas internacionais de predição, embora a histologia isoladamente não determine a escolha da terapia. O objetivo é reduzir a proteinúria para menos de 0,5 g/dia, idealmente menos de 0,3 g/dia, e minimizar a perda anual de função renal. O tratamento combina medidas nefroprotetoras, como bloqueio do sistema renina-angiotensina e inibidores de SGLT2 em pacientes elegíveis, com estratégias direcionadas à patogênese da doença. A budesonida de liberação direcionada intestinal e o sparsentan ampliam as opções terapêuticas, conforme indicação e disponibilidade. Corticoides sistêmicos permanecem uma alternativa selecionada, após avaliação individualizada da toxicidade. A diretriz também contempla vasculite por IgA, gestação e formas rapidamente progressivas.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://kdigo.org/wp-content/uploads/2025/09/KDIGO-2025-IgAN-IgAV-Guideline.pdf#page=35"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Nefrologia",
+  "titulo": "Clinical Practice Guideline for Autosomal Dominant Polycystic Kidney Disease — KDIGO",
+  "ano": "2025",
+  "escopo": "Internacional",
+  "texto": "Trata-se da primeira diretriz KDIGO específica sobre doença renal policística autossômica dominante. Recomenda abordagem diagnóstica baseada em história familiar, exames de imagem e, quando indicado, investigação genética. A classificação de Mayo, baseada no volume renal ajustado à altura e à idade, auxilia na identificação dos pacientes com maior risco de progressão. O tolvaptan é recomendado para adultos com taxa de filtração glomerular estimada igual ou superior a 25 mL/min/1,73 m² e risco de progressão rápida, avaliado por critérios como classes de Mayo 1C a 1E ou perda histórica significativa da função renal. Seu uso exige avaliação de contraindicações, tolerabilidade à aquarese e monitorização hepática. A diretriz também enfatiza o controle pressórico e o manejo de litíase, infecção cística e manifestações extrarrenais. O rastreamento de aneurismas intracranianos é particularmente recomendado em pacientes com antecedente pessoal de hemorragia subaracnóidea ou história familiar de aneurisma ou hemorragia subaracnóidea.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://kdigo.org/guidelines/autosomal-dominant-polycystic-kidney-disease-adpkd/"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Endocrinologia e metabologia",
+  "titulo": "Standards of Care in Diabetes — American Diabetes Association",
+  "ano": "2026",
+  "escopo": "Internacional",
+  "texto": "A ADA mantém a meta de hemoglobina glicada inferior a 7% para a maioria dos adultos não gestantes, individualizando-a conforme idade, comorbidades e risco de hipoglicemia. Na monitorização contínua da glicose, recomenda-se tempo na faixa de 70 a 180 mg/dL superior a 70% para muitos pacientes. A abordagem farmacológica do DM2 prioriza medicamentos com benefícios cardiovasculares e renais comprovados, particularmente inibidores de SGLT2 e agonistas do receptor GLP-1, conforme presença de DRC, insuficiência cardíaca ou doença aterosclerótica. Uma novidade é a possibilidade de iniciar simultaneamente um inibidor de SGLT2 e finerenona em pacientes selecionados com albuminúria igual ou superior a 100 mg/g, TFG entre 30 e 90 mL/min/1,73 m² e bloqueio do sistema renina-angiotensina. A meta pressórica geral é inferior a 130/80 mmHg, incentivando-se pressão sistólica inferior a 120 mmHg em determinados pacientes de alto risco cardiovascular ou renal, quando tolerada.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://diabetes.org/newsroom/press-releases/american-diabetes-association-releases-standards-care-diabetes-2026"
+   },
+   {
+    "t": "Edição completa (Diabetes Care)",
+    "u": "https://diabetesjournals.org/care/issue/49/Supplement_1"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Endocrinologia e metabologia",
+  "titulo": "Protocolo Clínico e Diretrizes Terapêuticas do Diabetes Melito Tipo 2 — Ministério da Saúde",
+  "ano": "2026",
+  "escopo": "Nacional",
+  "texto": "A atualização do PCDT regulamenta o diagnóstico, tratamento e acompanhamento do diabetes tipo 2 no SUS. A metformina permanece como opção farmacológica inicial habitual, com intensificação conforme controle glicêmico, comorbidades e contraindicações. O protocolo estabelece critérios de acesso à dapagliflozina, incluindo pacientes a partir dos 40 anos com doença cardiovascular estabelecida e necessidade de segunda intensificação terapêutica, além de determinados pacientes mais idosos com fatores de risco cardiovascular. A insulinoterapia está indicada em situações de hiperglicemia importante, sintomas de descompensação e outras condições clínicas específicas. O documento também contempla insulinas análogas de ação rápida e prolongada, destacando os benefícios destas últimas em pacientes com risco aumentado de hipoglicemia, idosos, pessoas com grande variabilidade glicêmica e comprometimento renal ou hepático. A meta geral de HbA1c é inferior a 7%, com flexibilização em idosos. A referência é especialmente importante para questões de concursos sobre os critérios de tratamento no SUS; a efetiva disponibilização deve seguir o protocolo e os fluxos locais.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://www.gov.br/conitec/pt-br/midias/protocolos/2026/pcdt-diabete-melito-tipo-2#page=22"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Endocrinologia e metabologia",
+  "titulo": "Clinical Practice Guideline for Primary Aldosteronism — Endocrine Society",
+  "ano": "2025",
+  "escopo": "Internacional",
+  "texto": "A principal novidade é a ampliação do rastreamento de hiperaldosteronismo primário: sugere-se investigar essa condição em todos os pacientes hipertensos, e não apenas naqueles com hipertensão resistente, hipocalemia ou incidentaloma adrenal. O rastreamento utiliza dosagem de aldosterona e renina, interpretação da relação aldosterona/renina e avaliação concomitante do potássio. A hipocalemia pode produzir resultados falsamente negativos, devendo ser corrigida quando necessário. Os pontos de corte dependem do método laboratorial empregado e devem ser interpretados considerando medicamentos interferentes. A confirmação diagnóstica e a necessidade de testes de supressão dependem da probabilidade clínica e da estratégia terapêutica planejada. Nos candidatos à cirurgia, a tomografia de adrenais e, geralmente, o cateterismo de veias adrenais auxiliam na diferenciação da produção unilateral e bilateral. A adrenalectomia é favorecida na doença unilateral apropriada para tratamento cirúrgico, e os antagonistas dos receptores mineralocorticoides constituem o tratamento farmacológico específico.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://www.endocrine.org/clinical-practice-guidelines/primary-aldosteronism-2"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Endocrinologia e metabologia",
+  "titulo": "Guideline on the Use of GLP-1 Therapies for the Treatment of Obesity in Adults — OMS",
+  "ano": "2025/2026",
+  "escopo": "Internacional",
+  "texto": "A Organização Mundial da Saúde publicou sua primeira diretriz global sobre o emprego de medicamentos baseados na ação do GLP-1 no tratamento da obesidade em adultos. A obesidade é reconhecida como doença crônica, multifatorial e recidivante, frequentemente necessitando de acompanhamento prolongado. A recomendação, de caráter condicional, admite essas terapias farmacológicas como opção de longo prazo em adultos com IMC igual ou superior a 30 kg/m², excluindo gestantes. A escolha deve considerar comorbidades, contraindicações, tolerabilidade, segurança, disponibilidade e preferências individuais. A OMS também sugere associar acompanhamento comportamental estruturado, alimentação adequada e atividade física, quando apropriado. A natureza condicional das recomendações decorre de limitações das evidências de segurança e eficácia em longo prazo, das incertezas relacionadas à manutenção dos resultados após suspensão, dos custos e das desigualdades de acesso. A diretriz ressalta que o tratamento medicamentoso isolado não substitui a abordagem integral da doença.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://pubmed.ncbi.nlm.nih.gov/41324410/"
+   },
+   {
+    "t": "Publicação OMS",
+    "u": "https://www.who.int/news/item/01-12-2025-who-issues-global-guideline-on-the-use-of-glp-1-medicines-in-treating-obesity"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Infectologia",
+  "titulo": "Consolidated Guidelines on Tuberculosis: Treatment and Care — OMS",
+  "ano": "2026",
+  "escopo": "Internacional",
+  "texto": "A segunda edição das diretrizes consolidadas de tratamento da tuberculose, publicada em setembro de 2026, atualiza o manejo das formas sensíveis e resistentes aos antimicrobianos, abrangendo adultos, crianças e adolescentes. A principal mudança refere-se à individualização de esquemas mais curtos para tuberculose resistente. Para a maioria dos pacientes elegíveis com tuberculose multirresistente ou resistente à rifampicina, permanece sugerido o esquema BPaLM, composto por bedaquilina, pretomanida, linezolida e moxifloxacino durante seis meses. Nos casos de tuberculose pulmonar pré-XDR, caracterizada por resistência adicional às fluoroquinolonas, a OMS diferencia formas não graves, para as quais sugere o BPaL, e graves, nas quais sugere adicionar clofazimina. Os esquemas devem considerar testes de sensibilidade, contraindicações e toxicidade. A diretriz também reforça a adesão, a integração dos serviços assistenciais e a incorporação de cuidados paliativos concomitantes ao tratamento efetivo da tuberculose resistente.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://www.who.int/publications/i/item/9789240125124"
+   },
+   {
+    "t": "Atualização de esquemas",
+    "u": "https://www.who.int/news/item/30-09-2026-who-updates-guidelines-on-drug-resistant-tuberculosis-and-palliative-care"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Infectologia",
+  "titulo": "Updated Recommendations on HIV Clinical Management — OMS",
+  "ano": "2025/2026",
+  "escopo": "Internacional",
+  "texto": "A atualização reafirma os esquemas antirretrovirais baseados em dolutegravir como preferenciais para o tratamento inicial e em diversas estratégias subsequentes. Quando necessário utilizar um inibidor de protease, o darunavir associado ao ritonavir passa a ser preferido em relação a opções anteriores, como atazanavir e lopinavir potencializados. São incorporadas estratégias de simplificação terapêutica com dois medicamentos orais em pacientes selecionados e estáveis, além de antirretrovirais injetáveis de longa ação em circunstâncias específicas. Na prevenção da tuberculose em adultos e adolescentes vivendo com HIV, o esquema 3HP, constituído por isoniazida e rifapentina semanalmente durante três meses, torna-se preferencial, respeitando interações e contraindicações. Também são atualizadas recomendações de profilaxia neonatal e prevenção da transmissão vertical. É importante observar que as recomendações internacionais da OMS sobre amamentação em mulheres vivendo com HIV não coincidem com a política brasileira, que mantém a recomendação de não amamentar nessa situação.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://www.who.int/publications/i/item/9789240119468"
+   },
+   {
+    "t": "Orientação brasileira sobre transmissão vertical",
+    "u": "https://www.gov.br/aids/pt-br/assuntos/transmissao-vertical"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Infectologia",
+  "titulo": "Practice Guideline Update on Treatment of Chronic Hepatitis B — AASLD/IDSA",
+  "ano": "2025",
+  "escopo": "Internacional",
+  "texto": "A revisão amplia a discussão sobre indicações de tratamento antiviral em pacientes com hepatite B crônica nas fases imunotolerante e indeterminada, grupos anteriormente acompanhados predominantemente de maneira conservadora. Na fase imunotolerante, sugere-se tratamento em indivíduos com idade superior a 40 anos ou evidência de inflamação hepática significativa ou fibrose a partir de F2. Em pacientes HBeAg negativos na fase indeterminada, admite-se tratamento após avaliação individualizada dos riscos e benefícios. Entecavir, tenofovir disoproxil e tenofovir alafenamida permanecem entre as opções de elevada eficácia. Para prevenção da transmissão vertical, recomenda-se tratamento com tenofovir em gestantes com HBV-DNA superior a 200.000 UI/mL, geralmente a partir da 28ª semana. A suspensão do antiviral é reservada a pacientes cuidadosamente selecionados, sem cirrose e com possibilidade de monitorização frequente. A diretriz também atualiza as indicações de vigilância do carcinoma hepatocelular após perda do HBsAg e na presença de coinfecções virais.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://www.idsociety.org/practice-guideline/hepatitis-b/hepatitis-b/"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Gastroenterologia",
+  "titulo": "Clinical Guideline for Management of Crohn's Disease in Adults — ACG",
+  "ano": "2025",
+  "escopo": "Internacional",
+  "texto": "A atualização da doença de Crohn valoriza a combinação de critérios clínicos, endoscópicos, histológicos e radiológicos. A calprotectina fecal, com pontos de corte geralmente entre 50 e 100 µg/g, auxilia na diferenciação entre doenças intestinais inflamatórias e não inflamatórias, enquanto a ultrassonografia intestinal ganha importância como método não invasivo de diagnóstico e acompanhamento. O objetivo terapêutico inclui remissão clínica e cicatrização endoscópica. Uma mudança relevante é favorecer a utilização precoce de terapias avançadas na doença moderada a grave, sem exigir necessariamente falha prévia aos imunossupressores convencionais. A mesalazina oral não é recomendada para indução ou manutenção da remissão na doença de Crohn luminal. Corticoides são utilizados para indução, mas não para manutenção. Os imunobiológicos e os inibidores de JAK devem ser escolhidos conforme fenótipo, gravidade, tratamentos prévios e perfil de segurança. Após ressecção intestinal, recomenda-se avaliação endoscópica entre seis e doze meses para identificar recorrência pós-operatória.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://pubmed.ncbi.nlm.nih.gov/40701562/"
+   },
+   {
+    "t": "Resumo ACG",
+    "u": "https://gi.org/journals-publications/ebgi/zhai_dalal_sep2025/"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Gastroenterologia",
+  "titulo": "Clinical Guideline Update: Ulcerative Colitis in Adults — ACG",
+  "ano": "2025",
+  "escopo": "Internacional",
+  "texto": "A diretriz de retocolite ulcerativa enfatiza o tratamento direcionado a objetivos, incluindo remissão clínica, controle da inflamação e melhora endoscópica. Os derivados do ácido 5-aminossalicílico permanecem como tratamento de primeira linha nas formas leves a moderadas, utilizando-se formulações tópicas ou orais conforme a extensão da doença. A budesonida MMX pode ser considerada antes dos corticoides sistêmicos em determinadas formas moderadas. Na doença moderada a grave, amplia-se a utilização de terapias avançadas, incluindo anti-TNF, vedolizumabe, agentes direcionados às interleucinas, inibidores de JAK e moduladores dos receptores de esfingosina-1-fosfato. Na colite ulcerativa aguda grave, recomenda-se hospitalização, pesquisa de Clostridioides difficile, profilaxia farmacológica do tromboembolismo venoso e corticoide intravenoso. Na ausência de resposta adequada após aproximadamente três dias, deve-se considerar terapia de resgate com infliximabe ou ciclosporina, além de avaliação cirúrgica. Corticoides não devem ser utilizados como tratamento de manutenção.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://pubmed.ncbi.nlm.nih.gov/40701556/"
+   },
+   {
+    "t": "Resumo ACG",
+    "u": "https://gi.org/journals-publications/ebgi/alkazzi_aug2025/"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Reumatologia e metabolismo ósseo",
+  "titulo": "Recommendations for the Management of Rheumatoid Arthritis — EULAR",
+  "ano": "2025/2026",
+  "escopo": "Internacional",
+  "texto": "A atualização de 2025, publicada em 2026, simplifica as recomendações da EULAR e mantém a estratégia treat-to-target, tendo como objetivo remissão ou baixa atividade da artrite reumatoide. O metotrexato deve integrar a primeira estratégia terapêutica, com leflunomida ou sulfassalazina como alternativas quando houver contraindicação ou intolerância. Corticoides podem ser empregados por curtos períodos durante o início ou a modificação dos medicamentos modificadores da doença, devendo ser retirados assim que clinicamente possível. Recomenda-se monitorizar a atividade da doença a cada um a três meses na fase ativa, ajustando o tratamento se não houver melhora em três meses ou se a meta não for alcançada em seis meses. Na resposta insuficiente aos DMARDs convencionais, deve-se adicionar um imunobiológico, podendo-se considerar inibidores de JAK após avaliação de seus riscos cardiovasculares, trombóticos, infecciosos e oncológicos. Na remissão sustentada, pode-se considerar redução de doses, mas não suspensão sistemática de toda a terapia.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://www.sciencedirect.com/science/article/pii/S0003496726000750"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Reumatologia e metabolismo ósseo",
+  "titulo": "Protocolo Clínico e Diretrizes Terapêuticas da Osteoporose — Ministério da Saúde",
+  "ano": "2025/2026",
+  "escopo": "Nacional",
+  "texto": "Aprovado pela Portaria Conjunta SAES/SECTICS nº 22/2025, com anexo atualizado em janeiro de 2026, o protocolo estabelece critérios diagnósticos, estratificação de risco e tratamento da osteoporose no SUS. O diagnóstico pode ser estabelecido por densitometria com T-escore igual ou inferior a −2,5 ou por determinadas fraturas de fragilidade, independentemente da densitometria. A ferramenta FRAX auxilia na identificação de pacientes com baixa massa óssea e risco elevado de fraturas. A abordagem inclui prevenção de quedas, atividade física adaptada, adequação da ingestão de cálcio e correção da deficiência de vitamina D. Os bisfosfonatos permanecem como opções fundamentais, com escolha baseada em função renal, contraindicações gastrointestinais e adesão. O protocolo contempla o romosozumabe durante 12 meses para mulheres com osteoporose grave e falha terapêutica que preencham os critérios de elegibilidade, seguido de tratamento antirreabsortivo. A resposta terapêutica deve ser avaliada periodicamente, considerando novas fraturas, densidade mineral óssea e adesão.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://www.gov.br/saude/pt-br/assuntos/pcdt/o/osteoporose/view/"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Oncologia preventiva e rastreamento",
+  "titulo": "Recomendações para Rastreamento do Câncer de Mama — Ministério da Saúde/INCA",
+  "ano": "2025",
+  "escopo": "Nacional",
+  "texto": "A principal mudança nas recomendações brasileiras é a ampliação da faixa etária do rastreamento mamográfico populacional no SUS, anteriormente limitada aos 69 anos. Passa-se a recomendar mamografia bienal dos 50 aos 74 anos para mulheres assintomáticas de risco habitual. A nota técnica também esclarece que mulheres entre 40 e 49 anos ou acima de 74 anos podem acessar a mamografia de rastreamento por demanda, após orientação profissional sobre potenciais benefícios e riscos, sem que isso represente recomendação de rastreamento populacional sistemático nessas idades. É essencial diferenciar rastreamento de investigação diagnóstica, pois mulheres com sinais ou sintomas suspeitos devem ser investigadas independentemente da faixa etária recomendada. Pacientes de alto risco hereditário necessitam de estratégias individualizadas. Os benefícios do rastreamento devem ser ponderados em relação aos falso-positivos, procedimentos invasivos desnecessários, sobrediagnóstico e sobretratamento. Essa atualização é especialmente relevante para questões de provas sobre recomendações oficiais do SUS.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/notas-tecnicas/2025/nota-tecnica-no-626-2025-cgcan-decan-saes-ms.pdf/%40%40download/file#page=1"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Oncologia preventiva e rastreamento",
+  "titulo": "Diretrizes Brasileiras para o Rastreamento do Câncer do Colo do Útero — Ministério da Saúde/INCA",
+  "ano": "2025/2026",
+  "escopo": "Nacional",
+  "texto": "A diretriz estabelece o teste molecular de DNA-HPV oncogênico como método primário de rastreamento, substituindo gradualmente a citologia convencional. A população-alvo permanece constituída por pessoas com colo uterino de 25 a 64 anos que já iniciaram atividade sexual. Após resultado negativo do teste molecular, recomenda-se repetir o exame em cinco anos. Um teste negativo acima dos 60 anos permite o encerramento do rastreamento, conforme os critérios da diretriz. A identificação dos genótipos HPV 16 ou 18 indica encaminhamento para colposcopia, enquanto a detecção de outros tipos oncogênicos demanda citologia reflexa e manejo conforme o resultado. Nos locais onde o teste molecular ainda não está disponível, permanece a estratégia com Papanicolau, realizado a cada três anos após dois exames anuais consecutivos normais. A segunda parte da diretriz, publicada em outubro de 2026, complementa as recomendações sobre avaliação, tratamento e seguimento das pacientes com rastreamento positivo.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://ninho.inca.gov.br/jspui/bitstream/123456789/17858/3/Diretrizes%20para%20o%20Rastreamento%20do%20c%C3%A2ncer%20do%20colo%20do%20%C3%BAtero_2025_completo.pdf#page=43"
+   },
+   {
+    "t": "Parte II, 2026",
+    "u": "https://www.gov.br/conitec/pt-br/midias/relatorios/2026/relatorio-de-recomendacao-no-1-151-db-para-o-rastreamento-do-cancer-do-colo-do-utero-parte-ii.pdf/%40%40display-file/file#page=11"
+   }
+  ]
+ },
+ {
+  "tipo": "diretriz",
+  "area": "Oncologia preventiva e rastreamento",
+  "titulo": "Diretrizes Brasileiras do Rastreamento do Câncer de Cólon e Reto — Ministério da Saúde/INCA",
+  "ano": "2026",
+  "escopo": "Nacional",
+  "texto": "Aprovada pela Portaria Conjunta SAES/SCTIE nº 104, de 20 de outubro de 2026, a diretriz estabelece uma estratégia nacional de rastreamento do câncer colorretal para indivíduos assintomáticos, de ambos os sexos, com risco habitual, na faixa etária de 50 a 75 anos. Recomenda-se a realização bienal do teste imunoquímico fecal (FIT), quantitativo ou qualitativo, utilizando-se o ponto de corte de 50 ng/mL estabelecido pelo protocolo. Nos casos de resultado positivo, indica-se colonoscopia para esclarecimento diagnóstico e remoção de eventuais lesões precursoras. Resultados negativos permitem a manutenção do rastreamento bienal. Pacientes com história familiar relevante, síndromes hereditárias, doenças inflamatórias intestinais ou outros fatores de risco aumentado necessitam de avaliação específica. Pessoas com sintomas suspeitos não devem aguardar exames de rastreamento, devendo ser submetidas à investigação diagnóstica apropriada. A implantação da estratégia exige organização da rede assistencial, garantia de acesso à colonoscopia e acompanhamento dos resultados alterados.",
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://www.gov.br/saude/pt-br/assuntos/pcdt/c/cancer-de-colon-e-reto.pdf/%40%40download/file#page=5"
+   }
+  ]
+ },
+ {
+  "tipo": "tabela",
+  "area": "Oncologia preventiva e rastreamento",
+  "titulo": "Rastreamento de câncer no Brasil (população de risco habitual)",
+  "ano": "2025/2026",
+  "escopo": "Nacional",
+  "colunas": [
+   "Neoplasia",
+   "População",
+   "Exame",
+   "Periodicidade"
+  ],
+  "linhas": [
+   [
+    "Mama",
+    "50–74 anos",
+    "Mamografia",
+    "2 anos"
+   ],
+   [
+    "Colo do útero",
+    "25–64 anos*",
+    "DNA-HPV oncogênico",
+    "5 anos"
+   ],
+   [
+    "Colo do útero (sem DNA-HPV)",
+    "25–64 anos",
+    "Papanicolau",
+    "3 anos, após 2 anuais normais"
+   ],
+   [
+    "Colorretal",
+    "50–75 anos",
+    "FIT (sangue oculto imunoquímico)",
+    "2 anos"
+   ],
+   [
+    "Próstata",
+    "Sem rastreamento populacional",
+    "PSA e/ou toque retal após decisão individualizada",
+    "Não definida"
+   ],
+   [
+    "Pulmão",
+    "Sem rastreamento da população geral",
+    "TC de baixa dose em grupos de alto risco selecionados",
+    "Individualizada"
+   ]
+  ],
+  "notas": [
+   "* Teste de DNA-HPV negativo acima dos 60 anos permite encerrar o rastreamento nas condições previstas pela diretriz."
+  ],
+  "links": [
+   {
+    "t": "Documento oficial",
+    "u": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/notas-tecnicas/2025/nota-tecnica-no-626-2025-cgcan-decan-saes-ms.pdf/%40%40download/file#page=1"
+   },
+   {
+    "t": "Documento oficial",
+    "u": "https://ninho.inca.gov.br/jspui/bitstream/123456789/17858/3/Diretrizes%20para%20o%20Rastreamento%20do%20c%C3%A2ncer%20do%20colo%20do%20%C3%BAtero_2025_completo.pdf#page=43"
+   },
+   {
+    "t": "Documento oficial",
+    "u": "https://www.gov.br/saude/pt-br/assuntos/pcdt/c/cancer-de-colon-e-reto.pdf/%40%40download/file#page=5"
+   }
+  ]
+ }
+]

@@ -140,6 +140,8 @@ footer .lnk{color:inherit}
 .bq-anos{margin:4px 0 12px;font-size:13px}.bq-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chip{padding:5px 11px;border-radius:999px;border:1px solid var(--line,#ccd);background:transparent;font:inherit;font-size:13px;cursor:pointer;color:inherit}.chip.on{background:#0B3C5D;color:#fff;border-color:#0B3C5D}.bq-dica{font-size:12px;margin:10px 0 0}.q-img{display:block;max-width:100%;height:auto;margin:12px 0;border-radius:8px;border:1px solid var(--line,#ddd)}
 .bq-fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}.bq-f{display:flex;flex-direction:column;gap:4px;font-size:13px}.bq-f select{width:100%;padding:8px;border-radius:8px}
 .sim-esp{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}.sim-esp input{width:70px;padding:5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text)}.sim-cfg>b{display:block;margin-top:10px}
+.mat h3{margin:6px 0}.mat-txt summary{cursor:pointer;color:var(--blue,#0B3C5D);font-weight:500}.mat-txt p{margin:8px 0 0;text-align:justify;hyphens:auto}.mat-lk{margin:10px 0 0;font-size:14px}.mat-f{margin:8px 0 12px}.mat-f .row{gap:8px;margin-top:8px}.mat-f select,.mat-f input{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit}.mat-f input{flex:1;min-width:180px}
+.mat-tab{overflow-x:auto}.mat-tab table{border-collapse:collapse;width:100%;font-size:14px}.mat-tab th,.mat-tab td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.mat-tab th{background:var(--goldtint)}.mat-nota{font-size:13px;margin:6px 0 0}
 .q1-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:6px 0}.q1-n{font-size:20px}.q1-ir{display:flex;gap:4px}.q1-ir input{width:70px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}.q1-lista{margin-left:auto}
 .q1-bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:8px}.q1-bar span{display:block;height:100%;background:var(--gold)}
 .q1-ass{margin:4px 0}.q1-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 4px}.q1-nav .primary{padding:11px 22px}.q1-modo{display:flex;justify-content:flex-end}
@@ -159,7 +161,7 @@ footer{margin-top:auto;padding:8px 16px;border-top:1px solid var(--line);font-si
 footer .copy{display:block;margin-bottom:2px}
 .flip{min-height:90px;display:flex;align-items:center;font-size:16px}
 .chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13px;background:var(--surface);color:var(--text);margin:6px 6px 0 0}
-.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip:hover{border-color:var(--accent);color:var(--accent)}.chip.on:hover{color:#fff}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:end;padding:32px 28px 0;background:var(--tint);border-radius:18px;overflow:hidden}
 .hero > div:first-child{padding:0 0 30px 4%;align-self:center}
 .lema{display:flex;align-items:center;gap:6px;font-style:italic;font-size:12px;color:#0B3C5D;white-space:nowrap;margin-top:2px}
@@ -345,7 +347,6 @@ body.gav-aberta{overflow:hidden}
     <button class="tab" data-act="tab" data-v="f">Flashcards</button>
     <button class="tab" data-act="tab" data-v="s">Simulados</button>
     <button class="tab" data-act="tab" data-v="r">Resumos</button>
-    <button class="tab" data-act="tab" data-v="d">Diretrizes</button>
     <button class="tab" data-act="tab" data-v="u">Atualizações</button>
   </nav>
   <div class="spacer"></div>
@@ -878,7 +879,8 @@ function contextos() {
   return [...ass, ...(cursos.length ? [CURSOS_PL] : [])];
 }
 const planoAtual = () => { if (!S.user) return null; const c = contextos(); return c.find(p => p.sigla === ui.ctx) || c[0] || null; };
-const recursos = () => { const p = planoAtual(); return p ? (RECURSOS[p.sigla] || 'qfsrdu') : (EXIGIR_LOGIN ? '' : 'qfsrdu'); };
+// Diretrizes passaram para dentro de Resumos (25/12/2026): plano com 'd' também mostra Resumos.
+const recursos = () => { const p = planoAtual(); const r = p ? (RECURSOS[p.sigla] || 'qfsrdu') : (EXIGIR_LOGIN ? '' : 'qfsrdu'); return r.includes('d') && !r.includes('r') ? r + 'r' : r; };
 // Especialidades do plano (plano sem áreas listadas = todas). Sem plano e sem exigir login = todas.
 const itensMenu = sig => (MENUS[sig] || []).flatMap(g => g.i.map(([rot, desc, sp]) => ({ rot, desc, si: DATA.specs.findIndex(s => s.nome === (sp || rot)), g: g.g })));
 const menuItem = si => { const p = planoAtual(); return p ? itensMenu(p.sigla).find(x => x.si === si) : null; };
@@ -1300,16 +1302,39 @@ function renderMainF() {
   if (!fcs.length) return h + '<div class="card muted">Nenhum flashcard cadastrado ainda.</div>';
   return h + fcs.map(x => renderItem(x.it, x.id)).join('');
 }
+// Resumos: materiais próprios por especialidade e tipo (resumos, mapas mentais, tabelas e calendários, diretrizes).
+// Conteúdo em materiais.json (publicado com o site); as diretrizes têm resumo nosso e link para o documento oficial.
+const MAT = { lista: null, erro: false };
+const MAT_TIPOS = [['', 'Todos'], ['resumo', 'Resumos'], ['mapa', 'Mapas mentais'], ['tabela', 'Tabelas e calendários'], ['diretriz', 'Diretrizes']];
+async function carregarMat() {
+  MAT.lista = 'carregando';
+  try { const r = await fetch('materiais.json', { cache: 'no-cache' }); MAT.lista = await r.json(); } catch (e) { MAT.lista = []; MAT.erro = true; }
+  render();
+}
+function renderMat(m) {
+  const lk = (m.links || []).map((l, k) => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(k ? l.t : 'Abrir documento oficial')} ↗</a>`).join(' · ');
+  const tipo = { resumo: 'Resumo', mapa: 'Mapa mental', tabela: 'Tabela', calendario: 'Calendário', diretriz: 'Diretriz' }[m.tipo] || '';
+  let corpo = '';
+  if (m.tipo === 'tabela') corpo = `<div class="mat-tab"><table><thead><tr>${m.colunas.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${m.linhas.map(l => `<tr>${l.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${(m.notas || []).map(n => `<p class="muted mat-nota">${esc(n)}</p>`).join('')}`;
+  else corpo = `<details class="mat-txt"><summary>Ler o resumo</summary><p>${esc(m.texto)}</p></details>`;
+  return `<article class="card mat"><div class="q-top"><span class="badge">${esc(tipo)}</span><span class="q-cab">${esc([m.escopo, m.area].filter(Boolean).join(' · '))}</span></div>
+    <h3>${esc(m.titulo)}${m.ano ? ` <span class="muted">(${esc(m.ano)})</span>` : ''}</h3>${corpo}${lk ? `<p class="mat-lk">${lk}</p>` : ''}</article>`;
+}
 function renderMainR() {
-  const nomes = nomesPlano().sort((a, b) => a.localeCompare(b, 'pt-BR'));
-  return '<h2>Resumos</h2><p class="muted">Resumos curtos por especialidade, escritos com as próprias palavras e sempre com link para a fonte original.</p>' + nomes.map(n => `<div class="card muted"><b>${esc(n)}</b> · resumos em preparação</div>`).join('');
+  if (MAT.lista === null) carregarMat();
+  const f = ui.matf = ui.matf || { tipo: '', area: '', t: '' };
+  let h = '<h2>Resumos</h2><p class="muted">Resumos, mapas mentais, tabelas e diretrizes, escritos com as nossas palavras e sempre com link para a fonte original. Os links abrem numa nova aba; o QdM continua aberto nesta.</p>';
+  if (!Array.isArray(MAT.lista)) return h + '<div class="card muted">Carregando…</div>';
+  if (MAT.erro) return h + '<div class="card res no">Não foi possível carregar os materiais. Recarregue a página.</div>';
+  const areas = [...new Set(MAT.lista.map(m => m.area))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const l = MAT.lista.filter(m => (!f.tipo || m.tipo === f.tipo) && (!f.area || m.area === f.area) && (!f.t || norm([m.titulo, m.texto, m.area].join(' ')).includes(norm(f.t))));
+  h += `<div class="mat-f"><div class="bq-chips">${MAT_TIPOS.map(([v, t]) => `<button class="chip${f.tipo === v ? ' on' : ''}" data-act="matTipo" data-v="${v}">${t}</button>`).join('')}</div>
+    <div class="row"><select data-matf="area" aria-label="Especialidade"><option value="">Todas as especialidades</option>${areas.map(a => `<option${f.area === a ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select>
+    <input data-matf="t" type="search" placeholder="Buscar (ex.: hipertensão, GOLD, sepse)" value="${esc(f.t)}"></div></div>`;
+  return h + (l.length ? l.map(renderMat).join('') : `<div class="card muted">${f.tipo === 'resumo' || f.tipo === 'mapa' ? 'Em preparação. Os primeiros materiais deste tipo serão publicados em breve.' : 'Nada encontrado com esses filtros.'}</div>`);
 }
-function renderMainD() {
-  const d = DATA.updates.filter(u => u.tipo.startsWith('Diretriz') && nomesPlano().includes(u.spec));
-  let h = '<h2>Diretrizes</h2><p class="muted">Diretrizes nacionais e internacionais, com fonte, data e link para o documento original.</p>';
-  if (!d.length) return h + '<div class="card muted">Nenhuma diretriz cadastrada ainda.</div>';
-  return h + d.map(u => `<div class="card"><span class="badge">${esc(u.tipo)}</span><b>${esc(u.titulo)}</b><div class="muted">${esc(u.fonte)} · ${esc(u.data)} · ${esc(u.spec)}</div><div class="muted">${esc(u.status)}</div><a href="${u.link}" target="_blank" rel="noopener">Ver original</a></div>`).join('');
-}
+function renderMainD() { ui.tab = 'r'; ui.matf = { tipo: 'diretriz', area: '', t: '' }; return renderMainR(); }
 const TERMOS_VERSAO = 'minuta-2026-12-18';
 const EMPRESA = '[razão social e CNPJ a definir]', CONTATO = '[e-mail de contato a definir]';
 const legal = (tit, secs) => `<section class="legal"><p class="muted" style="margin:0">Versão ${TERMOS_VERSAO.replace('minuta-', 'preliminar de ')} · em revisão jurídica</p><h2>${tit}</h2>` + secs.map(([h, ps]) => `<h3>${h}</h3>` + ps.map(p => `<p>${p}</p>`).join('')).join('') + '</section>';
@@ -2038,6 +2063,7 @@ document.body.addEventListener('click', e => {
     c.dist = d;
   }
   if (a === 'simGen') { simGerar(); return; }
+  if (a === 'matTipo') { ui.matf.tipo = v; }
   if (a === 'simNav') { const sim = S.sims.find(x => x.id === id); if (sim) { sim.pos = +v; save(); render(); const q = $('#q1'); if (q && q.getBoundingClientRect().top < 0) q.scrollIntoView({ block: 'start' }); } return; }
   if (a === 'simOpenId') ui.simOpen = id;
   if (a === 'simBack') ui.simOpen = null;
@@ -2088,9 +2114,11 @@ document.body.addEventListener('submit', async e => {
   ui.pedRev = null; ui.pedRevOk = id; render();
 });
 document.body.addEventListener('input', e => {
+  if (e.target.dataset.matf === 't') { ui.matf.t = e.target.value; const pos = e.target.selectionStart; render(); const i = document.querySelector('[data-matf=t]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } return; }
   if (e.target.dataset.ccf === 't') { ui.ccf = { ...(ui.ccf || {}), t: e.target.value }; const l = document.querySelector('.cc-lista'); if (l) { const pos = e.target.selectionStart; render(); const i = document.querySelector('[data-ccf=t]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } } }
 });
 document.body.addEventListener('change', e => {
+  if (e.target.dataset.matf === 'area') { ui.matf.area = e.target.value; render(); return; }
   if (e.target.dataset.ccf && e.target.dataset.ccf !== 't') { ui.ccf = { ...(ui.ccf || {}), [e.target.dataset.ccf]: e.target.value }; render(); return; }
   if (e.target.dataset.bq) { const n = DATA.specs[ui.spec].nome, k = e.target.dataset.bq, f = (BQ.f[n] = BQ.f[n] || {}); f[k] = e.target.value; BQ.fim[n] = false; if (k === 'assunto') { f.topico = ''; render(); } if (k === 'cond') { f.tema = ''; render(); } return; } if (e.target.id === 'ctxsel') { ui.ctx = e.target.value; ui.spec = specsPlano()[0] || 0; ui.tab = 'q'; render(); return; } if (e.target.id === 'f') $('#ulist').innerHTML = updList(e.target.value); if (e.target.dataset.scn !== undefined) { ui.sc.dist[e.target.dataset.scn] = Math.max(0, +e.target.value || 0); render(); } if (e.target.dataset.sc === 'pac') { ui.sc = { pac: e.target.value, dist: {}, anos: ui.sc.anos, total: ui.sc.total }; render(); } });
 
