@@ -337,6 +337,7 @@ insert into public.plano_especialidades (plano, especialidade) values
   ('Concursos Médicos', 'SUS e saúde pública'),
   ('Concursos Médicos', 'Administração e legislação do serviço público'),
   ('Concursos Médicos', 'Ética médica e legislação profissional'),
+  ('Concursos Médicos', 'Medicina Legal'),
   ('Concursos Médicos', 'Concurso Clínica Médica — Especialidades clínicas'),
   ('Concursos Médicos', 'Concurso Clínica Médica — Clínica geral e geriatria'),
   ('Concursos Médicos', 'Concurso Clínica Médica — Urgência e emergência'),

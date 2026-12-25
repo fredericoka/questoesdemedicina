@@ -1,0 +1,305 @@
+{
+ "especialidade": "Medicina Legal",
+ "questoes": [
+  {
+   "id": "ML-PCDF-001",
+   "assunto": "Perícias médico-legais, legislação e cadeia de custódia",
+   "tema": "Exame de corpo de delito",
+   "tipo": "ce",
+   "enunciado": "Em uma investigação de homicídio na qual a infração tenha deixado vestígios materiais, a confissão espontânea, circunstanciada e corroborada por outros elementos informativos poderá suprir a ausência do exame de corpo de delito, ainda que os vestígios permaneçam disponíveis para análise pericial.",
+   "gabarito": "E",
+   "comentario": "O art. 158 do Código de Processo Penal estabelece a indispensabilidade do exame de corpo de delito nas infrações que deixam vestígios. A confissão não substitui esse exame. O art. 167 admite excepcionalmente a prova testemunhal quando os vestígios tiverem desaparecido, impossibilitando a realização do exame. A pegadinha consiste em atribuir à confissão uma eficácia probatória que a legislação expressamente afasta.",
+   "fonte": "CPP, arts. 158 e 167."
+  },
+  {
+   "id": "ML-PCDF-002",
+   "assunto": "Perícias médico-legais, legislação e cadeia de custódia",
+   "tema": "Número de peritos",
+   "tipo": "ce",
+   "enunciado": "A realização de exame necroscópico por apenas um perito oficial, portador de diploma de curso superior e legalmente habilitado para o ato, não configura, por si só, irregularidade processual, sendo distinta a exigência numérica aplicável na ausência de perito oficial.",
+   "gabarito": "C",
+   "comentario": "Conforme o art. 159 do CPP, basta um perito oficial devidamente habilitado para a realização do exame. Na sua ausência, a legislação exige dois profissionais idôneos com formação superior, preferencialmente na área correspondente, observada a habilitação técnica necessária. A banca pode explorar a confusão entre as exigências aplicáveis aos peritos oficiais e aos não oficiais.",
+   "fonte": "CPP, art. 159, caput e § 1.º."
+  },
+  {
+   "id": "ML-PCDF-003",
+   "assunto": "Perícias médico-legais, legislação e cadeia de custódia",
+   "tema": "Prazo para realização da necropsia",
+   "tipo": "ce",
+   "enunciado": "A existência de sinais inequívocos de morte permite que a necropsia seja realizada antes de transcorridas seis horas do óbito, desde que os peritos fundamentem essa circunstância no respectivo auto.",
+   "gabarito": "C",
+   "comentario": "O art. 162 do CPP prevê, como regra, o intervalo mínimo de seis horas entre o óbito e a autópsia. Entretanto, admite sua antecipação quando os sinais de morte forem suficientemente evidentes, devendo essa circunstância ser documentada. Trata-se de exceção expressamente prevista na legislação, e não de descumprimento do prazo legal.",
+   "fonte": "CPP, art. 162."
+  },
+  {
+   "id": "ML-PCDF-004",
+   "assunto": "Perícias médico-legais, legislação e cadeia de custódia",
+   "tema": "Cadeia de custódia",
+   "tipo": "ce",
+   "enunciado": "A cadeia de custódia inicia-se juridicamente com a coleta do vestígio pelo perito oficial, razão pela qual os procedimentos anteriores de reconhecimento, isolamento e preservação do local de crime não integram formalmente essa cadeia.",
+   "gabarito": "E",
+   "comentario": "A cadeia de custódia começa antes da coleta, abrangendo o reconhecimento do potencial interesse probatório do material e a preservação do local ou os procedimentos em que ele é detectado. Sua finalidade é garantir a rastreabilidade do vestígio ao longo de todo o processo, até sua destinação final. A coleta constitui apenas uma de suas etapas.",
+   "fonte": "CPP, arts. 158-A e 158-B."
+  },
+  {
+   "id": "ML-PCDF-005",
+   "assunto": "Perícias médico-legais, legislação e cadeia de custódia",
+   "tema": "Coleta de vestígios",
+   "tipo": "ce",
+   "enunciado": "A coleta de vestígios constitui atividade legalmente privativa do perito oficial, de modo que sua realização por outro agente público representa necessariamente violação da cadeia de custódia.",
+   "gabarito": "E",
+   "comentario": "A legislação estabelece preferência, e não exclusividade absoluta, pela coleta realizada por perito oficial. A atuação de outro agente não caracteriza automaticamente violação da cadeia de custódia, devendo ser examinadas as circunstâncias, a competência do agente e a observância dos procedimentos de preservação e rastreabilidade. A substituição de “preferencialmente” por “privativamente” constitui uma pegadinha típica do Cebraspe.",
+   "fonte": "CPP, art. 158-C."
+  },
+  {
+   "id": "ML-PCDF-006",
+   "assunto": "Traumatologia forense e lesões corporais",
+   "tema": "Incapacidade para as ocupações habituais",
+   "tipo": "ce",
+   "enunciado": "Uma vítima desempregada que, em decorrência de agressão, permaneça impossibilitada de realizar suas atividades cotidianas habituais durante 35 dias poderá apresentar lesão corporal de natureza grave, independentemente da inexistência de vínculo empregatício.",
+   "gabarito": "C",
+   "comentario": "A expressão ocupações habituais, empregada no art. 129, § 1.º, inciso I, do Código Penal, possui alcance mais amplo que o exercício de atividade profissional remunerada. Abrange atividades rotineiras, domésticas, escolares e outras próprias da vida da vítima. A ausência de emprego não impede a caracterização da lesão grave, desde que comprovada a incapacidade pelo período legalmente exigido.",
+   "fonte": "Código Penal, art. 129, § 1.º, I."
+  },
+  {
+   "id": "ML-PCDF-007",
+   "assunto": "Traumatologia forense e lesões corporais",
+   "tema": "Perigo de vida",
+   "tipo": "ce",
+   "enunciado": "A localização de uma lesão penetrante em região anatômica que contenha órgãos vitais é suficiente para caracterizar o perigo de vida previsto no Código Penal, mesmo quando inexistam manifestações clínicas ou elementos objetivos indicativos de risco concreto de morte.",
+   "gabarito": "E",
+   "comentario": "O perigo de vida deve corresponder a uma situação concreta, demonstrável por elementos médico-periciais, e não à mera possibilidade abstrata de evolução fatal. A localização anatômica e a potencial gravidade do instrumento não bastam isoladamente. O perito deve considerar dados como comprometimento hemodinâmico, insuficiência respiratória, lesões orgânicas e demais evidências clínicas pertinentes.",
+   "fonte": "Código Penal, art. 129, § 1.º, II; doutrina médico-legal de traumatologia."
+  },
+  {
+   "id": "ML-PCDF-008",
+   "assunto": "Traumatologia forense e lesões corporais",
+   "tema": "Debilidade permanente",
+   "tipo": "ce",
+   "enunciado": "A perda anatômica de um dos rins, com preservação funcional satisfatória do rim contralateral, não determina necessariamente a perda da função renal como um todo, podendo caracterizar debilidade permanente da função para fins médico-legais.",
+   "gabarito": "C",
+   "comentario": "Na interpretação médico-legal tradicional dos órgãos pares, deve-se distinguir a perda anatômica de uma unidade da perda integral da função desempenhada pelo conjunto. A nefrectomia unilateral pode reduzir permanentemente a reserva funcional renal sem abolir a função excretora. O enquadramento depende das repercussões efetivamente demonstradas, não sendo correto equiparar automaticamente a perda de um órgão par à inutilização de toda a função.",
+   "fonte": "Código Penal, art. 129, § 1.º, III, e § 2.º, III; doutrina médico-legal."
+  },
+  {
+   "id": "ML-PCDF-009",
+   "assunto": "Traumatologia forense e lesões corporais",
+   "tema": "Lesões corporais na gestante",
+   "tipo": "ce",
+   "enunciado": "A aceleração traumática do parto e o aborto decorrente de agressão física à gestante constituem resultados previstos em diferentes parágrafos do art. 129 do Código Penal, correspondendo, respectivamente, às classificações doutrinárias de lesão grave e gravíssima.",
+   "gabarito": "C",
+   "comentario": "A aceleração do parto integra as hipóteses do § 1.º do art. 129, enquanto o aborto está previsto no § 2.º. A doutrina denomina as lesões deste último parágrafo de gravíssimas, embora essa denominação não apareça expressamente no dispositivo. O nexo causal entre a agressão e o resultado obstétrico deve ser investigado, sem confundir a constatação médica com a imputação penal definitiva.",
+   "fonte": "Código Penal, art. 129, § 1.º, IV, e § 2.º, V."
+  },
+  {
+   "id": "ML-PCDF-010",
+   "assunto": "Traumatologia forense e lesões corporais",
+   "tema": "Feridas contusas e feridas incisas",
+   "tipo": "ce",
+   "enunciado": "A identificação de pontes de tecido íntegro atravessando o fundo de uma ferida de bordas irregulares constitui achado característico das feridas incisas, permitindo diferenciá-las das feridas produzidas por instrumentos contundentes.",
+   "gabarito": "E",
+   "comentario": "As pontes de tecido remanescentes são características das feridas contusas, nas quais diferentes estruturas apresentam resistência variável à ruptura. Nas feridas incisas típicas, a secção dos tecidos tende a ser mais regular. A diferenciação é especialmente importante em regiões onde a pele se encontra sobre planos ósseos, pois feridas contusas podem apresentar aspecto aparentemente linear e simular lesões cortantes.",
+   "fonte": "Cummings, Trelka e Springer. Atlas of Forensic Histopathology, capítulo Injuries; literatura de patologia forense."
+  },
+  {
+   "id": "ML-PCDF-011",
+   "assunto": "Tanatologia e cronotanatognose",
+   "tema": "Rigidez cadavérica",
+   "tipo": "ce",
+   "enunciado": "A rigidez cadavérica decorre fundamentalmente da depleção de ATP muscular, que compromete a dissociação dos complexos actina-miosina, podendo sua instalação ser acelerada em indivíduos submetidos a intensa atividade muscular antes da morte.",
+   "gabarito": "C",
+   "comentario": "O rigor mortis está relacionado à interrupção da produção energética e à manutenção das ligações entre os filamentos contráteis. Estados de intensa atividade muscular, incluindo convulsões e exaustão física, podem modificar sua velocidade de instalação. Por isso, a rigidez não deve ser interpretada como um marcador cronológico invariável.",
+   "fonte": "StatPearls, Postmortem Changes."
+  },
+  {
+   "id": "ML-PCDF-012",
+   "assunto": "Tanatologia e cronotanatognose",
+   "tema": "Livores cadavéricos",
+   "tipo": "ce",
+   "enunciado": "A fixação dos livores cadavéricos ocorre invariavelmente após oito horas do óbito, sendo possível determinar, com precisão, o intervalo post mortem a partir da ausência de desaparecimento da hipóstase à digitopressão.",
+   "gabarito": "E",
+   "comentario": "A evolução e a fixação dos livores sofrem influência de condições ambientais, fisiológicas e relacionadas à causa da morte. A digitopressão fornece informação auxiliar, mas não permite estabelecer isoladamente um horário exato de óbito. A expressão “invariavelmente” transforma uma referência cronológica aproximada em uma regra absoluta cientificamente insustentável.",
+   "fonte": "StatPearls, Methods of Estimation of Time Since Death."
+  },
+  {
+   "id": "ML-PCDF-013",
+   "assunto": "Tanatologia e cronotanatognose",
+   "tema": "Mudança de posição do cadáver",
+   "tipo": "ce",
+   "enunciado": "A identificação de livores em regiões anatômicas incompatíveis com a posição em que o cadáver foi encontrado pode sugerir movimentação post mortem, especialmente quando a distribuição das hipóstases não é explicada por pontos de compressão ou outras circunstâncias locais.",
+   "gabarito": "C",
+   "comentario": "As hipóstases resultam da redistribuição gravitacional do sangue após a cessação da circulação. A incompatibilidade entre sua localização e a posição do cadáver pode indicar alteração de decúbito. A interpretação deve considerar o grau de fixação dos livores e as condições de encontro do corpo, sem concluir automaticamente pela ocorrência de intervenção criminosa.",
+   "fonte": "StatPearls, Postmortem Changes."
+  },
+  {
+   "id": "ML-PCDF-014",
+   "assunto": "Tanatologia e cronotanatognose",
+   "tema": "Saponificação cadavérica",
+   "tipo": "ce",
+   "enunciado": "A formação de adipocera constitui fenômeno transformativo conservador associado à hidrólise e à transformação dos lipídios corporais, podendo preservar características morfológicas de lesões e coexistir com fenômenos destrutivos em outras regiões do mesmo cadáver.",
+   "gabarito": "C",
+   "comentario": "A saponificação é favorecida por ambientes úmidos e condições adequadas à transformação do tecido adiposo. Sua ocorrência pode preservar estruturas anatômicas úteis à identificação e à análise de traumatismos. Como as condições ambientais e teciduais não são uniformes, diferentes fenômenos cadavéricos podem coexistir no mesmo corpo.",
+   "fonte": "StatPearls, Postmortem Changes."
+  },
+  {
+   "id": "ML-PCDF-015",
+   "assunto": "Tanatologia e cronotanatognose",
+   "tema": "Resfriamento cadavérico",
+   "tipo": "ce",
+   "enunciado": "O resfriamento cadavérico obedece a uma redução térmica linear e constante desde o instante da morte, permitindo a utilização universal de uma taxa horária fixa, independentemente da massa corporal, das vestimentas e da temperatura ambiental.",
+   "gabarito": "E",
+   "comentario": "A perda de calor corporal é influenciada pelo gradiente térmico, isolamento, massa corporal, ventilação e condições do ambiente. A curva de resfriamento não apresenta comportamento linear universal, podendo inclusive existir um platô térmico inicial. Métodos de estimativa cronotanatognóstica devem incorporar variáveis relevantes e expressar suas margens de incerteza.",
+   "fonte": "StatPearls, Methods of Estimation of Time Since Death."
+  },
+  {
+   "id": "ML-PCDF-016",
+   "assunto": "Asfixiologia forense",
+   "tema": "Enforcamento incompleto",
+   "tipo": "ce",
+   "enunciado": "Para a caracterização médico-legal do enforcamento, é indispensável que o cadáver esteja completamente suspenso, sem qualquer contato com o solo, uma vez que a suspensão incompleta descaracteriza o mecanismo de constrição cervical próprio dessa modalidade de asfixia.",
+   "gabarito": "E",
+   "comentario": "A classificação médico-legal admite tanto o enforcamento completo quanto o incompleto. A distinção depende da existência ou não de apoio corporal, sem que esse apoio exclua o diagnóstico. A avaliação pericial deve integrar os achados cervicais, as circunstâncias do evento e os demais elementos da investigação.",
+   "fonte": "DiMaio e DiMaio, Forensic Pathology, 2.ª edição, capítulo sobre asfixias."
+  },
+  {
+   "id": "ML-PCDF-017",
+   "assunto": "Asfixiologia forense",
+   "tema": "Fratura do osso hioide",
+   "tipo": "ce",
+   "enunciado": "A ausência de fratura do osso hioide não exclui a ocorrência de esganadura, devendo ser consideradas, entre outras variáveis, a idade da vítima, as características anatômicas das estruturas cervicais e os demais achados necroscópicos.",
+   "gabarito": "C",
+   "comentario": "A fratura do hioide apresenta sensibilidade limitada para o diagnóstico de compressão cervical. A frequência desse achado varia, inclusive, com o grau de ossificação das estruturas cervicais. Sua ausência não afasta a hipótese de esganadura, assim como sua presença isolada não estabelece necessariamente esse diagnóstico. A análise deve ser integrada aos achados internos, externos e circunstanciais.",
+   "fonte": "Atlas of Forensic Pathology, capítulo Hyoid and Laryngeal Trauma in Mechanical Asphyxia."
+  },
+  {
+   "id": "ML-PCDF-018",
+   "assunto": "Asfixiologia forense",
+   "tema": "Pesquisa de diatomáceas",
+   "tipo": "ce",
+   "enunciado": "A identificação de diatomáceas na medula óssea de um cadáver encontrado em ambiente aquático constitui prova patognomônica de afogamento vital, independentemente dos controles laboratoriais de contaminação e dos demais achados da investigação.",
+   "gabarito": "E",
+   "comentario": "A pesquisa de diatomáceas pode contribuir para a investigação do afogamento, mas apresenta limitações metodológicas relacionadas à contaminação, à especificidade dos resultados e à padronização das técnicas laboratoriais. Nenhum resultado isolado deve ser considerado absolutamente conclusivo. O diagnóstico de afogamento exige a integração de informações circunstanciais, necroscópicas e complementares.",
+   "fonte": "Diatom Analysis in Drowning: A Critical Review of Reliability, Contamination, and Medico-Legal Interpretation."
+  },
+  {
+   "id": "ML-PCDF-019",
+   "assunto": "Asfixiologia forense",
+   "tema": "Maceração cutânea por imersão",
+   "tipo": "ce",
+   "enunciado": "O enrugamento e a maceração da pele das mãos e dos pés de um cadáver recuperado da água podem ocorrer independentemente de a imersão ter acontecido antes ou depois da morte, não constituindo, isoladamente, sinais de afogamento vital.",
+   "gabarito": "C",
+   "comentario": "As alterações cutâneas decorrentes da permanência em meio aquático resultam da interação física entre a água e os tecidos, podendo desenvolver-se após o óbito. A chamada pele de lavadeira demonstra exposição à água, mas não comprova atividade respiratória durante a submersão. A distinção entre sinais de imersão e sinais de vitalidade é fundamental na investigação médico-legal.",
+   "fonte": "Armstrong e Erskine, Investigation of Drowning Deaths: A Practical Review, Academic Forensic Pathology."
+  },
+  {
+   "id": "ML-PCDF-020",
+   "assunto": "Asfixiologia forense",
+   "tema": "Petéquias nas asfixias",
+   "tipo": "ce",
+   "enunciado": "As petéquias conjuntivais e subpleurais constituem sinais específicos de morte por asfixia mecânica, sendo sua presença suficiente para afastar causas naturais de morte quando não houver traumatismos externos relevantes.",
+   "gabarito": "E",
+   "comentario": "As hemorragias petequiais não são exclusivas das asfixias mecânicas e podem ocorrer em diferentes circunstâncias clínicas e post mortem. Além disso, determinadas mortes asfíxicas podem não apresentar petéquias evidentes. Seu valor diagnóstico depende do conjunto dos achados e da investigação das circunstâncias, não sendo possível estabelecer a causa jurídica ou médica da morte exclusivamente por esse sinal.",
+   "fonte": "DiMaio e DiMaio, Forensic Pathology, 2.ª edição; StatPearls, Strangulation Injuries."
+  },
+  {
+   "id": "ML-PCDF-021",
+   "assunto": "Patologia forense e lesões por agentes mecânicos",
+   "tema": "Orifícios de entrada e saída de projéteis",
+   "tipo": "ce",
+   "enunciado": "A presença de orla de escoriação em uma ferida produzida por projétil de arma de fogo permite classificá-la inequivocamente como orifício de entrada, uma vez que esse achado não ocorre nos orifícios de saída.",
+   "gabarito": "E",
+   "comentario": "Embora a orla de escoriação seja um achado clássico dos orifícios de entrada, existem orifícios de saída atípicos que também apresentam escoriação periférica, como ocorre nas chamadas saídas apoiadas. Dessa forma, a classificação deve considerar o conjunto das características morfológicas, os exames complementares e a correlação entre as lesões identificadas.",
+   "fonte": "Denton, Segovia e Filkins, Practical Pathology of Gunshot Wounds, Archives of Pathology & Laboratory Medicine."
+  },
+  {
+   "id": "ML-PCDF-022",
+   "assunto": "Patologia forense e lesões por agentes mecânicos",
+   "tema": "Diâmetro da lesão",
+   "tipo": "ce",
+   "enunciado": "O diâmetro externo de uma ferida de entrada produzida por projétil de arma de fogo não permite, isoladamente, determinar com segurança o calibre correspondente, em razão da influência de fatores relacionados às propriedades dos tecidos e às características do impacto.",
+   "gabarito": "C",
+   "comentario": "A dimensão do defeito cutâneo não corresponde necessariamente à dimensão do projétil. A elasticidade e a retração da pele, a região anatômica e as características do traumatismo interferem na morfologia observada. Portanto, a mensuração da lesão deve ser documentada, mas não autoriza uma identificação balística categórica sem outros elementos periciais.",
+   "fonte": "The Atlas of Emergency Medicine, 4.ª edição, capítulo Clinical Forensic Medicine."
+  },
+  {
+   "id": "ML-PCDF-023",
+   "assunto": "Patologia forense e lesões por agentes mecânicos",
+   "tema": "Reação vital e histopatologia",
+   "tipo": "ce",
+   "enunciado": "A ausência de infiltrado inflamatório leucocitário em uma lesão traumática examinada histologicamente permite classificá-la como post mortem, ainda que o intervalo de sobrevivência após o traumatismo tenha sido extremamente curto.",
+   "gabarito": "E",
+   "comentario": "A reação inflamatória depende de tempo suficiente para o desenvolvimento de alterações celulares detectáveis. Lesões produzidas imediatamente antes da morte podem não apresentar infiltrado inflamatório significativo. A ausência desse achado não comprova origem post mortem, sendo necessário avaliar outras manifestações de vitalidade, as limitações dos métodos empregados e as circunstâncias do traumatismo.",
+   "fonte": "Madea, Doberentz e Jackowski, Vital Reactions – An Updated Overview, Forensic Science International, 2019."
+  },
+  {
+   "id": "ML-PCDF-024",
+   "assunto": "Patologia forense e lesões por agentes mecânicos",
+   "tema": "Artefatos médico-legais",
+   "tipo": "ce",
+   "enunciado": "Procedimentos terapêuticos realizados antes do óbito, manobras de reanimação e manipulações do cadáver podem produzir alterações morfológicas que simulem lesões relacionadas ao evento investigado, exigindo correlação entre os achados necroscópicos e a documentação assistencial.",
+   "gabarito": "C",
+   "comentario": "A interpretação de traumatismos deve incluir a possibilidade de lesões iatrogênicas, alterações decorrentes de procedimentos de emergência e artefatos produzidos durante o transporte ou manuseio do cadáver. A análise do prontuário e dos registros de atendimento pode evitar atribuições causais equivocadas, especialmente em vítimas submetidas a intervenções invasivas ou reanimação prolongada.",
+   "fonte": "Cummings, Trelka e Springer, Atlas of Forensic Histopathology, Cambridge University Press."
+  },
+  {
+   "id": "ML-PCDF-025",
+   "assunto": "Toxicologia forense",
+   "tema": "Produção post mortem de etanol",
+   "tipo": "ce",
+   "enunciado": "A detecção de etanol em amostra de sangue coletada de cadáver em estado de putrefação comprova necessariamente a ingestão de bebida alcoólica antes da morte, desde que a análise tenha sido realizada por método cromatográfico validado.",
+   "gabarito": "E",
+   "comentario": "A confiabilidade analítica da cromatografia não elimina as dificuldades de interpretação biológica do resultado. Microrganismos podem produzir etanol após a morte por processos fermentativos. Assim, mesmo uma dosagem tecnicamente correta pode não refletir a alcoolemia em vida, sendo necessário considerar a conservação das amostras, a decomposição e os resultados de análises complementares.",
+   "fonte": "O'Neal e Poklis, Postmortem Production of Ethanol and Factors That Influence Interpretation: A Critical Review."
+  },
+  {
+   "id": "ML-PCDF-026",
+   "assunto": "Toxicologia forense",
+   "tema": "Marcadores complementares de consumo alcoólico",
+   "tipo": "ce",
+   "enunciado": "A pesquisa de etilglicuronídeo e etilsulfato, associada à análise de etanol em diferentes matrizes biológicas, pode auxiliar na distinção entre consumo alcoólico ante mortem e produção microbiana de etanol post mortem, embora esses marcadores também apresentem limitações interpretativas.",
+   "gabarito": "C",
+   "comentario": "O etilglicuronídeo (EtG) e o etilsulfato (EtS) são metabólitos não oxidativos do etanol que podem fornecer informações adicionais sobre sua exposição em vida. A comparação entre sangue, urina e humor vítreo também pode contribuir para a interpretação. Entretanto, diferenças de estabilidade, distribuição e condições de conservação impedem que esses marcadores sejam utilizados como critérios infalíveis.",
+   "fonte": "Evaluation and Review of Ways to Differentiate Sources of Ethanol in Postmortem Blood, 2020; Benedetti et al., Journal of Forensic and Legal Medicine, 2025."
+  },
+  {
+   "id": "ML-PCDF-027",
+   "assunto": "Sexologia forense, morte encefálica e identificação humana",
+   "tema": "Exame himenal",
+   "tipo": "ce",
+   "enunciado": "A identificação de hímen íntegro, sem roturas recentes ou cicatrizadas, permite excluir a ocorrência anterior de penetração vaginal, desde que o exame seja realizado por médico-legista experiente e mediante técnica adequada.",
+   "gabarito": "E",
+   "comentario": "A morfologia himenal apresenta ampla variabilidade anatômica e não permite estabelecer de maneira confiável o histórico de relações sexuais. A ausência de roturas não exclui penetração vaginal nem violência sexual. A Organização Mundial da Saúde reconhece a inexistência de exame capaz de comprovar a chamada virgindade, devendo o perito limitar suas conclusões aos achados objetivamente demonstráveis.",
+   "fonte": "OMS, ONU Mulheres e Alto Comissariado das Nações Unidas para os Direitos Humanos, Eliminating Virginity Testing, 2018."
+  },
+  {
+   "id": "ML-PCDF-028",
+   "assunto": "Sexologia forense, morte encefálica e identificação humana",
+   "tema": "Diagnóstico de morte encefálica",
+   "tipo": "ce",
+   "enunciado": "Segundo a Resolução CFM n.º 2.173/2017, a determinação da morte encefálica em paciente adulto exige, entre outros requisitos, dois exames clínicos realizados por médicos distintos e especificamente capacitados, um teste de apneia e um exame complementar adequado.",
+   "gabarito": "C",
+   "comentario": "A regulamentação brasileira estabelece a obrigatoriedade dessas três modalidades de avaliação, após o preenchimento dos pré-requisitos clínicos. Os exames clínicos são realizados por profissionais diferentes, enquanto o teste de apneia é realizado uma vez. A avaliação complementar também é obrigatória, diferentemente de protocolos internacionais que podem estabelecer critérios distintos para sua indicação.",
+   "fonte": "Resolução CFM n.º 2.173/2017, arts. 1.º a 5.º."
+  },
+  {
+   "id": "ML-PCDF-029",
+   "assunto": "Sexologia forense, morte encefálica e identificação humana",
+   "tema": "Horário do óbito e declaração de óbito",
+   "tipo": "ce",
+   "enunciado": "Em paciente vítima de traumatismo cranioencefálico decorrente de acidente automobilístico, cuja morte encefálica tenha sido regularmente determinada, o horário do óbito corresponde ao momento da posterior parada cardíaca, competindo exclusivamente ao médico assistente hospitalar emitir a declaração de óbito.",
+   "gabarito": "E",
+   "comentario": "Existem dois erros no enunciado. O horário da morte corresponde à conclusão do último procedimento necessário à determinação da morte encefálica, e não à posterior cessação dos batimentos cardíacos. Além disso, tratando-se de morte por causa externa, a declaração de óbito é de responsabilidade do médico-legista, que deve receber a documentação pertinente ao diagnóstico realizado no hospital.",
+   "fonte": "Resolução CFM n.º 2.173/2017, art. 9.º e parágrafo único."
+  },
+  {
+   "id": "ML-PCDF-030",
+   "assunto": "Sexologia forense, morte encefálica e identificação humana",
+   "tema": "Identificação de vítimas de desastres",
+   "tipo": "ce",
+   "enunciado": "Nos protocolos internacionais de identificação de vítimas de desastres, a análise papiloscópica, a comparação odontológica e a análise de DNA são consideradas métodos primários de identificação, enquanto características como tatuagens, cicatrizes e vestimentas possuem, em regra, valor complementar.",
+   "gabarito": "C",
+   "comentario": "O protocolo DVI (Disaster Victim Identification) da INTERPOL privilegia métodos científicos de identificação baseados na comparação de informações ante mortem e post mortem. Características físicas particulares e pertences pessoais podem contribuir para a investigação, mas apresentam limitações de individualização. O reconhecimento visual isolado é especialmente vulnerável a erros em cadáveres traumatizados ou decompostos.",
+   "fonte": "INTERPOL, Disaster Victim Identification – DVI. MEDICINA LEGAL"
+  }
+ ]
+}

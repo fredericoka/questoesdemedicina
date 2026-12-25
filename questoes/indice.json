@@ -7,6 +7,7 @@
     "casos-integrados-clinica-medica.json",
     "casos-integrados-go.json",
     "casos-integrados-pediatria.json",
-    "casos-integrados-cirurgia.json"
+    "casos-integrados-cirurgia.json",
+    "medicina-legal.json"
   ]
 }
