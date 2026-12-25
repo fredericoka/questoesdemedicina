@@ -880,7 +880,19 @@ function contextos() {
 }
 const planoAtual = () => { if (!S.user) return null; const c = contextos(); return c.find(p => p.sigla === ui.ctx) || c[0] || null; };
 // Diretrizes passaram para dentro de Resumos (25/12/2026): plano com 'd' também mostra Resumos.
-const recursos = () => { const p = planoAtual(); const r = p ? (RECURSOS[p.sigla] || 'qfsrdu') : (EXIGIR_LOGIN ? '' : 'qfsrdu'); return r.includes('d') && !r.includes('r') ? r + 'r' : r; };
+const recursosReais = () => { const p = planoAtual(); const r = p ? (RECURSOS[p.sigla] || 'qfsrdu') : (EXIGIR_LOGIN ? '' : 'qfsrdu'); return r.includes('d') && !r.includes('r') ? r + 'r' : r; };
+// Sem pacote (logado sem matrícula ou só com cursos avulsos): Atualizações fica como vitrine, e Questões/Resumos
+// aparecem com aviso de que o acesso não está liberado (25/12/2026).
+const semPacote = () => !!S.user && (!planoAtual() || planoAtual().sigla === MEUS_CURSOS);
+const recursos = () => { const r = recursosReais(); return semPacote() ? [...new Set((r + 'qru').split(''))].join('') : r; };
+const bloqueado = t => semPacote() && 'qr'.includes(t) && !recursosReais().includes(t);
+function renderBloqueado() {
+  const nome = { q: 'Questões', r: 'Resumos' }[ui.tab];
+  const cursos = planoAtual() && planoAtual().sigla === MEUS_CURSOS;
+  return `<h2>${nome}</h2><div class="card"><b>Seu acesso não inclui ${nome === 'Questões' ? 'o banco de questões' : 'os resumos e diretrizes'}.</b>
+    <p>${cursos ? 'Os cursos avulsos de Educação Continuada dão acesso às aulas, materiais e avaliações do curso, em "Meus cursos".' : 'Você ainda não tem um pacote liberado.'} ${nome} fazem parte dos pacotes preparatórios (residência, revalidação, títulos de especialista e concursos).</p>
+    <p class="row"><button class="primary" data-act="tab" data-v="h">Conhecer os pacotes</button>${cursos ? '<button class="ghost" data-act="tab" data-v="k">Voltar a Meus cursos</button>' : ''}</p></div>`;
+}
 // Especialidades do plano (plano sem áreas listadas = todas). Sem plano e sem exigir login = todas.
 const itensMenu = sig => (MENUS[sig] || []).flatMap(g => g.i.map(([rot, desc, sp]) => ({ rot, desc, si: DATA.specs.findIndex(s => s.nome === (sp || rot)), g: g.g })));
 const menuItem = si => { const p = planoAtual(); return p ? itensMenu(p.sigla).find(x => x.si === si) : null; };
@@ -1303,12 +1315,18 @@ function renderMainF() {
   return h + fcs.map(x => renderItem(x.it, x.id)).join('');
 }
 // Resumos: materiais próprios por especialidade e tipo (resumos, mapas mentais, tabelas e calendários, diretrizes).
-// Conteúdo em materiais.json (publicado com o site); as diretrizes têm resumo nosso e link para o documento oficial.
+// Conteúdo na tabela materiais do Supabase (fonte: materiais/materiais.json, enviada com ferramentas/enviar_materiais.py).
+// Cada material tem etiquetas de especialidade; o banco só entrega o que as matrículas ativas do aluno liberam.
 const MAT = { lista: null, erro: false };
 const MAT_TIPOS = [['', 'Todos'], ['resumo', 'Resumos'], ['mapa', 'Mapas mentais'], ['tabela', 'Tabelas e calendários'], ['diretriz', 'Diretrizes']];
 async function carregarMat() {
   MAT.lista = 'carregando';
-  try { const r = await fetch('materiais.json', { cache: 'no-cache' }); MAT.lista = await r.json(); } catch (e) { MAT.lista = []; MAT.erro = true; }
+  MAT.uid = S.user && S.user.email;
+  try {
+    const { data, error } = await sb.from('materiais').select('id,tipo,area,titulo,ano,escopo,dados,esps').order('ordem');
+    if (error) throw error;
+    MAT.lista = data.map(m => ({ ...m.dados, ...m })); MAT.erro = false;
+  } catch (e) { MAT.lista = []; MAT.erro = true; }
   render();
 }
 function renderMat(m) {
@@ -1321,14 +1339,19 @@ function renderMat(m) {
     <h3>${esc(m.titulo)}${m.ano ? ` <span class="muted">(${esc(m.ano)})</span>` : ''}</h3>${corpo}${lk ? `<p class="mat-lk">${lk}</p>` : ''}</article>`;
 }
 function renderMainR() {
-  if (MAT.lista === null) carregarMat();
+  if (MAT.lista === null || (MAT.lista !== 'carregando' && MAT.uid !== (S.user && S.user.email))) carregarMat();
   const f = ui.matf = ui.matf || { tipo: '', area: '', t: '' };
   let h = '<h2>Resumos</h2><p class="muted">Resumos, mapas mentais, tabelas e diretrizes, escritos com as nossas palavras e sempre com link para a fonte original. Os links abrem numa nova aba; o QdM continua aberto nesta.</p>';
   if (!Array.isArray(MAT.lista)) return h + '<div class="card muted">Carregando…</div>';
   if (MAT.erro) return h + '<div class="card res no">Não foi possível carregar os materiais. Recarregue a página.</div>';
-  const areas = [...new Set(MAT.lista.map(m => m.area))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  // Só o que pertence ao pacote em uso (o banco já limita às matrículas; aqui, ao pacote escolhido no seletor).
+  const p = planoAtual(), meus = p && MENUS[p.sigla] ? new Set(itensMenu(p.sigla).map(x => x.si >= 0 ? DATA.specs[x.si].nome : x.rot).concat(itensMenu(p.sigla).map(x => x.rot))) : null;
+  const doPlano = MAT.lista.filter(m => !meus || (m.esps || []).some(e => meus.has(e)));
+  if (!doPlano.length) return h + `<div class="card muted">Ainda não há materiais publicados para ${p ? esc(p.nome || p.sigla) : 'o seu pacote'}. Os primeiros serão publicados em breve.</div>`;
+  const areas = [...new Set(doPlano.map(m => m.area))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
   const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  const l = MAT.lista.filter(m => (!f.tipo || m.tipo === f.tipo) && (!f.area || m.area === f.area) && (!f.t || norm([m.titulo, m.texto, m.area].join(' ')).includes(norm(f.t))));
+  if (f.area && !areas.includes(f.area)) f.area = '';
+  const l = doPlano.filter(m => (!f.tipo || m.tipo === f.tipo) && (!f.area || m.area === f.area) && (!f.t || norm([m.titulo, m.texto, m.area].join(' ')).includes(norm(f.t))));
   h += `<div class="mat-f"><div class="bq-chips">${MAT_TIPOS.map(([v, t]) => `<button class="chip${f.tipo === v ? ' on' : ''}" data-act="matTipo" data-v="${v}">${t}</button>`).join('')}</div>
     <div class="row"><select data-matf="area" aria-label="Especialidade"><option value="">Todas as especialidades</option>${areas.map(a => `<option${f.area === a ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select>
     <input data-matf="t" type="search" placeholder="Buscar (ex.: hipertensão, GOLD, sepse)" value="${esc(f.t)}"></div></div>`;
@@ -1608,7 +1631,7 @@ function renderMainU() {
   <div id="ulist">${updList('Todos')}</div>`;
 }
 function updList(f) {
-  return DATA.updates.filter(u => (f === 'Todos' || u.tipo === f) && nomesPlano().includes(u.spec)).map(u =>
+  return DATA.updates.filter(u => (f === 'Todos' || u.tipo === f) && (semPacote() || nomesPlano().includes(u.spec))).map(u =>
     `<div class="card"><span class="badge">${esc(u.tipo)}</span><b>${esc(u.titulo)}</b><div class="muted">${esc(u.fonte)} · ${esc(u.data)} · ${esc(u.spec)}</div><div class="muted">${esc(u.status)}</div><a href="${u.link}" target="_blank" rel="noopener">Ver original</a></div>`).join('');
 }
 
@@ -1991,8 +2014,8 @@ function render() {
   renderAuth();
   renderGaveta();
   renderNav();
-  $('#main').innerHTML = (ui.pkOferta && S.user ? `<div class="pk-of" role="dialog" aria-label="Impressão digital"><b>Entrar mais rápido da próxima vez?</b><p>Use a impressão digital ou o reconhecimento de rosto deste celular em vez da senha.</p><div class="row"><button class="primary" data-act="pkativar">Ativar</button><button class="ghost" data-act="pknao">Agora não</button></div></div>` : '') + (ui.aviso ? `<p class="lg-msg" role="status">${esc(ui.aviso)}</p>` : '') + (ui.login && (!S.user || ui.authModo === 'nova') ? renderLogin() : S.user && S.user.completar && ui.tab !== 'termos' && ui.tab !== 'priv' ? renderCompletar() : ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'c' ? renderBarra() + renderMainC() : ui.tab === 'pl' ? renderProduto() : ui.tab === 'ec' ? renderCursoEC() : ui.tab === 'cc' ? renderCC() : ui.tab === 'er' ? renderER() : ui.tab === 'termos' ? renderTermos() : ui.tab === 'priv' ? renderPrivacidade() : ui.tab === 'p' ? (planoAtual() && planoAtual().sigla === MEUS_CURSOS ? renderPainelCursos() : renderMainP()) : ui.tab === 'k' ? renderMainK() : ui.tab === 's' ? renderMainS() : renderMainU());
-  if (ui.tab === 'q' || ui.tab === 'f') renderDash();
+  $('#main').innerHTML = (ui.pkOferta && S.user ? `<div class="pk-of" role="dialog" aria-label="Impressão digital"><b>Entrar mais rápido da próxima vez?</b><p>Use a impressão digital ou o reconhecimento de rosto deste celular em vez da senha.</p><div class="row"><button class="primary" data-act="pkativar">Ativar</button><button class="ghost" data-act="pknao">Agora não</button></div></div>` : '') + (ui.aviso ? `<p class="lg-msg" role="status">${esc(ui.aviso)}</p>` : '') + (ui.login && (!S.user || ui.authModo === 'nova') ? renderLogin() : S.user && S.user.completar && ui.tab !== 'termos' && ui.tab !== 'priv' ? renderCompletar() : bloqueado(ui.tab) ? renderBloqueado() : ui.tab === 'q' ? renderMainQ() : ui.tab === 'f' ? renderMainF() : ui.tab === 'r' ? renderMainR() : ui.tab === 'd' ? renderMainD() : ui.tab === 'h' ? renderMainH() : ui.tab === 'c' ? renderBarra() + renderMainC() : ui.tab === 'pl' ? renderProduto() : ui.tab === 'ec' ? renderCursoEC() : ui.tab === 'cc' ? renderCC() : ui.tab === 'er' ? renderER() : ui.tab === 'termos' ? renderTermos() : ui.tab === 'priv' ? renderPrivacidade() : ui.tab === 'p' ? (planoAtual() && planoAtual().sigla === MEUS_CURSOS ? renderPainelCursos() : renderMainP()) : ui.tab === 'k' ? renderMainK() : ui.tab === 's' ? renderMainS() : renderMainU());
+  if ((ui.tab === 'q' || ui.tab === 'f') && !bloqueado(ui.tab)) renderDash();
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.v === ui.tab));
   $('#dash').parentElement.style.display = ui.tab === 'q' || ui.tab === 'f' ? '' : 'none';
   const L = ui.open.left ? '220px' : '56px', R = ui.open.right ? '250px' : '56px';

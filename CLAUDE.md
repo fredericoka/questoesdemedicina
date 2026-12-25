@@ -35,6 +35,13 @@ Domínio: www.questoesdemedicina.com.br (DNS na Vercel). Todo push em `main` pub
 - Modo "uma por vez" é o padrão nas questões e nos simulados; "Ver em lista" fica salvo no aparelho (`qdm_qmodo`).
 - Simulados montados com o banco de provas por pacote (siglas das matrículas) e especialidade, com filtro de anos; contagem em `banco_contagem` e reabertura por `banco_por_ids` (`supabase/023_simulados_banco.sql`).
 
+## Resumos e acesso por pacote (25/12/2026)
+- Aba Resumos = resumos, mapas mentais, tabelas/calendários e diretrizes (a aba Diretrizes saiu do menu). Fonte em `materiais/materiais.json`
+  (fora do site), enviada com `SUPABASE_TOKEN=... python3 ferramentas/enviar_materiais.py` para a tabela `materiais` (`supabase/024_materiais.sql`).
+- Cada material tem `esps`: nomes de itens de menu dos pacotes (os de `plano_especialidades`). O banco só entrega o que as matrículas ativas liberam
+  (`banco_acesso`); a tela mostra só o do pacote escolhido no seletor.
+- Sem pacote (logado sem matrícula ou só com cursos avulsos): Atualizações como vitrine; Questões e Resumos aparecem com aviso de acesso não liberado.
+
 ## Comentários próprios do banco (kit em `comentarios/`)
 - Gerados no claude.ai (Projeto "QdM – Comentários", instruções em `comentarios/INSTRUCOES_CLAUDE.md`), passo a passo em `comentarios/COMO_USAR.md`.
 - Lote: `SUPABASE_TOKEN=... python3 ferramentas/comentarios_lote.py --responsavel Nome` (reserva em `comentario_lotes`; prioridade 2025–2027, bancas principais, sem imagem).
