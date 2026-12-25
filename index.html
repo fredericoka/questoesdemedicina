@@ -1254,8 +1254,8 @@ function renderMainQ() {
     a.itens.forEach(it => { h += renderItem(it, it.id); });
   });
   const all = itemsOf(ui.spec).filter(x => x.it.tipo !== 'fc' && S.done[x.id]);
-  h += `<div class="card"><b>Gabarito comentado da lista</b><p class="muted">${all.length} de ${itemsOf(ui.spec).filter(x => x.it.tipo !== 'fc').length} respondidas.</p>` +
-    all.map(x => `<div class="gab"><b>${S.done[x.id] ? (S.done[x.id].ok ? '✔' : '✖') : '·'}</b> ${esc(x.it.enunciado.slice(0, 80))}… <br>${esc(x.it.comentario)}</div>`).join('') + `</div>`;
+  // Só o placar: o comentário já aparece logo abaixo de cada questão respondida.
+  if (all.length) h += `<p class="muted">Você respondeu ${all.length} de ${itemsOf(ui.spec).filter(x => x.it.tipo !== 'fc').length} questões QdM desta área, com ${all.filter(x => S.done[x.id].ok).length} acerto${all.filter(x => S.done[x.id].ok).length === 1 ? '' : 's'}.</p>`;
   return h;
 }
 
