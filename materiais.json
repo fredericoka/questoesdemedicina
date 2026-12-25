@@ -1,7 +1,7 @@
 [
  {
   "tipo": "diretriz",
-  "area": "Cardiologia e medicina vascular",
+  "area": "Cardiologia",
   "titulo": "Diretriz Brasileira de Hipertensão Arterial — SBC, SBN e SBH",
   "ano": "2025",
   "escopo": "Nacional",
@@ -15,7 +15,7 @@
  },
  {
   "tipo": "diretriz",
-  "area": "Cardiologia e medicina vascular",
+  "area": "Cardiologia",
   "titulo": "Guideline for High Blood Pressure — AHA/ACC",
   "ano": "2025",
   "escopo": "Internacional",
@@ -33,7 +33,7 @@
  },
  {
   "tipo": "diretriz",
-  "area": "Cardiologia e medicina vascular",
+  "area": "Cardiologia",
   "titulo": "Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose — SBC",
   "ano": "2025",
   "escopo": "Nacional",
@@ -47,7 +47,7 @@
  },
  {
   "tipo": "diretriz",
-  "area": "Cardiologia e medicina vascular",
+  "area": "Cardiologia",
   "titulo": "Guideline on the Management of Dyslipidemia — AHA/ACC",
   "ano": "2026",
   "escopo": "Internacional",
@@ -65,7 +65,7 @@
  },
  {
   "tipo": "diretriz",
-  "area": "Cardiologia e medicina vascular",
+  "area": "Cardiologia",
   "titulo": "Guideline for Acute Coronary Syndromes — AHA/ACC",
   "ano": "2025",
   "escopo": "Internacional",
@@ -79,7 +79,7 @@
  },
  {
   "tipo": "diretriz",
-  "area": "Cardiologia e medicina vascular",
+  "area": "Cardiologia",
   "titulo": "Guidelines for the Management of Valvular Heart Disease — ESC/EACTS",
   "ano": "2025",
   "escopo": "Internacional",
@@ -93,7 +93,7 @@
  },
  {
   "tipo": "diretriz",
-  "area": "Cardiologia e medicina vascular",
+  "area": "Cardiologia",
   "titulo": "Guideline for Acute Pulmonary Embolism in Adults — AHA/ACC",
   "ano": "2026",
   "escopo": "Internacional",
@@ -403,7 +403,7 @@
  },
  {
   "tipo": "diretriz",
-  "area": "Reumatologia e metabolismo ósseo",
+  "area": "Reumatologia",
   "titulo": "Recommendations for the Management of Rheumatoid Arthritis — EULAR",
   "ano": "2025/2026",
   "escopo": "Internacional",
@@ -417,8 +417,8 @@
  },
  {
   "tipo": "diretriz",
-  "area": "Reumatologia e metabolismo ósseo",
-  "titulo": "Protocolo Clínico e Diretrizes Terapêuticas da Osteoporose — Ministério da Saúde",
+  "area": "Reumatologia",
+  "titulo": "Osteoporose — Protocolo Clínico e Diretrizes Terapêuticas, Ministério da Saúde",
   "ano": "2025/2026",
   "escopo": "Nacional",
   "texto": "Aprovado pela Portaria Conjunta SAES/SECTICS nº 22/2025, com anexo atualizado em janeiro de 2026, o protocolo estabelece critérios diagnósticos, estratificação de risco e tratamento da osteoporose no SUS. O diagnóstico pode ser estabelecido por densitometria com T-escore igual ou inferior a −2,5 ou por determinadas fraturas de fragilidade, independentemente da densitometria. A ferramenta FRAX auxilia na identificação de pacientes com baixa massa óssea e risco elevado de fraturas. A abordagem inclui prevenção de quedas, atividade física adaptada, adequação da ingestão de cálcio e correção da deficiência de vitamina D. Os bisfosfonatos permanecem como opções fundamentais, com escolha baseada em função renal, contraindicações gastrointestinais e adesão. O protocolo contempla o romosozumabe durante 12 meses para mulheres com osteoporose grave e falha terapêutica que preencham os critérios de elegibilidade, seguido de tratamento antirreabsortivo. A resposta terapêutica deve ser avaliada periodicamente, considerando novas fraturas, densidade mineral óssea e adesão.",
@@ -431,7 +431,7 @@
  },
  {
   "tipo": "diretriz",
-  "area": "Oncologia preventiva e rastreamento",
+  "area": "Oncologia e rastreamento",
   "titulo": "Recomendações para Rastreamento do Câncer de Mama — Ministério da Saúde/INCA",
   "ano": "2025",
   "escopo": "Nacional",
@@ -445,7 +445,7 @@
  },
  {
   "tipo": "diretriz",
-  "area": "Oncologia preventiva e rastreamento",
+  "area": "Oncologia e rastreamento",
   "titulo": "Diretrizes Brasileiras para o Rastreamento do Câncer do Colo do Útero — Ministério da Saúde/INCA",
   "ano": "2025/2026",
   "escopo": "Nacional",
@@ -463,7 +463,7 @@
  },
  {
   "tipo": "diretriz",
-  "area": "Oncologia preventiva e rastreamento",
+  "area": "Oncologia e rastreamento",
   "titulo": "Diretrizes Brasileiras do Rastreamento do Câncer de Cólon e Reto — Ministério da Saúde/INCA",
   "ano": "2026",
   "escopo": "Nacional",
@@ -477,7 +477,7 @@
  },
  {
   "tipo": "tabela",
-  "area": "Oncologia preventiva e rastreamento",
+  "area": "Oncologia e rastreamento",
   "titulo": "Rastreamento de câncer no Brasil (população de risco habitual)",
   "ano": "2025/2026",
   "escopo": "Nacional",
