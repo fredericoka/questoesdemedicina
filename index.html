@@ -831,11 +831,11 @@ const PLANOS = [
       areas: [] }
   ]},
   { grupo: 'Carreira e atualização', curto: 'Carreira', itens: [
-    { sigla: 'Concursos Médicos', nome: 'Concursos públicos para médicos', para: 'Candidatos a concursos municipais, estaduais, federais e militares',
-      desc: 'Preparação para os conhecimentos específicos e gerais cobrados em editais da área médica.',
-      inclui: ['Questões de conhecimentos específicos por especialidade', 'Legislação do SUS, ética médica e resoluções do CFM', 'Simulados montados conforme o edital', 'Insights de erros'],
+    { sigla: 'Concursos Médicos', vitrine: true, nome: 'Concursos públicos para médicos', para: 'Candidatos a concursos municipais, estaduais, federais e militares',
+      desc: 'Não é uma assinatura única: cada concurso tem o seu pacote, montado com as matérias daquele edital.',
+      inclui: ['Pacote por concurso previsto, montado a partir do edital anterior', 'Ajuste do conteúdo assim que o novo edital é publicado', 'Módulos comuns (SUS, ética, português…) + conteúdo próprio do cargo', 'Questões, simulados e insights de erros só das matérias do seu edital'],
       areas: ['Preventiva', 'Ética e Resoluções do CFM', 'Perícia Médica Administrativa', 'Medicina do Trabalho', 'Epidemiologia Clínica', 'Atenção Primária'] },
-    { sigla: 'PCDF Perito Médico-Legista', nome: 'PCDF · Perito Médico-Legista', para: 'Candidatos ao cargo de perito médico-legista da Polícia Civil do Distrito Federal',
+    { sigla: 'PCDF Perito Médico-Legista', concurso: 'Médico perito', nome: 'PCDF · Perito Médico-Legista', para: 'Candidatos ao cargo de perito médico-legista da Polícia Civil do Distrito Federal',
       desc: 'Questões no estilo Cebraspe (certo ou errado), com gabarito comentado e fundamentação na legislação e na literatura médico-legal.',
       inclui: ['Questões de medicina legal por bloco temático', 'Legislação penal e processual penal aplicada à perícia', 'Simulados no estilo certo ou errado', 'Insights de erros'],
       areas: [] },
@@ -866,7 +866,7 @@ const COBERTURA = {
   'R+ CLM': 'Temas de Clínica Médica cobrados nas provas com pré-requisito, com filtros por instituição e ano.',
   'R+ CIR': 'Temas de Cirurgia Geral cobrados nas provas com pré-requisito, com filtros por instituição e ano.',
   'R+ PED': 'Temas de Pediatria cobrados nas provas com pré-requisito, com filtros por instituição e ano.',
-  'Concursos Médicos': 'Núcleo comum dos editais e trilhas específicas por cargo.',
+  'Concursos Médicos': 'Abaixo, os módulos que usamos para montar os pacotes. Cada pacote inclui só os módulos do seu edital.',
   'PCDF Perito Médico-Legista': 'Medicina legal e conhecimentos gerais do cargo de perito médico-legista da PCDF (banca Cebraspe).',
   'Educação Continuada': 'Cursos livres de atualização profissional em cinco áreas: competências transversais, clínica ambulatorial, medicina do trabalho e perícia, saúde mental e ortopedia.',
 };
@@ -1466,21 +1466,25 @@ function renderBarra() {
   return `<nav class="mbarra" aria-label="Cursos por etapa"><div class="mb-l">${MENU_TOPO.map(x => `<button data-act="menuTopo" data-v="${x.k}" aria-expanded="${ui.menu === x.k}" class="${ui.menu === x.k ? 'on' : ''}">${x.rot}<i aria-hidden="true">▾</i></button>`).join('')}</div>${painel}</nav>`;
 }
 function botoesCompra(p) {
+  if (p.vitrine) return `<p class="muted">Escolha o pacote do seu concurso</p>${pacotesConc().map(x => `<button class="primary" data-act="prod" data-v="${esc(x.sigla)}">${esc(x.nome)}</button>`).join('')}<p><button class="ghost" data-act="tab" data-v="cc">Ver concursos e editais</button></p>`;
   const fim = fimDe(p.sigla);
   return fim ? `<p><span class="pl-meu">Seu plano</span> <span class="muted">Assinatura até ${dataBR(fim)}</span></p><button class="primary" data-act="ctx" data-v="${esc(p.sigla)}">Ir para o meu painel</button>`
     : `<p class="muted">Assinatura de 1 ou 2 anos · valor a definir</p><span class="pl-bt"><button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}" data-m="12">Assinar 1 ano</button><button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}" data-m="24">Assinar 2 anos</button></span>`;
 }
+// Pacotes de concurso à venda (por edital); "Concursos Médicos" é só a vitrine do modelo.
+const pacotesConc = () => PLANOS.flatMap(g => g.itens).filter(x => x.concurso);
 function renderProduto() {
   const p = produto(ui.plano);
   if (!p) return renderBarra() + '<p class="muted">Curso não encontrado.</p>';
   const cob = COBERTURA[p.sigla] || (p.sigla.startsWith('TE') ? 'Temas previstos no edital mais recente da prova de título, atualizados a cada nova edição.' : '');
   const prog = MENUS[p.sigla] ? MENUS[p.sigla].map(g => `<div>${g.g ? `<b>${esc(g.g)}</b>` : ''}<ul>${g.i.map(x => `<li>${esc(x[0])}${x[1] ? `<span class="muted"> — ${esc(x[1])}</span>` : ''}</li>`).join('')}</ul></div>`).join('') : p.areas.length ? `<div><ul>${p.areas.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : '';
-  const rec = (RECURSOS[p.sigla] || 'qfsrdu').split('').filter(k => REC_INFO[k]).map(k => `<li><b>${REC_INFO[k][0]}</b> <span class="muted">${REC_INFO[k][1]}</span></li>`).join('');
+  const rec = p.vitrine ? '' : (RECURSOS[p.sigla] || 'qfsrdu').split('').filter(k => REC_INFO[k]).map(k => `<li><b>${REC_INFO[k][0]}</b> <span class="muted">${REC_INFO[k][1]}</span></li>`).join('');
   const grupo = PLANOS.find(g => g.itens.some(x => x.sigla === p.sigla));
   return renderBarra() + `<p class="pg-trilha muted">${esc(p.grupo)}</p><section class="pg-top"><div><h2>${esc(p.sigla)}</h2><p class="pg-nome">${esc(p.nome)}</p><p class="muted">${esc(p.para)}</p>${p.aviso ? `<p class="pl-aviso">${esc(p.aviso)}</p>` : ''}<p>${esc(p.desc || '')}</p></div>
     <aside class="card pg-compra">${botoesCompra(p)}</aside></section>
     <div class="pg-cols"><div class="card"><h3>O que está incluído</h3><ul>${p.inclui.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${cob ? `<p class="pl-areas">${esc(cob)}</p>` : ''}</div>${rec ? `<div class="card"><h3>Recursos da plataforma</h3><ul class="pg-rec">${rec}</ul></div>` : ''}</div>
-    ${prog ? `<div class="card"><h3>Programa completo</h3><div class="pg-prog">${prog}</div></div>` : ''}
+    ${p.vitrine ? `<div class="card"><h3>Como funcionam os pacotes de concurso</h3><ol class="pg-como"><li><b>Concurso previsto:</b> o pacote é aberto com base no edital anterior do mesmo órgão e cargo.</li><li><b>Edital publicado:</b> conferimos o conteúdo programático e ajustamos o pacote (matérias incluídas ou retiradas, pesos e legislação local).</li><li><b>Até a prova:</b> você estuda só o que cai no seu concurso, com questões e simulados no estilo da banca.</li></ol><h3>Pacotes disponíveis</h3><ul>${pacotesConc().map(x => `<li><button class="lnk" data-act="prod" data-v="${esc(x.sigla)}">${esc(x.nome)}</button> <span class="muted">— ${esc(x.para)}</span></li>`).join('') || '<li class="muted">Em breve.</li>'}</ul></div>` : ''}
+    ${prog ? `<div class="card"><h3>${p.vitrine ? 'Módulos que compõem os pacotes' : 'Programa completo'}</h3><div class="pg-prog">${prog}</div></div>` : ''}
     `;
 }
 const AULAS_PUB = {};
@@ -1504,8 +1508,8 @@ function renderMainH() {
     const cob = COBERTURA[p.sigla] || (p.sigla.startsWith('TE') ? `Temas previstos no edital mais recente da prova de título, atualizados a cada nova edição.` : '');
     const prog = p.semPrograma ? '' : MENUS[p.sigla] ? MENUS[p.sigla].map(g => (g.g ? `<b>${esc(g.g)}</b>` : '') + `<ul>${g.i.map(x => `<li>${esc(x[0])}</li>`).join('')}</ul>`).join('') : p.areas.length ? `<ul>${p.areas.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : '';
     return `<article class="pl${ui.plano === p.sigla ? ' on' : ''}" id="${plId(p.sigla)}"><h4 class="pl-sig">${esc(p.sigla)}</h4><p class="pl-nome">${esc(p.nome)}</p><p class="pl-para">${esc(p.para)}</p>` + (p.aviso ? `<p class="pl-aviso">${esc(p.aviso)}</p>` : '') +
-      `<ul>${p.inclui.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${cob ? `<p class="pl-areas">${esc(cob)}</p>` : ''}${prog ? `<details class="pl-prog"><summary>Ver programa completo</summary>${prog}</details>` : ''}` +
-      `<div class="pl-pe">${cat ? `<span class="muted">Cursos avulsos ou combos</span><button class="primary assinar" data-act="tab" data-v="c">Ver catálogo</button>`
+      `<ul>${p.inclui.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${cob ? `<p class="pl-areas">${esc(cob)}</p>` : ''}${prog ? `<details class="pl-prog"><summary>${p.vitrine ? 'Ver os módulos' : 'Ver programa completo'}</summary>${prog}</details>` : ''}` +
+      `<div class="pl-pe">${p.vitrine ? `<span class="muted">Um pacote por edital</span><button class="primary assinar" data-act="prod" data-v="${esc(p.sigla)}">Ver pacotes</button>` : cat ? `<span class="muted">Cursos avulsos ou combos</span><button class="primary assinar" data-act="tab" data-v="c">Ver catálogo</button>`
         : fim ? `<span class="muted">Assinatura até ${dataBR(fim)}</span><span class="pl-meu">Seu plano</span>`
         : `<span class="muted">1 ou 2 anos · valor a definir</span><span class="pl-bt"><button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}" data-m="12" aria-label="Assinar ${esc(p.sigla)} por 1 ano">1 ano</button><button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}" data-m="24" aria-label="Assinar ${esc(p.sigla)} por 2 anos">2 anos</button></span>`}</div></article>`;
   };
@@ -1945,7 +1949,7 @@ function renderCC() {
   const l = (CC.lista || []).filter(c => !t || [c.orgao, c.cargo, c.municipio, c.uf, c.fonte_nome, c.trecho].join(' ').toLowerCase().includes(t));
   return `<section class="cc-pg"><h1>Concursos médicos</h1>
     <p class="muted">Preparação por edital: cada concurso cobra um conjunto diferente de matérias. Os pacotes juntam módulos comuns com o que é próprio de cada edital.</p>
-    <div class="cc-tipos">${CC_TIPOS.map(([n, o, m]) => `<div><b>${n}</b><small>${o}</small><p>${m}</p><em>Em breve</em></div>`).join('')}</div>
+    <div class="cc-tipos">${CC_TIPOS.map(([n, o, m]) => { const pk = pacotesConc().filter(x => x.concurso === n); return `<div><b>${n}</b><small>${o}</small><p>${m}</p>${pk.length ? pk.map(x => `<button class="lnk" data-act="prod" data-v="${esc(x.sigla)}">${esc(x.nome)} →</button>`).join('') : '<em>Em breve</em>'}</div>`; }).join('')}</div>
     <h2>Concursos e editais para médicos</h2>
     <p class="muted">Concursos acompanhados pela equipe QdM e editais federais com cargo de médico coletados automaticamente, todos os dias, do Diário Oficial da União (estes ficam aqui por 90 dias). Confira sempre as regras e datas no edital oficial.</p>
     ${CC.eq ? `<p><button class="ghost" data-act="ccnovo">${ui.ccNovo ? 'Fechar cadastro' : 'Cadastrar concurso (equipe)'}</button></p>${ui.ccNovo ? ccForm() : ''}` : ''}
