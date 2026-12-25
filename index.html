@@ -1448,7 +1448,7 @@ const MENU_TOPO = [
   { k: 'grad', rot: 'Graduação', g: 0 },
   { k: 'res', rot: 'Residências', g: 1 },
   { k: 'tit', rot: 'Provas de título', g: 2 },
-  { k: 'conc', rot: 'Concursos', so: ['Concursos Médicos', 'PCDF Perito Médico-Legista'] },
+  { k: 'conc', rot: 'Concursos', so: 'Concursos Médicos' },
   { k: 'ec', rot: 'Educação Continuada' }
 ];
 const produto = s => PLANOS.flatMap(g => g.itens.map(p => ({ ...p, grupo: g.grupo }))).find(p => p.sigla === s);
@@ -1461,12 +1461,12 @@ function renderBarra() {
     painel = `<div class="mb-painel mb-ec">${(MENUS['Educação Continuada'] || []).map(g => `<div><b>${esc(g.g)}</b>${g.i.map(([n, d]) => `<button data-act="prod" data-v="${esc(n)}"><span>${esc(n)}</span><em>${(d.match(/(\d+)h/) || [])[1]}h</em></button>`).join('')}</div>`).join('')}<p class="mb-rod"><button class="ghost" data-act="tab" data-v="c">Ver o catálogo completo</button></p></div>`;
   } else if (m) {
     const itens = m.so ? [].concat(m.so).map(produto) : PLANOS[m.g].itens;
-    painel = `<div class="mb-painel mb-pl">${itens.map(p => `<button data-act="prod" data-v="${esc(p.sigla)}"><b>${esc(p.sigla)}</b><span>${esc(p.nome)}</span><em>${esc(p.para)}</em></button>`).join('')}</div>`;
+    painel = `<div class="mb-painel mb-pl">${m.k === 'conc' ? '<button data-act="tab" data-v="cc"><b>Editais recentes</b><span>Concursos com vagas para médicos</span><em>Atualizado todos os dias</em></button>' : ''}${itens.map(p => p.vitrine ? `<button data-act="prod" data-v="${esc(p.sigla)}"><b>Pacotes por concurso</b><span>Escolha o pacote do seu edital</span><em>${pacotesConc().length} disponíve${pacotesConc().length === 1 ? 'l' : 'is'}</em></button>` : `<button data-act="prod" data-v="${esc(p.sigla)}"><b>${esc(p.sigla)}</b><span>${esc(p.nome)}</span><em>${esc(p.para)}</em></button>`).join('')}</div>`;
   }
   return `<nav class="mbarra" aria-label="Cursos por etapa"><div class="mb-l">${MENU_TOPO.map(x => `<button data-act="menuTopo" data-v="${x.k}" aria-expanded="${ui.menu === x.k}" class="${ui.menu === x.k ? 'on' : ''}">${x.rot}<i aria-hidden="true">▾</i></button>`).join('')}</div>${painel}</nav>`;
 }
 function botoesCompra(p) {
-  if (p.vitrine) return `<p class="muted">Escolha o pacote do seu concurso</p>${pacotesConc().map(x => `<button class="primary" data-act="prod" data-v="${esc(x.sigla)}">${esc(x.nome)}</button>`).join('')}<p><button class="ghost" data-act="tab" data-v="cc">Ver concursos e editais</button></p>`;
+  if (p.vitrine) return `<p class="muted">${pacotesConc().length} pacote${pacotesConc().length === 1 ? '' : 's'} disponíve${pacotesConc().length === 1 ? 'l' : 'is'}</p><button class="primary" data-act="rolarPac">Ver os pacotes</button><p><button class="ghost" data-act="tab" data-v="cc">Ver concursos e editais</button></p>`;
   const fim = fimDe(p.sigla);
   return fim ? `<p><span class="pl-meu">Seu plano</span> <span class="muted">Assinatura até ${dataBR(fim)}</span></p><button class="primary" data-act="ctx" data-v="${esc(p.sigla)}">Ir para o meu painel</button>`
     : `<p class="muted">Assinatura de 1 ou 2 anos · valor a definir</p><span class="pl-bt"><button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}" data-m="12">Assinar 1 ano</button><button class="primary assinar" data-act="assinar" data-v="${esc(p.sigla)}" data-m="24">Assinar 2 anos</button></span>`;
@@ -1483,7 +1483,7 @@ function renderProduto() {
   return renderBarra() + `<p class="pg-trilha muted">${esc(p.grupo)}</p><section class="pg-top"><div><h2>${esc(p.sigla)}</h2><p class="pg-nome">${esc(p.nome)}</p><p class="muted">${esc(p.para)}</p>${p.aviso ? `<p class="pl-aviso">${esc(p.aviso)}</p>` : ''}<p>${esc(p.desc || '')}</p></div>
     <aside class="card pg-compra">${botoesCompra(p)}</aside></section>
     <div class="pg-cols"><div class="card"><h3>O que está incluído</h3><ul>${p.inclui.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${cob ? `<p class="pl-areas">${esc(cob)}</p>` : ''}</div>${rec ? `<div class="card"><h3>Recursos da plataforma</h3><ul class="pg-rec">${rec}</ul></div>` : ''}</div>
-    ${p.vitrine ? `<div class="card"><h3>Como funcionam os pacotes de concurso</h3><ol class="pg-como"><li><b>Concurso previsto:</b> o pacote é aberto com base no edital anterior do mesmo órgão e cargo.</li><li><b>Edital publicado:</b> conferimos o conteúdo programático e ajustamos o pacote (matérias incluídas ou retiradas, pesos e legislação local).</li><li><b>Até a prova:</b> você estuda só o que cai no seu concurso, com questões e simulados no estilo da banca.</li></ol><h3>Pacotes disponíveis</h3><ul>${pacotesConc().map(x => `<li><button class="lnk" data-act="prod" data-v="${esc(x.sigla)}">${esc(x.nome)}</button> <span class="muted">— ${esc(x.para)}</span></li>`).join('') || '<li class="muted">Em breve.</li>'}</ul></div>` : ''}
+    ${p.vitrine ? `<div class="card"><h3>Como funcionam os pacotes de concurso</h3><ol class="pg-como"><li><b>Concurso previsto:</b> o pacote é aberto com base no edital anterior do mesmo órgão e cargo.</li><li><b>Edital publicado:</b> conferimos o conteúdo programático e ajustamos o pacote (matérias incluídas ou retiradas, pesos e legislação local).</li><li><b>Até a prova:</b> você estuda só o que cai no seu concurso, com questões e simulados no estilo da banca.</li></ol></div><div class="card" id="pacotes-conc"><h3>Pacotes disponíveis</h3>${pacotesConc().length > 6 ? `<input data-pcf type="search" placeholder="Buscar órgão ou cargo" value="${esc(ui.pcf || '')}" style="width:100%;margin-bottom:8px">` : ''}${CC_TIPOS.map(([n]) => { const l = pacotesConc().filter(x => x.concurso === n && (!ui.pcf || (x.nome + ' ' + x.para).toLowerCase().includes(ui.pcf.toLowerCase()))); return l.length ? `<p><b>${esc(n)}</b></p><ul>${l.map(x => `<li><button class="lnk" data-act="prod" data-v="${esc(x.sigla)}">${esc(x.nome)}</button> <span class="muted">— ${esc(x.para)}</span></li>`).join('')}</ul>` : ''; }).join('') || '<p class="muted">Em breve.</p>'}</div>` : ''}
     ${prog ? `<div class="card"><h3>${p.vitrine ? 'Módulos que compõem os pacotes' : 'Programa completo'}</h3><div class="pg-prog">${prog}</div></div>` : ''}
     `;
 }
@@ -2001,7 +2001,7 @@ function renderGaveta() {
     const ab = ui.gav === x.k;
     let itens = '';
     if (ab) itens = x.k === 'ec' ? (MENUS['Educação Continuada'] || []).map(gr => `<p class="gv-sub">${esc(gr.g)}</p>` + gr.i.map(([n, d]) => `<button data-act="prod" data-v="${esc(n)}"><span>${esc(n)}</span><em>${(d.match(/(\d+)h/) || [])[1]}h</em></button>`).join('')).join('') + '<button class="gv-mais" data-act="tab" data-v="c">Ver o catálogo completo</button>'
-      : (x.k === 'conc' ? '<button data-act="tab" data-v="cc"><span><b>Editais recentes</b> Concursos com vagas para médicos</span></button>' : '') + (x.so ? [].concat(x.so).map(produto) : PLANOS[x.g].itens).map(p => `<button data-act="prod" data-v="${esc(p.sigla)}"><span><b>${esc(p.sigla)}</b> ${esc(p.nome)}</span></button>`).join('');
+      : (x.k === 'conc' ? '<button data-act="tab" data-v="cc"><span><b>Editais recentes</b> Concursos com vagas para médicos</span></button>' : '') + (x.so ? [].concat(x.so).map(produto) : PLANOS[x.g].itens).map(p => p.vitrine ? `<button data-act="prod" data-v="${esc(p.sigla)}"><span><b>Pacotes por concurso</b> Escolha o pacote do seu edital</span></button>` : `<button data-act="prod" data-v="${esc(p.sigla)}"><span><b>${esc(p.sigla)}</b> ${esc(p.nome)}</span></button>`).join('');
     return `<div class="gv-sec${ab ? ' on' : ''}"><button class="gv-cab" data-act="gav" data-v="${x.k}" aria-expanded="${ab}">${x.rot}<i aria-hidden="true">${ab ? '−' : '+'}</i></button>${ab ? `<div class="gv-itens">${itens}</div>` : ''}</div>`;
   };
   g.innerHTML = `<div class="gv-fundo" data-act="gaveta"></div><aside class="gv" role="dialog" aria-label="Menu"><div class="gv-topo"><b>Menu</b><button class="gv-x" data-act="gaveta" aria-label="Fechar o menu">✕</button></div>
@@ -2096,6 +2096,7 @@ document.body.addEventListener('click', e => {
     c.dist = d;
   }
   if (a === 'simGen') { simGerar(); return; }
+  if (a === 'rolarPac') { const e = document.getElementById('pacotes-conc'); if (e) e.scrollIntoView({ behavior: 'smooth' }); return; }
   if (a === 'matTipo') { ui.matf.tipo = v; }
   if (a === 'simNav') { const sim = S.sims.find(x => x.id === id); if (sim) { sim.pos = +v; save(); render(); const q = $('#q1'); if (q && q.getBoundingClientRect().top < 0) q.scrollIntoView({ block: 'start' }); } return; }
   if (a === 'simOpenId') ui.simOpen = id;
@@ -2147,6 +2148,7 @@ document.body.addEventListener('submit', async e => {
   ui.pedRev = null; ui.pedRevOk = id; render();
 });
 document.body.addEventListener('input', e => {
+  if ('pcf' in e.target.dataset) { ui.pcf = e.target.value; const pos = e.target.selectionStart; render(); const i = document.querySelector('[data-pcf]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } return; }
   if (e.target.dataset.matf === 't') { ui.matf.t = e.target.value; const pos = e.target.selectionStart; render(); const i = document.querySelector('[data-matf=t]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } return; }
   if (e.target.dataset.ccf === 't') { ui.ccf = { ...(ui.ccf || {}), t: e.target.value }; const l = document.querySelector('.cc-lista'); if (l) { const pos = e.target.selectionStart; render(); const i = document.querySelector('[data-ccf=t]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } } }
 });
