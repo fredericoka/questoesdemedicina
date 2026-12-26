@@ -385,6 +385,8 @@ insert into public.plano_especialidades (plano, especialidade) values
   ('PC-TO Perito Oficial', 'Direito Penal'),
   ('PC-TO Perito Oficial', 'Direito Processual Penal'),
   ('PC-TO Perito Oficial', 'Criminalística'),
+  ('PC-TO Perito Oficial', 'História e Geografia do Tocantins'),
+  ('PC-TO Perito Oficial', 'Legislação especial (PC-TO)'),
   ('Ética Médica e Responsabilidade Profissional', 'Ética Médica e Responsabilidade Profissional'),
   ('Medicina Baseada em Evidências', 'Medicina Baseada em Evidências'),
   ('Inteligência Emocional para Médicos', 'Inteligência Emocional para Médicos'),
