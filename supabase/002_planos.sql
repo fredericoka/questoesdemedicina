@@ -373,7 +373,7 @@ insert into public.plano_especialidades (plano, especialidade) values
   ('PCDF Perito Médico-Legista', 'Direito Penal'),
   ('PCDF Perito Médico-Legista', 'Direito Processual Penal'),
   ('PCDF Perito Médico-Legista', 'Direito constitucional'),
-  ('PCDF Perito Médico-Legista', 'Direito administrativo'),
+  ('PCDF Perito Médico-Legista', 'Direito Administrativo'),
   ('PCDF Perito Médico-Legista', 'Direitos humanos'),
   ('PCDF Perito Médico-Legista', 'Legislação do DF'),
   ('PCDF Perito Médico-Legista', 'Legislação da PCDF'),
