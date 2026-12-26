@@ -1,0 +1,605 @@
+{
+ "especialidade": "Língua Portuguesa",
+ "questoes": [
+  {
+   "id": "QDM-PCTO26-LP-001",
+   "assunto": "Interpretação e inferência",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Leia: “O vestígio isolado raramente encerra a investigação. Pode, contudo, orientar novas diligências, desde que interpretado à luz do contexto.” Infere-se que a utilidade investigativa do vestígio não depende necessariamente de sua suficiência para solucionar o caso.",
+   "gabarito": "C",
+   "comentario": "O enunciado é compatível com o texto. Há uma distinção entre a capacidade de orientar a investigação e a capacidade de encerrá-la. O primeiro período relativiza a suficiência do vestígio isolado, enquanto o segundo, introduzido pelo conector adversativo “contudo”, reconhece sua utilidade como ponto de partida. A expressão “desde que” estabelece uma condição: a interpretação contextual. Em questões de compreensão, uma inferência válida deve decorrer do material linguístico, sem incorporar premissas externas indispensáveis à conclusão. Não se pode inferir que vestígios isolados sejam sempre inúteis, nem que o contexto garanta a solução do caso. O advérbio “raramente” exprime baixa frequência, não impossibilidade absoluta; “pode” indica possibilidade, e não certeza. Observe que a banca frequentemente troca modalizadores para transformar uma conclusão razoável em generalização indevida. A leitura atenta exige preservar a intensidade, a abrangência e a relação lógica das afirmações. A paráfrase apresentada no item respeita esses limites e mantém a oposição construída pelo autor. A expressão “à luz de” assume sentido figurado de “considerando”; uma substituição por “em oposição ao contexto” alteraria precisamente a relação interpretativa estabelecida no segundo período.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-030",
+   "assunto": "Redação oficial – fechos",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Conforme o Manual de Redação da Presidência da República, “Respeitosamente” é o fecho destinado, como regra, às autoridades de mesma hierarquia ou hierarquia inferior à do signatário.",
+   "gabarito": "E",
+   "comentario": "O Manual estabelece uma distinção entre dois fechos usuais de comunicação oficial: “Respeitosamente”, dirigido a autoridades hierarquicamente superiores, e “Atenciosamente”, empregado para autoridades de mesma hierarquia, hierarquia inferior ou demais casos, observadas as especificidades pertinentes. O item inverte essas indicações. A escolha do fecho não deve decorrer de preferência pessoal ou de tentativas de demonstrar cordialidade excessiva; integra a padronização do expediente. A regra indicada no Manual admite atenção a situações especiais, como correspondências com autoridades estrangeiras sujeitas a rito próprio. Também é necessário distinguir fecho, vocativo e tratamento utilizado ao longo do texto. O vocativo identifica o destinatário na abertura; o fecho encerra formalmente a comunicação; e o tratamento segue as regras aplicáveis ao cargo e ao contexto institucional. Em textos oficiais, fórmulas antigas como “Sem mais para o momento, renovo protestos de elevada estima” podem ser inadequadas ao objetivo de clareza e economia. Para a questão, basta reconhecer a direção hierárquica associada ao fecho “Respeitosamente”, corretamente reservado ao superior. A hierarquia relevante é aquela da comunicação institucional, e não idade, prestígio social ou proximidade pessoal do destinatário, circunstâncias que não constituem critérios do Manual para a escolha do fecho.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Presidência da República — Manual de Redação da Presidência da República, 3ª ed., 2018"
+  },
+  {
+   "id": "QDM-PCTO26-LP-006",
+   "assunto": "Tempos e modos verbais",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Em “Caso se identifiquem inconsistências, o material será reavaliado”, a forma “identifiquem” pode ser substituída por “identificam”, preservando-se a correção gramatical e a relação de hipótese.",
+   "gabarito": "E",
+   "comentario": "A locução condicional introduzida por “caso” seleciona, nesse emprego, o modo subjuntivo. “Identifiquem” é presente do subjuntivo e apresenta a identificação de inconsistências como eventualidade futura. A forma “identificam” pertence ao presente do indicativo e não se ajusta à estrutura sintática proposta na norma-padrão. A correlação entre condição e consequência também deve ser considerada: a oração principal contém futuro do presente, “será”, compatível com a hipótese subordinada. Uma reescrita aceitável seria “Se forem identificadas inconsistências, o material será reavaliado”, utilizando futuro do subjuntivo. Outra seria “Na hipótese de se identificarem inconsistências, o material será reavaliado”, com infinitivo pessoal. Observe ainda que o pronome “se” exerce função apassivadora na construção original: as inconsistências são identificadas, razão pela qual o verbo aparece no plural. Questões sobre modos verbais frequentemente combinam semântica e sintaxe. Não basta que duas formas verbais indiquem tempo semelhante; é necessário respeitar as exigências do conector e a concordância exigida pela estrutura. Compare ainda “Quando se identificarem inconsistências”, que introduz eventualidade temporal, com “Como se identificaram inconsistências”, que pode indicar causa; a troca do conector altera a relação semântica.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-009",
+   "assunto": "Classes de palavras e funções",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "No trecho “É necessário que os dados sejam preservados”, a palavra “que” é conjunção integrante, e a oração por ela introduzida exerce função de sujeito da oração principal.",
+   "gabarito": "C",
+   "comentario": "A construção pode ser reorganizada como “Que os dados sejam preservados é necessário”. O segmento subordinado representa aquilo que se considera necessário, funcionando, portanto, como sujeito oracional. Trata-se de oração subordinada substantiva subjetiva, introduzida por conjunção integrante. Ao contrário do pronome relativo, a conjunção integrante não retoma antecedente nominal e não desempenha função sintática no interior da oração subordinada. A substituição aproximada do segmento por “isso” facilita a análise: “Isso é necessário”. No interior da oração subordinada, “os dados” é sujeito paciente da locução “sejam preservados”, que está na voz passiva analítica. Compare com “Os dados que foram preservados serão analisados”, construção em que “que” é pronome relativo, retoma “dados” e exerce função de sujeito da subordinada adjetiva. O mesmo vocábulo pode pertencer a classes distintas conforme o contexto. Um erro muito frequente em concurso é classificar automaticamente toda oração iniciada por “que” como adjetiva. A presença ou ausência de antecedente e a função da oração no período são decisivas. Em “A equipe informou que os dados seriam preservados”, a conjunção continua integrante, mas a oração expressa objeto direto, pois corresponde ao conteúdo informado pelo sujeito.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-016",
+   "assunto": "Regência verbal",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Em “O procedimento a que o servidor aludiu consta do manual”, a supressão da preposição “a” antes do pronome relativo “que” preservaria a correção gramatical.",
+   "gabarito": "E",
+   "comentario": "O verbo aludir rege a preposição “a”: alude-se a alguém ou a alguma coisa. Quando seu complemento é retomado por pronome relativo, mantém-se a preposição exigida pela regência: “o procedimento a que o servidor aludiu”. O pronome “que” retoma “procedimento” e integra a expressão preposicionada que desempenha função de complemento do verbo subordinado. A supressão da preposição, embora frequente na linguagem coloquial, viola a regência prevista na norma-padrão. Um procedimento útil consiste em reconstruir a oração sem o relativo: “O servidor aludiu ao procedimento”. Daí se identifica a preposição necessária. Compare “A norma de que necessitamos” (necessitar de), “O documento em que confiamos” (confiar em) e “A informação que recebemos” (receber algo). No último exemplo, não há preposição exigida, pois o verbo é transitivo direto. A regência do verbo da oração principal não determina a preposição introduzida antes do relativo. A banca costuma testar precisamente essa distinção em períodos com várias orações. Em construções com “cujo”, preserva-se a preposição exigida, como em “A norma de cujo conteúdo discordamos”; a concordância de cujo ocorre com o substantivo que o sucede.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-019",
+   "assunto": "Colocação pronominal",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Em “Não se devem alterar os registros originais”, a próclise é compatível com a presença de palavra negativa, e o verbo auxiliar está corretamente flexionado no plural.",
+   "gabarito": "C",
+   "comentario": "A palavra negativa “não” constitui fator de atração do pronome átono, justificando a colocação anterior ao grupo verbal. A estrutura com “se” pode ser entendida como passiva sintética: “Os registros originais não devem ser alterados”. Como o núcleo do sujeito paciente é plural, a locução verbal assume a forma “devem alterar”. O item combina duas regras frequentemente cobradas: colocação pronominal e concordância. Em locuções verbais, há diferentes padrões possíveis de posicionamento do clítico, dependendo da presença de atratores e da forma do verbo principal, mas a construção apresentada é correta. Compare “Não se vende o imóvel” com “Não se vendem os imóveis”; o número do sujeito paciente determina a flexão. Em “Não se precisa de novos equipamentos”, por sua vez, o verbo é transitivo indireto e o “se” indetermina o sujeito, mantendo a terceira pessoa do singular. Por isso, não basta reconhecer a atração exercida por “não”: é necessário examinar a função do pronome e a transitividade do verbo para julgar corretamente a frase completa. A reescrita “Os registros originais não devem ser alterados” elimina o pronome apassivador e mantém a passividade, demonstrando por outro caminho a condição sintática de sujeito de registros.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-004",
+   "assunto": "Coesão referencial",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Em “Os exames foram concluídos pela equipe de laboratório. Esta encaminhou aqueles à coordenação”, o pronome “esta” retoma “coordenação” e “aqueles” retoma “exames”.",
+   "gabarito": "E",
+   "comentario": "A segunda retomada está correta, mas a primeira não. “Esta” é um demonstrativo feminino singular cujo antecedente, no contexto, é “equipe de laboratório”, também feminino singular e apresentado anteriormente. “Coordenação” surge depois como destinatária do encaminhamento, não como referente natural do pronome sujeito. “Aqueles”, masculino plural, retoma “exames”. A oposição entre este e aquele pode servir à distribuição de referências em uma retomada de dois elementos, indicando o mais próximo e o mais distante no discurso. Entretanto, a concordância de gênero e número, a posição textual e a coerência semântica devem ser examinadas conjuntamente. Nem sempre a palavra imediatamente anterior é o antecedente de um pronome. Compare “O laudo foi entregue ao diretor, que o assinou”: “que” retoma diretor, enquanto “o” retoma laudo. A resolução de cadeias referenciais é fundamental para preservar o sentido em reescrituras. Em itens de certo ou errado com duas afirmações coordenadas, basta que uma delas esteja incorreta para comprometer todo o julgamento. Na frase “O parecer e a nota foram anexados; esta era breve”, o gênero e a proximidade ajudam a identificar nota. Referência e coerência devem ser avaliadas em conjunto.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-002",
+   "assunto": "Interpretação e pressuposto",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Leia: “Mesmo após a atualização do protocolo, alguns laboratórios ainda registravam divergências na classificação de amostras.” O texto pressupõe que, antes da atualização, todos os laboratórios registravam divergências.",
+   "gabarito": "E",
+   "comentario": "O erro está na introdução do quantificador universal “todos”. O advérbio “ainda”, associado ao pretérito imperfeito “registravam”, favorece a leitura de continuidade de uma situação anteriormente existente, mas não autoriza afirmar que a situação abrangia a totalidade dos laboratórios. O pronome indefinido “alguns” restringe o universo considerado. Em interpretação, é importante distinguir informação explícita, pressuposto e conclusão não autorizada. O pressuposto decorre de marcas linguísticas que apresentam determinado conteúdo como previamente admitido; por exemplo, dizer que um técnico voltou a trabalhar pressupõe que ele já trabalhava antes. Já afirmar que todos os colegas também retomaram suas funções seria extrapolação. No texto, “mesmo após” acrescenta uma expectativa contrariada: seria razoável esperar que a atualização reduzisse divergências. Essa expectativa não equivale à demonstração de que o protocolo anterior era universalmente problemático. A banca explora com frequência a diferença entre “alguns”, “muitos”, “todos” e “nenhum”. Um simples deslocamento do alcance lógico é suficiente para tornar falsa uma assertiva aparentemente fiel. Também seria incorreto afirmar que as divergências surgiram apenas depois da atualização: a marca de persistência aponta para continuidade, sem informar quando exatamente o problema começou.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-029",
+   "assunto": "Redação oficial – concisão",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A concisão exigida na redação oficial pode justificar a supressão de fórmulas redundantes, mas não autoriza omitir informações necessárias à identificação do objeto ou à compreensão da providência solicitada.",
+   "gabarito": "C",
+   "comentario": "Concisão consiste em transmitir o conteúdo necessário com economia de palavras, evitando repetições inúteis, qualificações dispensáveis e fórmulas que pouco acrescentam à mensagem. Ela não equivale a brevidade a qualquer custo. Um expediente que exclui o número do processo, o fundamento essencial ou a indicação precisa da providência pode prejudicar a compreensão, ainda que se torne mais curto. O Manual de Redação da Presidência da República associa a concisão à objetividade, à clareza e à precisão, características complementares. Por exemplo, a expressão “Venho, por intermédio do presente expediente, solicitar que seja providenciada a análise” pode ser simplificada para “Solicito a análise”, desde que estejam identificados o objeto e demais dados relevantes. A linguagem direta reduz o esforço interpretativo do destinatário e facilita a execução administrativa. Entretanto, uma justificativa tecnicamente necessária deve ser preservada, mesmo que exija um parágrafo adicional. Em prova, desconfie de afirmações que definam concisão pela eliminação indiscriminada de detalhes. O objetivo é excluir o supérfluo, não empobrecer ou tornar incompleta a informação institucional. Por exemplo, a indicação do prazo de resposta, quando necessário ao cumprimento da solicitação, não deve ser removida em nome da economia verbal, pois possui função operacional.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Presidência da República — Manual de Redação da Presidência da República, 3ª ed., 2018"
+  },
+  {
+   "id": "QDM-PCTO26-LP-017",
+   "assunto": "Regência nominal e crase",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "No trecho “A equipe declarou-se favorável à revisão do protocolo”, o acento grave é justificado pela combinação da preposição exigida por “favorável” com o artigo que determina “revisão”.",
+   "gabarito": "C",
+   "comentario": "O adjetivo favorável exige complemento introduzido pela preposição a quando se indica aquilo a que alguém se mostra favorável. O substantivo feminino “revisão” está precedido de artigo definido feminino a, de modo que ocorre a fusão das duas vogais: a + a = à. O acento grave indica crase, que não deve ser confundida com acento de tonicidade. Um teste prático é substituir o substantivo feminino por equivalente masculino: “favorável ao ajuste do protocolo”. O aparecimento de “ao” confirma a presença da preposição e do artigo na versão feminina. A substituição não é infalível se o novo substantivo mudar a determinação ou a construção semântica, mas é bastante útil em exemplos regulares. A crase pode ocorrer também perante demonstrativos iniciados por aquele, aquela e aquilo, quando houver a preposição exigida. Em contrapartida, diante de palavra masculina ou de verbo, geralmente não se emprega acento grave. A justificativa do enunciado identifica corretamente os dois elementos necessários à ocorrência do fenômeno. Já em “favorável a revisar o protocolo”, a preposição permanece, mas não há artigo feminino diante do infinitivo; o acento grave, nessa construção, seria inadequado.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-026",
+   "assunto": "Reescrita – paralelismo",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A sequência “Cabe à equipe preservar o material, a documentação das etapas e conferir os lacres” apresenta paralelismo sintático plenamente regular, porque os três elementos coordenados exercem exatamente a mesma função.",
+   "gabarito": "E",
+   "comentario": "O segmento inicial e o final são estruturas verbais no infinitivo: “preservar o material” e “conferir os lacres”. Entre eles aparece um sintagma nominal, “a documentação das etapas”, que rompe o padrão formal da enumeração de atribuições. A leitura fica menos clara porque “documentação” pode ser entendida como processo a realizar ou como objeto documental. Uma reescrita com paralelismo seria “Cabe à equipe preservar o material, documentar as etapas e conferir os lacres”. Também se poderia construir uma enumeração inteiramente nominal, com as adaptações necessárias. O paralelismo relaciona equivalência funcional e semelhança estrutural entre elementos coordenados; não significa que toda coordenação de categorias distintas seja universalmente agramatical. Em muitos contextos literários, a variação formal é aceitável. Contudo, no registro técnico, a homogeneidade sintática favorece precisão e legibilidade. O item é falso ao qualificar a sequência como plenamente regular, ignorando a quebra de padrão e a ambiguidade que dela decorre. A simples presença de uma conjunção coordenativa não garante equilíbrio estrutural dos elementos. Uma enumeração nominal mais equilibrada seria “Incumbem à equipe a preservação do material, a documentação das etapas e a conferência dos lacres”, com concordância adequada do verbo.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico); Presidência da República — Manual de Redação da Presidência da República, 3ª ed., 2018"
+  },
+  {
+   "id": "QDM-PCTO26-LP-018",
+   "assunto": "Crase facultativa",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Em “O diretor remeteu o documento a sua assessora”, a ausência de acento grave constitui erro, pois diante de qualquer pronome possessivo feminino singular o uso da crase é obrigatório.",
+   "gabarito": "E",
+   "comentario": "Na norma-padrão, o emprego do artigo diante de pronome possessivo adjetivo feminino singular é geralmente facultativo nesse contexto. O verbo remeter, com destinatário expresso, admite complemento introduzido pela preposição a: remeteu o documento a alguém. Pode-se dizer “a sua assessora”, sem artigo definido, ou “à sua assessora”, com a contração da preposição e do artigo. Ambas as formas são admitidas na construção apresentada. A facultatividade decorre do artigo, e não da possibilidade de eliminar arbitrariamente a preposição exigida pelo verbo. Outras situações tradicionalmente apontadas como facultativas incluem determinados nomes próprios femininos e construções depois da preposição até, conforme a estrutura. Deve-se também distinguir possessivo adjetivo, acompanhado de substantivo expresso, de possessivo substantivado em que o comportamento do artigo pode mudar, como em “refiro-me à sua”. A regra não pode ser generalizada a qualquer ocorrência de pronome possessivo. Questões de crase exigem a análise da regência, da determinação do nome e da possibilidade efetiva de fusão; a palavra feminina, por si só, não basta. O mesmo raciocínio não permite escrever “à ela”, porque o pronome pessoal feminino não admite ali o artigo próprio das construções analisadas; permanece somente a preposição.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-020",
+   "assunto": "Colocação pronominal e início de oração",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A frase “Me encaminharam os documentos ontem” atende, sem ressalvas, ao padrão tradicional de colocação pronominal exigido em expedientes oficiais, pois o sujeito está indeterminado.",
+   "gabarito": "E",
+   "comentario": "A próclise em início absoluto de oração é característica disseminada no português brasileiro contemporâneo, especialmente na oralidade, mas não corresponde à prescrição tradicional privilegiada em provas de norma-padrão e na redação oficial formal. Para esse registro, recomenda-se “Encaminharam-me os documentos ontem”. A terceira pessoa do plural, sem referente identificado, pode indicar sujeito indeterminado, mas esse fato não constitui elemento atrativo que legitime, por si só, o pronome átono no início da oração. A presença de palavras negativas, pronomes relativos, conjunções subordinativas ou certos advérbios pode favorecer a próclise, como em “Não me encaminharam os documentos”. O candidato deve distinguir aceitabilidade na variedade coloquial de adequação ao registro exigido pelo comando. A norma de concursos não condena a fala do usuário da língua; apenas avalia determinado padrão formal. Na redação administrativa, a escolha deve considerar clareza, impessoalidade e adequação. A afirmação é incorreta porque trata como irrestrita uma colocação que a tradição normativa formal normalmente evita nesse contexto. No futuro simples, sem elemento atrativo, a tradição registra mesóclise em “Encaminhar-me-ão os documentos”; contudo, uma locução clara e natural frequentemente é preferível no registro administrativo contemporâneo.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico); Presidência da República — Manual de Redação da Presidência da República, 3ª ed., 2018"
+  },
+  {
+   "id": "QDM-PCTO26-LP-025",
+   "assunto": "Pontuação – dois-pontos",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Em “A conclusão foi inequívoca: os dois materiais apresentavam composições distintas”, os dois-pontos introduzem segmento que especifica o conteúdo da conclusão anteriormente anunciada.",
+   "gabarito": "C",
+   "comentario": "Os dois-pontos podem introduzir explicação, enumeração, esclarecimento, citação ou desdobramento de uma informação precedente. No exemplo, o primeiro segmento anuncia a existência de uma conclusão, mas não informa qual é seu conteúdo. A oração posterior esclarece o que se concluiu: os materiais possuem composições distintas. A pontuação estabelece uma relação semântica explicativa e ajuda a organizar a progressão do enunciado. Uma reescrita possível seria “A conclusão foi inequívoca, pois os dois materiais apresentavam composições distintas”, embora essa versão possa deslocar ligeiramente o sentido, apresentando a diferença como fundamento da conclusão e não apenas como seu conteúdo. Outra possibilidade, mais próxima, seria “Concluiu-se inequivocamente que os dois materiais apresentavam composições distintas”. A questão não exige uma classificação única para todo emprego de dois-pontos; exige reconhecer sua função naquele período. Em expedientes oficiais e laudos, essa pontuação pode ser eficiente para apresentar especificações, desde que não origine períodos confusos. É diferente do ponto e vírgula, empregado, entre outras finalidades, para separar unidades coordenadas com relativa autonomia. Se fossem introduzidos itens de inventário após “Foram identificados três elementos:”, os dois-pontos teriam função enumerativa; a regra deve ser aplicada à relação estabelecida naquele contexto.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-024",
+   "assunto": "Coerência e contradição",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "O período “Nenhum documento foi extraviado; portanto, dois dos documentos desapareceram” é coerente, porque “portanto” introduz uma consequência lógica da primeira oração.",
+   "gabarito": "E",
+   "comentario": "A primeira oração apresenta uma negação universal de extravio no conjunto mencionado, enquanto a segunda afirma o desaparecimento de dois elementos desse mesmo conjunto, sem oferecer contexto que permita distinguir os eventos. A justaposição cria incompatibilidade semântica na leitura natural. O conector “portanto” expressa conclusão ou consequência inferencial; seu emprego, entretanto, não torna verdadeira nem coerente uma relação que não decorre da proposição anterior. Coesão e coerência são conceitos diferentes: a coesão diz respeito aos mecanismos linguísticos que articulam partes do texto, ao passo que a coerência envolve a construção de sentido global, incluindo compatibilidade entre informações. É possível produzir um texto formalmente coeso e semanticamente incoerente. Se a intenção fosse indicar ausência de extravio, seria mais compatível concluir que todos os documentos estavam contabilizados, ressalvadas informações adicionais. Se a intenção fosse registrar o desaparecimento, o primeiro período precisaria ser revisto. A questão demonstra que a classificação lexical de uma conjunção não dispensa a avaliação da relação real estabelecida pelo discurso. A expressão “portanto” foi empregada de maneira inadequada ao raciocínio. A menos que se estabelecesse diferença conceitual entre “extravio” e “desaparecimento” naquele contexto, a primeira oração impediria justamente a conclusão que a segunda pretende apresentar como decorrente.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-023",
+   "assunto": "Semântica – polissemia",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Em “A comissão levantou novas hipóteses”, o verbo “levantou” está empregado em sentido figurado, compatível com a ideia de formular ou suscitar possibilidades explicativas.",
+   "gabarito": "C",
+   "comentario": "A palavra levantar pode expressar elevação física, como em “levantou a caixa”, mas também assumir valores figurados consolidados pelo uso, entre eles propor questões, reunir informações ou suscitar hipóteses. Na construção apresentada, o complemento abstrato “hipóteses” torna inadequada a interpretação estritamente espacial do verbo. O significado é determinado pela combinação lexical e pelo contexto comunicativo. A polissemia corresponde à coexistência de sentidos relacionados de uma mesma unidade lexical; não deve ser confundida automaticamente com homonímia, na qual formas iguais remetem a unidades de origem ou significado distintos. Em interpretação, a substituição vocabular deve preservar o sentido contextual, não simplesmente recorrer a um sinônimo encontrado fora da frase. “Ergueu novas hipóteses”, por exemplo, pode soar menos natural, embora erguer seja equivalente a levantar em alguns contextos concretos. “Formulou novas hipóteses” é uma paráfrase mais ajustada ao emprego original. Em textos técnico-científicos, expressões figuradas de uso corrente podem coexistir com linguagem objetiva, desde que não introduzam ambiguidade relevante. A classificação proposta é, portanto, adequada. O mesmo verbo possui outro sentido em “levantar os dados disponíveis”, próximo de reunir ou obter informações; a substituição por formular, nesse novo contexto, já não seria adequada.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-003",
+   "assunto": "Gêneros e tipos textuais",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Um relatório pericial que descreva as características de uma sala, narre a sequência dos exames e exponha os fundamentos de uma conclusão pode combinar diferentes tipos textuais, sem deixar de pertencer ao gênero relatório.",
+   "gabarito": "C",
+   "comentario": "Gênero textual e tipo textual são conceitos relacionados, mas não equivalentes. O gênero é uma forma de comunicação socialmente reconhecida, associada a determinada finalidade, situação comunicativa, interlocutores e estrutura habitual. Relatório, ofício, notícia, artigo e parecer são exemplos de gêneros. Os tipos textuais dizem respeito ao modo de organização linguística predominante, como descrição, narração, exposição, argumentação e injunção. Um relatório pode conter descrição ao enumerar características de um ambiente, narração ao situar acontecimentos sucessivos e exposição ao explicar um procedimento. A argumentação também pode aparecer quando se justificam conclusões técnicas com base em dados. A presença de várias sequências não altera necessariamente a identidade do gênero, pois a finalidade global continua sendo registrar e comunicar informações relativas à atividade desenvolvida. Em provas, é comum confundir predominância com exclusividade: um texto predominantemente expositivo não precisa ser composto apenas de exposição. Analise a função comunicativa do documento como um todo e, separadamente, a organização de cada segmento. A classificação do item respeita essa distinção. Uma sequência injuntiva, diferentemente, orienta ações por instruções e comandos, a exemplo dos procedimentos constantes de um manual; sua presença eventual não transforma necessariamente um relatório em manual.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-011",
+   "assunto": "Coordenação e subordinação",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "No período “O laboratório não apenas recebeu as amostras, mas também registrou todas as ocorrências”, a estrutura correlativa estabelece relação predominantemente aditiva entre as orações.",
+   "gabarito": "C",
+   "comentario": "A combinação “não apenas... mas também” constitui construção correlativa de valor aditivo. Ao contrário do emprego isolado de “mas”, frequentemente adversativo, o par correlativo enfatiza a acumulação de duas ações: receber as amostras e registrar as ocorrências. Não há contradição entre esses acontecimentos, nem o segundo anula o primeiro. A interpretação do conector exige considerar o contexto completo, e não apenas memorizar uma lista de conjunções. Expressões como “não só... como também”, “tanto... quanto” e “não somente... mas ainda” podem desempenhar função semelhante em construções de adição enfática. Em uma coordenação, as orações não exercem, uma em relação à outra, função de sujeito, objeto ou adjunto subordinado, embora permaneçam semanticamente articuladas. No exemplo, o sujeito “o laboratório” está expresso na primeira oração e pode ser recuperado na segunda. Questões de reescrita podem alterar o grau de ênfase mesmo quando mantêm o sentido nuclear. A assertiva é correta ao classificar a relação como predominantemente aditiva, sem exigir que as construções sejam idênticas em todos os aspectos discursivos. Se o segundo segmento fosse “mas não registrou as ocorrências”, sem o par correlativo aditivo, haveria contraste entre a recepção dos materiais e a ausência de registro.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-015",
+   "assunto": "Concordância nominal",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Na frase “Seguem anexas ao ofício as planilhas solicitadas”, a flexão de “anexas” e a forma plural “seguem” estão de acordo com a norma-padrão.",
+   "gabarito": "C",
+   "comentario": "O sujeito está posposto ao verbo: “as planilhas solicitadas”. Como o núcleo “planilhas” é feminino plural, o verbo seguir deve concordar em número, resultando em “seguem”. O adjetivo “anexas” também concorda em gênero e número com o termo a que se refere. É equivalente, quanto à concordância, a construção “As planilhas solicitadas seguem anexas ao ofício”. Convém distinguir o adjetivo anexo da locução adverbial “em anexo”, usualmente invariável: “Seguem em anexo as planilhas”. Outros termos com comportamento adjetival incluem “incluso”, “quite” e “obrigado”, que devem ser analisados conforme a função desempenhada na frase. A posição pós-verbal do sujeito pode levar candidatos a considerar o substantivo como objeto, sobretudo em expedientes oficiais. A identificação correta depende da relação sintática, não da ordem linear das palavras. A banca frequentemente associa concordância verbal e nominal em um mesmo item, exigindo que ambas sejam verificadas. Também cabe observar que a redação oficial privilegia clareza e precisão, de modo que estruturas corretas devem ainda ser empregadas quando favoreçam a compreensão. A expressão “documentos inclusos” exemplifica igualmente adjetivo variável, enquanto “os documentos seguem juntos” emprega junto em função adjetival; sempre identifique se há locução invariável ou concordância nominal.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico); Presidência da República — Manual de Redação da Presidência da República, 3ª ed., 2018"
+  },
+  {
+   "id": "QDM-PCTO26-LP-022",
+   "assunto": "Semântica – modalização",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Substituir “A falha pode ter comprometido a análise” por “A falha comprometeu a análise” conserva integralmente o grau de certeza da afirmação.",
+   "gabarito": "E",
+   "comentario": "A locução “pode ter comprometido” exprime possibilidade epistêmica: o falante apresenta o comprometimento como hipótese compatível com as informações disponíveis, mas não o afirma categoricamente. Na segunda versão, o pretérito perfeito “comprometeu” apresenta o evento como ocorrido. A mudança não é apenas estilística, pois altera o compromisso do enunciador com a verdade da proposição. Em textos técnicos, diferenças entre possibilidade, probabilidade, suspeita e conclusão confirmada têm consequências interpretativas relevantes. Compare “O resultado sugere contaminação”, “O resultado é compatível com contaminação” e “O resultado comprova contaminação”: as três formulações não possuem necessariamente o mesmo valor probatório. A banca explora a retirada de advérbios e verbos modalizadores, como possivelmente, aparentemente, deve e pode. Uma reescrita pode ser impecável do ponto de vista gramatical, mas inaceitável por tornar categórica uma afirmação cautelosa. O candidato deve perguntar se a versão nova conserva não só o assunto e os participantes, mas também a força com que o autor sustenta sua conclusão. No caso, essa força foi aumentada. Uma formulação como “É possível que a falha tenha comprometido a análise” conserva a possibilidade e emprega oração substantiva com subjuntivo, constituindo reescrita semanticamente mais fiel.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-012",
+   "assunto": "Orações adjetivas e pontuação",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Em “Os documentos que apresentavam rasuras foram separados”, a inserção de vírgulas antes e depois de “que apresentavam rasuras” preservaria necessariamente o conjunto de documentos referido.",
+   "gabarito": "E",
+   "comentario": "A oração subordinada adjetiva sem vírgulas é restritiva: delimita o subconjunto de documentos que apresentavam rasuras. A frase permite entender que outros documentos não possuíam essa característica e não necessariamente foram separados. Se forem inseridas duas vírgulas, a oração passa a assumir valor explicativo: “Os documentos, que apresentavam rasuras, foram separados”. Nessa versão, a existência de rasuras é atribuída ao conjunto de documentos tomado como referente, funcionando como informação adicional. A mudança pode ser gramaticalmente aceitável, mas altera o alcance semântico da afirmação. A diferença é especialmente importante em textos oficiais, científicos e jurídicos, nos quais a delimitação do universo mencionado afeta a interpretação. Compare “Os servidores que participaram receberam certificado” com “Os servidores, que participaram, receberam certificado”. A primeira construção seleciona participantes; a segunda apresenta a participação como característica do grupo já definido. Não se deve concluir que toda inclusão de vírgulas gera erro gramatical: muitas questões avaliam simultaneamente correção e manutenção do sentido. Aqui, justamente a preservação necessária do referente é falsa. O sentido restritivo não significa necessariamente que existam documentos sem rasura: apenas define a condição de inclusão no conjunto separado, sem afirmar a extensão total desse conjunto.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-005",
+   "assunto": "Conectores e concessão",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "No período “Embora os resultados fossem convergentes, a comissão solicitou uma nova avaliação”, a oração iniciada por “embora” exprime concessão e pode ser reescrita como “Ainda que os resultados fossem convergentes”, sem alteração essencial da relação semântica.",
+   "gabarito": "C",
+   "comentario": "Os conectores “embora” e “ainda que” introduzem orações subordinadas adverbiais concessivas. A concessão apresenta um acontecimento ou uma circunstância que poderia, em condições esperadas, impedir a realização da oração principal, mas não a impede. A convergência dos resultados sugeriria desnecessidade de nova avaliação; mesmo assim, a comissão decidiu solicitá-la. A forma verbal “fossem” está no pretérito imperfeito do subjuntivo, adequado à construção concessiva apresentada. A substituição proposta conserva tanto a modalidade quanto o encadeamento lógico entre as orações. Não se deve confundir concessão com causa, consequência ou condição. A conjunção “porque”, por exemplo, inverteria a interpretação ao apresentar a convergência como motivo da solicitação. Já “se” condicionaria o ato à convergência. Também é possível relacionar a concessão à adversidade, como em “Os resultados eram convergentes, mas a comissão solicitou nova avaliação”; nessa construção, porém, a estrutura sintática se modifica. A questão exige equivalência semântica, não identidade absoluta de classificação entre todas as alternativas possíveis. A substituição por “apesar de os resultados serem convergentes” também preservaria o valor concessivo, agora mediante uma estrutura reduzida de infinitivo, sem exigir a repetição do subjuntivo.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-010",
+   "assunto": "Sujeito e partícula se",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Em “Necessita-se de profissionais especializados”, o termo “de profissionais especializados” é sujeito paciente, de modo que a pluralização do verbo é obrigatória.",
+   "gabarito": "E",
+   "comentario": "O verbo necessitar, nessa construção, está empregado como transitivo indireto e exige complemento introduzido pela preposição “de”. O pronome “se” atua como índice de indeterminação do sujeito, e o verbo permanece na terceira pessoa do singular. O segmento preposicionado é objeto indireto, não sujeito paciente. É incorreto, na norma-padrão, escrever “Necessitam-se de profissionais especializados” com a intenção de fazer o verbo concordar com o complemento. A estrutura deve ser distinguida da voz passiva sintética, formada em regra com verbo transitivo direto ou direto e indireto. Em “Contratam-se profissionais especializados”, por exemplo, “profissionais especializados” é sujeito paciente e exige concordância no plural; a equivalência com “Profissionais especializados são contratados” evidencia a análise. O teste de transformação para a passiva analítica ajuda, embora se deva confirmar a transitividade do verbo no contexto. Também ocorre sujeito indeterminado em “Vive-se bem aqui”, com verbo intransitivo. A pegadinha explora a tendência de concordar o verbo com qualquer substantivo plural que apareça depois dele. Na construção “Enviaram-se relatórios à autoridade”, o verbo é transitivo direto e indireto e concorda com relatórios; a existência de complemento indireto não exclui a voz passiva.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-008",
+   "assunto": "Acentuação gráfica",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "As formas verbais “mantém” e “mantêm” se distinguem apenas por serem, respectivamente, indicativo e subjuntivo do verbo manter.",
+   "gabarito": "E",
+   "comentario": "Ambas as formas pertencem ao presente do indicativo; o que as distingue é o número. “Mantém” corresponde à terceira pessoa do singular, como em “o técnico mantém o registro”; “mantêm” corresponde à terceira pessoa do plural, como em “os técnicos mantêm o registro”. Os derivados de ter e vir, a exemplo de manter, deter, intervir e provir, seguem padrão distintivo de acentuação nessas formas. Em “ele intervém” e “eles intervêm”, a oposição é igualmente entre singular e plural. Já o presente do subjuntivo de manter apresenta formas como mantenha e mantenham. O acento, portanto, não é mera convenção gráfica desprovida de função: nesse grupo verbal, ele auxilia na identificação do número e deve estar de acordo com o sujeito. O candidato deve também lembrar que a reforma ortográfica suprimiu alguns acentos diferenciais, mas preservou distinções relevantes, como tem/têm e vem/vêm. Alterar o acento sem considerar a concordância pode criar erro sintático. A assertiva troca duas categorias gramaticais diferentes: modo e número. Aplique a mesma lógica a “retém/retêm” e “contém/contêm”: o acento agudo distingue a forma singular dos derivados, enquanto o circunflexo assinala a terceira pessoa plural.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto nº 6.583/2008, Acordo Ortográfico da Língua Portuguesa; Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-021",
+   "assunto": "Reescrita – voz passiva",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A frase “Os analistas haviam revisado os resultados” pode ser convertida em “Os resultados haviam sido revisados pelos analistas”, mantendo-se o tempo verbal e os papéis semânticos essenciais.",
+   "gabarito": "C",
+   "comentario": "Na voz ativa, “os analistas” exercem função de sujeito e representam o agente da revisão, enquanto “os resultados” são objeto direto. Na voz passiva analítica, o antigo objeto direto passa a sujeito paciente, e o agente pode ser introduzido por “por”: “pelos analistas”. O tempo composto “haviam revisado” corresponde ao pretérito mais-que-perfeito composto do indicativo; na transformação, conserva-se esse valor temporal com a locução “haviam sido revisados”. O verbo auxiliar concorda com o novo sujeito plural, e o particípio principal assume gênero e número compatíveis com “resultados”. A transformação altera a distribuição informacional: a voz passiva topicaliza os resultados, enquanto a ativa dá destaque aos analistas. Contudo, o conteúdo factual expresso pelo período permanece essencialmente o mesmo. Nem toda construção ativa admite passivização: verbos intransitivos ou transitivos indiretos, em regra, não possuem objeto direto apto a tornar-se sujeito paciente. Em reescritas, deve-se verificar simultaneamente tempo, concordância e preservação das relações entre os participantes da ação. Todos esses requisitos foram atendidos. Caso o agente fosse omitido na passiva, a informação de que os analistas realizaram a revisão deixaria de estar explícita, embora a proposição central sobre os resultados permanecesse.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-028",
+   "assunto": "Redação oficial – padrão ofício",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Segundo a terceira edição do Manual de Redação da Presidência da República, o aviso, o memorando e o ofício devem obrigatoriamente conservar três padrões formais distintos, conforme a relação hierárquica entre remetente e destinatário.",
+   "gabarito": "E",
+   "comentario": "A terceira edição do Manual promoveu a unificação terminológica e formal dessas modalidades pelo padrão ofício. Edições anteriores distinguiam aviso, ofício e memorando conforme características de circulação e hierarquia, embora já compartilhassem semelhanças estruturais. O novo tratamento elimina a necessidade de preservar três modelos obrigatoriamente distintos no âmbito alcançado pelo Manual. A comunicação deve observar os componentes aplicáveis do padrão, como identificação, local e data, destinatário, assunto, texto, fecho e identificação do signatário. A escolha do grau de detalhamento deve responder à finalidade concreta do expediente. É importante limitar a afirmação ao referencial normativo indicado no edital: órgãos estaduais ou entidades específicas podem possuir regras internas próprias, mas a pergunta menciona expressamente a terceira edição do Manual federal. A unificação não significa que todos os documentos administrativos, como pareceres, atas ou relatórios, tenham exatamente a mesma estrutura; trata-se do padrão empregado para as correspondências oficiais pertinentes. Questões frequentemente reproduzem informações de edições superadas, razão pela qual a identificação da versão utilizada é essencial. No campo “Assunto”, recomenda-se formulação sucinta que indique o tema do documento, permitindo ao destinatário identificar rapidamente a matéria e organizar sua tramitação sem leitura preliminar integral.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Presidência da República — Manual de Redação da Presidência da República, 3ª ed., 2018"
+  },
+  {
+   "id": "QDM-PCTO26-LP-007",
+   "assunto": "Ortografia e hífen",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "As palavras “antissocial”, “micro-organismo” e “autoavaliação” estão grafadas de acordo com as regras do Acordo Ortográfico vigente no Brasil.",
+   "gabarito": "C",
+   "comentario": "As três grafias obedecem a regras distintas de formação com prefixos. Quando o prefixo terminado em vogal se combina com elemento iniciado por “r” ou “s”, em regra não se emprega hífen e a consoante é duplicada, como em antissocial e autorretrato. Quando há encontro de vogais iguais entre prefixo e segundo elemento, emprega-se hífen em casos como micro-organismo e anti-inflamatório. Quando as vogais são diferentes, a aglutinação normalmente ocorre sem hífen, como em autoavaliação e infraestrutura. Essas regras admitem particularidades: determinados prefixos têm comportamento específico, e o início do segundo elemento por “h” costuma exigir hífen, como em anti-higiênico. Convém não aplicar mecanicamente a regra geral a palavras tradicionalmente lexicalizadas ou a formações excepcionais. O Acordo Ortográfico, promulgado pelo Decreto nº 6.583/2008, oferece a base normativa, especialmente nas bases relativas ao hífen. A banca costuma reunir três grafias legítimas ou inserir apenas uma forma incorreta; por isso, cada vocábulo precisa ser verificado individualmente, e não por simples analogia visual. A grafia “anti-social” seria inadequada segundo a regra atual para essa formação; também não se justificaria a grafia “microorganismo”, justamente pela repetição da vogal na fronteira prefixal.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto nº 6.583/2008, Acordo Ortográfico da Língua Portuguesa"
+  },
+  {
+   "id": "QDM-PCTO26-LP-013",
+   "assunto": "Pontuação e adjunto adverbial",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Em “Após a conclusão dos testes, a equipe enviou o parecer”, a vírgula separa um adjunto adverbial temporal antecipado, não o sujeito de seu predicado.",
+   "gabarito": "C",
+   "comentario": "O segmento “Após a conclusão dos testes” indica o momento em que ocorreu a ação expressa pelo verbo “enviou”. Por estar deslocado para o início do período, pode ser separado por vírgula, especialmente quando apresenta extensão considerável. O sujeito da oração principal é “a equipe”, que permanece diretamente relacionado ao predicado “enviou o parecer”. A regra que proíbe a separação do sujeito e do verbo por vírgula não impede o isolamento de elementos intercalados ou deslocados. Compare “A equipe, após a conclusão dos testes, enviou o parecer”: nesse caso, as duas vírgulas delimitam o adjunto intercalado, sem romper indevidamente a unidade sintática entre sujeito e predicado. Em “A equipe, enviou o parecer”, por outro lado, a vírgula isolada não tem justificativa. A pontuação organiza relações sintáticas e discursivas; não corresponde simplesmente a pausas da fala. O candidato deve localizar primeiro o verbo, identificar o sujeito e distinguir complementos de elementos acessórios. Assim, evita confundir deslocamento circunstancial com separação arbitrária de constituintes essenciais. O deslocamento de adjunto breve pode admitir maior flexibilidade de pontuação; contudo, essa possibilidade não autoriza inserir vírgula entre verbo e objeto quando não há elemento explicativo intercalado.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-014",
+   "assunto": "Concordância – haver e fazer",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Na frase “Devem haver, no arquivo, registros que remontam a avaliações realizadas há décadas”, a concordância de “devem haver” está correta porque “registros” é o sujeito da locução.",
+   "gabarito": "E",
+   "comentario": "No sentido de existir, o verbo haver é impessoal. Não possui sujeito e permanece na terceira pessoa do singular, ainda que o complemento esteja no plural. Quando integra uma locução verbal, a impessoalidade normalmente se transmite ao auxiliar, de modo que a construção adequada é “Deve haver, no arquivo, registros”. O substantivo “registros” funciona como complemento do verbo haver, não como sujeito. Se o verbo principal fosse existir, a análise mudaria: “Devem existir, no arquivo, registros”, pois existir é pessoal e concorda com o sujeito posposto. No final do período, “há décadas” também contém haver impessoal, agora indicando tempo decorrido. O mesmo princípio aplica-se ao verbo fazer temporal, como em “Faz dez anos” e “Deve fazer dez anos”. É importante não confundir o verbo haver existencial com seu emprego como auxiliar em tempos compostos, como “Os servidores haviam concluído a tarefa”, em que há sujeito e concordância regular. O item é um exemplo clássico de aparência de pluralização motivada pela proximidade de um substantivo plural. Compare também “Há problemas nos registros” com “Existem problemas nos registros”; as frases aproximam-se semanticamente, mas o primeiro verbo é impessoal e o segundo possui sujeito plural.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Cunha, Celso; Cintra, Lindley. Nova gramática do português contemporâneo. 7. ed. Rio de Janeiro: Lexikon, 2016 (referência gramatical; registro bibliográfico)"
+  },
+  {
+   "id": "QDM-PCTO26-LP-027",
+   "assunto": "Redação oficial – atributos",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Em uma comunicação oficial, a impessoalidade não impede que a autoridade signatária identifique a própria função nem que empregue a primeira pessoa do singular quando a fórmula adequada ao ato assim o exigir.",
+   "gabarito": "C",
+   "comentario": "A impessoalidade da redação oficial decorre do caráter institucional da comunicação: o agente atua em nome do órgão ou da função pública, e não para exprimir preferências privadas ou impressões desvinculadas do serviço. Isso não exige eliminar toda referência à autoridade responsável, tampouco proíbe automaticamente a primeira pessoa. Fórmulas como “Encaminho o relatório” ou “Solicito a análise” podem ser adequadas em expedientes oficiais, desde que o conteúdo seja objetivo e pertinente às atribuições institucionais. A terceira edição do Manual de Redação da Presidência da República destaca atributos como clareza, precisão, objetividade, concisão, coesão, coerência, impessoalidade, formalidade, padronização e observância da norma-padrão. A formalidade também não deve ser confundida com linguagem rebuscada, fórmulas honoríficas desnecessárias ou períodos excessivamente longos. O leitor precisa identificar quem comunica, o objeto e a providência requerida. Portanto, indicar nome e cargo do signatário é elemento de responsabilização administrativa e não afronta à impessoalidade. A armadilha consiste em transformar um atributo de finalidade institucional em uma proibição gramatical absoluta. A identificação funcional também permite ao destinatário reconhecer a origem da manifestação e avaliar competências, elemento indispensável à comunicação institucional efetiva e ao correto encaminhamento administrativo.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Presidência da República — Manual de Redação da Presidência da República, 3ª ed., 2018"
+  },
+  {
+   "id": "QDM-PCTO26-G001",
+   "assunto": "Coesão Referencial e Pronomes Relativos",
+   "tema": "Coesão Referencial e Pronomes Relativos",
+   "tipo": "ce",
+   "enunciado": "Considere o seguinte trecho: 'A modernização dos sistemas de controle interno, cujos resultados foram auditados recentemente, exigiu investimentos contínuos.' Caso a expressão 'cujos resultados' fosse substituída por 'os quais os resultados', a correção gramatical e o sentido original do período seriam integralmente preservados.",
+   "gabarito": "E",
+   "comentario": "O pronome relativo 'cujo' (e suas flexões 'cuja', 'cujos', 'cujas') estabelece uma relação de posse entre o termo antecedente ('A modernização dos sistemas de controle interno') e o termo consequente ('resultados'), concordando em gênero e número exclusivamente com o substantivo que o sucede. Na norma-padrão da língua portuguesa, exigida rigorosamente pela banca Cebraspe, não se admite a substituição de 'cujo' por 'o qual' seguido de artigo e repetição da estrutura sem a devida preposição ou reorganização sintática, pois 'os quais os resultados' gera erro grave de regência e redundância sintática. Além disso, é vedado o uso de artigo definido após o pronome 'cujo' (seria igualmente incorreto escrever 'cujos os resultados'). Para manter a correção usando 'os quais', seria necessário reescrever a oração adjetiva explicativa com preposição indicando posse, como em 'os resultados dos quais foram auditados recentemente'. Portanto, a substituição proposta viola a sintaxe de regência e o emprego adequado dos pronomes relativos, tornando o item incorreto.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G002",
+   "assunto": "Crase e Regência Nominal",
+   "tema": "Crase e Regência Nominal",
+   "tipo": "ce",
+   "enunciado": "No período 'O parecer técnico faz referência à necessidade de revisão imediata dos contratos, medida indispensável à preservação do erário', o emprego do sinal indicativo de crase em ambos os casos é obrigatório segundo a norma-padrão.",
+   "gabarito": "C",
+   "comentario": "A crase resulta da fusão da preposição 'a', exigida por um termo regente, com o artigo definido feminino 'a' (ou com o 'a' inicial dos pronomes demonstrativos 'aquele', 'aquela', 'aquilo'). No primeiro caso, o substantivo abstrato 'referência' rege a preposição 'a' (quem faz referência, faz referência a algo), e o substantivo feminino 'necessidade' vem determinado pelo artigo definido 'a', tornando obrigatória a contração 'à'. No segundo caso, o adjetivo 'indispensável' também exige a preposição 'a' (o que é indispensável, é indispensável a algo), encontrando-se diante do substantivo feminino 'preservação', igualmente precedido de artigo definido feminino 'a'. Em ambas as ocorrências, a substituição dos substantivos femininos por termos masculinos equivalentes — como 'ao controle' ou 'ao resguardo' — comprova a existência simultânea da preposição e do artigo, confirmando a obrigatoriedade do acento grave. Trata-se de cobrança clássica da banca Cebraspe envolvendo regência nominal associada à crase.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G003",
+   "assunto": "Concordância Verbal com Voz Passiva Sintética",
+   "tema": "Concordância Verbal com Voz Passiva Sintética",
+   "tipo": "ce",
+   "enunciado": "Na frase 'Analisou-se, durante a sessão plenária, todas as propostas encaminhadas pela comissão especial', o verbo 'analisar' está corretamente flexionado no singular porque o pronome 'se' atua como índice de indeterminação do sujeito.",
+   "gabarito": "E",
+   "comentario": "Na construção apresentada, o verbo 'analisar' é transitivo direto (quem analisa, analisa algo), e o complemento 'todas as propostas encaminhadas pela comissão especial' não vem regido por preposição. Nessa configuração sintática, o pronome 'se' não é índice de indeterminação do sujeito, mas sim pronome apassivador (partícula apassivadora), formando a voz passiva sintética ou pronominal. Como consequência, o termo 'todas as propostas encaminhadas pela comissão especial' exerce a função sintática de sujeito paciente da oração. Pela regra geral de concordância verbal, o verbo deve concordar em número e pessoa com o seu sujeito; portanto, a forma correta é 'Analisaram-se, durante a sessão plenária, todas as propostas...'. A equivalência com a voz passiva analítica ('Todas as propostas encaminhadas pela comissão especial foram analisadas') confirma a pluralidade do sujeito paciente. O índice de indeterminação do sujeito ocorre apenas com verbos intransitivos, transitivos indiretos ou de ligação.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G004",
+   "assunto": "Reescrita de Frases e Valor Semântico das Conjunções",
+   "tema": "Reescrita de Frases e Valor Semântico das Conjunções",
+   "tipo": "ce",
+   "enunciado": "Considere o período: 'Embora o relatório tenha apontado falhas operacionais graves, a diretoria decidiu manter o cronograma original.' A substituição de 'Embora' por 'Conquanto', sem alterações verbais, mantém a correção gramatical e o sentido concessivo do enunciado.",
+   "gabarito": "C",
+   "comentario": "As conjunções subordinativas adverbiais concessivas introduzem uma oração que expressa um fato contrário ou obstáculo à realização da ação principal, sem, contudo, impedi-la. Tanto 'embora' quanto 'conquanto' pertencem exatamente a essa mesma classe semântica (conjunções concessivas), ao lado de 'ainda que', 'mesmo que', 'posto que' e 'se bem que'. Além disso, ambas exigem o emprego do verbo da oração subordinada no modo subjuntivo — no caso em tela, 'tenha apontado' encontra-se no pretérito perfeito composto do subjuntivo. Dessa forma, a substituição direta de 'Embora' por 'Conquanto' não exige qualquer ajuste de flexão verbal, pontuação ou ordem sintática, preservando integralmente tanto a correção gramatical quanto a relação lógico-semântica de concessão. A banca Cebraspe explora com frequência a sinonímia entre conectivos de uso menos cotidiano, como 'conquanto' (concessivo) e 'porquanto' (causal ou explicativo), exigindo atenção redobrada do candidato.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G005",
+   "assunto": "Pontuação e Orações Adjetivas",
+   "tema": "Pontuação e Orações Adjetivas",
+   "tipo": "ce",
+   "enunciado": "No enunciado 'Os servidores, que cumpriram as metas estabelecidas, receberão a gratificação anual', a retirada das duas vírgulas alteraria o sentido original do texto, mantendo, porém, a correção gramatical.",
+   "gabarito": "C",
+   "comentario": "As orações subordinadas adjetivas dividem-se em explicativas e restritivas, sendo a pontuação o elemento formal que as distingue na escrita. Quando isolada por vírgulas, como no enunciado original, a oração 'que cumpriram as metas estabelecidas' é classificada como adjetiva explicativa, indicando que a totalidade dos servidores cumpriu as metas e, por isso, todos receberão a gratificação — trata-se de uma característica atribuída ao conjunto inteiro. Ao retirar as duas vírgulas, transforma-se a estrutura em oração subordinada adjetiva restritiva, o que delimita o universo de referência: apenas o subconjunto dos servidores que cumpriu as metas receberá a gratificação, subentendendo-se que outros servidores não as cumpriram. Como a língua portuguesa admite ambas as construções sintáticas sem violação das regras de pontuação (desde que as duas vírgulas sejam retiradas conjuntamente, nunca apenas uma delas), a correção gramatical permanece intacta, mas ocorre nítida alteração semântica.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G006",
+   "assunto": "Colocação Pronominal e Fatores de Atração",
+   "tema": "Colocação Pronominal e Fatores de Atração",
+   "tipo": "ce",
+   "enunciado": "No trecho 'Não apresentou-se, até o encerramento do prazo, nenhuma justificativa plausível para o atraso', a ênclise em 'apresentou-se' justifica-se pela ênfase conferida ao verbo no início da oração.",
+   "gabarito": "E",
+   "comentario": "Na norma-padrão da língua portuguesa, a próclise é obrigatória sempre que houver palavra de sentido negativo antecedendo o verbo sem pausa marcada por vírgula entre eles. O advérbio de negação 'Não' funciona como fator de atração proclítica, puxando o pronome oblíquo átono 'se' para antes do verbo: 'Não se apresentou'. A colocação enclítica ('Não apresentou-se') constitui erro gramatical grave, ainda que se alegue intenção estilística ou enfática, pois o fator de atração negativo prevalece sobre a regra geral de ênclise. Cabe notar, ainda, que se o verbo estivesse no futuro do presente ou no futuro do pretérito ('apresentará', 'apresentaria'), a ênclise também seria vedada; sem fator de atração, usar-se-ia a mesóclise, mas com o advérbio 'não', a próclise continuaria obrigatória ('Não se apresentará'). Esse é um dos tópicos mais recorrentes nas provas de revisão gramatical do Cebraspe.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G007",
+   "assunto": "Funções Sintáticas do Vocábulo 'Que'",
+   "tema": "Funções Sintáticas do Vocábulo 'Que'",
+   "tipo": "ce",
+   "enunciado": "Na oração 'É imprescindível que os gestores públicos atuem com absoluta transparência', a palavra 'que' classifica-se morfologicamente como pronome relativo, retomando o adjetivo 'imprescindível'.",
+   "gabarito": "E",
+   "comentario": "No período composto apresentado, o vocábulo 'que' não retoma nenhum termo antecedente e, portanto, não atua como pronome relativo. Ele desempenha a função morfológica de conjunção subordinativa integrante, responsável por introduzir uma oração subordinada substantiva subjetiva ('que os gestores públicos atuem com absoluta transparência'), que funciona como sujeito da oração principal ('É imprescindível'). Um teste prático infalível para identificar a conjunção integrante consiste em substituir toda a oração introduzida pelo 'que' pelo pronome demonstrativo 'isso': 'É imprescindível isso' (ou 'Isso é imprescindível'). O pronome relativo, ao contrário, sempre possui um antecedente (geralmente substantivo ou pronome) e exerce função sintática dentro da oração adjetiva que introduz, podendo ser substituído por 'o qual', 'a qual', 'os quais' ou 'as quais'. Confundir conjunção integrante com pronome relativo é armadilha clássica da banca.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G008",
+   "assunto": "Regência Verbal",
+   "tema": "Verbos Assistir, Visar e Aspirar",
+   "tipo": "ce",
+   "enunciado": "Na frase 'O novo regulamento visa ao aprimoramento dos processos licitatórios e assiste aos servidores em suas demandas administrativas', ambos os verbos estão empregados em conformidade com a regência preconizada pela norma culta.",
+   "gabarito": "C",
+   "comentario": "A norma-padrão distingue sentidos específicos dos verbos 'visar' e 'assistir' conforme sua transitividade. O verbo 'visar', na acepção de 'ter por objetivo, pretender, almejar', é tradicionalmente classificado como transitivo indireto, exigindo a preposição 'a', exatamente como ocorre em 'visa ao aprimoramento'. Já na acepção de 'mirar' ou 'dar visto', é transitivo direto. Por sua vez, o verbo 'assistir', quando empregado no sentido de 'presenciar, ver', é transitivo indireto com preposição 'a'; porém, no sentido de 'prestar assistência, auxiliar, ajudar', a gramática normativa clássica admite tanto a transitividade direta ('assiste os servidores') quanto a indireta ('assiste aos servidores'). Portanto, a construção 'assiste aos servidores' é plenamente aceita pela norma culta. Ambos os verbos, assim, observam rigorosamente as exigências de regência verbal no período analisado.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G009",
+   "assunto": "Emprego dos Tempos e Modos Verbais",
+   "tema": "Correlação Verbal",
+   "tipo": "ce",
+   "enunciado": "No período 'Se a equipe técnica concluísse o levantamento a tempo, a comissão teria condições de votar o parecer naquela mesma semana', a correlação entre as formas verbais 'concluísse' e 'teria' está gramaticalmente inadequada, devendo 'teria' ser substituído por 'terá'.",
+   "gabarito": "E",
+   "comentario": "A correlação verbal estabelecida no enunciado está perfeitamente adequada às normas da língua portuguesa. Quando a oração subordinada condicional apresenta o verbo flexionado no pretérito imperfeito do subjuntivo ('concluísse'), expressando uma hipótese situada no plano da irrealidade ou da improbabilidade, o verbo da oração principal deve ser empregado no futuro do pretérito do indicativo ('teria'), mantendo a harmonia temporal e modal do período. A substituição proposta de 'teria' por 'terá' (futuro do presente do indicativo) quebraria a correlação verbal, gerando agramaticalidade. Para que o uso de 'terá' fosse válido, seria necessário alterar o verbo da oração condicional para o futuro do subjuntivo ('Se a equipe técnica concluir o levantamento a tempo, a comissão terá condições...'), deslocando a hipótese para o campo da probabilidade futura realizável.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G010",
+   "assunto": "Uso dos Porquês",
+   "tema": "Uso dos Porquês",
+   "tipo": "ce",
+   "enunciado": "Na frase 'Não se sabe exatamente o porquê de tanta resistência às mudanças propostas, por quê os argumentos apresentados eram consistentes', os dois termos destacados estão grafados corretamente.",
+   "gabarito": "E",
+   "comentario": "A primeira ocorrência ('o porquê') está grafada corretamente: trata-se de um substantivo, facilmente identificável pela presença do artigo definido 'o' que o antecede, equivalendo a 'o motivo' ou 'a razão', razão pela qual se escreve junto e com acento circunflexo. Contudo, a segunda ocorrência ('por quê') apresenta erro ortográfico. Na segunda oração, o termo aparece no meio da frase com valor explicativo ou causal, equivalente a 'pois' ou 'porque', introduzindo a justificativa para a surpresa diante da resistência. Nessa função de conjunção explicativa ou causal, a grafia correta é 'porque' (junto e sem acento). A forma separada e acentuada ('por quê') só deve ser utilizada em final de frase (antes de ponto final, de interrogação ou de exclamação) ou de forma isolada, quando equivale a 'por qual razão'. Assim, a segunda grafia invalida o item.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G011",
+   "assunto": "Concordância Nominal",
+   "tema": "Expressões Partitivas e Anexos",
+   "tipo": "ce",
+   "enunciado": "Na frase 'Seguem anexo à presente mensagem os documentos solicitados pela auditoria, os quais são bastantes para elucidar os fatos', a concordância nominal de 'anexo' e de 'bastantes' está integralmente correta.",
+   "gabarito": "E",
+   "comentario": "O vocábulo 'anexo', quando empregado como adjetivo, deve concordar em gênero e número com o substantivo a que se refere. Na frase analisada, o termo refere-se a 'os documentos solicitados', substantivo masculino plural, devendo, portanto, flexionar-se no plural: 'Seguem anexos à presente mensagem os documentos...'. A forma invariável só seria admitida na locução adverbial 'em anexo', que não foi utilizada no período. Por outro lado, o termo 'bastantes' está corretamente flexionado no plural: nessa construção, ele atua como adjetivo (equivalente a 'suficientes') referindo-se ao pronome relativo 'os quais' (que retoma 'os documentos'), concordando legitimamente em número com o antecedente plural. Como há erro na flexão de 'anexo', a assertiva que afirma estarem ambos corretos é falsa.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G012",
+   "assunto": "Acentuação Gráfica e Novo Acordo Ortográfico",
+   "tema": "Acentuação Gráfica e Novo Acordo Ortográfico",
+   "tipo": "ce",
+   "enunciado": "As palavras 'heroico', 'ideia', 'plateia' e 'assembleia' perderam o acento agudo após o Acordo Ortográfico da Língua Portuguesa por apresentarem ditongos abertos 'ei' e 'oi' em posição paroxítona.",
+   "gabarito": "C",
+   "comentario": "O Acordo Ortográfico da Língua Portuguesa eliminou o acento agudo dos ditongos abertos 'ei' e 'oi' quando ocorrem na sílaba tônica de palavras paroxítonas (aquelas cuja sílaba tônica é a penúltima). É exatamente o caso dos vocábulos 'he-roi-co', 'i-dei-a', 'pla-tei-a' e 'as-sem-blei-a', todos paroxítonos com ditongo aberto na penúltima sílaba. É fundamental não confundir essa regra com a das palavras oxítonas e dos monossílabos tônicos: quando os ditongos abertos 'éi', 'ói' e 'éu' aparecem na última sílaba (oxítonas) ou em monossílabos tônicos, o acento agudo permanece obrigatório, como em 'herói', 'papéis', 'troféu' e 'céu'. O Cebraspe cobra recorrentemente essa distinção prosódica entre paroxítonas e oxítonas para testar o domínio atualizado da ortografia oficial.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G013",
+   "assunto": "Vozes Verbais e Transposição da Voz Ativa para a Passiva",
+   "tema": "Vozes Verbais e Transposição da Voz Ativa para a Passiva",
+   "tipo": "ce",
+   "enunciado": "Ao transpor a oração 'A equipe técnica havia revisado todos os protocolos de segurança' para a voz passiva analítica, obtém-se corretamente a forma 'Todos os protocolos de segurança haviam sido revisados pela equipe técnica'.",
+   "gabarito": "C",
+   "comentario": "Na transposição da voz ativa para a voz passiva analítica, o objeto direto da ativa ('todos os protocolos de segurança') torna-se sujeito paciente; o sujeito agente da ativa ('A equipe técnica') passa a agente da passiva, introduzido pela preposição 'por' ('pela equipe técnica'); e o verbo principal é substituído pela locução passiva formada pelo verbo auxiliar 'ser' no mesmo tempo e modo do verbo principal da ativa, seguido do particípio desse verbo principal. Na voz ativa, há uma locução verbal no pretérito mais-que-perfeito composto do indicativo ('havia revisado', em que 'havia' está no pretérito imperfeito). Mantendo-se o mesmo tempo composto na passiva, o auxiliar 'haver' vai para o plural para concordar com o novo sujeito ('Todos os protocolos'), seguido do particípio de 'ser' ('sido') e do particípio de 'revisar' ('revisados'), resultando em 'haviam sido revisados'.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G014",
+   "assunto": "Semântica",
+   "tema": "Parônimos e Homônimos",
+   "tipo": "ce",
+   "enunciado": "Na frase 'O servidor foi autuado em flagrante após infringir dispositivo regulamentar, razão pela qual lhe foi infligida severa penalidade disciplinar', os verbos 'infringir' e 'infligir' estão empregados com precisão semântica.",
+   "gabarito": "C",
+   "comentario": "Os verbos 'infringir' e 'infligir' são parônimos frequentemente cobrados em provas de concursos públicos pela semelhança gráfica e fônica aliada a significados distintos. 'Infringir' significa transgredir, violar, desrespeitar uma norma, lei ou regulamento (sinônimo de 'desobedecer'). Já 'infligir' significa aplicar, impor uma pena, castigo, derrota ou sofrimento a alguém. No contexto apresentado, o servidor desrespeitou um dispositivo regulamentar — portanto, 'infringiu' a norma — e, como consequência jurídica, sofreu a imposição de uma sanção — portanto, foi-lhe 'infligida' uma penalidade. A troca entre esses dois vocábulos constituiria erro semântico grave. A precisão lexical observada no enunciado torna o item inteiramente correto.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G015",
+   "assunto": "Tipologia Textual",
+   "tema": "Dissertação Argumentativa vs. Expositiva",
+   "tipo": "ce",
+   "enunciado": "Um texto cujo propósito comunicativo predominante seja apresentar conceitos técnicos, definições legais e etapas de um procedimento administrativo, sem defender uma tese pessoal ou buscar persuadir o leitor, classifica-se como predominantemente dissertativo-expositivo.",
+   "gabarito": "C",
+   "comentario": "A tipologia textual dissertativa subdivide-se em duas modalidades principais: a dissertação expositiva e a dissertação argumentativa. Na dissertação expositiva, o autor tem como objetivo central informar, explicar, conceituar ou esclarecer um tema ao leitor de maneira objetiva e imparcial, abstendo-se de defender um ponto de vista controverso ou de tentar convencer o interlocutor. É a modalidade típica de manuais técnicos, verbetes enciclopédicos, editais e textos didáticos. Já na dissertação argumentativa, embora também haja exposição de ideias, o foco recai sobre a defesa de uma tese mediante argumentos, contra-argumentos e estratégias de persuasão. Como a situação descrita no enunciado enfatiza a apresentação de conceitos, definições e procedimentos sem defesa de tese nem intuito persuasivo, a classificação como texto predominantemente dissertativo-expositivo está exata.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G016",
+   "assunto": "Orações Reduzidas e Desenvolvimento Oracional",
+   "tema": "Orações Reduzidas e Desenvolvimento Oracional",
+   "tipo": "ce",
+   "enunciado": "No período 'Ao analisar os dados financeiros, o auditor identificou inconsistências graves', a oração destacada 'Ao analisar os dados financeiros' equivale semanticamente a uma oração subordinada adverbial condicional desenvolvida.",
+   "gabarito": "E",
+   "comentario": "A oração 'Ao analisar os dados financeiros' é uma oração subordinada adverbial reduzida de infinitivo, introduzida pela combinação da preposição 'a' com o artigo 'o' ('ao' + infinitivo). Na língua portuguesa, a estrutura 'ao + infinitivo' expressa, por excelência, uma circunstância de tempo (equivalente a 'quando analisou os dados financeiros' ou 'no momento em que analisava os dados financeiros'), tratando-se, portanto, de uma oração subordinada adverbial temporal, e não condicional. Para que tivesse valor condicional, seria necessário o emprego de estruturas como 'Caso analisasse...', 'Se analisasse...' ou, na forma reduzida, construções sem o marcador temporal 'ao' em contextos hipotéticos, como 'A analisar os dados com rigor, descobriria falhas'. A banca Cebraspe explora com frequência a conversão de orações reduzidas em desenvolvidas para testar a percepção do valor circunstancial exato.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G017",
+   "assunto": "Redação Oficial",
+   "tema": "Pronomes de Tratamento e Concordância",
+   "tipo": "ce",
+   "enunciado": "Conforme o Manual de Redação da Presidência da República, ao se dirigir a um Ministro de Estado ou a um Juiz de Direito, deve-se empregar o pronome de tratamento 'Vossa Excelência', flexionando-se o verbo na terceira pessoa do singular e os adjetivos conforme o sexo da pessoa a quem se dirige.",
+   "gabarito": "C",
+   "comentario": "De acordo com o Manual de Redação da Presidência da República — referência oficial adotada pela banca Cebraspe em questões de correspondência oficial —, o pronome de tratamento 'Vossa Excelência' é empregado para altas autoridades dos Poderes Executivo, Legislativo e Judiciário, incluindo Ministros de Estado, Governadores, Senadores, Deputados e Magistrados. Embora os pronomes de tratamento se refiram à segunda pessoa do discurso (a pessoa com quem se fala), a concordância gramatical exige que o verbo e os pronomes possessivos sejam flexionados na terceira pessoa ('Vossa Excelência apresentou seu parecer', e não 'apresentastes vosso parecer'). Quanto à concordância nominal de gênero, os adjetivos ligados ao pronome de tratamento concordam com o sexo biológico ou identidade da autoridade destinatária ('Vossa Excelência está atenta', se mulher; 'atento', se homem). O item descreve corretamente todas essas regras.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G018",
+   "assunto": "Redação Oficial",
+   "tema": "Fechos para Comunicações",
+   "tipo": "ce",
+   "enunciado": "Segundo as normas vigentes de redação oficial, o fecho 'Respeitosamente' deve ser utilizado nas comunicações enviadas a autoridades de hierarquia superior à do remetente, enquanto 'Atenciosamente' destina-se a autoridades de mesma hierarquia ou de hierarquia inferior.",
+   "gabarito": "C",
+   "comentario": "O Manual de Redação da Presidência da República padronizou os fechos das comunicações oficiais com o objetivo de simplificar a linguagem administrativa e eliminar fórmulas arcaicas de cortesia (como 'Aproveito a oportunidade para renovar protestos de elevada estima e distinta consideração'). Atualmente, existem apenas dois fechos oficiais admitidos: 'Respeitosamente', empregado quando o destinatário ocupa cargo de hierarquia superior à do remetente; e 'Atenciosamente', empregado quando o destinatário possui hierarquia igual ou inferior à do remetente, bem como para particulares. A única exceção tradicionalmente ressalvada no manual refere-se às comunicações dirigidas a autoridades estrangeiras, que seguem as normas próprias do cerimonial diplomático. A distinção apresentada no item reproduz fielmente a norma oficial.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G019",
+   "assunto": "Funções do Vocábulo 'Se'",
+   "tema": "Partícula Expletiva vs. Conjunção",
+   "tipo": "ce",
+   "enunciado": "Na frase 'Os prazos venceram-se sem que houvesse manifestação formal dos interessados', o vocábulo 'se' desempenha a função de partícula apassivadora, pois o verbo 'vencer' está empregado como transitivo direto.",
+   "gabarito": "E",
+   "comentario": "Na construção 'Os prazos venceram-se', o verbo 'vencer' não tem sentido de 'derrotar alguém', mas sim de 'expirar, terminar o prazo de validade'. Nessa acepção, o verbo é intransitivo (ou pronominal), e o sujeito 'Os prazos' não é um paciente que sofre a ação de um agente externo indeterminado, mas o próprio ser que passa pelo processo de expiração (como ocorre em 'venceu-se a dívida', 'venceram-se os prazos'). Trata-se, portanto, de verbo pronominal (ou de partícula expletiva/de realce integrante do verbo em uso intransitivo), e não de voz passiva sintética com partícula apassivadora, pois não é possível transformar a frase em voz passiva analítica com agente ('os prazos foram vencidos por alguém' alteraria completamente o sentido para uma derrota). A identificação correta da transitividade verbal no contexto é essencial nas questões de sintaxe do Cebraspe.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G020",
+   "assunto": "Sintaxe do Período Simples",
+   "tema": "Predicativo do Sujeito vs. Adjunto Adverbial",
+   "tipo": "ce",
+   "enunciado": "No enunciado 'Os peritos chegaram exaustos ao local do exame após dez horas de deslocamento', o termo 'exaustos' exerce a função sintática de adjunto adverbial de modo, modificando o verbo 'chegar'.",
+   "gabarito": "E",
+   "comentario": "O termo 'exaustos' é um adjetivo que se refere diretamente ao substantivo 'Os peritos' (sujeito da oração), atribuindo-lhe um estado transitório no momento da chegada, razão pela qual concorda com ele em gênero e número (masculino plural). Sintaticamente, trata-se de um predicativo do sujeito em um predicado verbo-nominal — o verbo 'chegar' é intransitivo e indica ação/deslocamento, enquanto 'exaustos' expressa estado atribuído ao sujeito. O adjunto adverbial de modo é sempre representado por advérbio ou locução adverbial, que são invariáveis (como em 'chegaram rapidamente' ou 'chegaram com exaustão'). A flexão de número e gênero do adjetivo 'exaustos' denuncia imediatamente sua natureza predicativa, descartando a função adverbial.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G021",
+   "assunto": "Emprego de Preposições e Paralelismo Sintático",
+   "tema": "Emprego de Preposições e Paralelismo Sintático",
+   "tipo": "ce",
+   "enunciado": "Na frase 'O plano estratégico visa não apenas à redução de custos, mas também a melhoria da qualidade do atendimento', verifica-se plena observância ao paralelismo sintático e às regras de crase.",
+   "gabarito": "E",
+   "comentario": "Há uma dupla falha na construção apresentada: quebra de paralelismo sintático e erro no emprego da crase. O verbo 'visar', no sentido de 'ter por objetivo', rege a preposição 'a', que foi corretamente contraída com o artigo definido feminino 'a' no primeiro termo coordenado ('visa não apenas à redução de custos'). Contudo, na segunda parte da estrutura correlativa ('mas também a melhoria'), omitiu-se a preposição 'a' exigida pelo mesmo verbo 'visar' — ou omitiu-se o acento grave indicativo da crase ('à melhoria'). Em estruturas coordenadas por 'não apenas... mas também', o paralelismo sintático exige que ambos os complementos recebam o mesmo tratamento preposicional: ou se mantém a preposição e o artigo em ambos ('à redução... à melhoria'), ou se suprime o artigo em ambos se for possível, o que aqui não evita o 'à' diante de substantivos determinados. Assim, a ausência do acento grave em 'à melhoria' torna o período incorreto.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G022",
+   "assunto": "Uso de 'Onde' e 'Aonde'",
+   "tema": "Uso de 'Onde' e 'Aonde'",
+   "tipo": "ce",
+   "enunciado": "No trecho 'A unidade onde foram armazenados os equipamentos de informática fica próxima ao setor aonde serão encaminhados os novos servidores', os vocábulos 'onde' e 'aonde' estão corretamente empregados.",
+   "gabarito": "C",
+   "comentario": "A norma-padrão estabelece uma distinção clara entre 'onde' e 'aonde' com base na regência do verbo a que se vinculam e na noção de lugar físico. O advérbio ou pronome relativo 'onde' deve ser utilizado com verbos que indicam permanência ou estado estático em um lugar (regidos pela preposição 'em'), como ocorre em 'foram armazenados [na] unidade'. Já 'aonde' resulta da combinação da preposição 'a' com 'onde', sendo exigido por verbos que indicam movimento, deslocamento ou destino (regidos pela preposição 'a'), como 'serão encaminhados [ao] setor'. Além disso, ambos retomam substantivos que designam lugares físicos reais ('unidade' e 'setor'), não tendo sido empregados indevidamente para retomar ideias abstratas, situações ou momentos temporais — erro muito comum que a banca Cebraspe costuma explorar.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G023",
+   "assunto": "Pontuação",
+   "tema": "Vírgula Antes da Conjunção 'E'",
+   "tipo": "ce",
+   "enunciado": "No período 'A testemunha prestou depoimento detalhado sobre os fatos, e o magistrado determinou a imediata juntada do termo aos autos', a vírgula antes da conjunção 'e' é facultativa, podendo ser suprimida sem prejuízo à correção gramatical.",
+   "gabarito": "C",
+   "comentario": "Quando a conjunção coordenativa aditiva 'e' une orações com sujeitos distintos — no exemplo, a primeira oração tem como sujeito 'A testemunha', e a segunda tem como sujeito 'o magistrado' —, a gramática normativa recomenda o emprego da vírgula antes do 'e' para dar maior clareza à separação entre os sujeitos, mas considera essa pontuação facultativa (ou estilística, segundo a maioria dos gramáticos modernos e o padrão adotado pela banca Cebraspe). Portanto, tanto a manutenção da vírgula quanto a sua supressão preservam a correção gramatical do período. É importante distinguir esse caso daquele em que a vírgula antes do 'e' é obrigatória (como quando a conjunção assume valor adversativo equivalente a 'mas', ou quando há polissíndeto) e do caso em que o sujeito é o mesmo nas duas orações, hipótese em que a vírgula antes do 'e' aditivo é, em regra, evitada.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G024",
+   "assunto": "Formação de Palavras",
+   "tema": "Derivação Parassintética vs. Prefixal e Sufixal",
+   "tipo": "ce",
+   "enunciado": "As palavras 'entristecer' e 'deslealdade' são formadas pelo mesmo processo de derivação, denominado derivação parassintética, visto que ambas possuem prefixo e sufixo agregados ao radical.",
+   "gabarito": "E",
+   "comentario": "Embora ambas as palavras apresentem um prefixo e um sufixo unidos a um radical, os processos de formação são distintos. Na derivação parassintética (ou parassíntese), o prefixo e o sufixo são anexados simultaneamente ao radical, de modo que a retirada de qualquer um deles produz uma palavra inexistente na língua portuguesa. É o que ocorre com 'entristecer' (radical 'trist-'): não existem as formas 'entriste' nem 'tristecer', comprovando a parassíntese. Já em 'deslealdade' (radical 'leal'), ocorre derivação prefixal e sufixal, pois o acréscimo dos afixos não é necessariamente simultâneo: existem na língua tanto a forma prefixada 'desleal' quanto a forma sufixada 'lealdade'. Esse teste de existência autônoma das formas intermediárias é o critério seguro para diferenciar os dois processos morfológicos.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G025",
+   "assunto": "Pressupostos e Subentendidos na Interpretação Textual",
+   "tema": "Pressupostos e Subentendidos na Interpretação Textual",
+   "tipo": "ce",
+   "enunciado": "Na afirmação 'O órgão público finalmente concluiu a digitalização do seu acervo documental', o advérbio 'finalmente' permite inferir o pressuposto de que havia uma expectativa anterior de conclusão do processo ou que ele levou tempo considerável para ser finalizado.",
+   "gabarito": "C",
+   "comentario": "Na análise semântico-pragmática do texto, os pressupostos são informações implícitas que decorrem logicamente de determinadas marcas linguísticas presentes na superfície textual (como advérbios, verbos de mudança de estado e adjetivos), não podendo ser negadas sem contradição. O advérbio 'finalmente' funciona como um clássico marcador de pressuposição: ao declarar que algo 'finalmente' aconteceu, o enunciador pressupõe de forma inequívoca que o processo se estendeu por um período percebido como longo, demorado ou aguardado com expectativa. Diferentemente dos subentendidos — que são insinuações contextuais de responsabilidade do ouvinte/leitor —, o pressuposto está ancorado no próprio significado lexical do termo utilizado. A banca Cebraspe cobra com frequência a identificação de inferências e pressupostos a partir de modificadores adverbiais.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G026",
+   "assunto": "Regência e Emprego de 'Cujo' com Preposição",
+   "tema": "Regência e Emprego de 'Cujo' com Preposição",
+   "tipo": "ce",
+   "enunciado": "No período 'O decreto, cuja validade o tribunal questionou na sessão de ontem, permanece em vigor até o julgamento definitivo', a ausência de preposição antes de 'cuja' está incorreta, pois o verbo 'questionar' exige a preposição 'de'.",
+   "gabarito": "E",
+   "comentario": "O emprego da preposição antes do pronome relativo 'cujo' (ou de qualquer outro pronome relativo) depende exclusivamente da regência do verbo ou do nome presente na oração subordinada adjetiva que ele introduz. Na oração adjetiva 'o tribunal questionou [a validade do decreto]', o verbo 'questionar' é transitivo direto (quem questiona, questiona algo). O objeto direto do verbo 'questionar' é exatamente 'cuja validade'. Como o verbo 'questionar' não rege preposição 'de' nem qualquer outra preposição, não há motivo sintático para antepor preposição a 'cuja'. A inserção da preposição 'de' ('de cuja validade') tornaria a frase incorreta. A preposição só seria obrigatória se o verbo da oração adjetiva a exigisse, como ocorreria com o verbo 'duvidar' ('de cuja validade o tribunal duvidou').",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G027",
+   "assunto": "Concordância Verbal",
+   "tema": "Sujeito Oracional",
+   "tipo": "ce",
+   "enunciado": "Na frase 'Falta ainda definir os critérios objetivos de avaliação e publicar o edital retificador', o verbo 'faltar' deve permanecer obrigatoriamente na terceira pessoa do singular.",
+   "gabarito": "C",
+   "comentario": "Quando o sujeito de uma oração é constituído por uma ou mais orações — o chamado sujeito oracional —, a regra da norma-padrão determina que o verbo da oração principal fique obrigatoriamente na terceira pessoa do singular. No exemplo apresentado, o que falta não são 'os critérios' nem 'o edital' isoladamente, mas sim as ações expressas pelas duas orações reduzidas de infinitivo coordenadas entre si: 'definir os critérios objetivos de avaliação' e 'publicar o edital retificador'. Embora haja duas orações coordenadas exercendo juntas a função de sujeito composto oracional, a concordância com sujeitos oracionais (mesmo quando coordenados) faz-se no singular: 'Falta ainda [isso]'. Flexionar o verbo no plural ('Faltam ainda definir...') configuraria erro de concordância verbal, pois os substantivos no plural são objetos diretos dos infinitivos 'definir' e 'publicar', e não sujeitos de 'faltar'.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G028",
+   "assunto": "Emprego de 'Há' e 'A' na Indicação de Tempo",
+   "tema": "Emprego de 'Há' e 'A' na Indicação de Tempo",
+   "tipo": "ce",
+   "enunciado": "Na frase 'O concurso foi homologado há dois anos, mas as nomeações ocorrerão daqui a seis meses', as formas 'há' e 'a' estão empregadas em estrita conformidade com a norma-padrão.",
+   "gabarito": "C",
+   "comentario": "Na expressão de noções temporais, o verbo 'haver' (impessoal, portanto invariável na terceira pessoa do singular) é utilizado para indicar tempo decorrido no passado, equivalendo a 'faz' ('há dois anos' = faz dois anos). Por outro lado, a preposição 'a' é empregada para indicar tempo futuro ou distância espacial a ser percorrida ('daqui a seis meses'). Um erro frequente combatido pela gramática normativa é a redundância de usar 'há dois anos atrás' (visto que 'há' já indica passado, tornando 'atrás' pleonástico) ou o uso de 'há' para tempo futuro ('daqui há seis meses'). Na frase proposta, ambos os empregos respeitam rigorosamente o valor temporal de passado ('há dois anos') e de futuro ('daqui a seis meses'), razão pela qual o item está correto.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G029",
+   "assunto": "Figuras de Linguagem e Coerência Textual",
+   "tema": "Zeugma e Elipse",
+   "tipo": "ce",
+   "enunciado": "No enunciado 'A primeira comissão analisou os aspectos formais do projeto; a segunda, os aspectos financeiros', verifica-se a ocorrência de elipse por zeugma, recurso coesivo que evita a repetição desnecessária do verbo 'analisar' sem comprometer a clareza.",
+   "gabarito": "C",
+   "comentario": "A elipse é a omissão de um termo facilmente identificável pelo contexto ou pela estrutura sintática da frase. Quando o termo omitido já foi mencionado explicitamente em uma oração anterior do mesmo período ou do texto próximo, dá-se o nome específico de zeugma. No período analisado, o verbo 'analisou' aparece explícito na primeira oração ('A primeira comissão analisou...') e é suprimido na segunda oração ('a segunda [analisou], os aspectos financeiros'), sendo essa omissão devidamente sinalizada pela vírgula vicária após 'a segunda'. O zeugma atua como importante mecanismo de coesão por elipse, conferindo concisão, elegância e fluidez ao texto sem qualquer prejuízo à clareza ou à correção gramatical.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G030",
+   "assunto": "Reescrita e Vozes",
+   "tema": "Equivalência de Sentido com Pronome 'Lhe'",
+   "tipo": "ce",
+   "enunciado": "Na frase 'O relator entregou o processo ao presidente da mesa', a substituição de 'ao presidente da mesa' por 'lhe' resulta em 'O relator entregou-lhe o processo', mantendo o sentido e a correção gramatical.",
+   "gabarito": "C",
+   "comentario": "O verbo 'entregar', nesse contexto, é bitransitivo (transitivo direto e indireto): quem entrega, entrega algo (objeto direto: 'o processo') a alguém (objeto indireto: 'ao presidente da mesa'). Os pronomes pessoais oblíquos átonos 'lhe' e 'lhes' exercem tipicamente a função sintática de objeto indireto, substituindo termos preposicionados que representam pessoas ou entidades personificadas (regidos pela preposição 'a' ou 'para'). Como não há nenhum fator de atração proclítica antes do verbo 'entregou' (o sujeito é um substantivo determinado, 'O relator'), a colocação pronominal enclítica ('entregou-lhe') está perfeitamente correta — embora a próclise também fosse admitida com sujeito explícito não atrativo. Assim, 'O relator entregou-lhe o processo' preserva integralmente o sentido original e a correção gramatical.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  }
+ ]
+}

@@ -1,0 +1,605 @@
+{
+ "especialidade": "Direito Penal",
+ "questoes": [
+  {
+   "id": "QDM-PCTO26-DP-023",
+   "assunto": "Apropriação indébita",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A apropriação indébita pressupõe que o agente tenha inicialmente posse ou detenção de coisa alheia móvel e passe posteriormente a comportar-se como seu dono, verificadas as demais condições do tipo.",
+   "gabarito": "C",
+   "comentario": "O art. 168 do Código Penal descreve a apropriação de coisa alheia móvel de que o agente tem posse ou detenção. A figura diferencia-se do furto porque, na apropriação indébita, a relação material inicial do agente com o bem não decorre da subtração típica. O ilícito caracteriza-se pela inversão da atitude possessória, isto é, pela atuação incompatível com a obrigação de reconhecer a titularidade de outrem. Não se deve confundir, contudo, simples inadimplemento contratual, atraso na devolução ou disputa civil de boa-fé com crime automaticamente consumado. É necessário demonstrar o dolo de apropriação, à luz das circunstâncias e do conjunto probatório. Se desde o início houve fraude determinante para a entrega voluntária do patrimônio, pode surgir discussão sobre estelionato, conforme os elementos do caso. O delito protege o patrimônio e pressupõe coisa alheia móvel, não qualquer obrigação de natureza civil. Em prova, a mudança superveniente da relação com a coisa é ponto-chave. A assertiva apresenta essa distinção de maneira adequada, condicionando a responsabilização aos demais requisitos legais. A relação possessória inicial, a obrigação de devolução e o comportamento posterior devem ser examinados conjuntamente para evitar a criminalização automática de controvérsias negociais sem dolo típico.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-007",
+   "assunto": "Extraterritorialidade",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A aplicação da lei penal brasileira ao crime de genocídio cometido no exterior por agente brasileiro ou domiciliado no Brasil integra hipótese de extraterritorialidade incondicionada prevista no Código Penal.",
+   "gabarito": "C",
+   "comentario": "O art. 7º, I, alínea d, do Código Penal prevê a incidência da lei brasileira sobre o genocídio cometido no estrangeiro quando o agente for brasileiro ou domiciliado no Brasil. Trata-se de uma das hipóteses tradicionalmente classificadas como extraterritorialidade incondicionada, pois não está subordinada ao conjunto de requisitos cumulativos do § 2º, aplicável aos crimes enumerados no inciso II. Entre as demais hipóteses do inciso I estão determinados crimes contra interesses fundamentais do Estado brasileiro, conforme a descrição legal. Não se deve estender a regra indistintamente a todo delito cometido no exterior por brasileiro; para delitos comuns, outras hipóteses e condições podem incidir. A disciplina do § 1º prevê responsabilização segundo a lei brasileira mesmo diante de absolvição ou condenação estrangeira nas hipóteses do inciso I, devendo ser considerada também a regra do art. 8º sobre pena cumprida no estrangeiro. A verificação dos elementos do delito e de suas condições legais permanece indispensável. A expressão incondicionada, portanto, refere-se à dispensa dos requisitos específicos do § 2º, não à inexistência de pressupostos legais do crime. Nos crimes do inciso II, o ingresso do agente no Brasil integra o conjunto de condições legais, mas essa exigência não pode ser transportada automaticamente ao inciso I.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-026",
+   "assunto": "Falsidade material e ideológica",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A falsidade ideológica pressupõe necessariamente alteração física de documento preexistente, sendo incompatível com documento formalmente autêntico cujo conteúdo contenha declaração falsa juridicamente relevante.",
+   "gabarito": "E",
+   "comentario": "A falsidade ideológica do art. 299 do Código Penal incide sobre o conteúdo de documento público ou particular nas modalidades descritas pelo tipo, como omitir declaração que deveria constar ou inserir informação falsa ou diversa da devida, com finalidade especial ali prevista. O documento pode ser materialmente autêntico e ainda conter declaração ideologicamente falsa. A falsidade material, tratada em tipos como os arts. 297 e 298, refere-se à fabricação ou alteração da autenticidade material do documento. Assim, uma perícia documentoscópica pode examinar integridade e elementos físicos, mas a identificação de falsidade ideológica pode depender de confronto com outras informações e documentos. Nem toda inexatidão documental constitui crime: são necessários relevância jurídica, dolo e finalidade típica quando prevista. É importante distinguir a autenticidade do suporte, a autoria formal e a veracidade do conteúdo. O enunciado confunde as modalidades ao exigir intervenção física no documento para caracterizar falsidade ideológica. Essa intervenção é característica mais diretamente associada à falsidade material, não requisito necessário do delito do art. 299. A comprovação da autenticidade gráfica de uma assinatura, por exemplo, não prova necessariamente que o conteúdo assinado corresponda à realidade, pois são questões periciais e probatórias diferentes.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-009",
+   "assunto": "Omissão imprópria",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Uma pessoa que assumiu a responsabilidade de impedir determinado resultado pode ocupar posição de garantidora, desde que, nas circunstâncias concretas, devesse e pudesse agir para evitá-lo.",
+   "gabarito": "C",
+   "comentario": "O art. 13, § 2º, do Código Penal torna a omissão penalmente relevante quando o omitente devia e podia agir para evitar o resultado. O dever de agir pode decorrer de obrigação legal de cuidado, proteção ou vigilância, de assunção da responsabilidade de impedir o resultado ou de comportamento anterior que criou risco de sua ocorrência. Essas situações embasam os crimes omissivos impróprios ou comissivos por omissão, em que o resultado pode ser imputado ao garantidor que deixa de atuar. A mera possibilidade abstrata de prestar auxílio não transforma toda pessoa em garantidora de qualquer resultado. É necessário demonstrar o dever jurídico concreto, a capacidade de ação e os demais elementos da imputação, inclusive dolo ou culpa quando exigidos pelo tipo. Os crimes omissivos próprios, como determinadas infrações que descrevem diretamente a abstenção proibida, têm estrutura distinta. Também não se deve presumir responsabilidade penal objetiva por uma função profissional: a atribuição depende das circunstâncias e dos requisitos legais. A hipótese de assunção de responsabilidade está expressamente prevista no art. 13, § 2º, alínea b. A posição de garantidor deve ser demonstrada concretamente, inclusive quanto ao âmbito de proteção assumido; obrigações amplas de cuidado não autorizam imputação indiscriminada de resultados evitáveis em abstrato.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-012",
+   "assunto": "Tentativa",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A mera realização de atos preparatórios, sem início de execução do tipo penal, é suficiente para configurar tentativa punível de qualquer crime doloso.",
+   "gabarito": "E",
+   "comentario": "A tentativa, nos termos do art. 14, II, do Código Penal, pressupõe início de execução e ausência de consumação por circunstâncias alheias à vontade do agente. A mera intenção ou preparação não basta, como regra, para configurar tentativa do delito pretendido. Isso não significa que todo ato preparatório seja penalmente irrelevante: o legislador pode tipificar autonomamente determinadas condutas, e o comportamento preparatório pode constituir outra infração, desde que preenchidos seus elementos. A fronteira entre preparação e execução demanda análise do tipo e das circunstâncias, havendo discussão doutrinária sobre critérios de identificação dos atos executórios. A consumação ocorre quando estão reunidos todos os elementos da definição legal do crime, e a tentativa normalmente acarreta diminuição de pena segundo o art. 14, parágrafo único, salvo previsão diversa. Nem todo crime admite tentativa, a exemplo de diversas infrações unissubsistentes e dos delitos culposos em sua configuração ordinária. A palavra “qualquer” agrava a incorreção. O item diverge da exigência legal de início da execução. A tentativa exige também o dolo pertinente ao crime pretendido. A simples existência de ato perigoso não permite presumir que o agente estivesse executando determinado tipo penal.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-002",
+   "assunto": "Lei penal benéfica",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A lei penal posterior que reduz a pena de determinado delito somente beneficia condenados cujo processo ainda esteja pendente de julgamento, em respeito à coisa julgada.",
+   "gabarito": "E",
+   "comentario": "O art. 2º, parágrafo único, do Código Penal estabelece aplicação retroativa da lei posterior que favoreça o agente, inclusive quando a condenação já transitou em julgado. A garantia tem fundamento constitucional no art. 5º, XL, que admite retroatividade da lei penal em benefício do réu. A coisa julgada não bloqueia essa consequência favorável expressamente prevista. O benefício pode consistir em redução de pena, modificação de elementos do tipo, ampliação de uma causa de exclusão ou outra alteração substancialmente mais vantajosa. Na fase de execução, a apreciação da aplicação da lei mais benigna compete, em regra, ao juízo da execução, conforme entendimento consolidado e disciplina da legislação de execução penal. É necessário comparar os regimes efetivamente aplicáveis ao caso, evitando selecionar fragmentos incompatíveis para criar uma terceira lei não editada pelo legislador. Não se deve confundir redução de pena com abolitio criminis, hipótese na qual a conduta deixa de ser considerada criminosa e cessam os efeitos penais da condenação. O item restringe indevidamente uma garantia que subsiste após o trânsito em julgado. Em regra, a operação de comparação exige considerar a situação concreta do condenado, pois determinada mudança pode beneficiar alguns agentes e não alterar o regime de outros.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado; Brasil — Constituição Federal de 1988, texto compilado; STF — Súmula nº 611, aplicação de lei penal mais benéfica após o trânsito em julgado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-010",
+   "assunto": "Dolo eventual",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "No dolo eventual, o agente prevê o resultado lesivo, mas confia sinceramente em que ele não ocorrerá, sendo essa a característica que o diferencia da culpa consciente.",
+   "gabarito": "E",
+   "comentario": "O art. 18, I, do Código Penal define crime doloso tanto na hipótese em que o agente quer o resultado quanto quando assume o risco de produzi-lo. No dolo eventual, não é necessário que o resultado seja a finalidade direta da conduta, mas deve existir a assunção do risco exigida pelo tipo. Na culpa consciente, o agente também representa a possibilidade do resultado, porém confia em sua não ocorrência, embora viole dever objetivo de cuidado. A assertiva descreve a culpa consciente e a atribui ao dolo eventual. A distinção não pode ser feita apenas pela gravidade do resultado ou pelo grau abstrato de perigo da ação; depende da avaliação das circunstâncias e da atitude subjetiva juridicamente inferível do agente. Não se deve presumir dolo eventual automaticamente em toda conduta arriscada. Já na culpa inconsciente, o resultado não é concretamente previsto, embora seja objetivamente previsível e presentes os demais requisitos da culpa. A punição por modalidade culposa exige previsão legal, ressalvada a regra geral do parágrafo único do art. 18. A pegadinha consiste justamente em inverter os elementos subjetivos das duas categorias. A distinção é especialmente relevante quando a infração possui previsão culposa e a acusação pretende aplicar modalidade dolosa mais grave; a mera previsibilidade não resolve a classificação.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-015",
+   "assunto": "Ilicitude e estado de necessidade",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "O estado de necessidade pressupõe perigo atual a direito próprio ou alheio, que não tenha sido voluntariamente provocado pelo agente e que não pudesse ser evitado de outro modo, observados os demais requisitos legais.",
+   "gabarito": "C",
+   "comentario": "O estado de necessidade é causa de exclusão da ilicitude prevista no art. 23, I, e detalhada no art. 24 do Código Penal. O instituto pressupõe situação de perigo atual, falta de provocação voluntária pelo agente, inexistência de alternativa para evitar o perigo e proteção de direito próprio ou alheio cujo sacrifício não seria razoável exigir nas circunstâncias. A legislação ainda restringe a alegação por quem tinha dever legal de enfrentar o perigo e prevê possibilidade de redução de pena quando era razoável exigir o sacrifício do direito ameaçado, nos termos do § 2º. Não se trata de autorização genérica para descumprir normas diante de qualquer dificuldade pessoal. Deve-se examinar a necessidade da conduta e a ponderação concreta dos interesses, além dos elementos subjetivos exigidos. A legítima defesa, embora também exclua a ilicitude, refere-se à reação moderada contra agressão injusta atual ou iminente, não simplesmente a situação de perigo. A formulação apresentada reproduz os requisitos centrais do estado de necessidade sem dispensar as demais condições e limitações legais. A proteção de direito alheio também é admitida; a causa justificante não se restringe a salvar interesse próprio, ao contrário do que pressupõem algumas afirmações de prova.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-006",
+   "assunto": "Territorialidade",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A regra brasileira de territorialidade impede em qualquer hipótese a incidência de tratados e regras de direito internacional na aplicação da legislação penal a fatos ocorridos no território nacional.",
+   "gabarito": "E",
+   "comentario": "A territorialidade adotada pelo art. 5º do Código Penal é atenuada ou temperada. A lei brasileira aplica-se, como regra, ao crime cometido no território nacional, ressalvadas convenções, tratados e regras de direito internacional. Essa ressalva impede que se qualifique o sistema como absolutamente territorial. A disciplina também estabelece hipóteses em que embarcações e aeronaves brasileiras são consideradas extensão do território para efeitos penais, conforme sua natureza e localização. Por outro lado, crimes praticados fora do território podem, em casos legalmente definidos, sujeitar-se à lei brasileira por extraterritorialidade. A incidência de determinado tratado não decorre de mera alegação do agente; depende da situação concreta e das regras internacionais e internas pertinentes. Para fins de concurso, é importante distinguir territorialidade, que constitui a regra geral do art. 5º, de extraterritorialidade, prevista no art. 7º. Também se deve separar jurisdição penal de competência territorial entre juízos nacionais. O erro está no caráter absoluto do enunciado, incompatível com a ressalva expressamente prevista no caput do art. 5º. A expressão “território por extensão” deve ser aplicada nos limites dos parágrafos do art. 5º, não a todo veículo brasileiro situado no exterior indistintamente.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-019",
+   "assunto": "Lesão corporal seguida de morte",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A lesão corporal seguida de morte exige que o agente não queira o resultado morte nem assuma o risco de produzi-lo, constituindo figura paradigmática de crime preterdoloso.",
+   "gabarito": "C",
+   "comentario": "O art. 129, § 3º, do Código Penal disciplina a lesão corporal seguida de morte. Sua configuração pressupõe dolo em relação à lesão corporal antecedente e resultado morte não querido nem assumido pelo agente. O resultado mais grave deve ser imputável ao menos culposamente, à luz do art. 19, que impede responsabilização objetiva pelo resultado agravador. O crime recebe a denominação preterdoloso porque há dolo no fato antecedente e culpa no resultado subsequente agravado. Se o agente quer a morte ou assume o risco de produzi-la, o enquadramento pode deslocar-se para homicídio doloso, conforme os elementos do caso. Quando não existe dolo sequer em relação à lesão e ocorre morte culposamente, a avaliação é diversa. A perícia médico-legal contribui para esclarecer materialidade, natureza das lesões e nexo causal, mas não determina isoladamente a modalidade subjetiva do agente. A conclusão jurídica depende do conjunto probatório. A assertiva é correta porque identifica os requisitos subjetivos que distinguem a figura preterdolosa das formas dolosas de homicídio. A morte como resultado agravador não pode ser atribuída meramente por sucessão temporal à lesão; a análise exige nexo causal e imputação subjetiva conforme regra do art. 19.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-022",
+   "assunto": "Furto e roubo",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A distinção entre furto e roubo reside exclusivamente no valor econômico do objeto subtraído, sendo o roubo reservado a bens patrimoniais de maior valor.",
+   "gabarito": "E",
+   "comentario": "Os arts. 155 e 157 do Código Penal disciplinam, respectivamente, furto e roubo. A distinção fundamental é o modo de execução, não o preço do bem. O roubo próprio envolve subtração mediante grave ameaça ou violência à pessoa, ou após redução da vítima à impossibilidade de resistência pelos meios abrangidos pelo tipo. O roubo impróprio, previsto no § 1º do art. 157, contempla violência ou grave ameaça empregada logo depois da subtração com a finalidade legal específica de assegurar impunidade ou detenção da coisa. O furto, em contraste, caracteriza-se pela subtração sem os elementos de violência ou ameaça à pessoa exigidos para o roubo. Violência dirigida exclusivamente a obstáculo patrimonial não equivale automaticamente à violência contra pessoa, embora possa repercutir em qualificações aplicáveis ao furto. O valor econômico pode ter relevância para institutos e circunstâncias penais, mas não constitui o critério exclusivo de separação entre os tipos. Em questões contextualizadas, identifique a finalidade e as circunstâncias da conduta, e não apenas o resultado patrimonial. A assertiva confunde elementos típicos com aspectos de avaliação do dano. A inexistência de lesão corporal não impede automaticamente a configuração de roubo, porque a grave ameaça pode satisfazer o elemento típico pertinente quando demonstrados os demais requisitos.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-011",
+   "assunto": "Erro de tipo",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "O erro sobre elemento constitutivo do tipo legal de crime exclui o dolo, mas pode permitir punição pela modalidade culposa, se esta existir e estiverem presentes seus requisitos.",
+   "gabarito": "C",
+   "comentario": "O art. 20, caput, do Código Penal trata do erro de tipo essencial, que recai sobre elemento integrante da descrição legal da infração. Ao incidir sobre uma circunstância indispensável à representação do fato típico, o erro exclui o dolo. Se o erro decorrer de violação de dever de cuidado e o ordenamento prever modalidade culposa para aquele crime, a responsabilização por culpa pode subsistir. Não basta, portanto, afirmar genericamente que todo erro de tipo exclui qualquer responsabilidade. A evitabilidade do erro e a existência de tipo culposo são importantes na análise. O erro de proibição, em contraste, refere-se à compreensão da ilicitude da conduta e está disciplinado no art. 21: quando inevitável, isenta de pena; se evitável, pode reduzir a sanção nos limites legais. O desconhecimento abstrato da existência da lei não se equipara automaticamente a erro de proibição inevitável. Em questões, procure identificar o objeto do equívoco: elemento do fato típico ou caráter proibido da conduta. Essa distinção determina consequências dogmáticas diferentes. A circunstância acidental, que não elimina o conhecimento dos elementos essenciais do tipo, possui tratamento diferente; a análise deve sempre indicar qual aspecto da realidade foi objeto do equívoco.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-029",
+   "assunto": "Concussão e corrupção passiva",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A exigência de vantagem indevida, em razão da função pública, distingue o núcleo típico da concussão da mera solicitação de vantagem indevida, que pode caracterizar corrupção passiva.",
+   "gabarito": "C",
+   "comentario": "A concussão está prevista no art. 316 do Código Penal e possui como núcleo exigir vantagem indevida, direta ou indiretamente, para si ou para outra pessoa, em razão da função, observadas as circunstâncias legais. A corrupção passiva, do art. 317, contempla solicitar, receber vantagem indevida ou aceitar promessa de tal vantagem, em razão da função pública. A exigência contém elemento impositivo, diferente da solicitação. A distinção não depende exclusivamente da existência de pagamento efetivo: as modalidades de exigir ou solicitar podem consumar-se com a prática do respectivo núcleo, independentemente do recebimento posterior, presentes os demais elementos. Ambas as figuras podem alcançar condutas praticadas fora do exercício imediato da função, quando relacionadas a ela, conforme a redação dos tipos. É indispensável examinar se a vantagem é indevida e se existe nexo funcional. Também não se exige que todo comportamento reprovável de agente público corresponda a esses crimes; outras infrações e ilícitos administrativos possuem requisitos próprios. A assertiva identifica corretamente a diferenciação dos verbos nucleares, ponto recorrente em concursos policiais. A oferta espontânea de vantagem por particular pode exigir análise de corrupção ativa, prevista no art. 333, que constitui tipo distinto das figuras funcionais apresentadas no enunciado.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-001",
+   "assunto": "Legalidade e anterioridade",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Uma conduta penalmente irrelevante quando praticada não pode ser punida com fundamento exclusivo em lei posterior que a tipificou, ainda que o julgamento ocorra após a entrada em vigor dessa lei.",
+   "gabarito": "C",
+   "comentario": "O princípio da legalidade penal, previsto no art. 1º do Código Penal e no art. 5º, XXXIX, da Constituição, exige lei anterior que descreva a infração e comine a pena. A anterioridade impede que o Estado puna retroativamente conduta que não constituía crime quando realizada. O princípio é também garantia de previsibilidade e limite ao poder punitivo. A lei penal mais gravosa, inclusive aquela que cria novo delito ou aumenta a sanção, não alcança fatos anteriores à sua vigência. Distinta é a lei posterior mais favorável, que pode retroagir em benefício do agente, inclusive após o trânsito em julgado, conforme art. 2º do Código Penal. A data do julgamento não altera, por si, esse regime: o marco é a prática do fato, observadas particularidades dos crimes permanentes e continuados. Costume ou analogia prejudicial não podem criar infração penal. Em concursos, deve-se distinguir legalidade, anterioridade e retroatividade benéfica, garantias complementares. A conduta descrita, sendo penalmente irrelevante à época e não havendo outro tipo aplicável, não pode ser incriminada posteriormente. A reserva legal também impede que ato administrativo crie autonomamente delito, embora normas penais em branco possam depender de complementação dentro dos limites definidos pela lei.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado; Brasil — Constituição Federal de 1988, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-004",
+   "assunto": "Tempo do crime",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Para fins de aplicação da lei penal no tempo, o Código Penal adota a teoria do resultado, considerando praticado o crime no momento em que se produz a consequência lesiva.",
+   "gabarito": "E",
+   "comentario": "O art. 4º do Código Penal adota a teoria da atividade, segundo a qual se considera praticado o crime no momento da ação ou omissão, ainda que o resultado ocorra em momento posterior. Essa opção é relevante para identificar a lei penal aplicável e avaliar aspectos pessoais do agente no momento da conduta, como a imputabilidade. Se uma ação ocorre antes da entrada em vigor de lei mais gravosa e o resultado sobrevém depois, o simples momento do resultado não justifica retroatividade prejudicial. Entretanto, crimes permanentes apresentam particularidade, pois sua consumação protrai-se no tempo e pode coexistir com alteração legislativa. A teoria do resultado considera o momento da produção da consequência típica, solução que não foi escolhida pelo art. 4º. Já quanto ao lugar do crime, o Código Penal emprega a teoria da ubiquidade, abrangendo tanto os locais da conduta quanto os do resultado efetivo ou projetado. A banca costuma intercambiar essas expressões. Memorize a distinção: tempo corresponde à atividade; lugar, à ubiquidade. A afirmação é incorreta por atribuir ao tempo a teoria do resultado. A coincidência entre ação e resultado nos crimes instantâneos mais simples pode ocultar a diferença entre teorias; a distinção torna-se clara quando a produção do resultado é posterior.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-025",
+   "assunto": "Receptação",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A receptação dolosa pode estar configurada ainda que seja desconhecido o autor da infração antecedente da qual proveio a coisa, desde que sejam demonstrados os elementos legais do delito de receptação.",
+   "gabarito": "C",
+   "comentario": "O art. 180 do Código Penal disciplina a receptação. Seu § 4º estabelece que ela pode ser punível ainda que não se conheça o autor do crime do qual proveio a coisa ou que esse autor seja isento de pena. A autonomia relativa do delito não dispensa demonstração da proveniência criminosa do objeto e dos demais elementos do tipo aplicável, inclusive o componente subjetivo. Não é indispensável, portanto, condenação anterior e definitiva de pessoa determinada pelo crime antecedente para que se examine a receptação. A origem ilícita deve ser sustentada por elementos probatórios idôneos; a simples ausência de documentação ou suspeita genérica não autoriza presunção irrestrita de dolo. O Código também contempla modalidades qualificadas e culposa, com requisitos próprios. Em investigação patrimonial, documentação de identificação e exame técnico podem contribuir para determinar a correspondência do objeto com o bem relacionado à infração anterior. O item reconhece a autonomia prevista em lei sem eliminar a necessidade de prova da materialidade e do elemento subjetivo. A ausência de identificação do autor antecedente não impede, por si, o reconhecimento do crime. A modalidade culposa não deve ser equiparada ao dolo por mera presunção; o legislador estabeleceu critérios próprios, cuja aplicação precisa ser motivada conforme o conjunto de circunstâncias.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-018",
+   "assunto": "Homicídio privilegiado",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "No homicídio praticado sob domínio de violenta emoção logo após injusta provocação da vítima, o Código Penal determina a exclusão automática da ilicitude da conduta.",
+   "gabarito": "E",
+   "comentario": "O art. 121, § 1º, do Código Penal prevê hipótese de diminuição de pena, conhecida como homicídio privilegiado, quando o agente atua impelido por motivo de relevante valor social ou moral, ou sob domínio de violenta emoção logo em seguida a injusta provocação da vítima. A situação não configura, por si só, exclusão de ilicitude. A infração continua juridicamente configurada, podendo incidir a redução prevista no dispositivo se demonstrados seus requisitos. A expressão “sob domínio” é mais exigente do que simples influência emocional, e a proximidade temporal entre provocação e conduta integra a terceira hipótese mencionada. Já a legítima defesa pressupõe agressão injusta atual ou iminente e reação moderada com meios necessários. Injusta provocação e agressão injusta não são expressões intercambiáveis. A emoção ou paixão, em regra, não exclui a imputabilidade penal, conforme art. 28, I. A questão é falsa porque confunde causa especial de diminuição de pena com causa de justificação. Em concurso, diferencie circunstâncias que alteram a pena de elementos que afastam tipicidade, ilicitude ou culpabilidade. O homicídio privilegiado integra a disciplina de pena do homicídio, de modo que não transforma o fato em conduta lícita nem equivale a perdão judicial automático.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-008",
+   "assunto": "Nexo causal",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A superveniência de causa relativamente independente que, por si só, produz o resultado típico exclui a imputação tanto desse resultado quanto de todos os atos anteriormente praticados pelo agente.",
+   "gabarito": "E",
+   "comentario": "O art. 13, § 1º, do Código Penal dispõe que a causa relativamente independente superveniente exclui a imputação quando produz por si só o resultado. Todavia, os fatos anteriores continuam imputáveis a quem os praticou, na medida em que constituam infrações ou formas tentadas puníveis. A regra evita atribuir ao agente resultado que decorreu autonomamente de uma causa posterior, mas não transforma suas condutas precedentes em juridicamente inexistentes. A causalidade integra a análise dos crimes materiais, nos quais o resultado naturalístico é elemento do tipo. O caput do art. 13 utiliza a ideia de condição sem a qual o resultado não teria ocorrido. A avaliação penal demanda ainda tipicidade subjetiva e demais pressupostos, não bastando uma relação física abstrata. Em prova, “superveniente”, “relativamente independente” e “por si só” são expressões decisivas: modificar uma delas pode alterar a solução. Se a causa posterior apenas concorre com o processo causal anterior, sem produzir autonomamente o resultado, a análise será diferente. O item erra ao estender a exclusão aos fatos anteriores, contrariando a ressalva legal. A responsabilização residual pode, conforme os elementos subjetivos e objetivos, assumir forma de tentativa ou delito autônomo; a exclusão do resultado exige reavaliação da tipicidade remanescente.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-027",
+   "assunto": "Uso de documento falso",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "O crime de uso de documento falso previsto no art. 304 do Código Penal exige efetiva utilização de documento abrangido pelas falsidades indicadas no dispositivo, não se confundindo automaticamente com sua simples posse.",
+   "gabarito": "C",
+   "comentario": "O art. 304 incrimina o uso de determinados papéis falsificados ou alterados referidos nos artigos antecedentes indicados pelo dispositivo. O núcleo típico é fazer uso: apresentar ou empregar o documento como se fosse autêntico, conforme a situação concreta. A simples posse física do documento, sem conduta de utilização, não corresponde automaticamente ao núcleo do art. 304, embora outros delitos possam ser avaliados se presentes seus requisitos. O conhecimento da falsidade integra o dolo, não sendo suficiente que a pessoa tenha sido inadvertidamente portadora de documento inautêntico. A comprovação da falsidade e a demonstração da utilização são questões relacionadas, porém distintas. Também pode haver discussão sobre absorção do uso pela falsificação quando o próprio falsificador posteriormente utiliza o documento, dependendo da relação concreta entre os fatos. Para fins de prova, o candidato deve reconhecer a especificidade do art. 304, sem concluir que toda falsidade documental, posse ou erro administrativo esteja abrangido por ele. A proposição é correta justamente por evitar essa equiparação automática. A produção de laudo indicando inautenticidade pode esclarecer materialmente o documento, mas a demonstração de que determinado agente o utilizou conscientemente exige prova de sua conduta.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-005",
+   "assunto": "Lugar do crime",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Para a definição do lugar do crime nos termos do Código Penal, consideram-se tanto o local da ação ou omissão, no todo ou em parte, quanto aquele em que o resultado ocorreu ou deveria ocorrer.",
+   "gabarito": "C",
+   "comentario": "O art. 6º do Código Penal consagra a teoria da ubiquidade, também chamada teoria mista, para determinar o lugar do crime. A infração é considerada praticada onde ocorreu a conduta, integral ou parcialmente, e também onde se produziu ou deveria produzir-se o resultado. Essa previsão é especialmente relevante em delitos com elementos distribuídos entre países, auxiliando a delimitação da incidência territorial da lei penal brasileira. O reconhecimento de múltiplos locais juridicamente relevantes não significa que a mesma infração deva ser automaticamente julgada em diversos juízos nacionais. A definição da competência territorial no processo penal segue critérios próprios estabelecidos pelo CPP, cujo art. 70 utiliza, em regra, o lugar da consumação e, no caso de tentativa, o lugar do último ato de execução. Não se deve confundir lugar do crime para aplicação da lei penal no espaço com competência processual. Outra distinção fundamental é que o tempo do crime segue a teoria da atividade, conforme art. 4º. A formulação do item corresponde ao critério material previsto no art. 6º. Em hipóteses que envolvam países diferentes, a execução parcial em território brasileiro pode ser relevante mesmo que o resultado tenha ocorrido integralmente fora dele, observadas as normas incidentes.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado; Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-030",
+   "assunto": "Prevaricação",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "O simples atraso administrativo, ainda que provocado por desorganização ou negligência, configura prevaricação independentemente da finalidade subjetiva do servidor.",
+   "gabarito": "E",
+   "comentario": "A prevaricação está descrita no art. 319 do Código Penal. O tipo exige retardar ou deixar de praticar indevidamente ato de ofício, ou praticá-lo contra disposição expressa de lei, com a finalidade de satisfazer interesse ou sentimento pessoal. Esse especial fim de agir é indispensável e distingue a infração de mero atraso, falha administrativa ou insuficiência organizacional. A negligência pode provocar responsabilização administrativa ou outras consequências jurídicas, mas não configura automaticamente prevaricação. Deve-se identificar o ato de ofício, a conduta indevida, o dolo e o objetivo pessoal previsto pela lei. O servidor que deixa de cumprir uma atividade por impedimento legítimo, insuficiência material ou interpretação justificável da norma não pode ser responsabilizado penalmente por presunção genérica. A corrupção passiva privilegiada, por sua vez, possui requisitos próprios no art. 317, § 2º, associados à influência de pedido ou pressão de outrem. Em prova, o elemento subjetivo especial costuma ser omitido para tornar a assertiva aparentemente plausível. O item erra ao dispensar precisamente a finalidade que integra a descrição legal de prevaricação. O ato de ofício deve integrar a esfera funcional relevante; não é suficiente identificar que o agente é servidor público sem estabelecer relação entre a conduta e suas atribuições.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-024",
+   "assunto": "Estelionato e furto mediante fraude",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "No estelionato, a fraude tem necessariamente a finalidade de reduzir a vigilância sobre a coisa, permitindo sua retirada sem participação dispositiva da vítima, tal como ocorre no furto mediante fraude.",
+   "gabarito": "E",
+   "comentario": "A fraude pode integrar ambos os delitos, mas normalmente desempenha funções distintas. No estelionato do art. 171 do Código Penal, o agente obtém vantagem ilícita, causando prejuízo alheio, mediante indução ou manutenção de alguém em erro por meio fraudulento. A vítima ou terceiro, enganado, realiza ato de disposição patrimonial relevante para o resultado. No furto mediante fraude, a manobra fraudulenta facilita a subtração, frequentemente reduzindo a vigilância sobre o bem; a transferência patrimonial não decorre de disposição consciente realizada pela vítima em razão do erro, no mesmo sentido do estelionato. A diferenciação exige examinar a dinâmica concreta da obtenção do bem e o papel do engano. O desenvolvimento de fraudes digitais pode levantar questões específicas de enquadramento, razão pela qual não se deve generalizar uma única solução a todos os fatos eletrônicos. A simples presença de ardil não determina isoladamente o tipo penal. No item, a função normalmente atribuída à fraude no furto foi inserida como requisito necessário do estelionato, tornando a proposição incorreta. A fraude pode ser verbal, documental ou assumir outras formas relevantes; a identificação do mecanismo patrimonial e dos elementos subjetivos é mais importante que a aparência do ardil.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-028",
+   "assunto": "Peculato",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "O peculato somente pode ter por objeto dinheiro pertencente ao Estado, razão pela qual a apropriação de bem móvel particular recebido em razão do cargo é estranha ao tipo penal.",
+   "gabarito": "E",
+   "comentario": "O art. 312 do Código Penal inclui dinheiro, valor ou qualquer outro bem móvel, público ou particular, de que o funcionário tenha posse em razão do cargo. Portanto, a titularidade privada do objeto não exclui o delito quando existe o vínculo funcional exigido. O peculato-apropriação e o peculato-desvio envolvem posse relacionada ao cargo; o § 1º disciplina situação em que o funcionário, embora não possua o bem, subtrai-o ou concorre para sua subtração valendo-se da facilidade proporcionada pela condição funcional. O crime protege a Administração Pública, além do patrimônio envolvido, motivo pelo qual a especial relação entre agente, função e bem assume papel central. A modalidade culposa possui requisitos e consequências próprios nos §§ 2º e 3º. Não se deve confundir qualquer apropriação praticada por servidor com peculato: é indispensável verificar o nexo funcional ou a facilidade vinculada à condição de funcionário, conforme a modalidade. O enunciado restringe indevidamente o objeto material a dinheiro estatal, ignorando a referência expressa do legislador a valores e bens móveis particulares. O conceito penal de funcionário público encontra-se no art. 327 do Código Penal e possui alcance próprio, não coincidente necessariamente com a denominação administrativa do cargo.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-016",
+   "assunto": "Legítima defesa",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A legítima defesa admite reação ilimitada quando demonstrada a existência de agressão injusta, pois a proporcionalidade e a moderação não integram seus requisitos legais.",
+   "gabarito": "E",
+   "comentario": "O art. 25 do Código Penal define a legítima defesa mediante reação a agressão injusta, atual ou iminente, dirigida a direito próprio ou de terceiro, com utilização moderada dos meios necessários. A existência de agressão injusta, portanto, não concede autorização ilimitada de reação. A análise da necessidade considera os meios disponíveis e a intensidade da agressão; a moderação refere-se ao uso adequado desses meios nas circunstâncias. Essa avaliação não deve ser reduzida a uma comparação matemática abstrata de forças ou instrumentos, mas tampouco pode afastar os limites legais. Uma agressão já encerrada, sem risco atual ou iminente, não autoriza represália sob esse fundamento. O art. 23, parágrafo único, prevê responsabilidade pelo excesso doloso ou culposo nas causas de justificação, conforme o caso. Legitima defesa protege direitos contra agressão injusta, enquanto estado de necessidade envolve perigo atual com os requisitos próprios do art. 24. Para concursos, a expressão “uso moderado dos meios necessários” constitui elemento central do conceito. A afirmação é falsa por suprimi-lo e atribuir à excludente alcance absoluto. A legítima defesa putativa envolve erro sobre circunstâncias justificantes e demanda análise distinta da justificação real, não devendo ser equiparada automaticamente à legítima defesa efetivamente configurada.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-021",
+   "assunto": "Furto de energia",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Para fins do crime de furto, o Código Penal equipara à coisa móvel a energia elétrica ou outra energia que possua valor econômico.",
+   "gabarito": "C",
+   "comentario": "A equiparação consta expressamente do art. 155, § 3º, do Código Penal. Em sua estrutura clássica, o furto consiste na subtração, para si ou para outrem, de coisa alheia móvel. A energia não é objeto material corpóreo convencional, mas o legislador conferiu tratamento penal equivalente à coisa móvel quando apresenta valor econômico. Trata-se de ampliação expressamente prevista em lei, e não de analogia prejudicial ao acusado. A configuração do delito requer os demais elementos do tipo, inclusive a subtração de bem alheio e o elemento subjetivo correspondente. É importante não concluir que toda irregularidade em relação ao fornecimento de energia constitui automaticamente furto; a qualificação depende de fatos, do mecanismo empregado e das circunstâncias jurídicas. A distinção entre furto, estelionato e outras infrações patrimoniais também pode ser relevante. Permanece indispensável demonstrar materialidade por elementos técnicos quando a infração deixa vestígios. O enunciado está correto por se limitar à equiparação legal e não presumir crime em toda situação de inadimplemento ou conflito envolvendo consumo de energia. Quando o bem subtraído possui natureza incomum, o intérprete deve distinguir equiparação expressa estabelecida pelo legislador de tentativa de ampliar o tipo mediante analogia desfavorável.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-003",
+   "assunto": "Leis excepcionais e temporárias",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A lei penal temporária pode continuar incidindo sobre fatos praticados durante sua vigência, mesmo depois de transcorrido o período de duração previamente fixado.",
+   "gabarito": "C",
+   "comentario": "O art. 3º do Código Penal disciplina a ultratividade das leis excepcionais e temporárias. A lei temporária nasce com prazo de vigência determinado; a excepcional é editada em função de circunstâncias extraordinárias e subsiste enquanto perdurarem as condições que a justificaram. O encerramento do prazo ou da situação excepcional não impede sua aplicação aos fatos ocorridos durante sua vigência. A finalidade é preservar a eficácia da disciplina penal adotada especificamente para aquele período, evitando que a cessação previsível da norma inviabilize a responsabilização. Essa regra deve ser diferenciada da sucessão comum de leis penais, em que incide a retroatividade da norma posterior mais benéfica. O simples término da duração de uma lei temporária não se confunde com abolitio criminis decorrente de revogação ordinária de um tipo penal. A ultratividade também difere da retroatividade: a primeira aplica a norma antiga a fato contemporâneo de sua vigência, julgado posteriormente; a segunda projeta a norma nova sobre fato anterior. A proposição descreve corretamente a disciplina especial do art. 3º. O período de vigência da norma é indispensável à análise; fatos praticados somente depois de seu encerramento não passam a ser abrangidos pela ultratividade destinada aos fatos anteriores.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-020",
+   "assunto": "Omissão de socorro",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "O crime de omissão de socorro somente pode ser consumado quando a vítima sofre lesão grave ou vem a falecer em consequência da falta de assistência.",
+   "gabarito": "E",
+   "comentario": "O art. 135 do Código Penal tipifica a abstenção de assistência nas situações legalmente descritas, quando possível prestá-la sem risco pessoal, ou a falta de pedido de socorro à autoridade pública nesses casos. A consumação da figura básica não exige que sobreviva lesão grave ou morte decorrente da omissão. Esses resultados podem repercutir na forma agravada, desde que estejam presentes os requisitos de imputação e nexo pertinentes. A omissão de socorro é exemplo de crime omissivo próprio: a lei descreve diretamente a conduta de não agir nas condições especificadas. Isso deve ser distinguido dos crimes omissivos impróprios, nos quais um resultado típico pode ser imputado ao garantidor que devia e podia evitá-lo, conforme art. 13, § 2º. Também não se exige assistência material impossível ou que exponha o agente a risco pessoal; o pedido de socorro pode ser juridicamente relevante conforme o caso. A assertiva confunde a consumação da modalidade básica com os resultados agravadores previstos no parágrafo único. Em provas, observe se o resultado naturalístico é elemento indispensável do tipo ou circunstância modificadora. O dever penal específico previsto no tipo não deve ser ampliado para toda conduta moralmente censurável de ausência de auxílio, sem a demonstração das circunstâncias legalmente descritas.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-017",
+   "assunto": "Excesso punível",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "O agente que inicialmente atua amparado por causa de exclusão da ilicitude pode responder pelo excesso doloso ou culposo, desde que presentes os requisitos da responsabilidade penal correspondente.",
+   "gabarito": "C",
+   "comentario": "A previsão decorre do art. 23, parágrafo único, do Código Penal. As causas de exclusão da ilicitude permitem determinadas condutas dentro de limites jurídicos, mas não eliminam a responsabilidade por comportamentos excessivos. O excesso pode ser doloso, quando o agente conscientemente ultrapassa os limites legitimadores, ou culposo, quando decorre de violação do dever objetivo de cuidado em situação que admite responsabilização por culpa. A punição culposa depende de previsão do respectivo tipo, conforme a regra do art. 18, parágrafo único. Em uma avaliação concreta, é necessário delimitar o momento e as circunstâncias em que cessa a justificação, sem presumir excesso a partir de resultado grave isoladamente. Doutrinariamente, examinam-se também situações de erro, perturbação e outros elementos da culpabilidade, cuja incidência depende dos fatos. A existência de causa justificante inicial não torna toda ação posterior lícita. De modo inverso, o reconhecimento de um excesso não elimina necessariamente a licitude dos atos anteriores realizados dentro dos limites. O enunciado combina corretamente a regra do excesso com a exigência de verificação dos demais pressupostos penais. Quando o excesso resulta de situação não imputável nos termos penais, não basta sua ocorrência física para aplicar sanção: o Código exige as condições correspondentes de responsabilização.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-013",
+   "assunto": "Desistência voluntária e arrependimento eficaz",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Se o agente inicia a execução de um crime, mas voluntariamente desiste de prosseguir, responde somente pelos atos já praticados que, isoladamente, configurem infração penal.",
+   "gabarito": "C",
+   "comentario": "O art. 15 do Código Penal disciplina duas figuras: desistência voluntária e arrependimento eficaz. Na primeira, o agente interrompe voluntariamente a execução antes de esgotar os atos executórios; na segunda, realiza os atos executórios, mas impede eficazmente que se produza o resultado. Em ambas, responde pelos atos já praticados que constituam infrações, e não pela tentativa do delito inicialmente pretendido. É indispensável distinguir a interrupção voluntária da execução daquela determinada por circunstâncias externas que impedem sua continuidade; nesta última hipótese, pode haver tentativa. Voluntariedade não exige necessariamente motivação moral espontânea, mas deve existir a possibilidade de prosseguir e a escolha de não fazê-lo. O arrependimento posterior do art. 16 é instituto diferente, relacionado à reparação do dano ou restituição da coisa, nos delitos sem violência ou grave ameaça à pessoa e mediante requisitos legais. O arrependimento eficaz exige que o agente efetivamente impeça o resultado, não apenas faça esforços infrutíferos. A questão está correta ao prever responsabilidade residual pelos atos anteriores, conforme o art. 15. Em termos comparativos, na desistência abandona-se a execução possível; no arrependimento eficaz, interrompe-se o curso do resultado. Ambos pressupõem comportamento voluntário nos termos do dispositivo.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DP-014",
+   "assunto": "Crime impossível",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A ineficácia meramente relativa do meio de execução é suficiente para tornar impunível a tentativa, conforme a disciplina do crime impossível no Código Penal.",
+   "gabarito": "E",
+   "comentario": "O art. 17 do Código Penal estabelece que não se pune a tentativa quando a consumação é impossível por ineficácia absoluta do meio ou impropriedade absoluta do objeto. A palavra absoluta é decisiva: a simples dificuldade de atingir o resultado, decorrente de inadequação relativa ou de circunstâncias contingentes, não descaracteriza necessariamente a tentativa. A orientação legal aproxima-se de uma teoria objetiva temperada, distinguindo situações em que não há aptidão alguma para a consumação daquelas em que existe possibilidade real, embora frustrada. A análise deve considerar os elementos concretos do fato, não apenas o insucesso posterior. Também se deve distinguir crime impossível de desistência voluntária, em que o agente escolhe não prosseguir, e de tentativa, na qual o resultado não se consuma por causa externa. A ausência de resultado, isoladamente, é comum a diferentes institutos e não resolve sua qualificação. Em provas, expressões como “relativamente”, “absolutamente” e “por si só” delimitam consequências específicas. A assertiva é falsa porque amplia a impunibilidade do art. 17 para a ineficácia meramente relativa. Se a consumação era possível apesar do insucesso constatado, o exame deve avaliar a tentativa e seus pressupostos, em vez de presumir impossibilidade absoluta apenas pelo resultado frustrado.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 2.848/1940, Código Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-G061",
+   "assunto": "Aplicação da Lei Penal no Tempo",
+   "tema": "Lei Temporária e Excepcional",
+   "tipo": "ce",
+   "enunciado": "A lei penal excepcional ou temporária aplica-se ao fato praticado durante sua vigência, mesmo após decorrido o período de sua duração ou cessadas as circunstâncias que a determinaram, configurando hipótese de ultratividade gravosa admitida pelo Código Penal.",
+   "gabarito": "C",
+   "comentario": "Nos termos do art. 3º do Código Penal, a lei excepcional ou temporária, embora decorrido o período de sua duração ou cessadas as circunstâncias que a determinaram, aplica-se ao fato praticado durante sua vigência. Essas leis possuem autorrevogação programada (seja por prazo determinado no texto legal, no caso da lei temporária, seja pela cessação de situação anormal como guerra ou calamidade, no caso da lei excepcional). Para evitar que os infratores procrastinem o processo penal até o término da vigência da norma na expectativa de impunidade pela abolitio criminis, o legislador dotou-as da característica da ultratividade, inclusive em prejuízo do réu. O Supremo Tribunal Federal reconhece a constitucionalidade do art. 3º do CP, entendendo que não há violação ao princípio da retroatividade da lei mais benéfica, pois o tempo ou a condição excepcional integram o próprio tipo penal.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G062",
+   "assunto": "Eficácia da Sentença Penal Estrangeira (Art. 9º do CP)",
+   "tema": "Eficácia da Sentença Penal Estrangeira (Art. 9º do CP)",
+   "tipo": "ce",
+   "enunciado": "A sentença penal estrangeira pode ser homologada no Brasil pelo Superior Tribunal de Justiça para o fim de sujeitar o condenado ao cumprimento de pena privativa de liberdade imposta no exterior, independentemente de tratado de cooperação.",
+   "gabarito": "E",
+   "comentario": "Consoante dispõe expressamente o art. 9º do Código Penal, a sentença estrangeira, quando a aplicação da lei brasileira produz na espécie as mesmas consequências, pode ser homologada no Brasil apenas para dois fins específicos: I — obrigar o condenado à reparação do dano, a restituições e a outros efeitos civis (mediante pedido da parte interessada); e II — sujeitá-lo a medida de segurança (quando houver tratado de extradição ou requisição do Ministro da Justiça). A competência constitucional para a homologação de sentença estrangeira pertence, de fato, ao Superior Tribunal de Justiça (art. 105, I, 'i', da CF/88). Contudo, a homologação prevista no art. 9º do CP não se presta a executar diretamente pena privativa de liberdade imposta por tribunal estrangeiro — salvo hipóteses específicas de transferência de execução da pena previstas na Lei de Migração com tratados próprios e requisitos específicos, o que torna a afirmação genérica do item incorreta.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G063",
+   "assunto": "Conflito Aparente de Normas",
+   "tema": "Princípio da Consunção e Súmula 17 do STJ",
+   "tipo": "ce",
+   "enunciado": "De acordo com o princípio da consunção e com a jurisprudência sumulada do Superior Tribunal de Justiça, quando o falso se exaure no estelionato, sem mais potencialidade lesiva, é por este absorvido.",
+   "gabarito": "C",
+   "comentario": "O conflito aparente de normas penais ocorre quando duas ou mais normas vigentes parecem incidir simultaneamente sobre o mesmo fato, sendo solucionado pelos princípios da especialidade, subsidiariedade, alternatividade e consunção (absorção). Pelo princípio da consunção, o crime-meio necessário ou normal para a prática de um crime-fim é por este absorvido, evitando o bis in idem. A Súmula 17 do Superior Tribunal de Justiça consagra exatamente essa aplicação: 'Quando o falso se exaure no estelionato, sem mais potencialidade lesiva, é por este absorvido.' Assim, se o agente falsifica um documento exclusivamente para aplicar um único golpe de estelionato e esse documento não possui aptidão para causar lesões futuras em outras relações jurídicas, responderá apenas pelo estelionato (art. 171 do CP), ficando afastado o concurso com o crime de falsidade documental. Se, porém, o documento falso mantiver potencialidade lesiva autônoma (como um RG falso usado continuamente), haverá concurso de crimes.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G064",
+   "assunto": "Lugar e Tempo do Crime",
+   "tema": "Teorias Adotadas pelo CP",
+   "tipo": "ce",
+   "enunciado": "O Código Penal brasileiro adotou a teoria da atividade tanto para definir o tempo do crime quanto para fixar o lugar do crime.",
+   "gabarito": "E",
+   "comentario": "O Código Penal brasileiro adota teorias distintas para o tempo e para o lugar do crime, sintetizadas pelo clássico mnemônico 'LUTA' (Lugar = Ubiquidade; Tempo = Atividade). Conforme o art. 4º do CP, considera-se praticado o crime no momento da ação ou omissão, ainda que outro seja o momento do resultado — trata-se da teoria da atividade, relevante para aferir a imputabilidade penal (menoridade) e a lei penal vigente à época do fato. Já para o lugar do crime, o art. 6º do CP estabelece a teoria da ubiquidade (ou mista): considera-se praticado o crime no lugar em que ocorreu a ação ou omissão, no todo ou em parte, bem como onde se produziu ou deveria produzir-se o resultado. A teoria da ubiquidade resolve conflitos de soberania em crimes à distância (que envolvem mais de um país), não se confundindo com a competência territorial interna do CPP, que em regra segue a teoria do resultado (art. 70).",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G065",
+   "assunto": "Extraterritorialidade Incondicionada",
+   "tema": "Extraterritorialidade Incondicionada",
+   "tipo": "ce",
+   "enunciado": "Ficam sujeitos à lei brasileira, embora cometidos no estrangeiro, os crimes contra a vida ou a liberdade do Presidente da República, hipótese de extraterritorialidade incondicionada em que o agente pode ser punido no Brasil ainda que já absolvido ou condenado no exterior.",
+   "gabarito": "C",
+   "comentario": "O art. 7º, inciso I, alínea 'a', do Código Penal prevê hipótese clássica de extraterritorialidade incondicionada (fundada no princípio da defesa ou proteção real): aplicam-se as leis penais brasileiras, mesmo que o fato ocorra integralmente no exterior, aos crimes contra a vida ou a liberdade do Presidente da República. Por ser incondicionada, a aplicação da lei brasileira independe do preenchimento das condições previstas no § 2º do mesmo artigo (como entrada do agente em território nacional ou dupla tipicidade). Além disso, nos termos do § 1º do art. 7º, o agente é punido segundo a lei brasileira ainda que já tenha sido absolvido ou condenado no estrangeiro — devendo a pena cumprida no exterior, se idêntica, ser atenuada na imposta no Brasil pelo mesmo crime, ou nela computada, quando diversas (art. 8º do CP).",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G066",
+   "assunto": "Relação de Causalidade",
+   "tema": "Concausas Supervenientes Relativamente Independentes",
+   "tipo": "ce",
+   "enunciado": "Se um indivíduo fere gravemente outro com disparos de arma de fogo e a vítima, transportada em ambulância para o hospital, vem a falecer em razão de grave acidente de trânsito ocorrido no trajeto, o autor dos disparos responderá pelo crime de homicídio consumado, pois sem os tiros a vítima não estaria na ambulância.",
+   "gabarito": "E",
+   "comentario": "Embora o Código Penal adote, como regra geral, a teoria da equivalência dos antecedentes causais (conditio sine qua non, art. 13, caput), o § 1º do mesmo artigo traz uma exceção fundamental relativa às concausas supervenientes relativamente independentes. Dispõe a lei que a superveniência de causa relativamente independente exclui a imputação quando, por si só, produziu o resultado; os fatos anteriores, entretanto, imputam-se a quem os praticou. No caso clássico do acidente de trânsito envolvendo a ambulância que socorre a vítima baleada, o acidente automobilístico constitui uma causa superveniente relativamente independente que não está na linha de desdobramento físico natural dos disparos de arma de fogo, tendo produzido a morte por si só. Rompe-se, portanto, o nexo causal quanto ao evento morte, respondendo o autor dos disparos apenas por tentativa de homicídio (ou lesão corporal, conforme o dolo inicial), e não por homicídio consumado.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G067",
+   "assunto": "Dolo Eventual e Culpa Consciente",
+   "tema": "Dolo Eventual e Culpa Consciente",
+   "tipo": "ce",
+   "enunciado": "Tanto no dolo eventual quanto na culpa consciente, o agente prevê a possibilidade de ocorrência do resultado lesivo, distinguindo-se ambos os institutos porque, no dolo eventual, o agente assume o risco de produzi-lo com indiferença, enquanto na culpa consciente acredita sinceramente que o resultado não ocorrerá.",
+   "gabarito": "C",
+   "comentario": "A distinção entre dolo eventual e culpa consciente é um dos temas mais sofisticados da teoria do delito e recorrente nas provas do Cebraspe. Em ambas as figuras, há representação (previsão) do resultado típico pelo agente, o que as diferencia da culpa inconsciente (em que o resultado é previsível, mas não previsto). Contudo, no dolo eventual (art. 18, I, segunda parte, do CP), adotando-se a teoria do assentimento ou consentimento, o agente prevê o resultado como possível e, ainda assim, prossegue em sua conduta, assumindo o risco de produzi-lo (mostra-se indiferente à lesão ao bem jurídico). Já na culpa consciente, o agente também prevê a possibilidade do resultado, mas não o deseja nem aceita o risco; ao contrário, confia sinceramente em sua própria habilidade ou em circunstâncias externas, acreditando levianamente que o resultado não se concretizará.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G068",
+   "assunto": "Desistência Voluntária e Arrependimento Eficaz",
+   "tema": "Desistência Voluntária e Arrependimento Eficaz",
+   "tipo": "ce",
+   "enunciado": "No arrependimento eficaz, o agente já exauriu todos os atos executórios que pretendia praticar, mas atua positivamente para impedir a consumação do resultado; se obtiver êxito, responderá apenas pelos atos já praticados, e não pelo crime tentado.",
+   "gabarito": "C",
+   "comentario": "Previstos no art. 15 do Código Penal, a desistência voluntária e o arrependimento eficaz constituem espécies da chamada 'tentativa abandonada' ou 'ponte de ouro', operando como causas de atipicidade da tentativa (ou de exclusão da tipicidade em relação ao crime inicialmente visado). Na desistência voluntária, o agente interrompe voluntariamente o processo executório quando ainda poderia prosseguir ('posso prosseguir, mas não quero'). No arrependimento eficaz, o agente já praticou todos os atos executórios necessários à consumação, mas, voluntariamente, desenvolve nova conduta positiva para evitar que o resultado se produza (por exemplo, ministra o antídoto após envenenar a vítima). Em ambos os casos, se o resultado não ocorrer, afasta-se a punição pela tentativa do crime maior, respondendo o agente exclusivamente pelos atos já praticados até então (como lesões corporais).",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G069",
+   "assunto": "Arrependimento Posterior (Art. 16 do CP)",
+   "tema": "Arrependimento Posterior (Art. 16 do CP)",
+   "tipo": "ce",
+   "enunciado": "O arrependimento posterior aplica-se a qualquer crime, inclusive aos praticados com violência ou grave ameaça à pessoa, desde que o dano seja integralmente reparado ou a coisa restituída até o recebimento da denúncia ou queixa, por ato voluntário do agente.",
+   "gabarito": "E",
+   "comentario": "O art. 16 do Código Penal estabelece requisitos cumulativos rigorosos para a incidência do arrependimento posterior, que funciona como causa obrigatória de diminuição de pena (de um a dois terços): I — o crime deve ter sido cometido SEM violência ou grave ameaça à pessoa; II — deve haver reparação integral do dano ou restituição da coisa; III — a reparação ou restituição deve ocorrer por ato voluntário do agente (não se exigindo espontaneidade); e IV — deve ser efetivada até o recebimento da denúncia ou da queixa. Portanto, crimes praticados com violência ou grave ameaça contra a pessoa — como o roubo ou a extorsão — são expressamente excluídos do benefício do arrependimento posterior. Se a reparação ocorrer após o recebimento da denúncia, poderá incidir apenas a circunstância atenuante genérica prevista no art. 65, III, 'b', do CP.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G070",
+   "assunto": "Crime Impossível (Art. 17 do CP)",
+   "tema": "Crime Impossível (Art. 17 do CP)",
+   "tipo": "ce",
+   "enunciado": "Configura-se crime impossível, não se punindo sequer a tentativa, quando o agente dispara arma de fogo desmuniciada contra a vítima, desconhecendo a total ausência de munição, por ineficácia absoluta do meio.",
+   "gabarito": "C",
+   "comentario": "Nos termos do art. 17 do Código Penal, não se pune a tentativa quando, por ineficácia absoluta do meio ou por absoluta impropriedade do objeto, é impossível consumar-se o crime. O Brasil adotou a teoria objetiva temperada do crime impossível, segundo a qual a inidoneidade do meio ou do objeto deve ser analisada de forma objetiva e absoluta no caso concreto. Uma arma de fogo completamente desmuniciada — ou com defeito mecânico irreversível que impeça o disparo — constitui meio absolutamente ineficaz para produzir a morte ou lesão por disparo de projétil, independentemente de o agente ignorar essa condição (erro de tipo invertido ou delito putativo por erro de tipo). Da mesma forma, atirar contra um cadáver pensando tratar-se de pessoa viva configura crime impossível por absoluta impropriedade do objeto material.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G071",
+   "assunto": "Erro de Tipo Essencial vs. Erro de Proibição",
+   "tema": "Erro de Tipo Essencial vs. Erro de Proibição",
+   "tipo": "ce",
+   "enunciado": "O erro sobre elemento constitutivo do tipo legal de crime exclui sempre o dolo, mas permite a punição por crime culposo, se previsto em lei e desde que o erro seja vencível ou inescusável.",
+   "gabarito": "C",
+   "comentario": "O art. 20, caput, do Código Penal disciplina o erro de tipo essencial, definindo-o como a falsa percepção da realidade que recai sobre elemento constitutivo do tipo penal (por exemplo, o agente subtrai aparelho celular alheio supondo sinceramente ser o seu próprio aparelho idêntico). Independentemente de ser escusável (inevitável) ou inescusável (evitável), o erro de tipo essencial exclui SEMPRE o dolo, pois o agente não tem consciência de que realiza os elementos do tipo objetivo. Todavia, suas consequências diferem quanto à culpa: se o erro for inevitável, excluem-se o dolo e a culpa, tornando o fato atípico; se o erro for evitável (vencível), o agente responde por crime culposo, desde que haja previsão legal da modalidade culposa para aquele delito (regra da excepcionalidade do crime culposo, art. 18, parágrafo único, do CP).",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G072",
+   "assunto": "Excludentes de Ilicitude",
+   "tema": "Legítima Defesa e Estado de Necessidade",
+   "tipo": "ce",
+   "enunciado": "Diferentemente do estado de necessidade, que pressupõe conflito entre bens jurídicos diante de situação de perigo não provocada pelo agente, a legítima defesa exige a reação a uma agressão humana injusta, atual ou iminente, usando moderadamente dos meios necessários.",
+   "gabarito": "C",
+   "comentario": "O art. 24 (estado de necessidade) e o art. 25 (legítima defesa) do Código Penal preveem duas das principais causas de exclusão da ilicitude (antijuridicidade), que possuem pressupostos distintos. No estado de necessidade, há um conflito de interesses lícitos diante de um perigo atual (não provocado por vontade própria nem evitável de outro modo), que pode decorrer de fato da natureza, ataque de animal não incitado ou conduta humana não agressiva. Na legítima defesa, por sua vez, há sempre uma agressão injusta — entendida pela doutrina como conduta humana ilícita —, atual ou iminente, contra direito próprio ou de terceiro, legitimando o agredido a repelir a ofensa com o uso moderado dos meios necessários disponíveis. Note-se que o estado de necessidade exige perigo atual (não inclui o iminente na letra do art. 24), enquanto a legítima defesa abrange agressão atual ou iminente.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G073",
+   "assunto": "Culpabilidade",
+   "tema": "Embriaguez Voluntária e Actio Libera in Causa",
+   "tipo": "ce",
+   "enunciado": "A embriaguez voluntária ou culposa pelo álcool ou por substância de efeitos análogos exclui a imputabilidade penal quando retira inteiramente do agente a capacidade de entender o caráter ilícito do fato no momento da conduta.",
+   "gabarito": "E",
+   "comentario": "Dispõe expressamente o art. 28, inciso II, do Código Penal que não excluem a imputabilidade penal a embriaguez, voluntária ou culposa, pelo álcool ou substância de efeitos análogos. Para justificar a punição do agente que se embriaga voluntária ou culposamente e, nesse estado, pratica um crime, o ordenamento jurídico brasileiro adota a teoria da actio libera in causa: desloca-se a análise da imputabilidade e da vontade livre para o momento anterior em que o sujeito decidiu ingerir a substância entorpecente. A embriaguez só isenta o agente de pena (art. 28, § 1º) quando for simultaneamente ACIDENTAL (proveniente de caso fortuito ou força maior) e COMPLETA, retirando inteiramente a capacidade de entendimento ou autodeterminação ao tempo da ação ou omissão. Se for acidental e incompleta, apenas reduz a pena de um a dois terços.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G074",
+   "assunto": "Concurso de Pessoas",
+   "tema": "Comunicabilidade das Circunstâncias",
+   "tipo": "ce",
+   "enunciado": "No concurso de pessoas, as circunstâncias e as condições de caráter pessoal não se comunicam entre os coautores ou partícipes, salvo quando elementares do crime.",
+   "gabarito": "C",
+   "comentario": "A regra da comunicabilidade no concurso de agentes está prevista no art. 30 do Código Penal, que determina: 'Não se comunicam as circunstâncias e as condições de caráter pessoal, salvo quando elementares do crime.' Circunstâncias são dados periféricos que não integram a figura típica básica, apenas influenciando a dosimetria da pena (como agravantes, atenuantes ou causas de aumento/diminuição); se forem subjetivas/pessoais (ex.: reincidência, motivo fútil), não se comunicam. Já as elementares são os dados essenciais que compõem o próprio tipo penal, cuja ausência gera atipicidade absoluta ou desclassificação para outro crime. É o caso clássico da condição de 'funcionário público' no crime de peculato (art. 312 do CP): por ser elementar do tipo, comunica-se ao particular que concorre para o delito, desde que este tenha ciência da condição funcional do comparsa, evitando responsabilidade objetiva.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G075",
+   "assunto": "Graça, Indulto e Crimes Hediondos",
+   "tema": "Graça, Indulto e Crimes Hediondos",
+   "tipo": "ce",
+   "enunciado": "A Constituição Federal veda a concessão de graça e anistia aos crimes hediondos e equiparados, mas o Supremo Tribunal Federal entende que o indulto, por não estar expressamente mencionado no texto constitucional, pode ser concedido livremente pelo Presidente da República a condenados por tráfico de drogas.",
+   "gabarito": "E",
+   "comentario": "O art. 5º, inciso XLIII, da Constituição Federal estabelece que a lei considerará crimes inafiançáveis e insuscetíveis de graça ou anistia a prática da tortura, o tráfico ilícito de entorpecentes e drogas afins, o terrorismo e os definidos como crimes hediondos. Conforme jurisprudência pacífica do Supremo Tribunal Federal, o vocábulo constitucional 'graça' foi empregado em sentido amplo, englobando tanto a graça em sentido estrito (indulto individual) quanto o indulto coletivo e a comutação de penas, razão pela qual a competência privativa do Presidente da República prevista no art. 84, XII, da CF encontra limite material intransponível na vedação constitucional. Além disso, o art. 2º, I, da Lei nº 8.072/1990 (Lei dos Crimes Hediondos) proíbe expressamente a anistia, a graça e o indulto para tais delitos.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G076",
+   "assunto": "Crimes Contra a Vida",
+   "tema": "Homicídio Privilegiado-Qualificado",
+   "tipo": "ce",
+   "enunciado": "É juridicamente possível a coexistência entre o homicídio privilegiado e o homicídio qualificado (homicídio híbrido), desde que as circunstâncias qualificadoras tenham natureza objetiva, hipótese em que o delito não é considerado hediondo.",
+   "gabarito": "C",
+   "comentario": "A doutrina e a jurisprudência pátrias consolidaram o entendimento de que o homicídio privilegiado-qualificado é plenamente admissível, desde que haja compatibilidade lógica entre o privilégio e a qualificadora. Como todas as causas de diminuição de pena do homicídio privilegiado (art. 121, § 1º, do CP: relevante valor social, relevante valor moral ou domínio de violenta emoção logo em seguida a injusta provocação da vítima) possuem natureza subjetiva, elas são incompatíveis com qualificadoras igualmente subjetivas (como motivo torpe ou fútil). Entretanto, podem coexistir perfeitamente com qualificadoras de natureza objetiva, referentes aos meios ou modos de execução (como emprego de veneno, fogo, asfixia ou recurso que dificulte a defesa da vítima). Ademais, segundo entendimento firme do STJ e do STF, o homicídio privilegiado-qualificado não possui natureza hedionda, pois o privilégio afasta a hediondez da conduta.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G077",
+   "assunto": "Crimes Contra o Patrimônio",
+   "tema": "Furto Qualificado pelo Repouso Noturno",
+   "tipo": "ce",
+   "enunciado": "Segundo a jurisprudência atual do Superior Tribunal de Justiça, a causa de aumento de pena referente ao furto praticado durante o repouso noturno (art. 155, § 1º, do CP) aplica-se tanto ao furto simples quanto às modalidades de furto qualificado.",
+   "gabarito": "E",
+   "comentario": "Em julgamento sob o rito dos recursos repetitivos (Tema 1.087), a Terceira Seção do Superior Tribunal de Justiça firmou a tese vinculante de que 'a causa de aumento prevista no § 1º do art. 155 do Código Penal (prática do crime de furto no período noturno) não incide no crime de furto na sua forma qualificada (§ 4º)'. O STJ fundamentou a decisão na própria topografia do art. 155 do Código Penal (o § 1º situa-se logo após o caput e antes das qualificadoras do § 4º) e no princípio da proporcionalidade, evitando que a pena de um furto qualificado noturno pudesse ultrapassar desproporcionalmente a pena de delitos mais graves, como o roubo. Cabe lembrar, ainda, que para o furto simples, o STJ entende ser irrelevante se o imóvel estava habitado ou se os moradores estavam dormindo, bastando que o delito ocorra no horário de recolhimento noturno daquela localidade.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G078",
+   "assunto": "Crimes Contra o Patrimônio",
+   "tema": "Roubo e Momento Consumativo (Súmula 582 STJ)",
+   "tipo": "ce",
+   "enunciado": "Consuma-se o crime de roubo com a inversão da posse do bem mediante emprego de violência ou grave ameaça, ainda que por breve tempo e em seguida à perseguição imediata ao agente e recuperação da coisa roubada, sendo prescindível a posse mansa e pacífica.",
+   "gabarito": "C",
+   "comentario": "O Superior Tribunal de Justiça, por meio da Súmula 582 (em alinhamento com a jurisprudência do STF), adotou expressamente a teoria da amotio (ou apprehensio) para definir o momento consumativo dos crimes de roubo e furto. Segundo o enunciado sumular: 'Consuma-se o crime de roubo com a inversão da posse do bem mediante emprego de violência ou grave ameaça, ainda que por breve tempo e em seguida à perseguição imediata ao agente e recuperação da coisa roubada, sendo prescindível a posse mansa e pacífica ou desvigiada.' Dessa forma, se o assaltante subtrai o telefone celular da vítima sob ameaça e é imediatamente perseguido e preso poucos metros adiante por policiais ou populares, com a recuperação do bem, o crime de roubo já está consumado, não se falando em tentativa.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G079",
+   "assunto": "Crimes Contra o Patrimônio",
+   "tema": "Extorsão e Súmula 96 do STJ",
+   "tipo": "ce",
+   "enunciado": "O crime de extorsão (art. 158 do CP) é delito material, exigindo para sua consumação a efetiva obtenção da vantagem econômica indevida pretendida pelo agente.",
+   "gabarito": "E",
+   "comentario": "De acordo com a doutrina majoritária e com a Súmula 96 do Superior Tribunal de Justiça, o crime de extorsão (art. 158 do CP) é crime FORMAL (ou de consumação antecipada). A Súmula 96 dispõe categoricamente: 'O crime de extorsão consuma-se independentemente da obtenção da vantagem indevida.' Basta que o agente constranja a vítima, mediante violência ou grave ameaça, com o intuito de obter para si ou para outrem indevida vantagem econômica, a fazer, tolerar que se faça ou deixar de fazer alguma coisa; realizada a conduta exigida pela vítima sob coação, o delito já está consumado, sendo o recebimento efetivo do dinheiro ou benefício mero exaurimento do crime (que poderá ser valorado nas circunstâncias judiciais da dosimetria da pena). Caso a vítima não ceda à ameaça e não pratique o ato exigido, configura-se extorsão tentada.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G080",
+   "assunto": "Princípio da Insignificância e Crimes Contra a Administração Pública",
+   "tema": "Princípio da Insignificância e Crimes Contra a Administração Pública",
+   "tipo": "ce",
+   "enunciado": "Nos termos da Súmula 599 do Superior Tribunal de Justiça, o princípio da insignificância é inaplicável aos crimes contra a administração pública, independentemente do valor do bem jurídico atingido.",
+   "gabarito": "C",
+   "comentario": "A Súmula 599 do Superior Tribunal de Justiça estabelece de forma categórica que 'o princípio da insignificância é inaplicável aos crimes contra a administração pública'. A razão jurídica desse entendimento reside no fato de que a norma penal que tutela a Administração Pública protege não apenas o patrimônio público sob o aspecto econômico, mas principalmente a moralidade administrativa, a probidade, a fé pública e a confiança dos cidadãos nas instituições estatais — bens jurídicos imateriais de elevada relevância social, incompatíveis com a ideia de ofensividade mínima ou bagatela. Embora existam decisões isoladas do STF admitindo excepcionalmente a insignificância em casos raríssimos (como no descaminho, que tem natureza tributária, ou em situações peculiares de peculato de valor ínfimo), a regra consolidada na Súmula 599 do STJ é frequentemente cobrada de forma literal pela banca Cebraspe.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G081",
+   "assunto": "Crimes Contra a Administração Pública",
+   "tema": "Peculato-Apropriação vs. Peculato-Furto",
+   "tipo": "ce",
+   "enunciado": "O funcionário público que, não tendo a posse de determinado equipamento pertencente à repartição pública, subtrai-o valendo-se da facilidade que lhe proporciona a qualidade de funcionário pratica o crime de peculato-furto.",
+   "gabarito": "C",
+   "comentario": "O art. 312 do Código Penal tipifica diferentes modalidades de peculato. No peculato próprio (caput), o funcionário público já detém a posse lícita do dinheiro, valor ou bem móvel em razão do cargo e dele se apropria (peculato-apropriação) ou o desvia em proveito próprio ou alheio (peculato-desvio). Já no peculato-furto (ou peculato impróprio), previsto no § 1º do art. 312, o funcionário público NÃO tem a posse do bem, mas o subtrai, ou concorre para que seja subtraído, em proveito próprio ou alheio, valendo-se da facilidade que lhe proporciona a qualidade de funcionário (como acesso irrestrito às dependências, chaves ou crachá funcional). Sem essa facilidade decorrente do cargo público, o delito seria desclassificado para furto comum (art. 155). A descrição do enunciado corresponde exatamente ao peculato-furto.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G082",
+   "assunto": "Crimes Contra a Administração Pública",
+   "tema": "Concussão vs. Corrupção Passiva",
+   "tipo": "ce",
+   "enunciado": "O servidor público que solicita vantagem econômica indevida a um particular para deixar de praticar ato de ofício comete o crime de concussão, delito formal que se consuma no momento da solicitação.",
+   "gabarito": "E",
+   "comentario": "A distinção nuclear entre os crimes de concussão (art. 316 do CP) e corrupção passiva (art. 317 do CP) reside no verbo núcleo do tipo e no grau de constrangimento imposto ao particular. Na concussão, o funcionário público EXIGE vantagem indevida, impondo-a mediante temor ou coerção moral ligada ao exercício da função pública ('exigir, para si ou para outrem, direta ou indiretamente, ainda que fora da função ou antes de assumi-la, mas em razão dela, vantagem indevida'). Na corrupção passiva, os núcleos verbais são SOLICITAR (pedir), RECEBER ou ACEITAR PROMESSA de vantagem indevida. Como o enunciado descreve a conduta de 'solicitar' vantagem indevida — sem exigência coativa —, o crime tipificado é corrupção passiva, e não concussão. Em ambos os delitos (na modalidade solicitar ou exigir), a consumação é formal, ocorrendo no instante em que a solicitação ou exigência chega ao conhecimento do particular.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G083",
+   "assunto": "Crimes Contra a Administração Pública",
+   "tema": "Prevaricação",
+   "tipo": "ce",
+   "enunciado": "Pratica o crime de prevaricação o funcionário público que deixa de responsabilizar subordinado que cometeu infração no exercício do cargo por indulgência ou piedade.",
+   "gabarito": "E",
+   "comentario": "A conduta descrita no enunciado não configura prevaricação (art. 319 do CP), mas sim o crime específico de condescendência criminosa, tipificado no art. 320 do Código Penal. Na prevaricação, o funcionário público retarda ou deixa de praticar, indevidamente, ato de ofício, ou pratica-o contra disposição expressa de lei, para satisfazer interesse ou sentimento pessoal. Já na condescendência criminosa, o superior hierárquico deixa, por indulgência (clemência, tolerância excessiva, pena ou piedade), de responsabilizar subordinado que cometeu infração no exercício do cargo ou, quando lhe falte competência, não leva o fato ao conhecimento da autoridade competente. Apesar de a indulgência poder parecer uma espécie de sentimento pessoal, o Código Penal tipificou a omissão de responsabilização de subordinado em tipo autônomo (art. 320), aplicando-se o princípio da especialidade.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G084",
+   "assunto": "Crimes Contra a Fé Pública",
+   "tema": "Falsidade Ideológica vs. Material",
+   "tipo": "ce",
+   "enunciado": "Quando o agente altera o conteúdo verdadeiro de um documento público autêntico por meio de rasura ou adulteração física de seus caracteres, pratica o crime de falsidade ideológica.",
+   "gabarito": "E",
+   "comentario": "A diferença fundamental entre a falsidade material (art. 297 ou 298 do CP) e a falsidade ideológica (art. 299 do CP) reside no aspecto do documento que é atingido pela fraude. Na falsidade material, o vício recai sobre a forma extrínseca, a estrutura física ou a autenticidade do documento: o agente fabrica um documento inteiramente falso (contrafação) ou altera fisicamente um documento verdadeiro (mediante rasura, supressão, acréscimo ou substituição de algarismos e letras). Já na falsidade ideológica, o documento é formal e materialmente verdadeiro — foi expedido por quem tinha competência e não sofreu rasuras —, mas seu conteúdo intelectual é falso, pois o agente omite declaração que dele devia constar ou nele insere declaração falsa ou diversa da que devia ser escrita. Logo, a adulteração física por rasura configura falsidade material (art. 297, tratando-se de documento público), e não falsidade ideológica.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G085",
+   "assunto": "Prescrição Penal",
+   "tema": "Termo Inicial da Prescrição da Pretensão Punitiva",
+   "tipo": "ce",
+   "enunciado": "A prescrição da pretensão punitiva estatal, antes de transitar em julgado a sentença final, começa a correr, como regra geral, do dia em que o crime se consumou, inclusive nos crimes permanentes.",
+   "gabarito": "E",
+   "comentario": "O art. 111 do Código Penal estabelece os marcos iniciais da prescrição antes de transitar em julgado a sentença final (prescrição da pretensão punitiva). Como regra geral (inciso I), o prazo começa a correr do dia em que o crime se consumou. Entretanto, o próprio dispositivo prevê exceções expressas importantes: nos crimes tentados, do dia em que cessou a atividade criminosa (inciso II); nos crimes permanentes, do dia em que CESSOU A PERMANÊNCIA (inciso III); nos crimes de bigamia e falsificação/alteração de assentamento do registro civil, da data em que o fato se tornou conhecido (inciso IV); e nos crimes contra a dignidade sexual de crianças e adolescentes, da data em que a vítima completar 18 anos, salvo se antes já houver sido proposta a ação penal (inciso V). Nos crimes permanentes (como sequestro ou extorsão mediante sequestro), a consumação se prolonga no tempo; por isso, a prescrição só se inicia quando cessa a permanência.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G086",
+   "assunto": "Crimes Contra a Administração Pública",
+   "tema": "Inserção de Dados Falsos em Sistema",
+   "tipo": "ce",
+   "enunciado": "O crime de inserção de dados falsos em sistema de informações (art. 313-A do CP), também chamado de peculato eletrônico, exige que o sujeito ativo seja funcionário público autorizado e atue com o fim especial de obter vantagem indevida para si ou para outrem ou para causar dano.",
+   "gabarito": "C",
+   "comentario": "O art. 313-A do Código Penal tipifica a conduta de inserir ou facilitar, o funcionário autorizado, a inserção de dados falsos, alterar ou excluir indevidamente dados corretos nos sistemas informatizados ou bancos de dados da Administração Pública com o fim de obter vantagem indevida para si ou para outrem ou para causar dano. Trata-se de crime próprio, pois exige não apenas a condição de funcionário público, mas a qualidade específica de 'funcionário autorizado' a operar ou acessar o sistema informatizado (embora admita concurso de pessoas com particulares ou servidores não autorizados, desde que cientes dessa condição). Além do dolo genérico, o tipo penal exige o elemento subjetivo específico (dolo específico) consistente na finalidade de obter vantagem indevida (não necessariamente econômica) ou de causar dano à Administração ou a terceiros.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G087",
+   "assunto": "Crime Continuado vs. Concurso Formal",
+   "tema": "Crime Continuado vs. Concurso Formal",
+   "tipo": "ce",
+   "enunciado": "No crime continuado, o agente, mediante mais de uma ação ou omissão, pratica dois ou mais crimes da mesma espécie que, pelas condições de tempo, lugar, maneira de execução e outras semelhantes, devem os subsequentes ser havidos como continuação do primeiro, aplicando-se o critério da exasperação da pena.",
+   "gabarito": "C",
+   "comentario": "O art. 71 do Código Penal disciplina o crime continuado (ou continuidade delitiva), exigindo a presença simultânea de requisitos objetivos (pluralidade de condutas, pluralidade de crimes da mesma espécie — entendidos pelo STF e STJ como os previstos no mesmo tipo penal, inclusive formas simples e qualificadas — e nexo de continuidade quanto às condições de tempo, lugar e maneira de execução) e, segundo a jurisprudência majoritária que adota a teoria mista, também o requisito subjetivo (unidade de desígnios). Verificada a continuidade delitiva, afasta-se o cúmulo material (soma das penas) e aplica-se o sistema da exasperação: toma-se a pena de um só dos crimes, se idênticas, ou a mais grave, se diversas, aumentada, em qualquer caso, de um sexto a dois terços — salvo no crime continuado específico (parágrafo único), em que o aumento pode chegar até o triplo.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G088",
+   "assunto": "Crimes Contra o Patrimônio",
+   "tema": "Estelionato e Ação Penal",
+   "tipo": "ce",
+   "enunciado": "Após a alteração promovida pelo Pacote Anticrime (Lei nº 13.964/2019), o crime de estelionato passou a ser processado, em regra, mediante ação penal pública condicionada à representação do ofendido, subsistindo a ação pública incondicionada em hipóteses excepcionais, como quando a vítima for a Administração Pública ou pessoa idosa.",
+   "gabarito": "C",
+   "comentario": "A Lei nº 13.964/2019 (Pacote Anticrime) inseriu o § 5º no art. 171 do Código Penal, alterando substancialmente a natureza da ação penal no crime de estelionato: de regra pública incondicionada, passou a ser pública condicionada à representação do ofendido. Contudo, o próprio § 5º elenca quatro exceções expressas nas quais a ação penal permanece pública incondicionada, em razão da vulnerabilidade da vítima ou da relevância do interesse público atingido: I — contra a Administração Pública, direta ou indireta; II — contra criança ou adolescente; III — contra pessoa com deficiência mental; e IV — contra maior de 70 anos de idade ou incapaz. O STF consolidou entendimento de que essa exigência de representação retroage para alcançar os processos em curso cuja denúncia ainda não havia sido oferecida antes da vigência da lei.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G089",
+   "assunto": "Teoria da Culpabilidade",
+   "tema": "Coação Moral Irresistível",
+   "tipo": "ce",
+   "enunciado": "Se o agente comete um crime sob coação moral irresistível, exclui-se a ilicitude da conduta, respondendo apenas o autor da coação pelo delito praticado.",
+   "gabarito": "E",
+   "comentario": "A coação moral irresistível, prevista no art. 22 do Código Penal, NÃO exclui a ilicitude da conduta, tampouco a tipicidade; ela exclui a CULPABILIDADE do coagido por inexigibilidade de conduta diversa (inexigibilidade de outra conduta conforme o direito). O fato praticado pelo coagido continua sendo típico e ilícito, razão pela qual terceiros poderiam, em tese, agir em legítima defesa contra ele, mas o coagido fica isento de pena por ausência de culpabilidade, respondendo pelo crime apenas o autor da coação (mediante autoria mediata). Diferente é a coação física irresistível (vis absoluta), que elimina a própria vontade humana e, por consequência, exclui a conduta e o próprio fato típico. Já a coação moral resistível não exclui a culpabilidade, funcionando apenas como circunstância atenuante genérica da pena (art. 65, III, 'c', do CP).",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G090",
+   "assunto": "Crimes Contra a Administração Pública",
+   "tema": "Advocacia Administrativa",
+   "tipo": "ce",
+   "enunciado": "Configura o crime de advocacia administrativa o fato de o funcionário público patrocinar, direta ou indiretamente, interesse privado perante a Administração Pública, valendo-se da qualidade de funcionário, sendo irrelevante se o interesse patrocinado é legítimo ou ilegítimo para a caracterização do delito.",
+   "gabarito": "C",
+   "comentario": "O art. 321 do Código Penal tipifica a advocacia administrativa como a conduta de patrocinar, direta ou indiretamente, interesse privado perante a administração pública, valendo-se da qualidade de funcionário. O núcleo 'patrocinar' significa defender, advogar, apadrinhar ou pleitear interesse alheio dentro da máquina pública utilizando o prestígio ou as facilidades do cargo. Para a configuração do tipo fundamental (caput), é totalmente indiferente se o interesse privado defendido é legítimo ou ilegítimo: mesmo que o particular tenha direito ao benefício pleiteado, o crime se aperfeiçoa porque a moralidade e a impessoalidade administrativas foram violadas pela atuação parcial do servidor. Caso o interesse patrocinado seja ilegítimo, incidirá a forma qualificada prevista no parágrafo único do art. 321, com pena agravada de detenção de três meses a um ano, além de multa.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  }
+ ]
+}

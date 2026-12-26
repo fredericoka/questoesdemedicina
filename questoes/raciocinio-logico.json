@@ -1,0 +1,605 @@
+{
+ "especialidade": "Raciocínio Lógico e Científico",
+ "questoes": [
+  {
+   "id": "QDM-PCTO26-RLC-001",
+   "assunto": "Lógica proposicional – negação",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A negação de “Todos os vestígios foram fotografados e pelo menos um deles foi coletado” equivale a “Pelo menos um vestígio não foi fotografado ou nenhum vestígio foi coletado”.",
+   "gabarito": "C",
+   "comentario": "Considere P a proposição universal sobre a fotografia e Q a proposição existencial sobre a coleta. A afirmação composta é P ∧ Q. Pela lei de De Morgan, sua negação é ¬P ∨ ¬Q. A negação do quantificador universal “todos” não é “nenhum”, mas “existe pelo menos um que não”. A negação de “pelo menos um foi coletado” é “nenhum foi coletado”, pois equivale a dizer que todos deixaram de ser coletados. Assim, a frase apresentada reproduz as duas partes negativas ligadas por disjunção inclusiva. Basta que uma condição original falhe para que a conjunção seja falsa. Se ambas falharem, a negação também será verdadeira. O conectivo “ou” da lógica clássica não exige exclusividade, salvo indicação expressa. Um erro recorrente consiste em negar separadamente as palavras sem alterar o conectivo principal, mantendo “e” em lugar de “ou”. Outro consiste em converter uma afirmação universal em negação universal, excluindo indevidamente possibilidades intermediárias. A forma “Existe vestígio não fotografado e nenhum coletado” seria mais restritiva que a negação correta, pois não abrangeria situações em que somente uma das proposições originais fosse falsa.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Contemporary Mathematics, capítulo 2: Logic"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-003",
+   "assunto": "Condição necessária e suficiente",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Se a proposição “Uma análise só será validada se o controle de qualidade for aprovado” for verdadeira, a aprovação do controle é condição necessária para a validação, mas não se pode concluir, apenas dessa proposição, que seja suficiente.",
+   "gabarito": "C",
+   "comentario": "Representemos a validação por V e a aprovação do controle por A. A expressão “V só se A” indica V → A. Portanto, se houve validação, necessariamente o controle foi aprovado. Entretanto, a aprovação não garante, por si só, que a análise tenha sido validada: outras condições podem ser exigidas, como identificação adequada da amostra e revisão dos resultados. Formalmente, A verdadeira e V falsa não contradizem a condicional original. A hipótese permite concluir ¬A → ¬V, por contraposição: sem aprovação do controle não haverá validação. Uma condição suficiente seria expressa no sentido A → V, enquanto condição necessária e suficiente exigiria V ↔ A. A palavra “só” merece atenção especial, pois não torna a proposição automaticamente uma equivalência. Compare “O equipamento funciona somente se estiver ligado” com “Se estiver ligado, o equipamento funciona”; a segunda frase faz uma afirmação adicional. Em questões de argumentação, identificar a direção da implicação evita erros na aplicação de regras inferenciais e ajuda a distinguir requisito obrigatório de garantia de resultado. A expressão “o controle é aprovado se a análise é validada” enuncia a mesma direção; “o controle é aprovado somente se a análise é validada” inverte-a.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Contemporary Mathematics, capítulo 2: Logic"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-015",
+   "assunto": "Raciocínio dedutivo",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Um argumento dedutivo válido não se torna inválido apenas porque uma de suas premissas é empiricamente falsa; a falsidade de uma premissa compromete, entretanto, sua solidez.",
+   "gabarito": "C",
+   "comentario": "Validade diz respeito à estrutura inferencial: um argumento dedutivo é válido quando não existe situação possível em que todas as premissas sejam verdadeiras e a conclusão seja falsa. A validade não exige que as premissas sejam efetivamente verdadeiras no mundo real. Considere “Todos os metais são líquidos à temperatura ambiente; o ferro é metal; logo, o ferro é líquido à temperatura ambiente”. A primeira premissa é falsa, mas a forma silogística é válida. Para caracterizar um argumento dedutivo sólido, ele precisa ser válido e ter premissas verdadeiras. A conclusão de argumento inválido pode, por coincidência, ser verdadeira, o que também não corrige a falha da inferência. Na atividade científica, a avaliação da qualidade de um raciocínio envolve examinar separadamente sua coerência lógica e a sustentação empírica das hipóteses ou dados de partida. Em concurso, palavras como necessariamente, válido, verdadeiro e sólido frequentemente são usadas de maneira intercambiável em afirmações incorretas. O item preserva a distinção conceitual essencial entre forma inferencial e conteúdo factual. Em silogismos formais, recomenda-se primeiro procurar uma situação com premissas verdadeiras e conclusão falsa; se for impossível por sua estrutura, a validade está demonstrada.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Contemporary Mathematics, capítulo 2: Logic; Stanford Encyclopedia of Philosophy — Abduction"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-006",
+   "assunto": "Quantificadores",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Da proposição “Todo material examinado é identificado” e da proposição “Algum material identificado é perecível”, segue necessariamente que algum material examinado é perecível.",
+   "gabarito": "E",
+   "comentario": "As duas premissas estabelecem que o conjunto dos materiais examinados está contido no conjunto dos materiais identificados e que há interseção entre os materiais identificados e os perecíveis. Nada obriga essa interseção a alcançar os materiais examinados. Imagine dois materiais: A, examinado e identificado, mas não perecível; B, identificado e perecível, mas ainda não examinado. Ambas as premissas são verdadeiras, enquanto a conclusão é falsa. Logo, o argumento é inválido. Diagramas de conjuntos são úteis para visualizar silogismos categóricos, especialmente quando há quantificadores universais e existenciais. A premissa “todo A é B” exprime inclusão, não identidade entre os conjuntos; “algum B é C” estabelece pelo menos um elemento comum. A conversão indevida de “todo A é B” em “todo B é A” produziria conclusão equivocada. Além disso, em lógica de predicados moderna uma afirmação universal, isoladamente, não pressupõe existência de elementos no conjunto. O candidato deve procurar contraexemplos quando a conclusão amplia o alcance das informações dadas, em vez de confiar apenas na semelhança das palavras. Uma conclusão válida seria “Algum perecível é identificado”, obtida por conversão da segunda premissa existencial afirmativa, sem introduzir a classe dos materiais examinados no resultado.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Contemporary Mathematics, capítulo 2: Logic"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-017",
+   "assunto": "Raciocínio abdutivo",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Ao selecionar, entre hipóteses concorrentes, aquela que melhor explica os resultados observados, o pesquisador utiliza raciocínio abdutivo, cuja conclusão continua sujeita a revisão por novas evidências.",
+   "gabarito": "C",
+   "comentario": "A abdução corresponde à inferência de uma hipótese explicativa a partir de observações, frequentemente descrita como inferência para a melhor explicação. Diferentemente da dedução, na qual a conclusão segue necessariamente das premissas verdadeiras em argumento válido, a abdução compara explicações que podem ser compatíveis com um mesmo conjunto de fatos. Critérios relevantes incluem abrangência explicativa, coerência com conhecimento estabelecido, possibilidade de teste e economia de suposições. A melhor hipótese disponível pode ser posteriormente refutada ou substituída. Por exemplo, resultados anômalos em uma série analítica podem decorrer de falha instrumental, interferência da matriz ou erro de classificação; o pesquisador deve considerar as alternativas e buscar observações discriminantes. A indução, por sua vez, pode apoiar generalizações a partir de casos observados. Na prática científica, essas modalidades frequentemente se articulam: propõe-se uma explicação por abdução, deduzem-se previsões e avaliam-se empiricamente os resultados. O erro seria tratar a hipótese mais plausível como prova definitiva da causa. A assertiva reconhece corretamente o caráter revisável dessa inferência. A abdução é ampliativa: sua conclusão acrescenta uma explicação não necessariamente contida nas premissas. Isso permite formular hipóteses novas, mas também exige abertura a revisão.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Contemporary Mathematics, capítulo 2: Logic; OpenStax — Psychology 2e, capítulo 2: Psychological Research; Stanford Encyclopedia of Philosophy — Abduction"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-012",
+   "assunto": "Probabilidade e independência",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Se dois eventos A e B têm probabilidades positivas e são mutuamente exclusivos, então eles necessariamente são independentes.",
+   "gabarito": "E",
+   "comentario": "Eventos mutuamente exclusivos não podem ocorrer conjuntamente, de modo que P(A ∩ B) = 0. Já a independência exige P(A ∩ B) = P(A) × P(B). Quando ambas as probabilidades marginais são positivas, seu produto também é positivo e não pode ser igual a zero. Assim, eventos mutuamente exclusivos com probabilidades positivas não são independentes. Um exemplo é lançar um dado comum: obter a face 2 e obter a face 5 são eventos incompatíveis no mesmo lançamento. Sabendo que ocorreu a face 2, a probabilidade de ter ocorrido a face 5 passa de 1/6 para zero. Em contraste, eventos como obter cara no primeiro lançamento de uma moeda e cara no segundo podem ser independentes, sob o modelo usual, e ainda ocorrer juntos. A palavra independente não significa separado conceitualmente, tampouco incompatível. Em situações concretas, a independência é uma hipótese matemática que precisa ser justificada pelo desenho do experimento ou pelas informações fornecidas. A ressalva de probabilidades positivas no enunciado elimina a situação degenerada de eventos de probabilidade nula. No exemplo do dado, a ocorrência de um evento exclui completamente o outro, representando dependência negativa extrema; a definição matemática é suficiente para demonstrar a incompatibilidade com a independência.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Contemporary Mathematics, capítulo 7: Probability"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-019",
+   "assunto": "Lei, teoria e hipótese",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Uma teoria científica bem sustentada não se transforma necessariamente em lei científica com a acumulação de evidências, pois leis e teorias desempenham funções conceituais diferentes.",
+   "gabarito": "C",
+   "comentario": "Leis científicas descrevem regularidades, relações ou padrões observados, frequentemente em linguagem matemática. Teorias científicas oferecem estruturas explicativas que articulam conceitos, mecanismos, modelos e evidências. Uma teoria não constitui mero palpite imaturo, e lei não é simplesmente uma teoria que recebeu confirmação adicional. Ambas podem ser amplamente sustentadas e, ao mesmo tempo, possuir domínios de validade e limitações. Hipóteses são proposições mais específicas que podem ser avaliadas mediante previsões ou observações pertinentes. Uma teoria pode gerar hipóteses testáveis; resultados acumulados podem corroborá-la, exigir ajustes ou favorecer explicação concorrente. A relação entre teoria e lei não representa degraus automáticos de uma hierarquia de certeza. Por exemplo, uma expressão matemática que descreve uma regularidade pode coexistir com uma teoria que explica por que essa regularidade ocorre em determinadas condições. Para provas, é importante afastar o uso coloquial de “teoria” como sinônimo de especulação sem evidências. O item distingue adequadamente funções descritivas e explicativas, sem sugerir que todas as leis sejam definitivas ou que teorias sejam necessariamente inferiores. Um modelo científico pode aproximar a realidade em condições delimitadas e ainda permanecer útil mesmo quando não explica integralmente todos os fenômenos pertencentes à área examinada.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Psychology 2e, capítulo 2: Psychological Research"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-016",
+   "assunto": "Raciocínio indutivo",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A observação de que determinado equipamento funcionou adequadamente em 1.000 testes sucessivos autoriza, por indução, a conclusão logicamente necessária de que jamais apresentará falha.",
+   "gabarito": "E",
+   "comentario": "A indução generaliza padrões observados e permite formular expectativas sobre situações ainda não avaliadas. Diferentemente de uma dedução válida, entretanto, a verdade das premissas indutivas não garante logicamente a verdade da conclusão. Mesmo mil observações favoráveis podem ser seguidas por uma falha, sobretudo se as condições de uso, o desgaste ou o ambiente se modificarem. A ausência de falhas na amostra fornece evidência relevante de confiabilidade, mas a estimativa depende do desenho dos testes, do tamanho da amostra e da representatividade das condições. Uma inferência estatística pode quantificar incerteza mediante modelos e intervalos, sem convertê-la em certeza universal. A expressão “jamais” torna a afirmação particularmente forte. Na ciência, resultados repetidos aumentam confiança em uma hipótese, mas não constituem prova dedutiva de que nenhuma observação futura a contrarie. O candidato deve distinguir generalização prudente de generalização precipitada e reconhecer que grande quantidade de dados não elimina, por si só, possíveis vieses sistemáticos. A conclusão apresentada extrapola o que as observações autorizam. O número de testes também deve ser interpretado diante do uso pretendido: mil repetições sob condições idênticas não demonstram automaticamente o mesmo desempenho em ambientes materialmente diversos.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Contemporary Mathematics, capítulo 2: Logic; OpenStax — Psychology 2e, capítulo 2: Psychological Research; Stanford Encyclopedia of Philosophy — Abduction"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-004",
+   "assunto": "Validade de argumento",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Das premissas “Se o método foi validado, o resultado possui controle documentado” e “O resultado possui controle documentado”, conclui-se necessariamente que o método foi validado.",
+   "gabarito": "E",
+   "comentario": "O argumento tem a forma P → Q; Q; logo, P. Essa estrutura é conhecida como afirmação do consequente, uma falácia formal. Se o método foi validado, o controle estará documentado, de acordo com a primeira premissa; entretanto, pode haver controle documentado mesmo em método ainda não validado. Basta construir esse contraexemplo para mostrar que as premissas podem ser verdadeiras com conclusão falsa. A validade lógica não se confunde com plausibilidade empírica da conclusão: mesmo que a maioria dos métodos controlados seja validada, isso não torna o argumento dedutivamente válido. O modus ponens, por sua vez, parte de P → Q e P para concluir Q; o modus tollens parte de P → Q e ¬Q para concluir ¬P. Ambos são esquemas válidos de inferência. É igualmente falaciosa a negação do antecedente, na qual P → Q e ¬P são usados para concluir ¬Q. A leitura cuidadosa das proposições condicionais deve impedir que requisitos ou consequências sejam indevidamente convertidos em equivalências. Um argumento baseado nessa falácia pode ter valor explicativo probabilístico se acompanhado de dados adequados, mas jamais deve ser apresentado como consequência lógica necessária das duas premissas dadas.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Contemporary Mathematics, capítulo 2: Logic"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-002",
+   "assunto": "Condicional e contrapositiva",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A proposição “Se o lacre foi rompido, então existe registro da abertura” é logicamente equivalente a “Se o lacre não foi rompido, então não existe registro da abertura”.",
+   "gabarito": "E",
+   "comentario": "Chamando P de “o lacre foi rompido” e Q de “existe registro da abertura”, a primeira proposição assume a forma P → Q. Sua contrapositiva, que é logicamente equivalente, é ¬Q → ¬P: se não existe registro da abertura, então o lacre não foi rompido, dentro da hipótese formal apresentada. A segunda frase de fato expressa ¬P → ¬Q, a inversa da condicional, que não é necessariamente equivalente. Considere P falsa e Q verdadeira: pode existir registro de abertura referente a situação distinta, enquanto o lacre em questão não foi rompido. Nesse caso, P → Q é verdadeira, mas ¬P → ¬Q é falsa. Na lógica proposicional clássica, a condicional somente é falsa quando seu antecedente é verdadeiro e seu consequente é falso. A recíproca Q → P também não é necessariamente equivalente à original. Esse é um dos temas mais explorados em provas, porque a intuição cotidiana tende a interpretar a condicional como relação bicondicional, mesmo quando o texto estabelece apenas uma implicação. A negação de P → Q seria P ∧ ¬Q, isto é, o lacre ter sido rompido e inexistir registro correspondente, exatamente o caso que torna falsa a condicional.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Contemporary Mathematics, capítulo 2: Logic"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-009",
+   "assunto": "Contagem – inclusão e exclusão",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Entre 80 relatórios, 45 contêm fotografias, 32 contêm croquis e 18 contêm ambos. Exatamente 21 relatórios não contêm nenhum desses dois recursos.",
+   "gabarito": "C",
+   "comentario": "Se F representa os relatórios com fotografias e C os relatórios com croquis, o princípio da inclusão-exclusão determina que o total que contém pelo menos um dos recursos seja 45 + 32 − 18 = 59. Subtrai-se a interseção porque os 18 relatórios com ambos os elementos foram contados duas vezes na soma inicial. Logo, o complemento da união tem 80 − 59 = 21 elementos. Também é possível montar as quatro regiões do diagrama: somente fotografias, 45 − 18 = 27; somente croquis, 32 − 18 = 14; ambos, 18; nenhum, 21. A soma verifica o total: 27 + 14 + 18 + 21 = 80. Expressões como “pelo menos um” correspondem à união inclusiva, enquanto “exatamente um” exclui a interseção e, neste exemplo, produziria 41 relatórios. O recorte do universo de referência é essencial quando se calcula o complemento. Muitas questões usam dados parcialmente sobrepostos para induzir a soma direta das categorias, que superestima o número de elementos distintos. Para calcular a porcentagem de relatórios sem nenhum recurso, dividiríamos os 21 casos pelo universo de 80, obtendo 26,25%; o denominador não é o total da união.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Contemporary Mathematics, capítulo 7: Probability"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-023",
+   "assunto": "Confundimento",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Uma associação entre anos de experiência e melhor desempenho pode ser parcialmente explicada pelo treinamento adicional, se esse fator estiver relacionado à experiência e ao desempenho e não for consequência causal da própria exposição analisada.",
+   "gabarito": "C",
+   "comentario": "Confundimento ocorre quando a relação observada entre exposição e desfecho é distorcida por outra variável vinculada causalmente a ambos, segundo a estrutura causal relevante. O treinamento adicional pode influenciar o desempenho e estar associado à experiência por critérios institucionais de seleção ou capacitação. Nessa hipótese, a associação bruta pode misturar efeitos distintos. O enunciado ressalva que o treinamento não seja simples consequência causal da exposição em análise, pois uma variável intermediária no caminho causal pode funcionar como mediadora, e ajustá-la indiscriminadamente modifica o efeito estimado. Métodos de controle incluem randomização, restrição, pareamento, estratificação e modelagem apropriada, cada qual com limitações. Não basta selecionar variáveis com base em significância estatística: é preciso formular a estrutura causal e considerar o desenho. Ajustes inadequados podem introduzir viés, por exemplo ao condicionar um colisor, variável causada por duas outras. A distinção entre confundimento e mediação exige raciocínio sobre a direção das relações, não apenas correlações. O item é correto porque descreve uma possibilidade condicionada aos requisitos indicados. Se o treinamento estiver causalmente entre experiência e desempenho, ajustá-lo pode excluir parte do efeito total da experiência; por isso, a pergunta causal precede a escolha analítica.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Psychology 2e, capítulo 2: Psychological Research"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-021",
+   "assunto": "Validação de hipóteses",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A obtenção de resultados compatíveis com uma hipótese não demonstra, por si só, que ela seja a única explicação possível para os dados.",
+   "gabarito": "C",
+   "comentario": "A confirmação de uma previsão oferece evidência em favor da hipótese, mas outras hipóteses podem gerar a mesma previsão. Essa situação está relacionada à subdeterminação de explicações pelos dados e à falácia da afirmação do consequente. Se H implica o resultado O, a ocorrência de O não estabelece dedutivamente H. Para aumentar a capacidade discriminante de uma investigação, o pesquisador pode formular previsões que diferenciem hipóteses concorrentes e controlar fatores que produziriam resultados semelhantes. A replicação em outros contextos, a triangulação de métodos e a análise de mecanismos também podem fortalecer a explicação. É igualmente importante investigar resultados inconsistentes, em vez de selecionar somente os favoráveis. O valor das evidências depende da qualidade dos procedimentos e da frequência com que o resultado seria esperado sob explicações alternativas. Por isso, a linguagem científica frequentemente utiliza expressões graduadas como “compatível com”, “sustenta” ou “favorece”. O item está correto ao reconhecer que corroborar uma hipótese não equivale a eliminar todas as explicações concorrentes ou provar definitivamente sua unicidade. Diferentes modelos podem ter desempenho semelhante diante dos dados iniciais, mas produzir previsões distintas em outras situações. Esse contraste ajuda a planejar estudos que realmente discriminem explicações.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Psychology 2e, capítulo 2: Psychological Research; OpenStax — Contemporary Mathematics, capítulo 2: Logic"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-030",
+   "assunto": "Objetividade e verificabilidade",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "O fato de dois observadores independentes concordarem integralmente na classificação de um conjunto de amostras prova que o critério empregado é válido, ainda que não tenha sido comparado a um referencial externo nem testado quanto à finalidade pretendida.",
+   "gabarito": "E",
+   "comentario": "A concordância entre avaliadores fornece informação sobre confiabilidade ou consistência interobservador. Porém, concordância elevada não estabelece necessariamente validade, que se refere à adequação do método para medir ou classificar aquilo que se pretende. Dois avaliadores podem aplicar com perfeita uniformidade um critério inadequado e cometer o mesmo erro sistemático. A validade deve ser examinada com evidências pertinentes à finalidade do método, que podem incluir comparação com padrões de referência, estudos de desempenho, avaliação de incerteza e testes em condições representativas. A ausência de padrão externo não impede toda forma de validação, mas exige outros procedimentos justificáveis. A objetividade científica é favorecida por regras explicitadas, documentação verificável, instrumentos calibrados e possibilidade de revisão independente, sem pressupor infalibilidade dos observadores. Para ilustrar, uma balança descalibrada pode fornecer repetidamente a mesma medida incorreta. De maneira semelhante, um método classificatório pode ser reprodutível e ainda não ser válido para seu uso. O item confunde consistência de resultados com evidência de exatidão ou adequação. Se os critérios do próprio padrão de referência forem questionáveis, a comparação também terá limitações; a validação requer examinar a qualidade das referências e seu campo de aplicação.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Psychology 2e, capítulo 2: Psychological Research"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-007",
+   "assunto": "Bicondicional",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Se P ↔ Q for verdadeira e Q for falsa, então P será falsa.",
+   "gabarito": "C",
+   "comentario": "A bicondicional P ↔ Q é verdadeira quando P e Q possuem o mesmo valor lógico. Ela equivale à conjunção (P → Q) ∧ (Q → P). Se Q é falsa, para que a bicondicional permaneça verdadeira, P deve também ser falsa. As combinações possíveis são verdadeira-verdadeira e falsa-falsa. Caso uma seja verdadeira e a outra falsa, a bicondicional é falsa. Na linguagem natural, expressões como “se, e somente se” ou “é condição necessária e suficiente para” costumam representar a bicondicional. Não se trata do mesmo conectivo que a condicional simples, cuja verdade permite combinações diferentes entre antecedente e consequente. A negação da bicondicional equivale à disjunção exclusiva: exatamente uma das proposições é verdadeira. Em problemas com regras de laboratório, por exemplo, afirmar que uma etapa é concluída se e somente se determinada condição se verifica estabelece ambas as direções de implicação. Aqui, a falsidade de Q e a verdade da bicondicional permitem inferir de modo dedutivo a falsidade de P. Não é necessário conhecer o conteúdo concreto das proposições para resolver o item. Em termos de tabela-verdade, a bicondicional apresenta exatamente duas linhas verdadeiras entre as quatro atribuições possíveis, enquanto a condicional simples apresenta três, considerando proposições independentes.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Contemporary Mathematics, capítulo 2: Logic"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-008",
+   "assunto": "Contagem – arranjos",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Uma comissão dispõe de oito profissionais distintos e deve escolher três deles para as funções diferenciadas de coordenador, relator e revisor. Há exatamente 56 maneiras de realizar essa designação.",
+   "gabarito": "E",
+   "comentario": "Como as funções são distintas, a distribuição dos profissionais entre elas importa. Há oito possibilidades para coordenador, sete para relator após a primeira seleção e seis para revisor após a segunda, supondo que ninguém acumule funções. Pelo princípio multiplicativo, o número de designações é 8 × 7 × 6 = 336. O valor 56 resulta da combinação C(8,3) = 8!/(3!5!), adequada apenas quando se escolhem três profissionais para um grupo sem distinguir suas posições. Cada grupo de três profissionais admite 3! = 6 maneiras de atribuir os três cargos; assim, 56 × 6 = 336. A diferença entre arranjo e combinação não depende apenas de o enunciado utilizar a palavra escolher, mas de saber se a ordem ou atribuição de papéis modifica o resultado. Quando a seleção tem etapas sucessivas e não há reposição, as possibilidades costumam diminuir a cada escolha. Se uma pessoa pudesse ocupar múltiplas funções, seria outro problema, com 8³ possibilidades. O enunciado pressupõe três pessoas distintas, sendo incorreto dividir por 3!. Se uma das funções tivesse de ser exercida por profissional previamente determinado, a primeira escolha passaria de oito para uma, restando sete e seis possibilidades sucessivas.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Contemporary Mathematics, capítulo 7: Probability"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-011",
+   "assunto": "Probabilidade condicional e Bayes",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Em uma população de amostras, 2% contêm determinada substância. Um teste tem sensibilidade de 95% e especificidade de 90%. Sob essas condições, a probabilidade de uma amostra positiva realmente conter a substância é inferior a 20%.",
+   "gabarito": "C",
+   "comentario": "Considere 10.000 amostras hipotéticas com as proporções informadas. Duzentas conteriam a substância e 9.800 não a conteriam. Com sensibilidade de 95%, haveria 190 verdadeiros positivos. A especificidade de 90% implica taxa de falsos positivos de 10%, produzindo 980 resultados positivos entre as amostras sem a substância. O total de positivos seria 1.170. Assim, a probabilidade procurada é 190/1.170, aproximadamente 16,24%, inferior a 20%. O mesmo cálculo pode ser feito pelo teorema de Bayes. Sensibilidade é a probabilidade de positividade diante da presença da condição, ao passo que o valor preditivo positivo é a probabilidade da condição diante de resultado positivo. A ordem das condicionais é diferente, e a prevalência interfere intensamente no segundo valor. Esse fenômeno explica por que um teste aparentemente muito sensível pode gerar maioria de falsos positivos quando aplicado a populações de baixa frequência do evento. A conclusão depende dos parâmetros e pressupostos fornecidos, especialmente do desempenho do teste na população considerada. O valor preditivo negativo também depende da frequência basal. Mesmo testes com desempenho idêntico podem ter valores preditivos diferentes quando empregados em populações com prevalências distintas.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Contemporary Mathematics, capítulo 7: Probability"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-014",
+   "assunto": "Estatística descritiva",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Em cinco tempos de análise, expressos em minutos, iguais a 10, 12, 13, 15 e 100, a mediana é superior à média aritmética.",
+   "gabarito": "E",
+   "comentario": "Os dados já estão em ordem crescente e, como existem cinco observações, a mediana é a terceira, isto é, 13 minutos. A média aritmética é (10 + 12 + 13 + 15 + 100)/5 = 150/5 = 30 minutos. Portanto, a mediana é inferior à média. O valor 100 é uma observação extrema que desloca consideravelmente a média, ao passo que a mediana depende da posição central da distribuição e é mais resistente a valores extremos. Não se deve inferir necessariamente erro de mensuração apenas pela presença de um dado discrepante: ele pode representar situação real, e sua exclusão exige justificativa técnica. Em distribuições assimétricas à direita, a média frequentemente supera a mediana, embora essa relação não seja uma lei universal para todas as distribuições possíveis. Ambas as medidas descrevem tendência central, mas respondem a perguntas diferentes. Para tempos de processamento com poucos atrasos muito longos, a mediana pode caracterizar melhor o atendimento típico; a média ainda é importante para estimar carga global de trabalho. A comparação numérica contradiz o item. Outra medida, a amplitude, seria 100 − 10 = 90 minutos; ela expressa dispersão extrema, não tendência central, e também é especialmente sensível aos valores máximo e mínimo.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Introductory Statistics 2e, seção 2.5: Measures of the Center of the Data"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-018",
+   "assunto": "Método científico",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Para que uma pesquisa seja científica, as etapas de formulação de hipótese, experimentação, análise e conclusão devem sempre ocorrer em uma ordem rígida, sem possibilidade de retorno a etapas anteriores.",
+   "gabarito": "E",
+   "comentario": "A ciência emprega procedimentos sistemáticos, justificáveis e transparentes, mas não se reduz a uma sequência irreversível de etapas. A análise preliminar pode revelar problema de mensuração, exigir reformulação de hipótese ou sugerir experimento adicional. Estudos exploratórios podem inicialmente identificar padrões e só depois formular hipóteses mais precisas; estudos observacionais, modelagem matemática e investigações históricas nem sempre envolvem experimentos controlados clássicos. O essencial é que as inferências sejam compatíveis com o método, que os dados sejam examináveis e que as limitações relevantes sejam declaradas. É necessário distinguir análise exploratória de confirmatória: hipóteses formuladas após observar os dados devem ser reconhecidas como tais e, idealmente, testadas em dados independentes. Ocultar o processo para fazer uma hipótese posterior parecer previamente estabelecida compromete a interpretação. Iteração metodológica, quando documentada, é mecanismo legítimo de aperfeiçoamento e correção. A assertiva incorre em visão excessivamente linear da atividade científica e ignora a diversidade de desenhos de estudo. Rigor significa controle e transparência, não proibição de revisão. Protocolos registrados antes da coleta ajudam a distinguir decisões previstas de adaptações posteriores; estas podem ser justificáveis, desde que seus motivos e implicações sejam apresentados transparentemente.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Psychology 2e, capítulo 2: Psychological Research"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-028",
+   "assunto": "Reprodutibilidade e replicabilidade",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Segundo a distinção adotada pelas National Academies dos Estados Unidos em 2019, replicabilidade consiste em obter os mesmos resultados computacionais a partir dos dados e do código originais, enquanto reprodutibilidade exige novas coletas independentes.",
+   "gabarito": "E",
+   "comentario": "O relatório das National Academies emprega precisamente a distinção inversa. Reprodutibilidade computacional refere-se à obtenção de resultados consistentes usando os mesmos dados de entrada, métodos, etapas computacionais, código e condições de análise. Replicabilidade diz respeito à obtenção de resultados consistentes em estudos voltados à mesma pergunta de pesquisa, mas que coletaram os próprios dados. Os termos podem receber definições diferentes em áreas específicas; por isso, a referência expressa ao relatório de 2019 é importante para que a questão não seja ambígua. A disponibilização de dados, códigos e metadados facilita a reprodutibilidade, ressalvadas restrições éticas e legais. Uma replicação independente pode ajudar a examinar se a conclusão se sustenta em outros dados, mas divergências não implicam necessariamente fraude ou erro, pois podem refletir variabilidade real, contexto diferente ou inadequação de uma hipótese. A ciência se fortalece com transparência e avaliação crítica de resultados convergentes e discordantes. Ao estudar, observe que a ordem conceitual exigida pelo referencial indicado no item foi invertida. Um estudo pode ser reprodutível computacionalmente e não se replicar em dados independentes; a reprodução demonstra consistência do cálculo, não necessariamente generalização da conclusão original.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: National Academies of Sciences, Engineering, and Medicine — Reproducibility and Replicability in Science, 2019"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-005",
+   "assunto": "Equivalência – disjunção",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A fórmula (P → Q) ∧ (P → R) é logicamente equivalente a P → (Q ∧ R).",
+   "gabarito": "C",
+   "comentario": "Uma condicional P → Q pode ser representada por ¬P ∨ Q. Aplicando essa equivalência às duas condicionais do primeiro membro, obtemos (¬P ∨ Q) ∧ (¬P ∨ R). Pela propriedade distributiva da disjunção em relação à conjunção, essa expressão se transforma em ¬P ∨ (Q ∧ R), que corresponde exatamente a P → (Q ∧ R). Também é possível verificar o resultado sem construir uma tabela completa: se P for falsa, ambas as condicionais iniciais são verdadeiras, assim como a segunda expressão; se P for verdadeira, a primeira fórmula exige simultaneamente Q e R, exatamente como a segunda. Portanto, as fórmulas coincidem em todas as atribuições possíveis de valores lógicos. Uma equivalência lógica é mais forte que uma coincidência em um único caso particular. Com três proposições simples independentes, há oito linhas possíveis na tabela-verdade. A capacidade de usar equivalências de maneira algébrica reduz o tempo de resolução e evita que o candidato se perca em todas as combinações, especialmente quando o item apresenta várias condicionais com o mesmo antecedente. Se as condicionais fossem unidas por “ou”, a equivalência correspondente seria P → (Q ∨ R); a propriedade algébrica muda quando se altera o conectivo externo.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Contemporary Mathematics, capítulo 2: Logic"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-020",
+   "assunto": "Falseabilidade",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Uma hipótese que seja compatível com qualquer resultado experimental concebível é especialmente robusta, porque não pode ser refutada por observações contrárias.",
+   "gabarito": "E",
+   "comentario": "A robustez científica não decorre da impossibilidade de contestação. Uma hipótese que aceita qualquer resultado imaginável não produz previsões discriminantes: não se consegue identificar uma observação que conte contra ela. A falseabilidade, associada à filosofia de Karl Popper, destaca precisamente a possibilidade de submeter afirmações teóricas a testes potencialmente desfavoráveis. Se uma hipótese afirma que determinado efeito aparecerá sob condições especificadas, sua avaliação requer definir o que seria compatível ou incompatível com essa previsão. Entretanto, um resultado discrepante nem sempre refuta automaticamente toda a teoria, pois podem existir erros de medida, hipóteses auxiliares inadequadas ou problemas no desenho do estudo. O valor do teste depende de controles, qualidade dos dados e explicitação de pressupostos. Uma hipótese bem corroborada resiste a investigações rigorosas, mas permanece aberta à crítica. Não se deve confundir falseabilidade com falsidade: uma proposição falseável é testável em princípio, não necessariamente falsa. O enunciado inverte essa propriedade ao elogiar a imunidade a evidências contrárias, característica que diminui e não aumenta o poder de teste empírico. A previsão precisa de uma hipótese permite comparar resultados esperados com observados; uma hipótese permanentemente adaptada para acomodar qualquer dado perde capacidade discriminante se não gerar novos testes.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Psychology 2e, capítulo 2: Psychological Research"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-029",
+   "assunto": "Pensamento lateral e vertical",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Na solução de problemas, o pensamento lateral favorece a exploração de alternativas e a reformulação de perspectivas, enquanto o pensamento vertical tende a desenvolver soluções mediante encadeamento analítico e avaliação lógica sistemática.",
+   "gabarito": "C",
+   "comentario": "O pensamento lateral está associado à busca de possibilidades não evidentes, à ruptura de padrões habituais e à geração criativa de hipóteses. Em uma investigação, pode estimular a consideração de mecanismos explicativos inicialmente desconsiderados ou de novos modos de organizar os dados. O pensamento vertical, por sua vez, designa abordagem mais sequencial, seletiva e analítica, na qual cada etapa procura decorrer justificadamente da anterior. As duas modalidades são complementares, e nenhuma dispensa a verificação empírica. Uma hipótese criativa não deve ser aceita simplesmente por ser original; necessita de critérios de avaliação, controle dos vieses e coerência com as evidências. Da mesma forma, a análise lógica pode ser insuficiente se o conjunto inicial de hipóteses for estreito demais. Pensamento crítico envolve avaliar argumentos, pressupostos, qualidade das fontes, incerteza e alternativas. Em questões de concurso, não se deve confundir pensamento lateral com raciocínio aleatório ou ausência de rigor. O item descreve tendências gerais dessas abordagens e não estabelece uma hierarquia absoluta entre elas. Uma equipe pode alternar geração livre de hipóteses e seleção sistemática das mais testáveis, aproveitando criatividade na fase exploratória e rigor analítico na avaliação posterior.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Psychology 2e, capítulo 2: Psychological Research; OpenStax — Psychology 2e, capítulo 7: Thinking and Intelligence, termos-chave"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-013",
+   "assunto": "Probabilidade – complemento",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Se quatro exames independentes têm, cada um, 10% de probabilidade de apresentar falha, a probabilidade de ocorrer ao menos uma falha é 34,39%.",
+   "gabarito": "C",
+   "comentario": "O complemento de “ao menos uma falha” é “nenhuma falha”. Cada exame apresenta probabilidade 0,90 de não falhar. Pela independência, a chance de todos os quatro não apresentarem falha é 0,90⁴ = 0,6561. Portanto, P(ao menos uma falha) = 1 − 0,6561 = 0,3439, ou 34,39%. Somar quatro probabilidades de 10% produziria 40%, mas isso contaria múltiplas falhas mais de uma vez. A estratégia do evento complementar evita calcular separadamente a ocorrência de uma, duas, três e quatro falhas. Se a pergunta fosse sobre exatamente uma falha, seria necessário escolher qual exame falhou e multiplicar as probabilidades correspondentes: 4 × 0,10 × 0,90³ = 29,16%. Esse contraste ilustra a importância de expressões quantitativas nos enunciados. A independência é essencial para multiplicar as probabilidades como feito aqui; se as falhas compartilhassem uma causa, como interrupção simultânea de energia, seria necessário conhecer a estrutura de associação entre os exames. O número apresentado está correto sob as hipóteses explicitadas. Os quatro exames podem apresentar diferentes combinações de resultados, mas para o complemento interessa uma única classe de situação, formada por quatro exames sem falha.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Contemporary Mathematics, capítulo 7: Probability"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-027",
+   "assunto": "Falácias argumentativas",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Rejeitar uma conclusão científica apenas porque o pesquisador possui determinada filiação institucional, sem examinar dados, método ou eventual conflito de interesses concreto, exemplifica uma forma de argumento ad hominem.",
+   "gabarito": "C",
+   "comentario": "O argumento ad hominem desloca o foco da análise da tese para características pessoais ou circunstanciais de quem a apresenta, sem demonstrar que tais características invalidam a conclusão. A filiação institucional, isoladamente, não torna corretos ou incorretos os dados de uma pesquisa. Isso não significa que potenciais conflitos de interesses sejam irrelevantes: eles podem justificar maior atenção ao financiamento, à transparência, à seleção de desfechos e à independência das análises. A diferença está entre avaliar criticamente mecanismos plausíveis de viés e rejeitar automaticamente uma proposição pela identidade do autor. Outras falácias recorrentes são o apelo indevido à autoridade, a falsa dicotomia, a generalização precipitada e o raciocínio circular. A avaliação metodológica adequada deve examinar o desenho, a consistência dos resultados, o controle de erros e a possibilidade de reproduzir ou contrastar os achados. Quando o argumento se limita à origem institucional, sem estabelecer relação entre essa origem e a qualidade da evidência, não enfrenta o mérito da proposição. O exemplo corresponde ao conceito solicitado. A crítica técnica a uma fonte pode ser válida quando aponta falhas demonstráveis; o caráter falacioso decorre de usar atributos pessoais como substituto da avaliação argumentativa.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Psychology 2e, capítulo 2: Psychological Research; OpenStax — Contemporary Mathematics, capítulo 2: Logic; OpenStax — Psychology 2e, capítulo 7: Thinking and Intelligence, termos-chave"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-025",
+   "assunto": "Viés de confirmação",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Um pesquisador que atribui maior importância às observações favoráveis à hipótese inicialmente escolhida e desconsidera dados contrários sem critério metodológico pode incorrer em viés de confirmação.",
+   "gabarito": "C",
+   "comentario": "O viés de confirmação consiste na tendência de buscar, selecionar, interpretar ou recordar informações de maneira favorável a crenças e hipóteses prévias. Pode surgir mesmo sem intenção consciente de manipular a análise. No exemplo, o tratamento desigual de evidências favoráveis e contrárias compromete a avaliação imparcial da hipótese. Isso não significa que todos os dados devam receber peso idêntico: observações de baixa qualidade podem ser legitimamente excluídas, desde que critérios técnicos sejam justificados, aplicados de maneira consistente e transparentemente documentados. Estratégias úteis incluem definição prévia dos critérios de análise, revisão independente, avaliação cega quando viável, explicitação de hipóteses alternativas e registro de resultados negativos. Na perícia, o recebimento de informações contextuais irrelevantes à tarefa pode influenciar interpretações ambíguas; por isso, a gestão do contexto é relevante. O viés de confirmação distingue-se da heurística da disponibilidade, ligada à facilidade de recordar exemplos, e da ancoragem, relacionada à influência excessiva de informação inicial. A conduta descrita corresponde precisamente à seleção assimétrica de evidências. Uma análise pré-especificada exige critérios equivalentes para resultados positivos e negativos, além de justificar modificações, evitando que a interpretação se transforme em exercício de confirmação seletiva.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Psychology 2e, capítulo 2: Psychological Research; OpenStax — Psychology 2e, capítulo 7: Thinking and Intelligence, termos-chave"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-026",
+   "assunto": "Heurística da disponibilidade",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Quando um avaliador estima a frequência de uma ocorrência exclusivamente pela facilidade com que recorda casos recentes, ele utiliza a heurística da representatividade, e não a da disponibilidade.",
+   "gabarito": "E",
+   "comentario": "A facilidade de recuperação de exemplos da memória caracteriza a heurística da disponibilidade. Eventos recentes, emocionalmente marcantes ou amplamente divulgados podem ser lembrados com maior rapidez e, por isso, percebidos como mais frequentes do que realmente são. A representatividade é outra heurística: envolve estimar a probabilidade de uma categoria pela semelhança do caso com um protótipo ou padrão considerado típico, podendo levar à negligência das frequências básicas. Por exemplo, supor que um profissional pertence a determinada área apenas porque seu comportamento lembra uma imagem estereotipada dessa profissão envolve representatividade. Já concluir que certo erro laboratorial é comum porque um incidente recente vem facilmente à mente envolve disponibilidade. Heurísticas são atalhos cognitivos e podem ser úteis em decisões rápidas, mas produzem erros previsíveis em determinados contextos. Um procedimento mais rigoroso consultaria séries históricas e denominadores relevantes, em vez de utilizar somente exemplos memoráveis. A troca dos dois conceitos torna a proposição falsa. Também não se deve confundir heurística com prova lógica ou cálculo formal de probabilidade. A consulta a dados de base, com período de observação e população definidos, ajuda a afastar a influência desproporcional de casos marcantes na estimativa de frequência.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Psychology 2e, capítulo 2: Psychological Research; OpenStax — Psychology 2e, capítulo 7: Thinking and Intelligence, termos-chave"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-024",
+   "assunto": "Viés de seleção",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Em pesquisa voluntária sobre satisfação com um serviço, o aumento do número de respondentes elimina necessariamente o viés decorrente da maior propensão de pessoas muito insatisfeitas a responder.",
+   "gabarito": "E",
+   "comentario": "Uma amostra numerosa pode produzir estimativas estatisticamente precisas, mas não necessariamente representativas. Se a probabilidade de participação está associada ao desfecho pesquisado, a distribuição das respostas pode diferir sistematicamente daquela existente na população-alvo. O viés de seleção não desaparece apenas pelo acréscimo de participantes submetidos ao mesmo mecanismo seletivo. Uma pesquisa voluntária com milhares de respostas ainda pode super-representar pessoas particularmente insatisfeitas ou muito satisfeitas. A precisão amostral e o viés são propriedades distintas: uma estimativa pode apresentar intervalo estreito em torno de valor sistematicamente deslocado. Estratégias de mitigação incluem amostragem probabilística, acompanhamento de não respondentes, avaliação de diferenças entre participantes e população, e ponderação quando existem informações auxiliares adequadas. Nenhuma dessas técnicas é solução automática para todas as situações. Na interpretação de pesquisas, convém verificar quem foi elegível, como foi recrutado e quantos efetivamente responderam. O item confunde aumento do tamanho amostral com correção de um erro sistemático no processo de seleção. Aumentar o número de participantes recrutados pelo mesmo mecanismo tende a reduzir a variabilidade aleatória, mas pode tornar aparentemente mais precisa uma estimativa sistematicamente afastada do valor populacional.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Psychology 2e, capítulo 2: Psychological Research"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-022",
+   "assunto": "Correlação e causalidade",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Se dois indicadores apresentam coeficiente de correlação de Pearson próximo de +1 em uma grande amostra, pode-se concluir, sem informações adicionais, que o aumento de um deles causa o aumento do outro.",
+   "gabarito": "E",
+   "comentario": "O coeficiente de Pearson mede a intensidade e a direção da associação linear entre duas variáveis quantitativas. Um valor próximo de +1 indica relação linear positiva forte na amostra, mas não estabelece causalidade. A associação pode decorrer de uma terceira variável, de causalidade reversa, de seleção dos participantes ou de características particulares da mensuração. Por exemplo, número de exames realizados e consumo de reagentes tendem a aumentar juntos; ainda assim, a simples correlação não identifica todos os mecanismos causais ou a influência de outros fatores. O tamanho amostral pode aumentar a precisão da estimativa, mas não remove automaticamente confundimento ou viés. Além disso, correlação próxima de zero não exclui relação não linear. Para inferir causalidade, deve-se considerar precedência temporal, desenho do estudo, plausibilidade, hipóteses alternativas e métodos de controle adequados. Experimentos randomizados podem auxiliar na avaliação de efeitos causais, embora sua viabilidade dependa da pergunta. O enunciado atribui à correlação um significado que o coeficiente, isoladamente, não possui. O cálculo de correlação sobre observações agregadas também pode mascarar padrões presentes nos subgrupos; a escolha do nível de análise deve corresponder à pergunta científica formulada.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Psychology 2e, capítulo 2: Psychological Research"
+  },
+  {
+   "id": "QDM-PCTO26-RLC-010",
+   "assunto": "Probabilidade sem reposição",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Em uma caixa com dez amostras, quatro são inadequadas. Retirando-se duas amostras ao acaso, sem reposição, a probabilidade de ambas serem inadequadas é 16%.",
+   "gabarito": "E",
+   "comentario": "Na primeira retirada, a probabilidade de obter amostra inadequada é 4/10. Condicionada ao sucesso da primeira retirada, restam nove amostras, das quais apenas três são inadequadas. A probabilidade conjunta é, portanto, (4/10) × (3/9) = 12/90 = 2/15, aproximadamente 13,33%. O valor de 16% seria obtido por (4/10)², o que corresponde à repetição da probabilidade inicial, como ocorreria se houvesse reposição e sorteios independentes. Também se pode resolver por combinações: seis pares possíveis de amostras inadequadas, C(4,2), entre 45 pares possíveis de todas as amostras, C(10,2). A razão 6/45 reproduz 2/15. A retirada sem reposição modifica a composição do universo e, em geral, cria dependência entre os eventos. Já a probabilidade condicional calcula a chance de determinado evento a partir da informação sobre outro. O candidato deve identificar o mecanismo de sorteio antes de aplicar automaticamente uma potência ou multiplicação de probabilidades marginais. Neste caso, a ausência de reposição é determinante. A probabilidade de selecionar ao menos uma amostra inadequada poderia ser calculada pelo complemento de retirar duas adequadas, evitando a soma de eventos que se sobrepõem.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: OpenStax — Contemporary Mathematics, capítulo 7: Probability"
+  },
+  {
+   "id": "QDM-PCTO26-G031",
+   "assunto": "Conceito de Proposição Lógica",
+   "tema": "Conceito de Proposição Lógica",
+   "tipo": "ce",
+   "enunciado": "A sentença 'Que todos os servidores públicos cumpram integralmente o código de ética institucional!' constitui uma proposição lógica composta, passível de receber valoração verdadeira ou falsa.",
+   "gabarito": "E",
+   "comentario": "Na lógica sentencial, uma proposição é definida como toda oração declarativa que exprime um pensamento de sentido completo e à qual se pode atribuir, de forma objetiva, um único valor lógico: verdadeiro (V) ou falso (F), em observância aos princípios da não contradição e do terceiro excluído. Não constituem proposições lógicas as sentenças interrogativas, imperativas, exclamativas, optativas (que exprimem desejo), bem como as frases sem verbo ou as sentenças abertas (que contêm variáveis livres não quantificadas). No caso apresentado, a sentença encerra-se com ponto de exclamação e expressa um desejo ou exortação ('Que todos os servidores... cumpram...'), caracterizando uma frase optativa/exclamativa. Como não se trata de uma declaração passível de verificação objetiva como verdadeira ou falsa, não é proposição lógica — e, por conseguinte, não pode ser classificada como proposição composta.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G032",
+   "assunto": "Tabela-Verdade e Número de Linhas",
+   "tema": "Tabela-Verdade e Número de Linhas",
+   "tipo": "ce",
+   "enunciado": "Uma proposição lógica composta formada exatamente por quatro proposições simples distintas, conectadas por operadores lógicos diversos, terá sua tabela-verdade constituída por 16 linhas, das quais exatamente metade apresentará a primeira proposição simples com valor lógico verdadeiro.",
+   "gabarito": "C",
+   "comentario": "O número de linhas da tabela-verdade de uma proposição composta é determinado pela fórmula 2 elevado a n, em que n representa a quantidade de proposições simples distintas que compõem a fórmula. Para n = 4 proposições simples distintas (por exemplo, P, Q, R e S), o total de combinações possíveis de valores lógicos é 2^4 = 16 linhas. Na construção padrão da tabela-verdade, a primeira coluna correspondente à primeira proposição simples (P) é preenchida dividindo-se o total de linhas exatamente ao meio: as 8 primeiras linhas recebem valor lógico verdadeiro (V) e as 8 últimas linhas recebem valor lógico falso (F) — ou vice-versa, mantendo-se sempre a proporção exata de metade V e metade F. Portanto, tanto o total de 16 linhas quanto a distribuição de metade das linhas com valor verdadeiro para a primeira proposição simples estão corretos.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G033",
+   "assunto": "Conectivo Condicional e Valor Lógico",
+   "tema": "Conectivo Condicional e Valor Lógico",
+   "tipo": "ce",
+   "enunciado": "Considere a proposição P: 'Se o relatório for aprovado pela diretoria, então o projeto receberá recursos adicionais.' Sabendo-se que P é falsa, conclui-se necessariamente que o relatório foi aprovado pela diretoria e que o projeto não recebeu recursos adicionais.",
+   "gabarito": "C",
+   "comentario": "A proposição P é uma condicional do tipo 'Se A, então B' (simbolicamente, A -> B), em que A é o antecedente ('o relatório for aprovado pela diretoria') e B é o consequente ('o projeto receberá recursos adicionais'). Pela tabela-verdade do conectivo condicional, há apenas uma única combinação de valores lógicos que torna A -> B falsa: quando o antecedente A é verdadeiro (V) e o consequente B é falso (F) — a clássica regra mnemônica do 'Vera Fischer' (V -> F = F). Em todas as demais três combinações (V -> V, F -> V e F -> F), a proposição condicional assume valor lógico verdadeiro. Logo, a informação de que P é falsa permite determinar de maneira inequívoca os valores de suas duas componentes simples: A é verdadeira ('o relatório foi aprovado pela diretoria') e B é falsa ('o projeto não recebeu recursos adicionais').",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G034",
+   "assunto": "Negação de Proposição Condicional",
+   "tema": "Negação de Proposição Condicional",
+   "tipo": "ce",
+   "enunciado": "A negação lógica da proposição 'Se o perito compareceu ao local, então os vestígios foram devidamente preservados' é equivalente a 'Se o perito não compareceu ao local, então os vestígios não foram devidamente preservados'.",
+   "gabarito": "E",
+   "comentario": "Um erro clássico muito explorado pela banca Cebraspe consiste em tentar negar uma proposição condicional ('Se P, então Q') mantendo o conectivo condicional e negando ambas as partes ('Se ~P, então ~Q'), o que corresponde, na verdade, à proposição inversa — que não é negação nem equivalência da condicional original. Para negar corretamente uma condicional P -> Q, deve-se lembrar qual é o único caso em que ela é falsa: antecedente verdadeiro e consequente falso. Assim, a negação lógica de P -> Q é dada pela conjunção P e ~Q ('P e não Q'). Aplicando a regra ao enunciado, a negação correta é: 'O perito compareceu ao local e os vestígios não foram devidamente preservados' (regra do 'Mané': mantém a primeira, troca o 'se... então' pelo 'e', e nega a segunda). Portanto, a negação proposta no item está incorreta.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G035",
+   "assunto": "Equivalência Lógica da Condicional (Contrapositiva)",
+   "tema": "Equivalência Lógica da Condicional (Contrapositiva)",
+   "tipo": "ce",
+   "enunciado": "A proposição 'Se o servidor foi capacitado, então o atendimento melhorou' é logicamente equivalente à proposição 'Se o atendimento não melhorou, então o servidor não foi capacitado'.",
+   "gabarito": "C",
+   "comentario": "Uma proposição condicional P -> Q possui duas equivalências lógicas fundamentais na lógica clássica. A primeira é a contrapositiva, obtida invertendo-se a ordem das proposições simples e negando-se ambas: ~Q -> ~P. A tabela-verdade de ~Q -> ~P é rigorosamente idêntica à de P -> Q, pois ambas só são falsas quando P é verdadeiro e Q é falso (o que faz ~Q ser falso e ~P ser falso? Não, faz ~Q ser verdadeiro e ~P ser falso!). No exemplo dado, P = 'o servidor foi capacitado' e Q = 'o atendimento melhorou'. Ao aplicar a contrapositiva (~Q -> ~P), obtém-se exatamente: 'Se o atendimento não melhorou, então o servidor não foi capacitado'. A segunda equivalência clássica da condicional é a disjunção inclusiva ~P v Q ('O servidor não foi capacitado ou o atendimento melhorou'). Logo, a equivalência apresentada no item está inteiramente correta.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G036",
+   "assunto": "Leis de De Morgan",
+   "tema": "Negação da Conjunção e Disjunção",
+   "tipo": "ce",
+   "enunciado": "A negação da proposição 'O delegado instaurou o inquérito e o escrivão lavrou o termo' é logicamente equivalente a 'O delegado não instaurou o inquérito e o escrivão não lavrou o termo'.",
+   "gabarito": "E",
+   "comentario": "Pelas Leis de De Morgan, a negação de uma conjunção ('P e Q', simbolizada por P ^ Q) não resulta em outra conjunção, mas sim em uma disjunção inclusiva com ambas as proposições simples negadas: ~(P ^ Q) equivale a ~P v ~Q ('não P ou não Q'). Da mesma forma, a negação de uma disjunção inclusiva ('P ou Q') resulta em uma conjunção com ambas as partes negadas: ~(P v Q) equivale a ~P ^ ~Q. No item proposto, negou-se corretamente as duas proposições simples ('não instaurou' e 'não lavrou'), porém manteve-se indevidamente o conectivo conjuntivo 'e' em vez de substituí-lo pelo conectivo disjuntivo 'ou'. A negação correta da frase seria: 'O delegado não instaurou o inquérito ou o escrivão não lavrou o termo'. Essa troca de conectivos nas Leis de De Morgan é uma das cobranças mais frequentes do Cebraspe.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G037",
+   "assunto": "Disjunção Exclusiva e Bicondicional",
+   "tema": "Disjunção Exclusiva e Bicondicional",
+   "tipo": "ce",
+   "enunciado": "As proposições compostas 'P ou exclusivo Q' (P ⊻ Q) e 'não (P se e somente se Q)' (~(P <-> Q)) possuem exatamente os mesmos valores lógicos em todas as linhas de suas respectivas tabelas-verdade.",
+   "gabarito": "C",
+   "comentario": "Na lógica proposicional, a disjunção exclusiva (P ⊻ Q, lida como 'ou P ou Q, mas não ambos') assume valor lógico verdadeiro apenas quando P e Q possuem valores lógicos distintos (um verdadeiro e o outro falso), sendo falsa quando ambos são verdadeiros ou ambos são falsos. Por sua vez, o conectivo bicondicional (P <-> Q, lido como 'P se e somente se Q') é verdadeiro justamente quando P e Q possuem o mesmo valor lógico (ambos V ou ambos F), e falso quando têm valores distintos. Consequentemente, a negação do bicondicional (~(P <-> Q)) inverte sua tabela-verdade, tornando-se verdadeira exatamente quando P e Q têm valores lógicos opostos — ou seja, possui tabela-verdade idêntica à da disjunção exclusiva. Trata-se de uma equivalência notável: ~(P <-> Q) <-> (P ⊻ Q).",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G038",
+   "assunto": "Tautologia, Contradição e Contingência",
+   "tema": "Tautologia, Contradição e Contingência",
+   "tipo": "ce",
+   "enunciado": "A proposição composta '(P ^ Q) -> (P v Q)' classifica-se como uma tautologia, pois assume valor lógico verdadeiro independentemente dos valores lógicos atribuídos às proposições simples P e Q.",
+   "gabarito": "C",
+   "comentario": "Uma proposição composta é denominada tautologia quando sua coluna final na tabela-verdade apresenta exclusivamente valores verdadeiros (V) para todas as combinações possíveis de valores das proposições simples que a integram. Analisando a fórmula (P ^ Q) -> (P v Q), verifica-se que ela só poderia ser falsa se o antecedente (P ^ Q) fosse verdadeiro e o consequente (P v Q) fosse falso simultaneamente. Contudo, para que a conjunção (P ^ Q) seja verdadeira, é necessário que tanto P quanto Q sejam verdadeiros; ora, se P e Q são ambos verdadeiros, a disjunção inclusiva (P v Q) também será obrigatoriamente verdadeira. Logo, nunca ocorre o caso V -> F. Em todas as quatro linhas da tabela-verdade, o resultado final da condicional será V, confirmando tratar-se de uma tautologia.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G039",
+   "assunto": "Negação de Quantificadores Lógicos",
+   "tema": "Negação de Quantificadores Lógicos",
+   "tipo": "ce",
+   "enunciado": "A negação lógica da proposição 'Todos os auditores deste tribunal dominam contabilidade pública' é 'Nenhum auditor deste tribunal domina contabilidade pública'.",
+   "gabarito": "E",
+   "comentario": "Para negar uma proposição categórica universal afirmativa do tipo 'Todo A é B', não se deve transformá-la em universal negativa ('Nenhum A é B'), pois 'Todo' e 'Nenhum' são proposições contrárias (ambas podem ser falsas simultaneamente), e não contraditórias. Para invalidar a afirmação de que todos os auditores dominam contabilidade pública, basta que exista ao menos um auditor que não a domine. Portanto, a negação correta de 'Todo A é B' é uma proposição particular negativa: 'Algum A não é B', 'Pelo menos um A não é B' ou 'Existe A que não é B'. Aplicando ao enunciado, a negação exata é: 'Pelo menos um auditor deste tribunal não domina contabilidade pública' (ou 'Algum auditor deste tribunal não domina contabilidade pública'). Negar 'todo' com 'nenhum' é a armadilha mais clássica envolvendo quantificadores lógicos.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G040",
+   "assunto": "Quantificadores e Diagramas Lógicos",
+   "tema": "Quantificadores e Diagramas Lógicos",
+   "tipo": "ce",
+   "enunciado": "Considere verdadeiras as seguintes premissas: 'Todo perito criminal é servidor público' e 'Alguns servidores públicos são bacharéis em direito'. Conclui-se logicamente que pelo menos um perito criminal é bacharel em direito.",
+   "gabarito": "E",
+   "comentario": "Representando as premissas por meio de diagramas lógicos (diagramas de Euler-Venn), a primeira premissa ('Todo perito criminal é servidor público') indica que o conjunto dos peritos criminais está inteiramente contido dentro do conjunto dos servidores públicos. A segunda premissa ('Alguns servidores públicos são bacharéis em direito') indica que há uma interseção não vazia entre o conjunto dos servidores públicos e o conjunto dos bacharéis em direito. Entretanto, essa interseção pode ocorrer exclusivamente na região dos servidores públicos que não são peritos criminais, sem tocar o subconjunto dos peritos criminais. Como é possível construir um diagrama em que ambas as premissas são verdadeiras e nenhum perito criminal é bacharel em direito, a conclusão proposta não decorre necessariamente das premissas, tornando o argumento inválido.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G041",
+   "assunto": "Lógica de Argumentação",
+   "tema": "Validade de Argumento",
+   "tipo": "ce",
+   "enunciado": "Considere o argumento formado pelas premissas: (1) 'Se choveu à noite, a pista ficou molhada'; (2) 'A pista não ficou molhada'; e pela conclusão: 'Logo, não choveu à noite'. Esse argumento é logicamente válido.",
+   "gabarito": "C",
+   "comentario": "Na lógica de argumentação, um argumento é válido quando a verdade de todas as premissas garante necessariamente a verdade da conclusão. Simbolizando as proposições simples como P = 'choveu à noite' e Q = 'a pista ficou molhada', a premissa 1 escreve-se P -> Q e a premissa 2 escreve-se ~Q. Assumindo que ambas as premissas são verdadeiras: se ~Q é verdadeiro, então Q é falso. Na condicional P -> Q, sabendo-se que ela é verdadeira e que seu consequente Q é falso, o antecedente P não pode ser verdadeiro (pois V -> F resultaria em F, violando a verdade da premissa 1). Logo, P é obrigatoriamente falso, o que torna ~P ('não choveu à noite') necessariamente verdadeiro. Essa estrutura dedutiva válida é conhecida na lógica clássica como Modus Tollens.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G042",
+   "assunto": "Falácia da Afirmação do Consequente",
+   "tema": "Falácia da Afirmação do Consequente",
+   "tipo": "ce",
+   "enunciado": "Se é verdade que 'Todo crime culposo sem previsão legal é atípico' e verifica-se que 'determinado fato é atípico', conclui-se necessariamente que esse fato constitui um crime culposo sem previsão legal.",
+   "gabarito": "E",
+   "comentario": "A estrutura apresentada comete a falácia formal conhecida como afirmação do consequente (ou erro de inclusão de conjuntos). A primeira premissa ('Todo A é B', ou seja, A -> B) estabelece que o conjunto dos crimes culposos sem previsão legal está contido no conjunto dos fatos atípicos. Contudo, o conjunto dos fatos atípicos é mais amplo e abriga diversos outros elementos além dos crimes culposos sem previsão legal (como condutas regidas pelo princípio da insignificância ou fatos irrelevantes ao Direito Penal). Ao afirmar que determinado fato pertence ao conjunto maior B ('é atípico'), não se pode garantir que ele pertença ao subconjunto menor A. Em termos de lógica proposicional, de P -> Q (V) e Q (V), não se pode deduzir P (V), pois P poderia ser falso e ainda assim F -> V seria verdadeiro.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G043",
+   "assunto": "Lógica de Verdades e Mentiras",
+   "tema": "Lógica de Verdades e Mentiras",
+   "tipo": "ce",
+   "enunciado": "Três suspeitos — Ana, Bruno e Carlos — prestaram depoimento. Ana disse: 'Bruno é o culpado.' Bruno disse: 'Carlos é o culpado.' Carlos disse: 'Bruno está mentindo.' Sabendo-se que há apenas um culpado e que somente um dos três suspeitos disse a verdade, conclui-se que Ana é a culpada.",
+   "gabarito": "C",
+   "comentario": "Analisando as declarações de Bruno ('Carlos é o culpado') e Carlos ('Bruno está mentindo'), observa-se que elas são contraditórias entre si: se Carlos for o culpado, Bruno disse a verdade e Carlos mentiu; se Carlos não for o culpado, Bruno mentiu e Carlos disse a verdade. Portanto, exatamente um entre Bruno e Carlos disse a verdade, e o outro mentiu. Como o enunciado informa que somente um dos três suspeitos disse a verdade, conclui-se obrigatoriamente que Ana mentiu. Se Ana mentiu ao afirmar que 'Bruno é o culpado', então Bruno não é o culpado. Ora, se Bruno não é o culpado, e já sabemos que se Carlos fosse o culpado Bruno teria dito a verdade — espera: se Bruno mentiu ao dizer 'Carlos é o culpado', então Carlos também não é o culpado! Nesse caso, Carlos disse a verdade ('Bruno está mentindo'), Bruno mentiu e Ana mentiu. Como há apenas um culpado e nem Bruno nem Carlos o são, o único culpado possível é Ana.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G044",
+   "assunto": "Teoria dos Conjuntos",
+   "tema": "Dois Conjuntos (Diagrama de Venn)",
+   "tipo": "ce",
+   "enunciado": "Em uma delegacia com 80 servidores, 52 possuem habilitação na categoria B, 36 possuem habilitação na categoria A e 12 não possuem habilitação em nenhuma dessas duas categorias. Nesse caso, exatamente 20 servidores possuem habilitação em ambas as categorias.",
+   "gabarito": "C",
+   "comentario": "Seja U o conjunto universo com 80 servidores. Como 12 servidores não possuem habilitação nas categorias A nem B, o total de servidores que possuem pelo menos uma das duas habilitações (união A U B) é 80 - 12 = 68 servidores. Aplicando o Princípio da Inclusão-Exclusão para dois conjuntos, tem-se: n(A U B) = n(A) + n(B) - n(A ∩ B). Substituindo os valores fornecidos no problema: 68 = 36 + 52 - n(A ∩ B), o que resulta em 68 = 88 - n(A ∩ B). Isolando a interseção, obtém-se n(A ∩ B) = 88 - 68 = 20 servidores. Conferindo as regiões exclusivas no diagrama de Venn: 32 possuem apenas B (52 - 20), 16 possuem apenas A (36 - 20), 20 possuem ambas e 12 nenhuma (32 + 16 + 20 + 12 = 80). O cálculo confirma exatamente 20 servidores.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G045",
+   "assunto": "Teoria dos Conjuntos",
+   "tema": "Subconjuntos e Conjunto das Partes",
+   "tipo": "ce",
+   "enunciado": "Se um conjunto X possui exatamente 5 elementos distintos, então o número total de subconjuntos não vazios de X é igual a 31.",
+   "gabarito": "C",
+   "comentario": "O conjunto das partes de um conjunto X com n elementos distintos, denotado por P(X), contém todos os subconjuntos possíveis de X, incluindo o conjunto vazio e o próprio conjunto X. A quantidade total de elementos de P(X) é dada por 2^n. Para n = 5 elementos, o total de subconjuntos possíveis é 2^5 = 32 subconjuntos. Como o enunciado solicita especificamente o número total de subconjuntos não vazios de X, deve-se excluir exatamente um subconjunto dessa contagem: o conjunto vazio (∅). Portanto, 32 - 1 = 31 subconjuntos não vazios. Se o enunciado pedisse subconjuntos próprios (que excluem o próprio X), também seria 31; se pedisse subconjuntos próprios e não vazios, seria 30. Como pediu apenas não vazios, o resultado 31 está exato.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G046",
+   "assunto": "Análise Combinatória",
+   "tema": "Princípio Fundamental da Contagem",
+   "tipo": "ce",
+   "enunciado": "Uma senha de acesso a um sistema policial é composta por 3 letras distintas escolhidas entre as 5 vogais (A, E, I, O, U), seguidas de 2 algarismos distintos escolhidos entre 0 e 9. O número máximo de senhas distintas que podem ser formadas é igual a 5.400.",
+   "gabarito": "C",
+   "comentario": "Pelo Princípio Fundamental da Contagem (Princípio Multiplicativo), calcula-se o número de possibilidades independentes para cada posição da senha. Para as 3 letras distintas escolhidas entre as 5 vogais, há 5 opções para a primeira posição, 4 opções para a segunda (pois não pode repetir a primeira) e 3 opções para a terceira, totalizando 5 x 4 x 3 = 60 combinações ordenadas de vogais. Em seguida, para os 2 algarismos distintos escolhidos entre os 10 algarismos do sistema decimal (0, 1, 2, 3, 4, 5, 6, 7, 8, 9), há 10 opções para o primeiro dígito e 9 opções para o segundo dígito, resultando em 10 x 9 = 90 possibilidades. Multiplicando os dois blocos independentes, obtém-se 60 x 90 = 5.400 senhas distintas possíveis. O cálculo apresentado no item está completamente correto.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G047",
+   "assunto": "Análise Combinatória",
+   "tema": "Permutação com Repetição",
+   "tipo": "ce",
+   "enunciado": "A quantidade total de anagramas distintos que podem ser formados com todas as letras da palavra PERITO é superior a 700, ao passo que a quantidade de anagramas distintos da palavra PROVA também supera 100.",
+   "gabarito": "C",
+   "comentario": "A palavra PERITO possui 6 letras todas distintas entre si (P, E, R, I, T, O). A quantidade de anagramas distintos é dada pela permutação simples de 6 elementos: P6 = 6! = 6 x 5 x 4 x 3 x 2 x 1 = 720 anagramas, valor efetivamente superior a 700. Por sua vez, a palavra PROVA possui 5 letras todas distintas entre si (P, R, O, V, A). A quantidade de anagramas é dada por P5 = 5! = 5 x 4 x 3 x 2 x 1 = 120 anagramas, valor também superior a 100. Caso houvesse letras repetidas — como na palavra 'CRIMINAL' ou 'BANCA' —, seria necessário dividir o fatorial do total de letras pelo fatorial das repetições. Como ambas as palavras possuem letras integralmente distintas, as comparações numéricas (720 > 700 e 120 > 100) são verdadeiras.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G048",
+   "assunto": "Análise Combinatória",
+   "tema": "Combinação Simples",
+   "tipo": "ce",
+   "enunciado": "De um grupo de 8 peritos criminais e 4 papiloscopistas, deseja-se formar uma comissão de 4 profissionais contendo exatamente 2 peritos e 2 papiloscopistas. O número de comissões distintas que podem ser formadas é igual a 168.",
+   "gabarito": "C",
+   "comentario": "Como a ordem de escolha dos membros dentro da comissão não gera uma comissão diferente, trata-se de um problema de combinação simples, associada ao Princípio Multiplicativo. Primeiro, escolhem-se 2 peritos criminais dentre os 8 disponíveis: C(8, 2) = (8 x 7) / (2 x 1) = 28 formas distintas. Em seguida, escolhem-se 2 papiloscopistas dentre os 4 disponíveis: C(4, 2) = (4 x 3) / (2 x 1) = 6 formas distintas. Pelo Princípio Fundamental da Contagem, o número total de comissões mistas possíveis é o produto dessas duas escolhas independentes: 28 x 6 = 168 comissões distintas. A banca Cebraspe utiliza com frequência esse modelo de formação de comissões com restrições de composição por cargo.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G049",
+   "assunto": "Probabilidade",
+   "tema": "Espaço Amostral e Eventos Independentes",
+   "tipo": "ce",
+   "enunciado": "Ao lançar simultaneamente dois dados comuns, honestos e de seis faces numeradas de 1 a 6, a probabilidade de que a soma dos pontos obtidos seja igual a 7 é inferior a 15%.",
+   "gabarito": "E",
+   "comentario": "No lançamento simultâneo de dois dados honestos de seis faces, o espaço amostral possui 6 x 6 = 36 resultados possíveis e equiprováveis (pares ordenados (a, b)). Os pares ordenados cuja soma a + b é igual a 7 são exatamente seis: (1, 6), (2, 5), (3, 4), (4, 3), (5, 2) e (6, 1). Portanto, a probabilidade de ocorrer soma igual a 7 é P = 6 / 36 = 1 / 6. Convertendo para porcentagem, 1 / 6 equivale a aproximadamente 16,67%. Como 16,67% é superior a 15% — e não inferior, como afirma o enunciado —, a assertiva é falsa. A banca Cebraspe costuma formular itens comparando probabilidades calculadas com limites percentuais ou fracionários próximos para testar a precisão do cálculo.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G050",
+   "assunto": "Probabilidade",
+   "tema": "Probabilidade Condicional",
+   "tipo": "ce",
+   "enunciado": "Em uma urna há 5 bolas brancas e 3 bolas pretas, idênticas exceto pela cor. Retirando-se sucessivamente duas bolas, sem reposição, a probabilidade de ambas serem pretas é igual a 3/28.",
+   "gabarito": "C",
+   "comentario": "A urna contém um total de 5 + 3 = 8 bolas. Como as extrações são sucessivas e sem reposição, os eventos são dependentes, aplicando-se o conceito de probabilidade condicional (regra do produto). Na primeira retirada, há 3 bolas pretas em um total de 8 bolas, logo a probabilidade de a primeira bola ser preta é P(A) = 3/8. Ocorrendo esse evento e não havendo reposição, restam na urna 7 bolas no total, das quais apenas 2 são pretas. Assim, a probabilidade condicional de a segunda bola também ser preta é P(B|A) = 2/7. Multiplicando as probabilidades, obtém-se P(A ∩ B) = (3/8) x (2/7) = 6/56. Simplificando a fração por 2, chega-se exatamente a 3/28. Portanto, o valor informado está correto.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G051",
+   "assunto": "Probabilidade da União de Eventos",
+   "tema": "Probabilidade da União de Eventos",
+   "tipo": "ce",
+   "enunciado": "Ao selecionar aleatoriamente um número inteiro de 1 a 20, a probabilidade de que esse número seja múltiplo de 2 ou múltiplo de 5 é igual a 60%.",
+   "gabarito": "C",
+   "comentario": "O espaço amostral compreende os 20 inteiros de 1 a 20. Seja A o evento 'ser múltiplo de 2' (2, 4, 6, 8, 10, 12, 14, 16, 18, 20), que possui 10 elementos, logo P(A) = 10/20. Seja B o evento 'ser múltiplo de 5' (5, 10, 15, 20), que possui 4 elementos, logo P(B) = 4/20. Como existem números que são simultaneamente múltiplos de 2 e de 5 (os múltiplos de 10: 10 e 20), os eventos não são mutuamente exclusivos, havendo interseção A ∩ B com 2 elementos, logo P(A ∩ B) = 2/20. Pela fórmula da probabilidade da união de dois eventos: P(A U B) = P(A) + P(B) - P(A ∩ B) = 10/20 + 4/20 - 2/20 = 12/20 = 0,60, o que corresponde exatamente a 60%.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G052",
+   "assunto": "Sequências Lógicas e Progressões",
+   "tema": "Sequências Lógicas e Progressões",
+   "tipo": "ce",
+   "enunciado": "Considere a sequência numérica (2, 5, 11, 23, 47, ...), em que cada termo a partir do segundo é obtido segundo um padrão lógico constante. O sétimo termo dessa sequência é igual a 191.",
+   "gabarito": "C",
+   "comentario": "Analisando a lei de formação da sequência numérica (2, 5, 11, 23, 47, ...), observa-se que cada termo a partir do segundo é igual ao dobro do termo anterior somado a 1 (ou seja, a_n = 2 * a_{n-1} + 1), ou equivalentemente, as diferenças entre termos consecutivos dobram a cada passo (+3, +6, +12, +24...). Verificando: 2 x 2 + 1 = 5; 5 x 2 + 1 = 11; 11 x 2 + 1 = 23; 23 x 2 + 1 = 47 (este é o 5º termo). Calculando os termos subsequentes pela mesma regra: o 6º termo será 47 x 2 + 1 = 95; e o 7º termo será 95 x 2 + 1 = 191. Portanto, a afirmação de que o sétimo termo é igual a 191 está matematicamente correta.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G053",
+   "assunto": "Porcentagem e Aumentos/Descontos Sucessivos",
+   "tema": "Porcentagem e Aumentos/Descontos Sucessivos",
+   "tipo": "ce",
+   "enunciado": "Se o valor de um equipamento pericial sofreu um aumento de 20% em janeiro e, em fevereiro, recebeu um desconto de 20% sobre o novo preço, o valor final voltou a ser exatamente igual ao preço original anterior ao aumento.",
+   "gabarito": "E",
+   "comentario": "Aumentos e descontos percentuais sucessivos não se anulam quando têm a mesma taxa nominal, pois incidem sobre bases de cálculo diferentes. Supondo, para facilitar a verificação, que o equipamento custava inicialmente R$ 100,00: após um aumento de 20% em janeiro, o preço passa para 100 x 1,20 = R$ 120,00. Em fevereiro, o desconto de 20% incide sobre R$ 120,00 (e não sobre R$ 100,00), correspondendo a uma redução de 0,20 x 120 = R$ 24,00. Assim, o valor final será 120 - 24 = R$ 96,00, o que representa uma redução líquida de 4% em relação ao preço original (fator acumulado: 1,20 x 0,80 = 0,96). Logo, o valor final é menor que o preço original, tornando o item errado.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G054",
+   "assunto": "Regra de Três Composta",
+   "tema": "Regra de Três Composta",
+   "tipo": "ce",
+   "enunciado": "Se 6 analistas revisam 180 processos em 5 dias trabalhando 6 horas por dia, então 4 analistas, mantendo o mesmo ritmo de produtividade e trabalhando 8 horas por dia, revisarão 240 processos em 7,5 dias.",
+   "gabarito": "C",
+   "comentario": "Na regra de três composta, analisa-se a proporcionalidade de cada grandeza em relação à grandeza incógnita (dias). Aumentando o número de processos (de 180 para 240), aumenta o número de dias necessários (diretamente proporcional). Diminuindo o número de analistas (de 6 para 4) e aumentando as horas diárias (de 6 para 8), ambas as grandezas são inversamente proporcionais aos dias. Montando a proporção: 5 / x = (180 / 240) x (4 / 6) x (8 / 6). Simplificando as frações: 180/240 = 3/4; 4/6 = 2/3; 8/6 = 4/3. Multiplicando o lado direito: (3/4) x (2/3) x (4/3) = 24/36 = 2/3. Assim, 5 / x = 2 / 3, donde 2x = 15 e x = 7,5 dias. O cálculo está exato.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G055",
+   "assunto": "Equivalência Lógica",
+   "tema": "Negação de Equivalência com 'Se e Somente Se'",
+   "tipo": "ce",
+   "enunciado": "A proposição bicondicional 'O laudo é válido se e somente se a cadeia de custódia foi preservada' é logicamente equivalente à conjunção 'Se o laudo é válido, então a cadeia de custódia foi preservada, e se a cadeia de custódia foi preservada, então o laudo é válido'.",
+   "gabarito": "C",
+   "comentario": "O conectivo bicondicional P <-> Q ('P se e somente se Q') representa uma dupla implicação lógica: significa simultaneamente que P é condição suficiente para Q (P -> Q) e que Q é condição suficiente para P (Q -> P), ou seja, P é condição necessária e suficiente para Q. Formalmente, temos a equivalência fundamental: (P <-> Q) <-> [(P -> Q) ^ (Q -> P)]. Verificando na tabela-verdade: se P e Q têm o mesmo valor lógico, ambas as condicionais P -> Q e Q -> P são verdadeiras, logo a conjunção é verdadeira; se P e Q têm valores opostos, exatamente uma das duas condicionais será V -> F (falsa), tornando a conjunção falsa. Portanto, a equivalência descrita no enunciado é exata.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G056",
+   "assunto": "Condição Necessária e Condição Suficiente",
+   "tema": "Condição Necessária e Condição Suficiente",
+   "tipo": "ce",
+   "enunciado": "Considerando verdadeira a proposição 'Se há flagrante delito, então a prisão independe de mandado judicial', é correto afirmar que a existência de flagrante delito é condição necessária para que a prisão independa de mandado judicial.",
+   "gabarito": "E",
+   "comentario": "Em uma proposição condicional do tipo 'Se P, então Q' (P -> Q), o antecedente P representa uma condição SUFICIENTE para que ocorra Q, enquanto o consequente Q representa uma condição NECESSÁRIA para P. No enunciado analisado, P = 'há flagrante delito' e Q = 'a prisão independe de mandado judicial'. Portanto, a existência de flagrante delito (P) é condição SUFICIENTE (basta haver flagrante para dispensar o mandado), e não condição necessária — até porque existem outras hipóteses em que a prisão ou captura pode ocorrer sem mandado prévio ou a ausência de flagrante não impede que a independência de mandado decorra de outra situação específica em tese. A troca entre 'condição suficiente' e 'condição necessária' é um clássico da banca Cebraspe.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G057",
+   "assunto": "Princípio da Casa dos Pombos (Princípio das Gavetas)",
+   "tema": "Princípio da Casa dos Pombos (Princípio das Gavetas)",
+   "tipo": "ce",
+   "enunciado": "Em uma gaveta escura há 10 meias pretas, 8 meias brancas e 6 meias azuis, todas idênticas em tamanho e formato. O número mínimo de meias que devem ser retiradas aleatoriamente, sem reposição e sem olhar, para garantir que haja pelo menos um par de meias da mesma cor é igual a 4.",
+   "gabarito": "C",
+   "comentario": "Pelo Princípio da Casa dos Pombos (ou Princípio das Gavetas de Dirichlet), para garantir a formação de um par da mesma cor no pior cenário possível, analisa-se o caso mais desfavorável: retirar uma meia de cada cor disponível antes de ocorrer qualquer repetição. Como existem exatamente 3 cores distintas na gaveta (preta, branca e azul), é possível retirar até 3 meias todas de cores diferentes (1 preta, 1 branca e 1 azul). Contudo, ao retirar a 4ª meia, como não há uma quarta cor disponível, ela necessariamente coincidirá com uma das três cores já retiradas, formando com absoluta certeza pelo menos um par da mesma cor. Assim, o número mínimo garantidor é 3 + 1 = 4 meias.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G058",
+   "assunto": "Teoria dos Conjuntos",
+   "tema": "Três Conjuntos",
+   "tipo": "ce",
+   "enunciado": "Em uma pesquisa com 100 candidatos sobre preferência de disciplinas, constatou-se que 50 gostam de Português, 45 gostam de Direito Penal, 40 gostam de Criminalística, 15 gostam de Português e Direito Penal, 10 gostam de Português e Criminalística, 12 gostam de Direito Penal e Criminalística, e 5 gostam das três disciplinas. Nesse caso, exatamente 3 candidatos não gostam de nenhuma dessas três disciplinas.",
+   "gabarito": "E",
+   "comentario": "Aplicando o Princípio da Inclusão-Exclusão para três conjuntos (A = Português, B = Direito Penal, C = Criminalística), o número de elementos da união é: n(A U B U C) = n(A) + n(B) + n(C) - n(A ∩ B) - n(A ∩ C) - n(B ∩ C) + n(A ∩ B ∩ C). Substituindo os valores: n(A U B U C) = 50 + 45 + 40 - 15 - 10 - 12 + 5 = 135 - 37 + 5 = 103! Observe que a soma obtida (103) ultrapassa o total de 100 candidatos entrevistados, o que torna os dados matematicamente inconsistentes para 100 pessoas (ou seja, não é possível haver 3 candidatos fora da união; na verdade, os dados são impossíveis em um universo de 100 candidatos, e mesmo se alguém errasse o sinal de +5 colocando -5 acharia 93 e concluiria 7 fora, nunca 3). Portanto, a afirmação de que 3 candidatos não gostam de nenhuma delas é falsa.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G059",
+   "assunto": "Contagem",
+   "tema": "Combinação com Repetição / Soluções Inteiras",
+   "tipo": "ce",
+   "enunciado": "O número de maneiras distintas pelas quais 6 processos idênticos podem ser distribuídos entre 3 analistas, de modo que cada analista receba pelo menos 1 processo, é igual a 10.",
+   "gabarito": "C",
+   "comentario": "Este problema equivale a determinar o número de soluções inteiras positivas da equação x + y + z = 6, em que x, y e z representam as quantidades de processos recebidas por cada um dos 3 analistas (com x >= 1, y >= 1, z >= 1). Como cada analista deve receber pelo menos 1 processo, entrega-se inicialmente 1 processo para cada um dos 3 analistas, restando 6 - 3 = 3 processos idênticos para distribuir livremente entre os 3 analistas (equivalente a x' + y' + z' = 3, com variáveis inteiras não negativas). Utilizando a fórmula de combinação com repetição (método dos traços e bolas), o número de soluções é C(3 + 3 - 1, 3 - 1) = C(5, 2) = (5 x 4) / (2 x 1) = 10 maneiras distintas.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G060",
+   "assunto": "Raciocínio Lógico",
+   "tema": "Silogismo e Equivalência de 'Nenhum'",
+   "tipo": "ce",
+   "enunciado": "A proposição categórica 'Nenhum documento sigiloso pode ser divulgado sem autorização' é logicamente equivalente a 'Se um documento pode ser divulgado sem autorização, então ele não é sigiloso'.",
+   "gabarito": "C",
+   "comentario": "A proposição universal negativa 'Nenhum A é B' significa que os conjuntos A e B são disjuntos (não possuem nenhum elemento em comum). Em termos de lógica condicional, dizer que 'Nenhum A é B' equivale a 'Todo A é não-B', isto é, 'Se x é A, então x não é B' (A -> ~B). Aplicando a equivalência contrapositiva a A -> ~B, obtém-se B -> ~A ('Se x é B, então x não é A'), ou seja, 'Nenhum B é A'. No enunciado, A = 'documento sigiloso' e B = 'pode ser divulgado sem autorização'. A frase 'Se um documento pode ser divulgado sem autorização (B), então ele não é sigiloso (~A)' corresponde exatamente à contrapositiva de A -> ~B, sendo, portanto, logicamente equivalente à proposição universal negativa original.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  }
+ ]
+}

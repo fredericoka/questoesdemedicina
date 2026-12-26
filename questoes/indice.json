@@ -8,6 +8,11 @@
     "casos-integrados-go.json",
     "casos-integrados-pediatria.json",
     "casos-integrados-cirurgia.json",
-    "medicina-legal.json"
+    "medicina-legal.json",
+    "lingua-portuguesa.json",
+    "raciocinio-logico.json",
+    "direito-penal.json",
+    "direito-processual-penal.json",
+    "criminalistica.json"
   ]
 }

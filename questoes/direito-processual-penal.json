@@ -1,0 +1,605 @@
+{
+ "especialidade": "Direito Processual Penal",
+ "questoes": [
+  {
+   "id": "QDM-PCTO26-DPP-004",
+   "assunto": "Indiciamento",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "O indiciamento é ato judicial vinculado à existência de boletim de ocorrência e deve ser determinado pelo magistrado ao delegado sempre que houver notícia de crime.",
+   "gabarito": "E",
+   "comentario": "O indiciamento não se confunde com registro inicial de ocorrência nem com recebimento de denúncia. A Lei nº 12.830/2013, art. 2º, § 6º, qualifica-o como ato privativo do delegado de polícia, que deve ser fundamentado mediante análise técnico-jurídica da autoria, materialidade e circunstâncias do fato. A simples notícia de delito ou menção de determinada pessoa não basta, por si só, para a conclusão fundamentada de que estão presentes elementos de indiciamento. O indiciamento exprime avaliação investigativa e não representa condenação nem juízo definitivo de culpa. O Ministério Público, ao formar sua opinião sobre a ação penal, não fica vinculado ao indiciamento. O juiz exerce as competências jurisdicionais e de controle previstas na ordem jurídica, mas não substitui o delegado nesse ato privativo. Tampouco cabe ao perito decidir pelo indiciamento: sua função consiste em fornecer conclusões técnicas dentro de sua atribuição. Em concurso, é importante diferenciar investigado, indiciado, acusado e condenado, categorias que correspondem a posições e momentos distintos. A assertiva atribui a competência a autoridade inadequada e suprime a fundamentação exigida. A fundamentação do ato permite controle jurídico dos motivos do indiciamento, o que distingue a medida de simples anotação homônima em banco de dados sem análise técnico-jurídica.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Lei nº 12.830/2013, investigação criminal conduzida pelo delegado de polícia; Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-015",
+   "assunto": "Cadeia de custódia – acondicionamento",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A individualização do vestígio e a compatibilidade do recipiente com suas características físicas, químicas ou biológicas são relevantes para preservar sua integridade e permitir rastreabilidade.",
+   "gabarito": "C",
+   "comentario": "O art. 158-D do CPP disciplina os recipientes destinados ao acondicionamento de vestígios, exigindo adequação à natureza do material. A embalagem deve individualizá-lo, preservar suas características, impedir contaminação e vazamento e proporcionar registro das informações relativas a seu conteúdo. O emprego de lacres e a documentação das aberturas integram o controle de integridade. Não existe um recipiente universal apropriado a todas as evidências: materiais biológicos, substâncias químicas, objetos frágeis e mídias digitais apresentam requisitos diferentes. A escolha inadequada pode comprometer estabilidade, identificação e confiabilidade do exame, mesmo quando o analista aplica corretamente a técnica laboratorial. A preservação deve começar antes do processamento e continuar nas etapas de transporte, recebimento e armazenamento. Individualizar não significa apenas numerar embalagens: é preciso estabelecer correspondência entre o objeto, seus registros e os demais elementos de documentação. Também se deve distinguir integridade da amostra de rastreabilidade das manipulações, atributos complementares. A proposição descreve corretamente dois requisitos fundamentais da disciplina legal do acondicionamento, sem prescrever técnica única para todos os vestígios. A inadequação de embalagem pode afetar tanto o próprio material quanto vestígios adjacentes, razão pela qual o acondicionamento individualizado tem função científica além da mera organização administrativa.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado; MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-010",
+   "assunto": "Perícias complexas",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "O CPP proíbe, em qualquer circunstância, a atuação de mais de um perito oficial numa mesma perícia, pois a exigência de pluralidade de examinadores foi abolida pela reforma introduzida em 2008.",
+   "gabarito": "E",
+   "comentario": "A regra geral do art. 159 permite realização do exame por perito oficial com diploma de curso superior, mas não proíbe equipes multidisciplinares. Ao contrário, o § 7º prevê que, tratando-se de perícia complexa que abranja mais de uma área de conhecimento especializado, pode ser designado mais de um perito oficial, e a parte pode indicar mais de um assistente técnico. A alteração legislativa que suprimiu a antiga exigência generalizada de dois oficiais não transformou a atuação conjunta em prática ilícita. Em exames que envolvem, por exemplo, diferentes domínios científicos, a participação de especialistas pode aprimorar a adequação metodológica e a delimitação das conclusões. Cada profissional deve respeitar suas atribuições e explicitar os procedimentos que fundamentam seu trabalho. A perícia com um oficial habilitado pode ser suficiente em numerosos casos, mas complexidade, natureza do objeto ou regras específicas podem justificar composição diferente. A banca explora a passagem indevida de uma regra de suficiência mínima para uma proibição absoluta. O item contradiz diretamente a possibilidade prevista no art. 159, § 7º. A possibilidade de pluralidade de assistentes acompanha a complexidade descrita no § 7º, permitindo análise especializada das várias áreas de conhecimento efetivamente abrangidas pelo objeto do exame.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-026",
+   "assunto": "Prisão em flagrante",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Nos termos do CPP, qualquer pessoa do povo possui o mesmo dever jurídico imposto às autoridades policiais e a seus agentes de realizar a prisão de quem seja encontrado em flagrante delito.",
+   "gabarito": "E",
+   "comentario": "O art. 301 do CPP estabelece distinção expressa entre faculdade e dever: qualquer pessoa do povo poderá prender quem quer que seja encontrado em flagrante delito, enquanto as autoridades policiais e seus agentes deverão fazê-lo, observadas as condições legais. O cidadão não está submetido, pela mesma disposição, ao dever funcional imposto à autoridade policial. A prisão em flagrante possui disciplina própria nos arts. 301 e seguintes e não depende de mandado prévio quando configurada situação legal de flagrância. Isso não elimina garantias do preso, necessidade de controle judicial e dever de comunicação nos termos da legislação. Também não se confunde com prisão preventiva, que é medida cautelar decretada judicialmente mediante requisitos específicos. O juízo sobre a existência de flagrante depende dos elementos do caso e não deve resultar de mera suspeita. A palavra “dever” é a pegadinha central: a lei utiliza verbos distintos e estabelece consequências jurídicas diferentes para particulares e agentes policiais. A proposição iguala duas posições que o legislador deliberadamente distinguiu no art. 301. A apresentação do preso à autoridade competente e a formalização dos elementos do flagrante constituem etapas posteriores, não se confundindo com a faculdade de captura constitucionalmente admitida.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-006",
+   "assunto": "Inquérito – valor probatório",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Segundo o CPP, uma condenação pode ser fundamentada exclusivamente em elementos informativos comuns colhidos no inquérito, ainda que não sejam provas cautelares, não repetíveis ou antecipadas.",
+   "gabarito": "E",
+   "comentario": "O art. 155 do CPP estabelece que o juiz formará sua convicção pela apreciação da prova produzida em contraditório judicial, não podendo fundamentar a decisão exclusivamente nos elementos informativos obtidos na investigação, ressalvadas as provas cautelares, não repetíveis e antecipadas. Portanto, a regra não exclui absolutamente o uso de informações do inquérito, mas limita sua suficiência isolada para a condenação. Provas não repetíveis, como certos exames sobre vestígios perecíveis, podem demandar realização anterior ao processo e posterior contraditório sobre seus fundamentos. Prova antecipada é produzida judicialmente antes do momento ordinário, com as garantias cabíveis; medidas cautelares têm finalidade de proteção ou preservação do resultado processual. Essas categorias não devem ser confundidas com toda diligência policial. O laudo pericial regularmente elaborado pode possuir relevância judicial, mas permanece sujeito a exame crítico e impugnação. A distinção entre elemento informativo e prova judicialmente valorável é especialmente importante na perícia. A assertiva ignora a ressalva delimitada e inverte a regra do art. 155. A prova técnica não repetível necessita de documentação que permita posterior exame de seu método, justamente porque a reconstituição integral da coleta ou análise pode ser inviável.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-023",
+   "assunto": "Indícios",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "O indício, nos termos do CPP, corresponde a circunstância conhecida e provada relacionada ao fato, que permite inferir a existência de outra ou outras circunstâncias.",
+   "gabarito": "C",
+   "comentario": "O conceito consta do art. 239 do CPP. Indício não é sinônimo de boato, conjectura desprovida de base ou suspeita puramente intuitiva. A circunstância de partida deve ser conhecida e provada, estabelecendo-se relação inferencial com o fato investigado. A inferência pode adquirir força pela convergência de evidências independentes e pela análise de explicações alternativas, mas não deve ser apresentada como dedução inevitável quando sua natureza é probabilística. Em criminalística, o termo vestígio possui significado técnico relacionado a objeto ou material potencialmente relevante; o indício processual, por sua vez, é categoria probatória definida pelo Código. Um vestígio examinado pode fundamentar inferências, porém a passagem do resultado técnico à conclusão jurídica depende do contexto. Também não se deve confundir categoria de prova indireta com inferioridade automática: sua suficiência depende da consistência, licitude e qualidade do conjunto. Em prova objetiva, a definição legal de indício frequentemente aparece com substituição de “conhecida e provada” por “suspeitada”. Aqui, o item preserva os elementos essenciais do art. 239 e, por isso, merece julgamento correto. O caráter inferencial do indício exige que seja explicitada a relação com a circunstância cuja existência se pretende demonstrar, evitando conclusões baseadas exclusivamente em proximidade ou coincidência casual.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-013",
+   "assunto": "Cadeia de custódia – conceito",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A cadeia de custódia compreende a documentação e manutenção da história cronológica do vestígio, desde seu reconhecimento até seu descarte, e não apenas as atividades de laboratório.",
+   "gabarito": "C",
+   "comentario": "O art. 158-A do CPP define a cadeia de custódia como conjunto de procedimentos destinados a manter e documentar a história cronológica do vestígio coletado em locais ou vítimas de crimes, rastreando posse e manuseio desde o reconhecimento até o descarte. A finalidade não se limita à preservação material: inclui demonstrar quem manipulou o vestígio, em que etapas e sob quais registros. Seu início pode decorrer da preservação do local de crime ou de procedimentos policiais ou periciais em que se detecta vestígio. O art. 158-B enumera etapas como reconhecimento, isolamento, fixação, coleta, acondicionamento, transporte, recebimento, processamento, armazenamento e descarte. Assim, a atividade laboratorial constitui apenas parte do ciclo. A rastreabilidade favorece autenticidade, integridade, auditoria e exercício do contraditório. Um resultado tecnicamente preciso pode perder valor probatório se não for possível relacionar com confiança a amostra examinada ao vestígio originário. Em questões de concurso, observe os marcos inicial e final definidos legalmente, e não apenas o momento de apreensão ou expedição do laudo. A afirmação está correta. A fase de descarte também integra a história documental do material, devendo ocorrer segundo as regras legais e as autorizações pertinentes, preservando-se a informação sobre seu destino.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-020",
+   "assunto": "Documentos de prova",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "O CPP impede que documentos sejam apresentados durante o curso do processo e determina, como única oportunidade de juntada, o momento inicial de oferecimento da denúncia ou da resposta à acusação.",
+   "gabarito": "E",
+   "comentario": "O art. 231 do CPP estabelece, ressalvados os casos expressos em lei, que as partes podem apresentar documentos em qualquer fase do processo. Não existe vedação genérica à juntada posterior aos atos iniciais. Contudo, a possibilidade de apresentação documental deve respeitar contraditório, boa-fé processual, regras específicas e eventuais limitações previstas na legislação. No procedimento do Tribunal do Júri, por exemplo, a utilização em plenário de documentos e objetos possui disciplina temporal própria no art. 479. Documento juntado tardiamente pode exigir oportunidade efetiva para manifestação da parte contrária, especialmente quando influencia discussão técnica relevante. A juntada não torna automaticamente verdadeira toda informação registrada: autenticidade, origem, pertinência e conteúdo podem ser questionados. O art. 232 disciplina o conceito processual de documento, abrangendo escritos, instrumentos e papéis públicos ou particulares, observadas as regras legais de autenticidade. Em ambientes digitais, a avaliação técnica e a integridade do registro também são importantes. A proposição é falsa por transformar momentos iniciais do processo em oportunidades exclusivas de produção documental, contrariando a regra expressa do art. 231. O exame pericial de documento pode esclarecer características técnicas, mas sua juntada processual e sua avaliação judicial são etapas distintas, sujeitas ao contraditório e às regras de admissibilidade.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-027",
+   "assunto": "Prisão em flagrante – crime permanente",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Nas infrações permanentes, entende-se o agente em flagrante delito enquanto não cessar a permanência, conforme disposição expressa do CPP.",
+   "gabarito": "C",
+   "comentario": "O art. 303 do CPP disciplina o flagrante nos crimes permanentes. Nessas infrações, a consumação se prolonga no tempo por força da manutenção da situação típica, razão pela qual a condição de flagrância pode persistir enquanto a permanência não cessa. A regra distingue crime permanente de crime instantâneo com efeitos permanentes: neste último, a consumação ocorre em momento determinado, ainda que suas consequências perdurem. Também não se deve confundir permanência com continuidade delitiva, que envolve pluralidade de infrações e requisitos próprios. A classificação depende da estrutura do tipo penal e da situação concreta. A existência abstrata de crime permanente não dispensa demonstração dos elementos que fundamentam medidas invasivas e respeito à proteção constitucional do domicílio, quando pertinente. Após a prisão, aplicam-se as garantias e o controle judicial legalmente exigidos. Questões desse tema podem explorar a diferença entre duração da consumação e mera duração dos efeitos. O enunciado é correto por reproduzir a regra do art. 303 sem ampliar indevidamente a flagrância a toda infração cujos efeitos persistam. A permanência deve decorrer da própria consumação típica prolongada; o fato de a vítima ainda sofrer consequências de crime consumado não basta para aplicar essa regra.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-014",
+   "assunto": "Cadeia de custódia – coleta",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A legislação determina que a coleta de todos os vestígios seja realizada exclusivamente por perito oficial, sem admitir qualquer participação de outros agentes em nenhuma circunstância.",
+   "gabarito": "E",
+   "comentario": "O art. 158-C do CPP estabelece que a coleta dos vestígios deverá ser realizada preferencialmente por perito oficial, que dará o encaminhamento necessário para a central de custódia, mesmo quando forem necessários exames complementares. A expressão “preferencialmente” não equivale a “exclusivamente”. Isso não elimina o dever de observar procedimentos técnicos, documentação e atribuições dos diferentes agentes envolvidos, nem autoriza remoção arbitrária de vestígios. O § 2º do art. 158-C veda a entrada em locais isolados e a remoção de quaisquer vestígios antes da liberação pelo perito responsável, sob as consequências legais pertinentes. O agente público que reconhece elemento potencialmente relevante também possui responsabilidade quanto à preservação, de acordo com o art. 158-A. Portanto, a preferência pela coleta por perito deve ser harmonizada com as demais regras legais e protocolos operacionais. Em concurso, diferencie a regra de preferência da reserva absoluta de atribuição. A alteração de uma única palavra pode modificar consideravelmente a obrigação. A assertiva transforma uma prioridade legal expressa em exclusividade irrestrita, razão pela qual está incorreta. O reconhecimento inicial e a preservação pelo primeiro agente público que identifica elemento potencialmente relevante não se confundem com autorização indiscriminada para coletar qualquer material do cenário.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-028",
+   "assunto": "Função pericial – Lei 12.030/2009",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A Lei nº 12.030/2009 atribui autonomia técnica, científica e funcional exclusivamente aos peritos criminais generalistas, excluindo peritos médico-legistas e odontolegistas do conceito de perito de natureza criminal.",
+   "gabarito": "E",
+   "comentario": "A Lei nº 12.030/2009 estabelece normas gerais das perícias oficiais de natureza criminal. Seu art. 2º assegura autonomia técnica, científica e funcional no exercício da atividade e exige concurso público com formação acadêmica específica para o cargo de perito oficial. O art. 5º identifica, observada a legislação específica do ente de vinculação, peritos criminais, peritos médico-legistas e peritos odontolegistas, com formação superior específica detalhada em regulamento segundo necessidades e áreas de atuação. A norma não restringe a autonomia apenas à primeira categoria. Autonomia técnica não significa ausência de responsabilidade, de supervisão administrativa legítima ou de observância a protocolos, atribuições e garantias processuais. Significa que as conclusões científicas não devem ser impostas por interesse alheio aos critérios técnicos. O perito responde pelos atos que pratica e deve explicitar os fundamentos e limitações do exame. A estrutura institucional das polícias científicas estaduais pode variar conforme a legislação de cada ente. A banca pode substituir a enumeração legal por uma interpretação restritiva inexistente. O item faz precisamente essa exclusão indevida. A autonomia funcional também não permite ao examinador ultrapassar suas competências profissionais; a formação específica e a legislação de vinculação delimitam as atribuições de cada categoria.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Lei nº 12.030/2009, perícias oficiais de natureza criminal"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-022",
+   "assunto": "Acareação",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A acareação somente pode ocorrer entre duas testemunhas, sendo legalmente proibida entre acusados ou entre testemunha e pessoa ofendida.",
+   "gabarito": "E",
+   "comentario": "O art. 229 do CPP admite acareação entre acusados, entre acusado e testemunha, entre testemunhas, entre acusado ou testemunha e pessoa ofendida e entre pessoas ofendidas, quando suas declarações divergirem sobre fatos ou circunstâncias relevantes. A finalidade é esclarecer pontos concretos de divergência, e não promover confronto indiscriminado entre participantes. As pessoas acareadas devem ser novamente questionadas acerca das divergências, documentando-se o ato. A acareação não constitui mecanismo de supressão do direito ao silêncio do acusado, que conserva as garantias contra autoincriminação. Tampouco obriga o julgador a aceitar automaticamente a versão sustentada com maior firmeza. A credibilidade de cada relato precisa ser avaliada em conjunto com outros elementos probatórios, considerando condições de percepção, memória e possíveis influências. O procedimento pode ser utilizado quando a divergência é pertinente ao objeto da apuração, sem substituir a prova técnica quando esta é legalmente indispensável. Em questões de literalidade, é recomendável lembrar a amplitude dos sujeitos enumerados no art. 229. A proposição limita a medida a uma combinação que é apenas uma entre várias legalmente previstas. O ato deve concentrar-se nas divergências materialmente relevantes, não em diferenças irrelevantes de linguagem; a documentação permite posterior avaliação das versões pelo julgador e pelas partes.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-008",
+   "assunto": "Corpo de delito – vestígios desaparecidos",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "O desaparecimento irreversível dos vestígios de uma infração impede necessariamente qualquer comprovação de sua materialidade, ainda que existam testemunhas idôneas e outros elementos pertinentes.",
+   "gabarito": "E",
+   "comentario": "A regra de indispensabilidade do exame de corpo de delito deve ser interpretada conjuntamente com a exceção do art. 167 do CPP. Quando não é possível realizar o exame porque os vestígios desapareceram, a prova testemunhal pode suprir sua falta. A legislação reconhece que certas evidências materiais se modificam, são destruídas ou se tornam inacessíveis com o passar do tempo. Isso não equivale a autorizar condenação sem prova suficiente: o juízo deve avaliar criticamente o conjunto disponível e as circunstâncias da impossibilidade. Também não legitima deixar de colher vestígios preservados por mera conveniência. Sempre que viável, o exame técnico deve ser realizado segundo a disciplina legal. A documentação contemporânea, como relatórios e registros idôneos, pode ter relevância para avaliações indiretas, respeitados os requisitos probatórios aplicáveis. A confissão isolada não recebe autorização equivalente à prova testemunhal no art. 167. Em questões, cuidado com expressões absolutas que negam toda comprovação da materialidade na ausência do exame direto. O item é falso porque desconsidera a exceção legislativa expressa para vestígios desaparecidos. Sempre que a impossibilidade invocada decorra do desaparecimento do material, é relevante registrar essa circunstância, evitando confundi-la com omissão injustificada de exame que poderia ter sido realizado.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-029",
+   "assunto": "Função pericial – valoração do laudo",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A autonomia técnica do perito não implica vinculação absoluta do juiz às conclusões do laudo, pois o CPP admite que o magistrado o aceite ou rejeite, no todo ou em parte, mediante apreciação fundamentada.",
+   "gabarito": "C",
+   "comentario": "O art. 182 do CPP dispõe que o juiz não fica adstrito ao laudo, podendo aceitá-lo ou rejeitá-lo, no todo ou em parte. Essa liberdade de apreciação não equivale à autorização para decisão arbitrária ou tecnicamente desprovida de fundamento. A decisão judicial deve observar o conjunto probatório, contraditório, motivação e demais garantias constitucionais. Quando a matéria depende de conhecimento especializado, eventual divergência precisa ser justificada com base em elementos adequados, podendo haver esclarecimentos, complementação ou novo exame nas condições legais. A autonomia técnica reconhecida pela Lei nº 12.030/2009 protege a formulação das conclusões do perito, não transfere a ele a competência jurisdicional de decidir definitivamente a responsabilidade penal. Por outro lado, o julgador não deve impor previamente resultado científico ao examinador. A divisão de funções preserva a independência profissional e a valoração judicial fundamentada. A materialidade técnico-pericial, a autoria e o enquadramento jurídico podem exigir diferentes fontes de informação. A assertiva harmoniza corretamente o art. 182 com a autonomia funcional da perícia oficial. A rejeição fundamentada de parte do laudo não significa que todos os demais achados técnicos sejam imprestáveis; a análise pode distinguir conclusões, métodos e elementos de apoio.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado; Brasil — Lei nº 12.030/2009, perícias oficiais de natureza criminal; Brasil — Constituição Federal de 1988, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-002",
+   "assunto": "Inquérito policial – dispensabilidade",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "O inquérito policial constitui condição indispensável ao oferecimento de toda denúncia criminal, mesmo quando o Ministério Público já dispõe de elementos suficientes de autoria e materialidade provenientes de fontes lícitas.",
+   "gabarito": "E",
+   "comentario": "O inquérito policial é importante instrumento investigativo, mas possui natureza dispensável quando o titular da ação penal dispõe, por outros meios legítimos, de informações suficientes para avaliar a justa causa da acusação. O CPP contempla, por exemplo, a possibilidade de dispensa do inquérito quando a representação já oferece elementos que habilitem o Ministério Público a promover a ação penal, conforme art. 39, § 5º. Também admite diligências complementares quando necessárias, sem tornar o procedimento policial requisito universal de validade da denúncia. A dispensabilidade não equivale a ausência de justa causa: a acusação precisa apresentar suporte informativo mínimo e cumprir os requisitos legais. Tampouco autoriza desconsiderar regras de obtenção lícita de prova ou formalidades de investigações específicas. Em delitos que deixam vestígios, a demonstração da materialidade continua submetida à disciplina probatória aplicável. A diferença está entre exigir elementos suficientes para a ação penal e exigir necessariamente um instrumento específico denominado inquérito policial. O item confunde essas exigências e cria condição de procedibilidade geral que não existe no ordenamento. Se os elementos disponíveis forem insuficientes, diligências adicionais podem ser necessárias; dispensar o inquérito formal não significa dispensar investigação efetiva quando ela é indispensável à justa causa.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-005",
+   "assunto": "Inquérito – arquivamento",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A autoridade policial não pode arquivar de ofício autos de inquérito policial, ainda que conclua, ao elaborar seu relatório, pela inexistência de elementos suficientes de autoria.",
+   "gabarito": "C",
+   "comentario": "A vedação está expressamente prevista no art. 17 do CPP. O delegado pode formalizar no relatório suas conclusões acerca das diligências e da insuficiência dos elementos colhidos, mas não dispõe do poder de arquivamento unilateral dos autos. A atribuição de promover ou decidir o arquivamento segue o regime legal e constitucional da ação penal, com a atuação do Ministério Público e os mecanismos de controle aplicáveis previstos no art. 28 do CPP e na interpretação do STF. A distinção é relevante porque o inquérito possui finalidade informativa e não se confunde com a titularidade da ação penal pública. A autoridade policial tampouco é obrigada a apresentar conclusão de autoria quando os dados não a sustentam; relatar incerteza é compatível com a objetividade investigativa. O arquivamento, por sua vez, não deve ser confundido com absolvição por sentença judicial de mérito, e suas consequências dependem do fundamento e da disciplina jurídica pertinente. Para o item, basta reconhecer que insuficiência de autoria não excepciona a proibição legal de arquivamento pela autoridade policial. A conclusão policial não é vinculante para o titular da ação penal; este pode concordar com a insuficiência informativa ou identificar necessidade de diligências complementares, conforme disciplina própria.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-025",
+   "assunto": "Busca pessoal",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "O CPP admite busca pessoal sem mandado em hipóteses previstas no art. 244, inclusive quando houver fundada suspeita de que a pessoa esteja na posse de objetos ou papéis constitutivos de corpo de delito.",
+   "gabarito": "C",
+   "comentario": "O art. 244 do CPP prevê busca pessoal independentemente de mandado no caso de prisão, quando houver fundada suspeita de posse de arma proibida ou de objetos ou papéis constitutivos de corpo de delito, ou quando a medida for determinada no curso de busca domiciliar. A expressão “fundada suspeita” exige elementos objetivos e concretos ajustados às circunstâncias e à finalidade legal da diligência. Não se confunde com mera intuição, discriminação baseada em características pessoais ou tentativa genérica de encontrar eventual infração. A jurisprudência contemporânea enfatiza motivação controlável e vinculada a elementos anteriores ou contemporâneos à abordagem, não a justificativa retrospectiva baseada apenas no que foi encontrado. A busca pessoal também não autoriza automaticamente ingresso domiciliar, quebra de sigilo ou outras medidas sujeitas a requisitos próprios. A persecução penal deve conciliar atividade investigativa com direitos fundamentais, e eventual irregularidade pode comprometer a admissibilidade dos elementos obtidos. O item é correto por se limitar às hipóteses legais e por mencionar o requisito qualificado da fundada suspeita. O fundamento da busca pessoal deve estar relacionado ao objeto legalmente indicado, e não a investigação exploratória sem propósito delimitado, sob pena de comprometer a legitimidade da medida.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado; Brasil — Constituição Federal de 1988, texto compilado; STJ — RHC 158.580/BA e jurisprudência sobre busca pessoal (2025)"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-009",
+   "assunto": "Peritos oficiais e não oficiais",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Na falta de perito oficial, o CPP prevê a realização do exame por duas pessoas idôneas, com diploma de curso superior preferencialmente na área específica e habilitação técnica relacionada à natureza do exame.",
+   "gabarito": "C",
+   "comentario": "O art. 159 do CPP estabelece que o exame de corpo de delito e outras perícias serão realizados por perito oficial, portador de diploma de curso superior. O § 1º disciplina a hipótese de falta de perito oficial, na qual o exame será realizado por duas pessoas idôneas, diplomadas em curso superior preferencialmente na área específica, entre aquelas com habilitação técnica relacionada à natureza do exame. Os peritos não oficiais prestam compromisso de bem e fielmente desempenhar o encargo, conforme § 2º. A regra de dois peritos não oficiais não deve ser confundida com a perícia oficial, que pode ser realizada por um perito oficial qualificado, ressalvadas necessidades de complexidade e disposições especiais. A Lei nº 12.030/2009, por sua vez, disciplina a atividade oficial de natureza criminal e suas garantias profissionais. A escolha de pessoas sem aptidão técnica não se torna válida apenas pela inexistência de perito oficial. O enunciado é correto por indicar o número e os requisitos previstos na disciplina subsidiária do CPP, incluindo a preferência legal de formação específica. A exigência de habilitação técnica relacionada ao objeto preserva a finalidade científica da prova; o simples fato de possuir diploma superior não equivale a conhecimento adequado de qualquer especialidade.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado; Brasil — Lei nº 12.030/2009, perícias oficiais de natureza criminal"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-007",
+   "assunto": "Corpo de delito",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Quando a infração deixar vestígios, o exame de corpo de delito, direto ou indireto, é indispensável, e a confissão do investigado não o substitui, conforme expressa previsão legal.",
+   "gabarito": "C",
+   "comentario": "O art. 158 do Código de Processo Penal consagra a indispensabilidade do exame de corpo de delito nas infrações que deixam vestígios, estabelecendo que nem mesmo a confissão pode supri-lo. Corpo de delito não é sinônimo de cadáver: corresponde ao conjunto de elementos materiais relacionados à infração. O exame pode ser direto, quando realizado sobre os próprios vestígios disponíveis, ou indireto, conforme os meios e circunstâncias juridicamente admitidos para demonstrar a materialidade. O art. 167 prevê situação específica em que, tendo desaparecido os vestígios e não sendo possível o exame, a prova testemunhal pode suprir sua falta. Essa exceção não autoriza dispensar arbitrariamente exame viável. A finalidade da exigência é evitar que a prova da existência material do delito dependa exclusivamente de narrativas, inclusive da autoincriminação. É importante distinguir materialidade, objeto da constatação técnica, de autoria e responsabilidade, avaliadas no contexto probatório completo. O item reproduz corretamente a regra do art. 158 e não nega a disciplina excepcional do art. 167. A expressão “corpo de delito” alcança também infrações patrimoniais, documentais e outras que deixam elementos materiais demonstráveis; não está limitada a crimes contra a vida ou integridade física.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-016",
+   "assunto": "Cadeia de custódia – rompimento de lacre",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Uma vez aberto o recipiente de vestígio para exame, a substituição do lacre original dispensa identificação da pessoa responsável e registro do novo lacre, porque o procedimento ocorreu dentro de órgão oficial.",
+   "gabarito": "E",
+   "comentario": "O art. 158-D do CPP prevê regras justamente para documentar a abertura e a posterior lacração do recipiente. O lacre deve possuir numeração individualizada e o recipiente somente pode ser aberto pelo perito que procederá à análise ou, motivadamente, por pessoa autorizada. A cada rompimento, deve constar identificação do responsável, data, local, finalidade e informações sobre o novo lacre utilizado, conforme os parágrafos pertinentes. O lacre rompido deve ser acondicionado no interior do novo recipiente, de acordo com o dispositivo. O fato de a abertura ocorrer em órgão oficial não dispensa a rastreabilidade; ao contrário, a documentação possibilita demonstrar que as manipulações foram autorizadas e tecnicamente justificadas. A abertura regular de um recipiente não configura, por si só, ruptura indevida da cadeia de custódia, pois o exame pode exigir acesso ao conteúdo. O problema surge quando a manipulação não é documentada ou quando os registros impossibilitam identificar o objeto e suas condições. O item desconsidera exigências legais expressas e pressupõe equivocadamente que a qualidade institucional substitui o registro objetivo das etapas. A documentação de sucessivos lacres preserva a continuidade informativa mesmo quando o objeto precisa ser analisado por diferentes especialistas ou submetido a etapas laboratoriais complementares.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-001",
+   "assunto": "Inquérito policial – natureza",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A natureza inquisitiva do inquérito policial não afasta os direitos fundamentais do investigado, inclusive o direito ao silêncio e a assistência de defensor nos termos da legislação.",
+   "gabarito": "C",
+   "comentario": "O inquérito policial é procedimento administrativo de investigação destinado à apuração da materialidade, autoria e circunstâncias da infração penal. Diferentemente do processo judicial, não se desenvolve, em regra, sob contraditório pleno e simultâneo em cada diligência. Essa característica, contudo, não elimina direitos e garantias fundamentais. A Constituição assegura o direito ao silêncio e a assistência de advogado, especialmente no contexto de interrogatório e privação de liberdade. O defensor possui direito de acesso aos elementos probatórios já documentados que interessem ao exercício da defesa, observados os limites relativos a diligências em andamento e ao sigilo necessário, conforme a Súmula Vinculante nº 14 do STF. A investigação também deve respeitar a reserva de jurisdição para medidas que a exijam, a proibição de provas ilícitas e a dignidade do investigado. Não confunda procedimento inquisitivo com atividade arbitrária ou livre de controle. Elementos informativos podem subsidiar medidas judiciais e acusação sem representar condenação antecipada. A questão reconhece corretamente a coexistência da natureza investigativa com direitos defensivos constitucional e legalmente protegidos. O acesso defensivo aos elementos já formalizados não equivale a poder acompanhar, indiscriminadamente e em tempo real, todas as diligências investigativas ainda não documentadas ou sujeitas a sigilo legítimo.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado; Brasil — Constituição Federal de 1988, texto compilado; STF — Súmula Vinculante nº 14 (A Constituição e o Supremo, art. 133)"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-030",
+   "assunto": "Requisição de perícia e esclarecimentos",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "O CPP veda a formulação de quesitos pelas partes e impede a complementação de laudo que apresente omissões, obscuridades ou contradições após sua entrega.",
+   "gabarito": "E",
+   "comentario": "O Código contempla tanto a formulação de quesitos quanto mecanismos de esclarecimento e complementação. O art. 159, § 3º, permite aos sujeitos processuais indicados na norma formular quesitos e indicar assistente técnico. O § 5º prevê, durante o processo judicial, a possibilidade de requerer oitiva do perito para esclarecer a prova ou responder a quesitos, com antecedência e condições previstas em lei. O art. 181 estabelece que, no caso de inobservância de formalidades ou omissões, obscuridades ou contradições, a autoridade judiciária mandará suprir a formalidade ou complementar ou esclarecer o laudo; pode ainda determinar novo exame por outros peritos, se julgar conveniente. Esses mecanismos favorecem o contraditório técnico e a confiabilidade da conclusão, sem autorizar que a autoridade imponha ao perito resultado científico predeterminado. A completude do laudo não significa infalibilidade e não veda revisão fundamentada. Deve-se distinguir esclarecimento, complementação e realização de novo exame, medidas de alcance diferente. A assertiva nega faculdades e instrumentos previstos expressamente na legislação e por isso é incorreta. A complementação pode corrigir insuficiência expositiva; a produção de novo exame, por sua vez, requer avaliação das condições materiais e dos limites legais para repetir a atividade pericial.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-012",
+   "assunto": "Laudo pericial e prazo",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "O CPP exige que todo laudo pericial, sem exceção, seja concluído em dez dias, proibindo qualquer prorrogação mesmo quando o exame demanda análise complexa.",
+   "gabarito": "E",
+   "comentario": "O art. 160 do CPP prevê que os peritos elaborarão o laudo, descrevendo minuciosamente o que examinarem e respondendo aos quesitos formulados. Seu parágrafo único fixa prazo máximo de dez dias, mas admite prorrogação em casos excepcionais, a requerimento dos peritos. A exceção expressa torna o item falso. O prazo legal deve ser compreendido em conjunto com a necessidade de rigor, adequação do método e organização da atividade pericial. Exames de maior complexidade, que dependam de etapas laboratoriais ou avaliações complementares, podem justificar requerimento fundamentado de prorrogação, sem que isso autorize atraso indiscriminado. Também podem existir prazos próprios em legislação específica. É importante distinguir o prazo de elaboração do laudo das regras sobre solicitação de esclarecimentos ou exame complementar, disciplinadas em outros dispositivos. A descrição do objeto e as respostas aos quesitos não se resumem a formalidade: permitem controle e compreensão das conclusões. A questão explora expressões absolutas frequentemente utilizadas para ocultar exceções legais. O prazo de dez dias existe, mas a impossibilidade de prorrogação não corresponde à redação do CPP. A prorrogação justificada não modifica a obrigação de responder aos quesitos pertinentes e descrever o exame; trata-se de flexibilização excepcional do prazo, não dispensa das formalidades.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-017",
+   "assunto": "Cadeia de custódia – efeitos processuais",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Segundo orientação do STJ, a inobservância de procedimento da cadeia de custódia pode comprometer a confiabilidade da prova e deve ser examinada no caso concreto, não produzindo necessariamente nulidade automática em toda hipótese.",
+   "gabarito": "C",
+   "comentario": "A Sexta Turma do STJ, no HC 653.515/RJ, examinou irregularidades relevantes de acondicionamento e identificação do material apreendido. A orientação divulgada pelo tribunal em 2021 ressalta que a quebra da cadeia de custódia demanda apreciação cuidadosa das circunstâncias e de sua repercussão na confiabilidade probatória. Não se trata de declarar irrelevante qualquer falha formal, tampouco de afirmar que toda irregularidade provoca a mesma consequência jurídica. Quando a documentação insuficiente impossibilita vincular com segurança o material examinado ao vestígio original, pode haver comprometimento sério da prova, com efeitos significativos para a acusação. Outros elementos independentes e a natureza do defeito podem repercutir na avaliação. É indispensável distinguir preservação da integridade, autenticidade, licitude e suficiência probatória; embora relacionados, esses conceitos não são sinônimos. A disciplina legal dos arts. 158-A a 158-F do CPP continua obrigatória. Para fins concursais, evite os extremos “toda quebra gera nulidade automática” e “nenhuma quebra tem consequência”. A assertiva está correta ao enfatizar o exame concreto sem enfraquecer o dever de observância dos procedimentos. A avaliação da consequência processual não deve depender apenas do nome atribuído ao defeito; é necessário verificar seu impacto demonstrável na autenticidade, integridade e utilização do elemento probatório.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado; STJ — HC 653.515/RJ, Sexta Turma, 23/11/2021: quebra da cadeia de custódia"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-018",
+   "assunto": "Ônus da prova",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Em processo penal, a presunção de inocência determina que o acusado prove integralmente sua inocência sempre que o Ministério Público apresentar qualquer indício de autoria.",
+   "gabarito": "E",
+   "comentario": "O art. 156 do CPP enuncia a regra de que a prova da alegação incumbe a quem a fizer, cuja interpretação deve observar o sistema acusatório e a presunção constitucional de inocência. A acusação tem o ônus de demonstrar os fatos necessários à condenação, e a apresentação de um indício não transfere automaticamente ao acusado o dever de provar sua inocência. A defesa pode produzir provas, contrapor versões e demonstrar fatos relevantes a suas alegações, mas o silêncio ou a insuficiência defensiva não dispensam o suporte probatório exigido da acusação. A dúvida relevante sobre elementos essenciais da imputação deve ser considerada segundo as garantias do processo penal, inclusive a regra de absolvição por insuficiência de prova do art. 386, VII, do CPP. Indícios podem integrar conjunto probatório relevante quando consistentes e convergentes, mas não constituem inversão universal do ônus da prova. Também deve ser respeitada a vedação de utilização de provas ilícitas. O enunciado inverte o sentido da presunção de inocência ao tratá-la como obrigação de autodemonstrar inocência. O acusado pode optar por estratégia de defesa que não envolva a produção de prova própria, sem que essa escolha possa suprir deficiência essencial da demonstração acusatória.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado; Brasil — Constituição Federal de 1988, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-003",
+   "assunto": "Inquérito – instauração e notícia do crime",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Nos crimes de ação penal pública incondicionada, a notícia apresentada por qualquer pessoa pode levar à instauração do inquérito depois de a autoridade policial verificar a procedência das informações, conforme o CPP.",
+   "gabarito": "C",
+   "comentario": "O art. 5º, § 3º, do CPP permite que qualquer pessoa do povo que tenha conhecimento de infração de ação pública comunique o fato à autoridade policial, verbalmente ou por escrito. Verificada a procedência das informações, a autoridade poderá determinar a instauração conforme o regime legal aplicável. Essa comunicação constitui forma de notícia de infração, distinguindo-se da denúncia em sentido técnico, que é peça acusatória oferecida pelo Ministério Público. Em crimes de ação pública condicionada, a representação exigida por lei integra a disciplina de instauração; nos crimes de ação privada, o inquérito depende de requerimento de quem tenha qualidade para intentar a ação, conforme os §§ 4º e 5º. A notícia anônima merece tratamento cuidadoso: pode motivar verificações preliminares, mas não autoriza automaticamente medidas invasivas sem suporte independente e justificativa legal. A autoridade deve evitar a instauração arbitrária com base em rumores destituídos de elementos. A assertiva está correta porque delimita a ação pública incondicionada e reconhece a etapa de verificação prevista no Código. A notícia-crime pode chegar de diversas maneiras; a classificação da ação penal incidente é decisiva para verificar se há necessidade de representação ou requerimento do legitimado.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-019",
+   "assunto": "Provas ilícitas e fonte independente",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A contaminação de prova derivada de outra ilícita pode ser afastada nas hipóteses previstas pelo CPP, entre elas a ausência de nexo causal ou a possibilidade de obtenção por fonte independente.",
+   "gabarito": "C",
+   "comentario": "O art. 157 do CPP estabelece inadmissibilidade das provas ilícitas, entendidas como obtidas em violação a normas constitucionais ou legais, determinando seu desentranhamento. O § 1º estende a vedação às provas derivadas das ilícitas, ressalvando as situações em que não se evidencia nexo de causalidade ou em que as derivadas podem ser obtidas de fonte independente. A disciplina procura impedir que material inicialmente inadmissível seja aproveitado por vias indiretas, sem ignorar fontes verdadeiramente autônomas de informação. O § 2º oferece definição legal de fonte independente, vinculando-a aos trâmites típicos e de praxe próprios da investigação ou instrução capazes de conduzir ao fato objeto da prova. A mera afirmação de que seria possível descobrir a evidência não basta para demonstrar efetiva autonomia: as circunstâncias e a fundamentação são essenciais. Também não se deve confundir prova ilícita com prova simplesmente pouco convincente; os problemas de admissibilidade e peso probatório exigem análise própria. O item é correto porque menciona precisamente as exceções contidas no § 1º do art. 157. A relação causal entre a prova ilícita originária e a informação posterior é questão concreta de reconstrução investigativa; a simples diversidade formal entre dois documentos não demonstra independência.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-011",
+   "assunto": "Assistente técnico",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "O assistente técnico indicado pela parte atua após sua admissão pelo juiz e após a conclusão dos exames e elaboração do laudo pelos peritos oficiais, conforme a sequência prevista no CPP.",
+   "gabarito": "C",
+   "comentario": "O art. 159, §§ 3º e 4º, do CPP assegura às partes e aos demais sujeitos processuais mencionados no dispositivo a possibilidade de formular quesitos e indicar assistente técnico. O assistente atua a partir de sua admissão pelo juiz e após a conclusão dos exames e elaboração do laudo pelos peritos oficiais, com intimação das partes. Essa previsão diferencia sua atividade da perícia oficial e organiza o contraditório técnico. A assistência pode contribuir para avaliar métodos, pressupostos, limitações e conclusões, bem como produzir parecer em condições legalmente admitidas. O § 6º disciplina a disponibilização do material probatório, mediante requerimento, no ambiente do órgão oficial e sob condições de guarda e acompanhamento, ressalvada a impossibilidade de conservação. O assistente não substitui automaticamente o perito oficial nem adquire domínio independente sobre vestígios custodiados. A nomeação de profissional pela parte não torna dispensáveis as exigências de preservação e rastreabilidade. O item está correto por identificar a sequência expressa do art. 159, § 4º, no contexto da perícia criminal ordinária. O parecer do assistente pode apontar limitações metodológicas e propor questionamentos, mas não altera unilateralmente os registros, lacres ou conclusões do laudo oficial já produzido.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-024",
+   "assunto": "Busca domiciliar",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Uma ordem judicial de busca domiciliar autoriza, por si só, o ingresso compulsório na residência durante qualquer horário, inclusive à noite, independentemente do consentimento do morador ou de outra exceção constitucional.",
+   "gabarito": "E",
+   "comentario": "O art. 5º, XI, da Constituição protege a inviolabilidade do domicílio. A entrada sem consentimento do morador é admitida em situações de flagrante delito, desastre, prestação de socorro ou, durante o dia, por determinação judicial. Assim, a ordem judicial ordinária de busca domiciliar não constitui, isoladamente, autorização irrestrita para ingresso noturno compulsório. O art. 245 do CPP também disciplina a execução diurna da busca domiciliar, ressalvando o consentimento do morador para sua realização à noite. Cada exceção constitucional deve ser examinada conforme seus pressupostos, sem presumir situação de flagrante a partir de mera suspeita. A distinção entre busca domiciliar e busca pessoal é importante, pois possuem requisitos jurídicos próprios. A proteção domiciliar não representa imunidade contra toda investigação, mas exige fundamentos e observância das garantias pertinentes. No caso de diligências periciais, a validade da obtenção do material pode depender dessas regras, independentemente da qualidade técnica do exame posterior. A assertiva é incorreta por suprimir uma limitação temporal constitucional expressamente aplicável ao ingresso por determinação judicial. A necessidade de mandado, quando exigível, e as condições de sua execução devem ser avaliadas independentemente da posterior descoberta de material relacionado à investigação naquele ambiente.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Constituição Federal de 1988, texto compilado; Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-DPP-021",
+   "assunto": "Reconhecimento de pessoas",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Conforme o Tema Repetitivo 1.258 do STJ, o reconhecimento pessoal ou fotográfico destinado a demonstrar autoria deve observar as regras do art. 226 do CPP, tanto na investigação quanto em juízo.",
+   "gabarito": "C",
+   "comentario": "Em 2025, a Terceira Seção do STJ fixou teses no Tema 1.258 sobre o reconhecimento de pessoas. Firmou que as regras do art. 226 do CPP são de observância obrigatória no âmbito investigativo e judicial quando se trata do reconhecimento probatório de pessoa desconhecida. O reconhecimento inválido não pode fundamentar condenação nem decisões que exijam patamar probatório menos rigoroso, nos termos das teses. A identificação de pessoa que o depoente já conhecia anteriormente recebeu tratamento distinto no próprio repetitivo, pois não constitui a mesma operação de reconhecimento baseada na memória visual de um desconhecido. O tribunal também ressaltou o risco de contaminação da memória após reconhecimento inicial viciado e a possibilidade de apreciação de evidências verdadeiramente independentes. Esse regime deve ser compreendido à luz das limitações cognitivas da memória e das técnicas de redução de sugestões indevidas. Não é suficiente presumir que um ato irregular se convalida simplesmente pela repetição posterior. A assertiva apresenta a regra central do precedente e delimita sua finalidade probatória. O procedimento formal busca reduzir sugestões e falsos reconhecimentos, inclusive mediante descrição prévia; a confiança subjetiva do reconhecedor, por si só, não corrige irregularidades metodológicas.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado; STJ — Tema Repetitivo 1.258, reconhecimento de pessoas (2025)"
+  },
+  {
+   "id": "QDM-PCTO26-G091",
+   "assunto": "Aplicação da Lei Processual Penal no Tempo",
+   "tema": "Aplicação da Lei Processual Penal no Tempo",
+   "tipo": "ce",
+   "enunciado": "A lei processual penal aplicar-se-á desde logo, sem prejuízo da validade dos atos realizados sob a vigência da lei anterior, adotando o Código de Processo Penal o princípio tempus regit actum.",
+   "gabarito": "C",
+   "comentario": "Nos termos literais do art. 2º do Código de Processo Penal, a lei processual penal aplicar-se-á desde logo, sem prejuízo da validade dos atos realizados sob a vigência da lei anterior. Trata-se da consagração do princípio da imediatividade ou tempus regit actum (o tempo rege o ato). Diferentemente da lei penal material — que retroage apenas para beneficiar o réu e é irretroativa para prejudicá-lo —, a norma puramente processual penal incide imediatamente sobre os processos em andamento a partir do momento de sua entrada em vigor, alcançando todos os atos processuais futuros, ainda que o crime tenha sido praticado anteriormente e mesmo que a nova regra procedimental seja mais rigorosa. Contudo, caso a norma possua natureza híbrida ou mista (conteúdo simultaneamente penal e processual, como regras sobre prisão, fiança ou ação penal), prevalecerá a garantia constitucional da retroatividade benéfica e da irretroatividade gravosa.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G092",
+   "assunto": "Inquérito Policial",
+   "tema": "Denúncia Anônima (Notitia Criminis Inqualificada)",
+   "tipo": "ce",
+   "enunciado": "Diante de uma notícia-crime apócrifa ou anônima narrando a prática de grave delito de ação penal pública incondicionada, o delegado de polícia pode instaurar imediatamente o inquérito policial, prescindindo de diligências preliminares de verificação.",
+   "gabarito": "E",
+   "comentario": "Embora a delatio criminis inqualificada (denúncia anônima) não seja proibida como ponto de partida para a atuação estatal, a jurisprudência consolidada do Supremo Tribunal Federal e do Superior Tribunal de Justiça estabelece que ela NÃO autoriza, por si só, a imediata instauração de inquérito policial, tampouco o deferimento de medidas invasivas como interceptação telefônica ou busca e apreensão. Ao receber uma comunicação apócrifa, a autoridade policial deve primeiro realizar diligências preliminares sumárias — conhecidas como Verificação de Procedência das Informações (VPI) — para apurar a verossimilhança e a plausibilidade mínima dos fatos noticiados. Somente após colher elementos indiciários mínimos que corroborem a veracidade da denúncia anônima é que o delegado de polícia poderá instaurar formalmente o inquérito policial, evitando devassas arbitrárias baseadas em acusações apócrifas.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G093",
+   "assunto": "Inquérito Policial",
+   "tema": "Contraditório, Ampla Defesa e Súmula Vinculante 14",
+   "tipo": "ce",
+   "enunciado": "Por constituir procedimento administrativo inquisitorial de natureza preparatória, não vigoram no inquérito policial o contraditório e a ampla defesa em sua plenitude; todavia, é direito do defensor, no interesse do representado, ter acesso amplo aos elementos de prova que, já documentados no procedimento investigatório, digam respeito ao exercício do direito de defesa.",
+   "gabarito": "C",
+   "comentario": "O inquérito policial possui natureza administrativa e inquisitorial, não havendo acusação formal nem partes em sentido processual estrito, razão pela qual não se aplicam, em regra, o contraditório e a ampla defesa plenos (ressalvadas exceções pontuais, como no inquérito para expulsão de estrangeiro). Entretanto, essa característica inquisitiva não impede o exercício do direito de defesa técnica quanto ao acesso aos autos. A Súmula Vinculante 14 do Supremo Tribunal Federal consagra exatamente esse direito: 'É direito do defensor, no interesse do representado, ter acesso amplo aos elementos de prova que, já documentados em procedimento investigatório realizado por órgão com competência de polícia judiciária, digam respeito ao exercício do direito de defesa.' Note-se que o acesso abrange apenas as provas JÁ DOCUMENTADAS nos autos, não incluindo diligências em andamento cujo sigilo seja imprescindível à eficácia da investigação.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G094",
+   "assunto": "Inquérito Policial",
+   "tema": "Prazos para Conclusão (Art. 10 do CPP)",
+   "tipo": "ce",
+   "enunciado": "Segundo a regra geral do Código de Processo Penal, o inquérito policial deverá terminar no prazo de 10 dias, se o indiciado tiver sido preso em flagrante ou preventivamente, ou no prazo de 30 dias, quando estiver solto, mediante fiança ou sem ela.",
+   "gabarito": "C",
+   "comentario": "O art. 10, caput, do Código de Processo Penal fixa os prazos gerais para a conclusão do inquérito policial conduzido pela Polícia Civil: 10 dias, se o indiciado estiver preso (em flagrante ou por prisão preventiva), contado o prazo a partir do dia em que se executar a ordem de prisão; e 30 dias, se o indiciado estiver solto, com ou sem fiança. Quando o fato for de difícil elucidação e o indiciado estiver solto, o delegado poderá requerer ao juiz a devolução dos autos para novas diligências, marcando este novo prazo (art. 10, § 3º). Com o Pacote Anticrime (art. 3º-B, § 2º, do CPP, validado com ajustes pelo STF), admitiu-se a prorrogação do prazo do inquérito com investigado preso pelo juiz das garantias por até 15 dias em hipóteses excepcionais. Vale lembrar ainda que legislações especiais preveem prazos próprios, como a Lei de Drogas (30 dias preso / 90 dias solto) e a Polícia Federal (15 + 15 dias preso / 30 dias solto).",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G095",
+   "assunto": "Inquérito Policial",
+   "tema": "Duração Razoável e Arquivamento",
+   "tipo": "ce",
+   "enunciado": "O princípio constitucional da duração razoável do processo aplica-se exclusivamente à fase judicial da persecução penal, não abrangendo a duração do inquérito policial.",
+   "gabarito": "E",
+   "comentario": "O art. 5º, inciso LXXVIII, da Constituição Federal assegura a todos, no âmbito judicial e administrativo, a razoável duração do processo e os meios que garantam a celeridade de sua tramitação. A jurisprudência consolidada do Supremo Tribunal Federal e do Superior Tribunal de Justiça estende expressamente a garantia da duração razoável à fase pré-processual do inquérito policial, pois a submissão indefinida de um cidadão à condição de investigado gera constrangimento ilegal, estigma social e insegurança jurídica. Embora os prazos do art. 10 do CPP para investigado solto sejam tidos como impróprios e prorrogáveis quando há complexidade justificável, o excesso de prazo abusivo e injustificado na condução do inquérito policial autoriza o seu trancamento pela via do habeas corpus, desde que ausente justificativa plausível para a demora estatal.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G096",
+   "assunto": "Inquérito Policial",
+   "tema": "Arquivamento e Desarquivamento (Súmula 524 STF)",
+   "tipo": "ce",
+   "enunciado": "Arquivado o inquérito policial por despacho do juiz, a requerimento do Ministério Público, por falta de base para a denúncia, a autoridade policial não poderá proceder a novas pesquisas para de outras provas, mesmo que tenha notícia de fatos novos.",
+   "gabarito": "E",
+   "comentario": "Dispõe expressamente o art. 18 do Código de Processo Penal que, depois de ordenado o arquivamento do inquérito pela autoridade judiciária, por falta de base para a denúncia, a autoridade policial poderá proceder a novas pesquisas, se de outras provas tiver notícia. Em complemento, a Súmula 524 do Supremo Tribunal Federal estabelece que 'arquivado o inquérito policial, por despacho do juiz, a requerimento do promotor de justiça, não pode a ação penal ser iniciada, sem novas provas'. Portanto, o arquivamento por insuficiência de provas faz apenas coisa julgada formal (rebus sic stantibus), permitindo novas investigações policiais e o posterior desarquivamento caso surjam provas substancialmente novas. Diferente é o arquivamento por atipicidade do fato, extinção da punibilidade ou presença manifesta de excludente de ilicitude, hipóteses que produzem coisa julgada material e impedem a reabertura da persecução.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G097",
+   "assunto": "Ação Penal",
+   "tema": "Crime de Ação Privada e Condução do Inquérito",
+   "tipo": "ce",
+   "enunciado": "Nos crimes de ação penal de iniciativa privada, o inquérito policial não pode ser conduzido pelo delegado de polícia, cabendo ao próprio ofendido realizar as diligências investigatórias e apresentá-las diretamente ao juízo competente.",
+   "gabarito": "E",
+   "comentario": "Nos crimes de ação penal exclusivamente privada, a titularidade da ação penal pertence ao ofendido (ou a seu representante legal), que a exerce mediante queixa-crime; contudo, a condução do inquérito policial continua sendo atribuição privativa da autoridade policial (delegado de polícia). O que diferencia o inquérito nos crimes de ação privada é a condição de procedibilidade para sua instauração: conforme o art. 5º, § 5º, do CPP, a autoridade policial somente poderá instaurar o inquérito mediante requerimento de quem tenha qualidade para intentá-la (não podendo agir de ofício). Uma vez instaurado e concluído o inquérito pelo delegado, nos termos do art. 19 do CPP, os autos serão remetidos ao juízo competente, onde aguardarão a iniciativa do ofendido, ou serão entregues ao requerente, se o pedir, mediante traslado.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G098",
+   "assunto": "Ação Penal Privada Subsidiária da Pública (Art. 29 do CPP)",
+   "tema": "Ação Penal Privada Subsidiária da Pública (Art. 29 do CPP)",
+   "tipo": "ce",
+   "enunciado": "A ação penal privada subsidiária da pública é cabível quando o Ministério Público requer o arquivamento do inquérito policial sem apresentar fundamentação que satisfaça o ofendido.",
+   "gabarito": "E",
+   "comentario": "Prevista no art. 5º, LIX, da Constituição Federal e no art. 29 do Código de Processo Penal, a ação penal privada subsidiária da pública somente é cabível em uma única hipótese: quando o Ministério Público permanece INERTE e não intenta a ação penal pública no prazo legal (art. 46 do CPP: 5 dias se o réu estiver preso, 15 dias se estiver solto). Se o membro do Ministério Público não ficou inerte — isto é, se dentro do prazo legal ele promoveu o arquivamento do inquérito policial, requisitou novas diligências imprescindíveis à investigação ou propôs acordo de não persecução penal (ANPP) —, NÃO cabe ação penal privada subsidiária da pública, conforme jurisprudência pacífica do STF e do STJ. A discordância do ofendido quanto ao pedido de arquivamento deve ser submetida ao mecanismo de revisão ministerial (instância de revisão do próprio Ministério Público, nos termos do art. 28 do CPP).",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G099",
+   "assunto": "Ação Penal",
+   "tema": "Morte do Ofendido e Ordem de Sucessão (Art. 31 do CPP)",
+   "tipo": "ce",
+   "enunciado": "No caso de morte do ofendido ou quando declarado ausente por decisão judicial, o direito de oferecer queixa ou prosseguir na ação penal privada passará ao cônjuge, ascendente, descendente ou irmão, não podendo o irmão exercer esse direito por falta de previsão legal.",
+   "gabarito": "E",
+   "comentario": "O art. 31 do Código de Processo Penal estabelece expressamente a ordem de legitimação sucessiva para o exercício da ação penal privada (bem como para o direito de representação na ação pública condicionada, art. 24, § 1º) em caso de morte do ofendido ou declaração judicial de ausência: o direito de oferecer queixa ou prosseguir na ação passará ao Cônjuge, Ascendente, Descendente ou Irmão — grupo tradicionalmente memorizado pelo acrônimo 'CADI'. Portanto, o irmão possui plena legitimidade legal expressa para suceder o ofendido falecido ou ausente. Havendo comparecimento simultâneo de mais de uma pessoa dentre os legitimados, o art. 36 do CPP prevê preferência na ordem exata estabelecida no art. 31 (primeiro o cônjuge, depois ascendente, descendente e, por fim, irmão). Vale lembrar que a jurisprudência equipara o companheiro em união estável ao cônjuge.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G100",
+   "assunto": "Juiz das Garantias (ADI 6.298 no STF)",
+   "tema": "Juiz das Garantias (ADI 6.298 no STF)",
+   "tipo": "ce",
+   "enunciado": "De acordo com a sistemática do juiz das garantias prevista no Código de Processo Penal e validada pelo Supremo Tribunal Federal, a competência do juiz das garantias abrange todas as infrações penais, inclusive as de menor potencial ofensivo, e cessa com o recebimento da denúncia ou queixa.",
+   "gabarito": "E",
+   "comentario": "Ao julgar as ADIs 6.298, 6.299, 6.300 e 6.305, o Supremo Tribunal Federal declarou a constitucionalidade do juiz das garantias introduzido pelo Pacote Anticrime, mas promoveu importantes ajustes interpretativos nos dispositivos do CPP. Em primeiro lugar, conforme a redação do art. 3º-B, caput, do CPP, o juiz das garantias atua na fase de investigação criminal, EXCETO nas infrações de menor potencial ofensivo (Juizados Especiais Criminais), além de outras exceções fixadas pelo STF (como competência originária dos tribunais, Tribunal do Júri e violência doméstica e familiar contra a mulher). Em segundo lugar, o STF definiu que a competência do juiz das garantias cessa com o OFERECIMENTO da denúncia ou queixa (e não com o seu recebimento), cabendo ao juiz da instrução e julgamento decidir sobre o recebimento da peça acusatória e sobre as questões pendentes.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G101",
+   "assunto": "Teoria Geral da Prova",
+   "tema": "Provas Ilícitas e Derivação (Art. 157 do CPP)",
+   "tipo": "ce",
+   "enunciado": "São inadmissíveis, devendo ser desentranhadas do processo, as provas ilícitas, assim entendidas as obtidas em violação a normas constitucionais ou legais, bem como as provas delas derivadas, salvo quando não evidenciado o nexo de causalidade entre umas e outras ou quando as derivadas puderem ser obtidas por uma fonte independente das primeiras.",
+   "gabarito": "C",
+   "comentario": "O art. 157 do Código de Processo Penal positiva a vedação constitucional às provas ilícitas (art. 5º, LVI, da CF/88) e incorpora a teoria dos frutos da árvore envenenada (fruits of the poisonous tree), oriunda da jurisprudência norte-americana. Segundo o § 1º do art. 157, são igualmente inadmissíveis as provas derivadas das ilícitas, salvo em duas hipóteses expressas: I — quando não evidenciado o nexo de causalidade entre umas e outras (limitação da mancha purgada ou nexo causal atenuado); e II — quando as derivadas puderem ser obtidas por uma fonte independente das primeiras. O § 2º esclarece que se considera fonte independente aquela que por si só, seguindo os trâmites típicos e de praxe, próprios da investigação ou instrução criminal, seria capaz de conduzir ao fato objeto da prova (incorporando também a teoria da descoberta inevitável). O enunciado reproduz com exatidão o texto legal.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G102",
+   "assunto": "Exame de Corpo de Delito",
+   "tema": "Indispensabilidade e Confissão (Art. 158 do CPP)",
+   "tipo": "ce",
+   "enunciado": "Quando a infração deixar vestígios, será indispensável o exame de corpo de delito, direto ou indireto, não podendo supri-lo a confissão do acusado.",
+   "gabarito": "C",
+   "comentario": "O art. 158 do Código de Processo Penal estabelece a regra da obrigatoriedade do exame de corpo de delito nos crimes não transeuntes (delicta facti permanentis), ou seja, aqueles que deixam vestígios materiais. A lei é categórica ao afirmar que, nessas infrações, é indispensável o exame de corpo de delito — direto (realizado pelos peritos diretamente sobre os vestígios existentes) ou indireto (realizado com base em documentos, prontuários ou outros elementos quando os vestígios já desapareceram) —, e que a confissão do acusado NÃO pode suprir a sua falta. Essa vedação impede que condenações em crimes materiais se apoiem exclusivamente na autoincriminação do réu sem a comprovação técnica da materialidade delitiva. Caso os vestígios tenham desaparecido por completo e não seja possível sequer o exame indireto, o art. 167 do CPP admite que a prova testemunhal supra a falta do exame de corpo de delito.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G103",
+   "assunto": "Exame de Corpo de Delito",
+   "tema": "Prioridade em Crimes Contra Mulher e Criança",
+   "tipo": "ce",
+   "enunciado": "Em se tratando de crime de violência sexual que deixe vestígios praticado contra criança ou adolescente, o exame de corpo de delito pode ser dispensado pelo juiz ou pela autoridade policial a fim de evitar a revitimização.",
+   "gabarito": "E",
+   "comentario": "O parágrafo único do art. 158 do Código de Processo Penal (incluído pela Lei nº 13.721/2018) determina exatamente o oposto de dispensa: 'Dar-se-á PRIORIDADE à realização do exame de corpo de delito quando se tratar de crime que envolva: I - violência doméstica e familiar contra mulher; II - violência contra criança, adolescente, idoso ou pessoa com deficiência.' Portanto, diante de crimes que deixam vestígios contra esses grupos vulneráveis, o exame de corpo de delito continua sendo indispensável (regra do caput do art. 158), devendo apenas ser realizado com prioridade absoluta e celeridade, inclusive para resguardar a integridade psicológica da vítima e evitar a perda dos vestígios biológicos ou físicos. O que se busca contra a revitimização é o depoimento especial (Lei nº 13.431/2017) e o atendimento humanizado, jamais a dispensa da perícia material.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G104",
+   "assunto": "Valor Probatório do Laudo Pericial",
+   "tema": "Sistema Liberatório (Art. 182 do CPP)",
+   "tipo": "ce",
+   "enunciado": "O juiz não ficará adstrito ao laudo pericial elaborado pelos peritos oficiais, podendo aceitá-lo ou rejeitá-lo, no todo ou em parte, desde que fundamente sua decisão.",
+   "gabarito": "C",
+   "comentario": "No tocante à valoração da prova pericial, o Código de Processo Penal brasileiro adotou o sistema liberatório (em oposição ao sistema vinculatório), consagrado expressamente no art. 182: 'O juiz não ficará adstrito ao laudo, podendo aceitá-lo ou rejeitá-lo, no todo ou em parte.' Essa regra decorre do princípio do livre convencimento motivado (persuasão racional do juiz, art. 155 do CPP), segundo o qual não há hierarquia prévia entre os meios de prova no processo penal. Contudo, a liberdade judicial não equivale a arbítrio: por força do dever constitucional de motivação das decisões judiciais (art. 93, IX, da CF/88), caso o magistrado decida afastar total ou parcialmente as conclusões técnicas do laudo oficial, deverá indicar expressamente as razões de seu convencimento, amparado em outras provas idôneas constantes dos autos.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G105",
+   "assunto": "Cadeia de Custódia",
+   "tema": "Conceito e Início (Art. 158-A do CPP)",
+   "tipo": "ce",
+   "enunciado": "A cadeia de custódia compreende o conjunto de todos os procedimentos utilizados para manter e documentar a história cronológica do vestígio coletado em locais ou em vítimas de crimes, tendo início somente a partir do recebimento do material pelo instituto de criminalística.",
+   "gabarito": "E",
+   "comentario": "Nos termos do art. 158-A, § 1º, do Código de Processo Penal (incluído pela Lei nº 13.964/2019 — Pacote Anticrime), o início da cadeia de custódia dá-se com a PRESERVAÇÃO DO LOCAL DE CRIME ou com procedimentos policiais ou periciais nos quais seja detectada a existência de vestígio — e não apenas quando o material chega ao instituto de criminalística. A cadeia de custódia abrange dez etapas sequenciais descritas no art. 158-B do CPP: reconhecimento, isolamento, fixação, coleta, acondicionamento, transporte, recebimento, processamento, armazenamento e descarte. Ademais, o § 2º do art. 158-A impõe ao agente público que reconhecer um elemento como de potencial interesse para a produção da prova pericial a responsabilidade pela sua preservação imediata, antes mesmo da chegada do perito oficial.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G106",
+   "assunto": "Provas",
+   "tema": "Interceptação Telefônica (Lei nº 9.296/1996)",
+   "tipo": "ce",
+   "enunciado": "A interceptação de comunicações telefônicas não será admitida quando a prova puder ser feita por outros meios disponíveis, configurando medida cautelar probatória de caráter subsidiário ou residual.",
+   "gabarito": "C",
+   "comentario": "A Lei nº 9.296/1996 regulamenta o inciso XII do art. 5º da Constituição Federal, estabelecendo requisitos estritos e cumulativos para a decretação da interceptação telefônica, que depende sempre de ordem judicial fundamentada. O art. 2º da referida lei dispõe que não será admitida a interceptação de comunicações telefônicas quando ocorrer qualquer das seguintes hipóteses: I — não houver indícios razoáveis da autoria ou participação em infração penal; II — a prova puder ser feita por outros meios disponíveis; e III — o fato investigado constituir infração penal punida, no máximo, com pena de detenção. O inciso II consagra expressamente o princípio da subsidiariedade (ou excepcionalidade/ultima ratio) da interceptação telefônica: por ser medida altamente invasiva à intimidade e ao sigilo das comunicações, só se mostra lícita quando indispensável por inexistirem outros meios probatórios eficazes no caso concreto.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G107",
+   "assunto": "Busca e Apreensão Domiciliar",
+   "tema": "Horário e Autorização Judicial",
+   "tipo": "ce",
+   "enunciado": "Em regra, a busca e apreensão domiciliar prescinde de autorização judicial prévia, mas não pode ser realizada durante o período noturno, mesmo que haja consentimento expresso do morador.",
+   "gabarito": "E",
+   "comentario": "A assertiva contém dois erros clássicos frequentemente explorados pela banca Cebraspe, inclusive no emprego do verbo 'prescindir' (que significa dispensar). Em primeiro lugar, a busca e apreensão domiciliar NÃO prescinde — pelo contrário, EXIGE (imprescinde) — de mandado judicial prévio e fundamentado, nos termos do art. 5º, inciso XI, da Constituição Federal e dos arts. 240 e seguintes do CPP, salvo nas hipóteses excepcionais de flagrante delito, desastre ou para prestar socorro. Em segundo lugar, quando cumprida por determinação judicial (mandado), a diligência deve ser executada durante o dia (art. 245 do CPP); contudo, o próprio art. 245 do CPP e o texto constitucional admitem a entrada à noite em caso de consentimento do morador (desde que livre, voluntário e comprovado, segundo o STF/STJ), além das situações de flagrante delito, desastre ou socorro.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G108",
+   "assunto": "Busca Pessoal (Art. 244 do CPP)",
+   "tema": "Busca Pessoal (Art. 244 do CPP)",
+   "tipo": "ce",
+   "enunciado": "A busca pessoal independerá de mandado no caso de prisão ou quando houver fundada suspeita de que a pessoa esteja na posse de arma proibida ou de objetos ou papéis que constituam corpo de delito, não bastando, segundo a jurisprudência dos tribunais superiores, meras impressões subjetivas ou denúncias anônimas isoladas.",
+   "gabarito": "C",
+   "comentario": "O art. 244 do Código de Processo Penal dispõe que a busca pessoal (revista pessoal) independerá de mandado judicial no caso de prisão ou quando houver fundada suspeita de que a pessoa esteja na posse de arma proibida ou de objetos ou papéis que constituam corpo de delito, ou quando a medida for determinada no curso de busca domiciliar. Contudo, tanto o Superior Tribunal de Justiça quanto o Supremo Tribunal Federal consolidaram o entendimento de que a 'fundada suspeita' exigida pelo art. 244 não pode se basear em critérios meramente subjetivos, intuições policiais ('tirocínio policial'), nervosismo genérico, aparência física, cor da pele ou denúncia anônima desacompanhada de elementos concretos. Exige-se a demonstração de elementos objetivos, prévios e verificáveis que indiquem probabilidade de ocultação de ilícitos, sob pena de ilicitude da busca e de todas as provas dela derivadas.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G109",
+   "assunto": "Reconhecimento de Pessoas (Art. 226 do CPP e Jurisprudência do STJ)",
+   "tema": "Reconhecimento de Pessoas (Art. 226 do CPP e Jurisprudência do STJ)",
+   "tipo": "ce",
+   "enunciado": "Segundo o entendimento consolidado do Superior Tribunal de Justiça, o procedimento previsto no art. 226 do Código de Processo Penal para o reconhecimento de pessoas constitui mera recomendação legal, de modo que sua inobservância não gera nulidade nem invalida o reconhecimento fotográfico isolado como prova suficiente para a condenação.",
+   "gabarito": "E",
+   "comentario": "Em viragem jurisprudencial histórica (HC 598.886/SC, posteriormente confirmada pela Terceira Seção e pelo STF), o Superior Tribunal de Justiça superou o antigo entendimento de que o art. 226 do CPP seria mera recomendação. Atualmente, prevalece a tese vinculante de que o procedimento previsto no art. 226 do CPP — que exige descrição prévia da pessoa a ser reconhecida, colocação desta ao lado de outras que com ela tiverem qualquer semelhança e lavratura de auto pormenorizado — constitui garantia mínima do devido processo legal e de observância OBRIGATÓRIA. Sua inobservância torna inválido o reconhecimento pessoal ou fotográfico, que não pode servir de fundamento exclusivo nem determinante para a condenação, mesmo que confirmado em juízo, devendo a condenação amparar-se em provas independentes e idôneas.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G110",
+   "assunto": "Prova Testemunhal",
+   "tema": "Dever de Depor e Compromisso Legal",
+   "tipo": "ce",
+   "enunciado": "Os ascendentes, descendentes, cônjuge e irmãos do acusado podem recusar-se a depor, salvo quando não for possível, por outro modo, obter-se ou integrar-se a prova do fato e de suas circunstâncias; caso venham a depor, não se lhes deferirá o compromisso legal de dizer a verdade.",
+   "gabarito": "C",
+   "comentario": "O art. 206 do Código de Processo Penal confere aos familiares próximos do acusado — ascendente, descendente, afim em linha reta, cônjuge (ainda que desquitado/divorciado), irmão e pai, mãe ou filho adotivo — a faculdade de se recusar a depor como testemunha, em homenagem aos laços familiares e para evitar o dilema moral entre mentir ou incriminar um parente. Essa faculdade só cede excepcionalmente quando não for possível, por outro modo, obter-se ou integrar-se a prova do fato e de suas circunstâncias (art. 206, parte final). Ainda que sejam obrigados a depor nessa hipótese excepcional ou optem por depor voluntariamente, o art. 208 do CPP determina que não se deferirá o compromisso de dizer a verdade a essas pessoas, nem aos doentes e deficientes mentais e aos menores de 14 anos, sendo ouvidos na qualidade de meros informantes (declarantes).",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G111",
+   "assunto": "Indícios no Processo Penal (Art. 239 do CPP)",
+   "tema": "Indícios no Processo Penal (Art. 239 do CPP)",
+   "tipo": "ce",
+   "enunciado": "Considera-se indício a circunstância conhecida e provada, que, tendo relação com o fato, autorize, por indução, concluir-se a existência de outra ou outras circunstâncias.",
+   "gabarito": "C",
+   "comentario": "O conceito legal de indício no processo penal brasileiro está positivado de forma exata no art. 239 do Código de Processo Penal: 'Considera-se indício a circunstância conhecida e provada, que, tendo relação com o fato, autorize, por indução, concluir-se a existência de outra ou outras circunstâncias.' O indício é, portanto, um meio de prova indireto (prova indiciária ou circunstancial), composto por um fato conhecido e devidamente provado nos autos (fato indiciante), a partir do qual o julgador realiza um raciocínio lógico-indutivo para inferir a ocorrência de um fato desconhecido (fato indicado). Embora um indício isolado não baste para sustentar um decreto condenatório — que exige certeza além da dúvida razoável —, a jurisprudência do STF e do STJ admite a condenação baseada em um conjunto harmônico, grave, preciso e concordante de indícios.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G112",
+   "assunto": "Interrogatório do Acusado",
+   "tema": "Direito ao Silêncio e Autodefesa",
+   "tipo": "ce",
+   "enunciado": "O silêncio do acusado durante o interrogatório policial ou judicial não importará confissão, mas poderá ser utilizado pelo juiz como elemento subsidiário para formar seu convencimento em desfavor da defesa, caso haja outras provas incriminatórias nos autos.",
+   "gabarito": "E",
+   "comentario": "O art. 5º, inciso LXIII, da Constituição Federal assegura ao preso e ao acusado o direito de permanecer calado (princípio nemo tenetur se detegere — direito à não autoincriminação). Em perfeita consonância com o texto constitucional, o art. 186, parágrafo único, do Código de Processo Penal (com redação dada pela Lei nº 10.792/2003) determina expressamente: 'O silêncio, que não importará em confissão, NÃO poderá ser interpretado em prejuízo da defesa.' Assim, a segunda parte da frase original do art. 186 antes da reforma de 2003 — que permitia valorar o silêncio contra o réu — foi revogada e é materialmente inconstitucional. O exercício legítimo do direito constitucional ao silêncio é absolutamente neutro no plano probatório, sendo vedado ao magistrado utilizá-lo, mesmo que subsidiariamente, como argumento de reforço condenatório.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G113",
+   "assunto": "Prisão em Flagrante",
+   "tema": "Modalidades (Art. 302 do CPP)",
+   "tipo": "ce",
+   "enunciado": "Considera-se em flagrante delito quem é perseguido, logo após a infração penal, pela autoridade, pelo ofendido ou por qualquer pessoa, em situação que faça presumir ser autor da infração, configurando hipótese de flagrante presumido ou ficto.",
+   "gabarito": "E",
+   "comentario": "O art. 302 do Código de Processo Penal elenca quatro situações de flagrante delito, distribuídas em três modalidades doutrinárias: I e II — flagrante próprio (ou real/verdadeiro), quando o agente está cometendo a infração penal ou acaba de cometê-la; III — flagrante IMPRÓPRIO (ou quase-flagrante), quando o agente é PERSEGUIDO, logo após, pela autoridade, pelo ofendido ou por qualquer pessoa, em situação que faça presumir ser autor da infração; e IV — flagrante PRESUMIDO (ou ficto/assimilado), quando o agente é encontrado, logo depois, com instrumentos, armas, objetos ou papéis que façam presumir ser ele autor da infração (aqui NÃO há perseguição contínua, mas encontro fortuito ou investigativo logo depois). Como o enunciado descreve a hipótese de perseguição contínua logo após o crime (inciso III), trata-se de flagrante impróprio, e não de flagrante presumido.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G114",
+   "assunto": "Audiência de Custódia",
+   "tema": "Prazo Legal (Art. 310 do CPP)",
+   "tipo": "ce",
+   "enunciado": "Após receber o auto de prisão em flagrante, no prazo máximo de até 24 horas após a realização da prisão, o juiz deverá promover audiência de custódia com a presença do acusado, seu advogado constituído ou membro da Defensoria Pública e o membro do Ministério Público.",
+   "gabarito": "C",
+   "comentario": "A audiência de custódia foi incorporada expressamente ao art. 310, caput, do Código de Processo Penal pela Lei nº 13.964/2019 (Pacote Anticrime), em alinhamento com o Pacto de São José da Costa Rica (Convenção Americana sobre Direitos Humanos) e com a jurisprudência do STF (ADPF 347). Segundo o dispositivo legal, após receber o auto de prisão em flagrante, no prazo máximo de até 24 horas após a realização da prisão, o juiz deverá promover a audiência de custódia com a presença do preso, seu defensor e o membro do Ministério Público, para verificar a legalidade da prisão, eventual ocorrência de tortura ou maus-tratos e a necessidade de conversão em preventiva ou concessão de liberdade provisória. O § 4º do art. 310, que previa relaxamento automático da prisão por não realização em 24 horas, teve sua eficácia interpretada pelo STF para exigir motivação idônea em caso de atraso excepcional.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G115",
+   "assunto": "Prisão Preventiva",
+   "tema": "Decretação de Ofício vs. Revogação de Ofício",
+   "tipo": "ce",
+   "enunciado": "Com as alterações promovidas pelo Pacote Anticrime, é vedado ao juiz decretar a prisão preventiva de ofício, tanto na fase investigatória quanto durante a ação penal; contudo, o magistrado pode revogar a prisão preventiva de ofício se verificar a falta de motivo para que subsista.",
+   "gabarito": "C",
+   "comentario": "O art. 311 do Código de Processo Penal, alterado pela Lei nº 13.964/2019, consagrou o sistema acusatório em matéria cautelar ao estabelecer que, em qualquer fase da investigação policial ou do processo penal, caberá a prisão preventiva decretada pelo juiz, A REQUERIMENTO do Ministério Público, do querelante ou do assistente, ou por REPRESENTAÇÃO da autoridade policial. Eliminou-se, assim, a antiga possibilidade de decretação da prisão preventiva de ofício pelo juiz na fase processual (inclusive na conversão do flagrante em preventiva, segundo STF e STJ). Por outro lado, o art. 316 do CPP manteve expressamente a possibilidade de o juiz REVOGAR a prisão preventiva de ofício (ou a pedido das partes) se, no correr da investigação ou do processo, verificar a falta de motivo para que ela subsista, podendo também voltar a decretá-la posteriormente, se sobrevierem razões que a justifiquem e mediante provocação.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G116",
+   "assunto": "Prisão Temporária",
+   "tema": "Lei nº 7.960/1989 e Rol Taxativo",
+   "tipo": "ce",
+   "enunciado": "A prisão temporária pode ser decretada pelo juiz de ofício durante o inquérito policial ou no curso da ação penal, sempre que for imprescindível para as investigações de qualquer crime punido com reclusão.",
+   "gabarito": "E",
+   "comentario": "A prisão temporária, disciplinada pela Lei nº 7.960/1989, apresenta três limitações essenciais que contrariam o enunciado. Primeiro, só pode ser decretada durante a fase de INQUÉRITO POLICIAL (investigação preliminar), jamais no curso da ação penal. Segundo, NÃO pode ser decretada de ofício pelo juiz, exigindo representação da autoridade policial ou requerimento do Ministério Público (art. 2º). Terceiro, não se aplica a qualquer crime punido com reclusão, mas exclusivamente aos crimes previstos no rol taxativo do art. 1º, inciso III, da Lei nº 7.960/1989 (como homicídio doloso, sequestro, roubo, extorsão, estupro, tráfico de drogas, entre outros) e aos crimes hediondos e equiparados. Além disso, conforme decidiu o STF (ADIs 3.360 e 4.109), a decretação exige requisitos cumulativos de imprescindibilidade e contemporaneidade do risco.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G117",
+   "assunto": "Exame Grafotécnico e Direito à Não Autoincriminação",
+   "tema": "Exame Grafotécnico e Direito à Não Autoincriminação",
+   "tipo": "ce",
+   "enunciado": "No exame de reconhecimento de escrito por comparação de letra (exame grafotécnico), o indiciado ou réu pode ser compelido coercitivamente pela autoridade policial a fornecer padrões gráficos do próprio punho, sob pena de desobediência.",
+   "gabarito": "E",
+   "comentario": "O art. 174, inciso IV, do Código de Processo Penal prevê que, se não houver escritos adequados para comparação, a autoridade mandará que a pessoa escreva o que lhe for ditado. Entretanto, à luz da garantia constitucional contra a autoincriminação (nemo tenetur se detegere, art. 5º, LXIII, da CF/88), a jurisprudência pacífica do Supremo Tribunal Federal e do Superior Tribunal de Justiça estabelece que o investigado ou réu NÃO é obrigado a produzir prova ativa contra si mesmo. Assim, ele não pode ser compelido a fornecer padrões gráficos de próprio punho para exame grafotécnico (nem a participar de reprodução simulada dos fatos ou realizar exame do bafômetro), não configurando crime de desobediência a sua recusa. A autoridade policial, nesse caso, deverá utilizar documentos já existentes e autenticados (escritos anteriores de punho do investigado em repartições públicas, bancos ou cartórios) para realizar a perícia por comparação.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G118",
+   "assunto": "Competência no Processo Penal",
+   "tema": "Foro por Prerrogativa de Função e Júri",
+   "tipo": "ce",
+   "enunciado": "A competência constitucional do Tribunal do Júri para o julgamento dos crimes dolosos contra a vida prevalece sobre o foro por prerrogativa de função estabelecido exclusivamente por Constituição Estadual.",
+   "gabarito": "C",
+   "comentario": "A Súmula Vinculante 45 do Supremo Tribunal Federal dispõe textualmente: 'A competência constitucional do Tribunal do Júri prevalece sobre o foro por prerrogativa de função estabelecido exclusivamente pela Constituição Estadual.' O fundamento dessa súmula reside no princípio da hierarquia das normas constitucionais: a competência do Tribunal do Júri para julgar os crimes dolosos contra a vida está prevista na própria Constituição Federal (art. 5º, XXXVIII, 'd'), constituindo garantia fundamental de estatura federal, a qual não pode ser afastada por norma de Constituição Estadual que crie foro privilegiado para autoridades locais (como secretários estaduais, defensores públicos ou procuradores). Por outro lado, quando o próprio foro por prerrogativa de função estiver previsto diretamente na Constituição Federal (como para deputados federais, senadores, governadores e juízes), a regra especial constitucional prevalecerá sobre o Tribunal do Júri.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G119",
+   "assunto": "Acordo de Não Persecução Penal (ANPP",
+   "tema": "Art. 28-A do CPP)",
+   "tipo": "ce",
+   "enunciado": "O acordo de não persecução penal exige, entre outros requisitos, que o investigado tenha confessado formal e circunstancialmente a prática de infração penal sem violência ou grave ameaça e com pena mínima inferior a quatro anos.",
+   "gabarito": "C",
+   "comentario": "Introduzido no art. 28-A do Código de Processo Penal pela Lei nº 13.964/2019 (Pacote Anticrime), o Acordo de Não Persecução Penal (ANPP) é um negócio jurídico pré-processual firmado entre o Ministério Público e o investigado (assistido por defensor), homologado pelo juiz, que evita o oferecimento da denúncia mediante o cumprimento de condições ajustadas. Para sua propositura, o caput exige: não ser caso de arquivamento, ter o investigado confessado formal e circunstancialmente a prática de infração penal SEM violência ou grave ameaça e com pena mínima inferior a 4 anos (consideradas as causas de aumento e diminuição aplicáveis ao caso). Além disso, o § 2º veda o ANPP se for cabível transação penal, se o investigado for reincidente ou houver elementos de conduta criminal habitual, se já tiver sido beneficiado nos 5 anos anteriores ou nos crimes praticados no âmbito de violência doméstica ou familiar contra a mulher.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G120",
+   "assunto": "Eficácia Preclusiva da Coisa Julgada",
+   "tema": "Ação Civil ex Delicto",
+   "tipo": "ce",
+   "enunciado": "Faz coisa julgada no cível a sentença penal que reconhecer ter sido o ato praticado em estado de necessidade, em legítima defesa, em estrito cumprimento de dever legal ou no exercício regular de direito.",
+   "gabarito": "C",
+   "comentario": "Nos termos do art. 65 do Código de Processo Penal, faz coisa julgada no cível a sentença penal que reconhecer ter sido o ato praticado em estado de necessidade, em legítima defesa, em estrito cumprimento de dever legal ou no exercício regular de direito. Embora o ordenamento adote o sistema da independência mitigada entre as instâncias penal e civil, existem decisões penais que vinculam o juízo cível, impedindo que se rediscuta a existência do fato ou a autoria (art. 935 do Código Civil). Assim, a sentença penal absolutória que reconhece uma excludente de ilicitude (art. 386, VI, do CPP) impede, em regra, a condenação à reparação civil — ressalvadas hipóteses específicas do Código Civil, como o estado de necessidade agressivo contra terceiro inocente (arts. 929 e 930 do CC), em que o agente indeniza o terceiro e possui ação regressiva contra o causador do perigo. Já a absolvição por falta de provas não impede a ação cível.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  }
+ ]
+}

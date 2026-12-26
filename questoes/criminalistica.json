@@ -1,0 +1,605 @@
+{
+ "especialidade": "Criminalística",
+ "questoes": [
+  {
+   "id": "QDM-PCTO26-CRIM-015",
+   "assunto": "Tanatologia – sinais de morte",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Uma única observação de ausência de movimentos respiratórios em pessoa encontrada inconsciente é suficiente para estabelecer, sem outras avaliações, a certeza médico-legal da morte.",
+   "gabarito": "E",
+   "comentario": "A ausência aparente de movimentos respiratórios, isoladamente, não estabelece com segurança a morte. Condições clínicas graves podem apresentar respiração extremamente reduzida ou difícil de detectar, e a avaliação de pessoa inconsciente demanda abordagem apropriada e profissionais habilitados. A tanatologia diferencia sinais relacionados à cessação das funções vitais de alterações cadavéricas posteriores, como rigidez, livores e fenômenos de decomposição. A interpretação depende do contexto, da confiabilidade do exame e dos critérios médico-legais e assistenciais aplicáveis. Em situações de incerteza sobre a vitalidade de uma pessoa, a prioridade é a avaliação e assistência emergencial, e não a presunção de morte com base em um único sinal. A determinação formal de morte segue critérios próprios, inclusive protocolos específicos quando se trata de morte encefálica, que não devem ser confundidos com simples avaliação externa. Também não se deve estabelecer intervalo pós-morte sem considerar as limitações dos achados. A assertiva é falsa por conferir certeza absoluta a observação isolada, ignorando possibilidades clínicas e a necessidade de avaliação adequada. A ausência de um sinal detectável não equivale necessariamente à ausência definitiva da função. Alterações cadavéricas inequívocas e critérios médicos estabelecidos possuem significado diferente de ausência aparente de função vital; a distinção é fundamental tanto para assistência quanto para investigação.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: StatPearls — Postmortem Changes, NCBI Bookshelf; MJSP/Senasp — POPs Perícia Criminal 2024, volume 7: Medicina Legal e Odontologia Forense"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-018",
+   "assunto": "Cronotanatognose",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A estimativa do intervalo pós-morte deve considerar conjuntamente os fenômenos cadavéricos e as condições ambientais, devendo ser expressa com incerteza quando os elementos não permitem determinação precisa.",
+   "gabarito": "C",
+   "comentario": "A cronotanatognose procura estimar o tempo transcorrido desde a morte, e não estabelecer necessariamente um instante exato. Fenômenos como resfriamento, rigidez, livores e alterações de decomposição apresentam variabilidade influenciada por temperatura ambiental, composição corporal, vestimentas, condições do ambiente e fatores individuais. Métodos complementares podem ser úteis em casos específicos, desde que adequados ao intervalo estudado e submetidos a pressupostos e limitações conhecidos. Uma estimativa baseada em múltiplos elementos pode ser mais informativa que a extrapolação de um único achado, mas a combinação de dados não elimina automaticamente a incerteza. Informações circunstanciais, como registros idôneos e último momento de contato confirmado, podem auxiliar a delimitação temporal, sem substituir avaliação técnica. O laudo deve diferenciar intervalos estimados de horários comprovados documentalmente e indicar fatores que reduziram a confiabilidade da estimativa. A apresentação de precisão artificial compromete a utilidade científica do exame. A proposição está correta porque reconhece a natureza estimativa da cronotanatognose e a necessidade de contextualização dos fenômenos cadavéricos, evitando fórmulas universais e conclusões determinísticas. Um intervalo estimado suficientemente amplo e justificado pode ser mais útil do que valor pontual sem base; o objetivo é comunicar a confiança real da avaliação.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: StatPearls — Postmortem Changes, NCBI Bookshelf; MJSP/Senasp — POPs Perícia Criminal 2024, volume 7: Medicina Legal e Odontologia Forense"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-014",
+   "assunto": "Exame perinecroscópico",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "O exame perinecroscópico realizado no local de encontro do cadáver complementa, mas não substitui automaticamente, a necropsia médico-legal indicada para esclarecer a causa e circunstâncias da morte.",
+   "gabarito": "C",
+   "comentario": "O exame perinecroscópico avalia o cadáver em associação com o ambiente e os vestígios relacionados, registrando condições externas, posição, características observáveis e outros elementos de interesse. Essa contextualização é importante porque o transporte e a manipulação podem modificar relações espaciais e características inicialmente presentes. A necropsia médico-legal, quando indicada, permite investigação sistemática do corpo, incluindo avaliações internas e exames complementares pertinentes à questão pericial. As duas atividades possuem propósitos complementares, embora a organização e as competências específicas dependam da estrutura institucional aplicável. A investigação da causa da morte pode exigir integração entre achados do local, antecedentes, necropsia, toxicologia, histopatologia e outros dados. Não se deve concluir que a aparência externa determine sempre a causa médica ou a natureza jurídica da morte. Tampouco uma necropsia isolada recupera integralmente informações perdidas pela inadequada documentação do cenário. O CPP disciplina o exame cadavérico e as fotografias relacionadas à posição de encontro do cadáver. A proposição está correta por reconhecer a complementaridade e evitar a substituição automática entre exames de alcances diferentes. A descrição perinecroscópica evita que se atribuam retrospectivamente ao estado inicial do corpo características decorrentes de manipulação ou transporte, embora a interpretação exija correlação com os exames subsequentes.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado; MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024; MJSP/Senasp — POPs Perícia Criminal 2024, volume 7: Medicina Legal e Odontologia Forense"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-013",
+   "assunto": "Processamento do local – liberação",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Depois que um vestígio relevante é fotografado, sua coleta e o registro das demais etapas de custódia tornam-se desnecessários, e a liberação do local pode ocorrer automaticamente.",
+   "gabarito": "E",
+   "comentario": "A fotografia é instrumento de fixação, mas não substitui necessariamente coleta, acondicionamento, transporte, processamento e demais etapas pertinentes da cadeia de custódia. Uma imagem pode documentar características visuais e posição de um objeto, enquanto o exame do próprio material pode fornecer dados químicos, biológicos, físicos ou morfológicos que não são recuperáveis a partir da fotografia. O plano pericial deve determinar quais vestígios demandam coleta ou outro procedimento, conforme natureza, pertinência e viabilidade. O CPP, especialmente nos arts. 158-A e 158-B, distingue as etapas da cadeia, incluindo fixação e coleta como operações diferentes. A liberação do local pressupõe avaliação sobre a conclusão dos trabalhos pertinentes e deve respeitar os procedimentos da autoridade responsável, não sendo consequência automática do primeiro registro visual. Eventuais limitações do exame e decisões de não coleta precisam ser tecnicamente justificáveis quando relevantes. A assertiva confunde documentação representacional com preservação do material e presume encerramento prematuro da atividade. O correto é considerar as funções complementares das diferentes etapas para sustentar a qualidade e a rastreabilidade da perícia. A documentação das atividades concluídas e das limitações remanescentes é importante para justificar a liberação, pois um local posteriormente modificado dificilmente poderá ser restaurado para avaliação equivalente.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado; MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-006",
+   "assunto": "Vestígios físicos, químicos e microvestígios",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Microvestígio é categoria que abrange exclusivamente materiais de origem biológica, e sua identificação independe da sensibilidade das técnicas laboratoriais empregadas.",
+   "gabarito": "E",
+   "comentario": "O termo microvestígio é empregado para materiais de dimensões reduzidas ou presentes em quantidades muito pequenas, cuja detecção e caracterização frequentemente demandam métodos especializados. Não se limita a material biológico. Fibras, fragmentos de vidro, partículas minerais, tintas e outros materiais podem ser relevantes como microvestígios, dependendo do contexto. Sua classificação quanto à natureza pode envolver aspectos físicos, químicos, biológicos ou morfológicos; as classificações não são necessariamente mutuamente excludentes. A possibilidade de detecção depende de propriedades do material, quantidade, interferências, qualidade da preservação e desempenho do método. Técnicas como microscopia e métodos espectrométricos podem fornecer informações complementares conforme o objeto investigado. A interpretação de semelhanças exige atenção ao poder discriminante: materiais comuns podem apresentar características compartilhadas por inúmeras fontes. A comparação não deve ser convertida em identificação individual absoluta sem base científica adequada. O fato de um material passar despercebido a olho nu também não significa que seja irrelevante. O enunciado erra duas vezes, ao impor origem biológica exclusiva e ao desconsiderar as limitações de detecção analítica. A análise pode combinar diferentes metodologias para ampliar a caracterização do vestígio, desde que cada resultado seja interpretado segundo sua capacidade discriminante e não como confirmação automática.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024; NIST — Crime Scene Investigation Guide, 2020"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-012",
+   "assunto": "Processamento do local – busca e fixação",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A fixação do vestígio registra sua existência, características e posição no contexto do local antes ou durante os procedimentos apropriados, favorecendo a interpretação posterior dos resultados laboratoriais.",
+   "gabarito": "C",
+   "comentario": "A fixação integra as etapas da cadeia de custódia descritas no art. 158-B do CPP. Consiste na descrição detalhada do vestígio conforme encontrado, de sua posição e das circunstâncias pertinentes, podendo ser ilustrada por fotografias, filmagens ou croquis. Seu objetivo é registrar informações contextuais que podem ser perdidas quando o objeto é manipulado, coletado ou deslocado. A busca de vestígios, por sua vez, envolve exame sistemático do cenário, adaptado às características do local e às hipóteses investigativas. A classificação preliminar não deve impedir o registro de elementos cuja relevância ainda seja incerta. A coleta e o acondicionamento posteriores precisam preservar a correspondência entre o objeto e sua documentação. Sem contexto, uma análise laboratorial tecnicamente correta pode ter alcance interpretativo reduzido, porque a localização e a relação espacial podem ser decisivas para avaliar hipóteses concorrentes. A fixação não equivale exclusivamente a fotografar: também inclui descrições e outros registros adequados. A assertiva está correta ao enfatizar a preservação de informação contextual como finalidade dessa etapa pericial. A relação entre arquivo visual, descrição, identificação e registro do material coletado permite vincular achados posteriores ao contexto, especialmente quando a posição original não pode ser restabelecida.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado; MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-003",
+   "assunto": "Vestígio, evidência e indício",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "O conceito processual de indício não é necessariamente sinônimo de vestígio bruto, pois o art. 239 do CPP exige circunstância conhecida e provada da qual se possa inferir outra circunstância relacionada ao fato.",
+   "gabarito": "C",
+   "comentario": "O Código de Processo Penal define vestígio, para fins de cadeia de custódia, como objeto ou material bruto, visível ou latente, constatado ou recolhido, relacionado à infração penal, no art. 158-A, § 3º. Já indício, no art. 239, corresponde a circunstância conhecida e provada ligada ao fato, capaz de fundamentar inferência acerca de outra circunstância. A terminologia de evidência varia em literatura científica e práticas institucionais; frequentemente designa material ou informação cujo significado probatório foi avaliado. Não é seguro estabelecer uma equivalência universal entre todos esses termos em qualquer documento. Um objeto observado durante levantamento pode inicialmente representar vestígio potencial, sem que sua origem ou relação efetiva esteja demonstrada. O exame e a interpretação contextual podem fornecer elementos para inferências posteriores, que precisam respeitar limitações do método. Também não se deve confundir indício jurídico com suspeita sem fundamento. A assertiva está correta porque se apoia nas definições legais específicas e reconhece a diferença entre o material a ser examinado e a circunstância demonstrada que sustenta uma inferência. A avaliação de relevância de um material também pode mudar quando novos dados são disponibilizados; o registro inicial deve preservar a possibilidade de reinterpretação tecnicamente fundamentada.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado; MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-017",
+   "assunto": "Tanatologia – livores e equimoses",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Os livores cadavéricos e as equimoses traumáticas correspondem sempre ao mesmo mecanismo de extravasamento sanguíneo nos tecidos e, por isso, não precisam ser diferenciados no exame médico-legal.",
+   "gabarito": "E",
+   "comentario": "Livores cadavéricos, também denominados hipóstases, decorrem predominantemente da redistribuição gravitacional do sangue após a cessação da circulação. Manifestam-se como áreas de alteração de coloração em regiões dependentes, influenciadas pela posição do corpo e pelo contato com superfícies. Equimoses correspondem a extravasamento sanguíneo nos tecidos, frequentemente relacionado a trauma contuso, sem que haja necessariamente ruptura da superfície cutânea. Os mecanismos, a distribuição e o significado médico-legal são diferentes. O exame precisa considerar localização, características das lesões, alterações pós-morte e dados complementares, pois a decomposição ou outros fatores podem dificultar a diferenciação. A simples presença de coloração violácea não demonstra, isoladamente, trauma, e a ausência de alteração externa não exclui lesão interna. Também é inadequado atribuir a uma mudança de coloração idade exata sem base metodológica suficiente. A distinção entre alterações cadavéricas e lesões traumáticas é indispensável para interpretar materialidade e circunstâncias relevantes. A assertiva considera iguais fenômenos que possuem fisiopatologia e implicações diferentes, sendo incompatível com a avaliação médico-legal criteriosa. O contexto posicional e a distribuição anatômica auxiliam a interpretação, sem dispensar exame complementar quando a aparência externa é inespecífica ou a alteração dos tecidos dificulta o diagnóstico.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: StatPearls — Postmortem Changes, NCBI Bookshelf; StatPearls — Blunt Force Trauma, NCBI Bookshelf; MJSP/Senasp — POPs Perícia Criminal 2024, volume 7: Medicina Legal e Odontologia Forense"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-029",
+   "assunto": "Análise de isótopos",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A análise forense de isótopos estáveis depende obrigatoriamente da determinação do decaimento radioativo e tem como única finalidade estimar a idade absoluta do material estudado.",
+   "gabarito": "E",
+   "comentario": "Isótopos de um elemento possuem o mesmo número de prótons e diferentes números de nêutrons. Os isótopos estáveis não são utilizados primariamente por meio de decaimento radioativo; examinam-se, entre outros aspectos, relações de abundância isotópica que podem refletir origem, ambiente, processos físico-químicos ou históricos de determinados materiais. A espectrometria de razão isotópica é uma das ferramentas empregadas para essa finalidade, conforme métodos e referenciais apropriados. Já técnicas de datação radiométrica utilizam propriedades de radionuclídeos específicas e pressupostos próprios, constituindo campo diferente, embora também relacionado à análise isotópica. Na ciência forense, perfis isotópicos podem auxiliar comparações de amostras e avaliação de hipóteses sobre procedência, sem necessariamente individualizar uma fonte. Variação natural, processamento de materiais, disponibilidade de amostras de referência e sobreposição de distribuições devem ser considerados. A interpretação exige controle de qualidade, calibração, rastreabilidade metrológica e indicação das limitações. O item é falso por confundir o princípio da análise de isótopos estáveis com datação radioativa e restringir indevidamente sua utilidade a um único objetivo. A composição isotópica pode agregar uma dimensão de informação independente de certas características químicas usuais, mas sua utilidade depende da pergunta e dos pressupostos do método utilizado.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Forensic Isotope Ratio Mass Spectrometry Network — Good Practice Guide for Isotope Ratio Mass Spectrometry, 2nd ed., 2018; Polícia Federal — Laboratório de Geoquímica Forense para Rastreabilidade Mineral; Programa Ouro Alvo (03/11/2026)"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-023",
+   "assunto": "Balística – identificação e cartucho",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "O cartucho de munição e o projétil constituem conceitos absolutamente equivalentes, de modo que a identificação de um projétil isolado fornece automaticamente todos os dados relativos ao cartucho de origem.",
+   "gabarito": "E",
+   "comentario": "Projétil e cartucho não são sinônimos técnicos. Em munições convencionais destinadas a lançamento por arma de fogo, o cartucho corresponde a um conjunto de componentes, enquanto o projétil constitui elemento específico desse conjunto. Após determinado evento, os componentes podem estar separados, modificados ou ausentes, e nem sempre são recuperados conjuntamente. A identificação de um projétil isolado pode fornecer informações classificatórias, dimensionais ou comparativas, mas não garante conhecimento integral sobre a configuração original do cartucho ou sua procedência. Diferentes produtos podem apresentar características compartilhadas, e deformações ou alterações posteriores podem reduzir o poder de discriminação. A análise pericial deve documentar precisamente o objeto recebido, distinguir elementos observados de inferências e declarar limitações relevantes. A comparação também pode envolver outras evidências disponíveis, sem exigir que todo elemento isolado forneça todos os dados do conjunto inicial. Para concursos, é importante reconhecer o vocabulário básico da balística e evitar a substituição indiscriminada de terminologia técnica por usos coloquiais. A proposição é falsa pela equivalência conceitual indevida e pela conclusão automática sobre origem do cartucho. Na descrição dos exames, o especialista deve diferenciar componentes efetivamente disponíveis de outros cuja presença ou características são apenas inferidas, preservando a transparência do raciocínio comparativo.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024; MJSP/Senasp — POPs Perícia Criminal 2024, volume 3: Balística Forense"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-011",
+   "assunto": "Isolamento e preservação",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A preservação de local de crime impede absolutamente qualquer intervenção destinada ao socorro de pessoas potencialmente vivas até que o perito oficial conclua o levantamento.",
+   "gabarito": "E",
+   "comentario": "A preservação é essencial à qualidade da investigação, mas não se sobrepõe de maneira absoluta à proteção da vida e ao atendimento emergencial. A prioridade de socorro exige atuação compatível com as condições de segurança e com a necessidade de assistência imediata. A intervenção legítima pode alterar o cenário, e tais mudanças devem ser informadas e registradas para permitir interpretação posterior. O art. 6º, I, do CPP determina que a autoridade policial providencie a não alteração do estado e conservação das coisas até chegada dos peritos, enquanto o art. 169 disciplina a preservação e o registro das alterações do local. Essas regras devem ser aplicadas em harmonia com a necessidade de prestar socorro. Não se deve confundir intervenção indispensável à proteção de pessoas com circulação, manuseio ou remoção desnecessários. A concretização dessa prioridade pode exigir coordenação entre equipes de emergência, policiais e periciais. Em caso de alterações justificadas, a documentação é essencial para distinguir condições originais de modificações posteriores. O item é falso por transformar a preservação em impedimento absoluto à assistência potencialmente vital. Sempre que mudanças decorrentes do atendimento forem relevantes, sua identificação na documentação contribui para evitar interpretações indevidas sobre características que não correspondem ao estado inicial do cenário.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado; MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-005",
+   "assunto": "Vestígios biológicos",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A constatação de perfil genético compatível com o de uma pessoa demonstra informação sobre possível origem biológica do material, mas não permite determinar isoladamente quando ou em que circunstâncias ele foi depositado.",
+   "gabarito": "C",
+   "comentario": "A genética forense investiga características de DNA para avaliar a relação entre amostras questionadas e perfis de referência. A compatibilidade de perfis pode fornecer suporte substancial a hipóteses sobre origem biológica, de acordo com a qualidade do perfil, os marcadores, os modelos estatísticos e as alternativas consideradas. Entretanto, a presença de material não informa automaticamente o mecanismo, momento ou atividade que levou à deposição. Transferência direta, indireta, mistura entre contribuintes e antecedentes do ambiente podem influenciar a interpretação. Deve-se distinguir hipóteses em nível de fonte, relacionadas a quem forneceu o material, de hipóteses em nível de atividade, relacionadas a como ele foi depositado. Um resultado favorável à primeira não estabelece necessariamente a segunda. A qualidade da cadeia de custódia e os controles laboratoriais também são indispensáveis para relacionar o resultado à amostra original. Em laudo, a conclusão deve refletir o alcance real da análise e não extrapolar para juízo de responsabilidade penal. O item reconhece essa distinção entre identificação do possível contribuinte e reconstrução do evento. Em perfis mistos, a interpretação pode demandar modelos que considerem diferentes contribuintes e incertezas; essa complexidade reforça a necessidade de separar exame genético e reconstrução circunstancial.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024; MJSP — Rede Integrada de Bancos de Perfis Genéticos, institucional; NIST — Crime Scene Investigation Guide, 2020"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-008",
+   "assunto": "Fotografia pericial – fundamento legal",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "O CPP estabelece que fotografias periciais são inadmissíveis em exames de locais de crime, pois somente croquis confeccionados manualmente podem acompanhar o laudo.",
+   "gabarito": "E",
+   "comentario": "A fotografia constitui importante instrumento de fixação e documentação pericial. O art. 164 do CPP determina que os cadáveres sejam sempre fotografados na posição em que forem encontrados e, na medida do possível, que também sejam registrados lesões externas e vestígios relacionados ao local. O art. 165 contempla a utilização, quando possível, de provas fotográficas, esquemas ou desenhos para representar lesões encontradas no cadáver. O art. 169 ainda admite a utilização de fotografias, desenhos ou esquemas para ilustrar laudos de exame de local. Assim, não existe proibição geral de fotografia: ocorre precisamente o reconhecimento legal de sua relevância documental. Cada recurso oferece informações complementares. Croquis favorecem compreensão espacial e relações dimensionais, enquanto fotografias registram características visuais do cenário e do objeto. Nenhum deles substitui automaticamente descrição adequada, registros de identificação e exame científico. Imagens oficiais devem ser tratadas com integridade, controle de acesso e respeito aos limites legais aplicáveis. A assertiva inverte a disciplina do CPP e restringe indevidamente os instrumentos admitidos para fixação pericial. A documentação visual permite reexame posterior de aspectos observáveis, enquanto a descrição textual esclarece condições que não são evidentes na imagem, como convenções de referência e limitações.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado; MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-004",
+   "assunto": "Princípio de Locard",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "O princípio de intercâmbio de Locard permite concluir que todo contato entre duas superfícies produzirá necessariamente vestígio detectável, persistente e individualizador, independentemente das condições materiais.",
+   "gabarito": "E",
+   "comentario": "O princípio associado a Edmond Locard estabelece que interações entre pessoas, objetos e ambientes podem produzir transferência de material. Constitui fundamento conceitual da atividade de busca e exame de vestígios, mas não garante que cada contato produzirá material suficiente para ser detectado ou individualizado. A transferência depende das superfícies envolvidas, duração e características do contato, natureza do material e outras circunstâncias. A persistência e a recuperação também variam com o ambiente, o tempo e a capacidade do método analítico. Além disso, um material pode chegar ao local por transferência secundária ou por eventos sem relação com o fato investigado. O resultado positivo deve ser interpretado em contexto, sem converter automaticamente presença em prova de autoria; resultado negativo não exclui necessariamente contato. A Criminalística moderna valoriza avaliação de hipóteses alternativas e limitações de sensibilidade e especificidade. O item transforma um princípio orientador de transferência em garantia absoluta de detectabilidade e individualização. Essa extrapolação é a pegadinha central, pois o princípio não elimina a variabilidade dos processos físicos e biológicos nem a incerteza analítica. O princípio justifica a busca por vínculos materiais, mas não dispensa comparação com amostras de referência nem demonstra que toda transferência seja específica de uma única atividade.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024; NIST — Crime Scene Investigation Guide, 2020"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-028",
+   "assunto": "Rastreabilidade de metais preciosos",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A caracterização química, mineralógica e geoquímica de amostras de ouro pode contribuir para investigar sua procedência e confrontá-la com informações documentais, sem garantir identificação geográfica inequívoca em todos os casos.",
+   "gabarito": "C",
+   "comentario": "A rastreabilidade mineral utiliza informações sobre características materiais que podem variar conforme depósitos geológicos e processos de transformação. Métodos de caracterização física, química, mineralógica e, quando pertinentes, isotópica podem possibilitar comparações entre amostras questionadas e materiais de referência. O Programa Ouro Alvo da Polícia Federal exemplifica a utilização dessas ferramentas no enfrentamento de irregularidades relacionadas à origem e comercialização do ouro. A instituição divulgou, em novembro de 2026, a inauguração de laboratório de geoquímica forense voltado à rastreabilidade mineral. A capacidade de atribuição depende da qualidade e representatividade dos bancos de referência, da variabilidade entre fontes, da história do material e da validação dos procedimentos. Portanto, os resultados podem sustentar ou enfraquecer hipóteses de procedência, mas não devem ser apresentados como coordenada geográfica exata em qualquer situação. A comparação entre perfil material e documentação pode revelar incompatibilidades relevantes para investigação, sem constituir automaticamente prova isolada de todos os elementos de um delito. A proposição está correta por reconhecer tanto o potencial científico da técnica quanto seus limites interpretativos. As referências geológicas precisam ser suficientemente representativas das regiões comparadas, para que uma compatibilidade observada não seja indevidamente tratada como exclusão de todas as demais procedências possíveis.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Polícia Federal — Laboratório de Geoquímica Forense para Rastreabilidade Mineral; Programa Ouro Alvo (03/11/2026); Forensic Isotope Ratio Mass Spectrometry Network — Good Practice Guide for Isotope Ratio Mass Spectrometry, 2nd ed., 2018"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-021",
+   "assunto": "Balística – arma de fogo",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Todo dispositivo capaz de lançar qualquer objeto à distância, independentemente da fonte de energia empregada, enquadra-se necessariamente no conceito técnico de arma de fogo.",
+   "gabarito": "E",
+   "comentario": "A classificação de arma de fogo não abrange indistintamente todos os dispositivos de lançamento. Em termos técnicos gerais, a arma de fogo utiliza a expansão de gases decorrentes da combustão de propelente para impulsionar projétil ou projéteis, enquanto outros dispositivos podem empregar energia elástica, pneumática ou mecanismos de natureza diferente. A delimitação jurídica brasileira depende das definições regulamentares aplicáveis e da natureza concreta do objeto examinado. A perícia balística pode avaliar características, funcionalidade e classificação técnica, respondendo aos quesitos dentro de sua área de atribuição. Não se deve inferir a classificação apenas pela aparência externa ou capacidade genérica de lançar um objeto. A distinção pode repercutir no enquadramento legal, mas a conclusão jurídica compete à autoridade responsável pela aplicação da legislação. Em questões teóricas, a expressão “qualquer fonte de energia” torna a definição excessivamente abrangente e incompatível com o conceito específico. A Criminalística deve empregar categorias de forma precisa, distinguindo capacidade de lançamento, mecanismo de funcionamento e classificação normativa. A proposição está errada por equiparar dispositivos tecnicamente distintos sob uma única definição. Em matéria penal, a terminologia técnica e a norma regulamentar aplicável devem ser consultadas conjuntamente, especialmente quando se examinam objetos de funcionamento atípico ou classificação controvertida.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024; MJSP/Senasp — POPs Perícia Criminal 2024, volume 3: Balística Forense"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-027",
+   "assunto": "Laudo – certeza e limites",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "Quando o método produz resultado inconclusivo, o perito deve necessariamente escolher a hipótese mais incriminadora para responder de forma definitiva ao quesito formulado pela autoridade requisitante.",
+   "gabarito": "E",
+   "comentario": "A função pericial exige objetividade, independência técnica e fidelidade ao alcance dos dados, não compromisso com determinada hipótese acusatória ou defensiva. Um resultado inconclusivo pode decorrer de qualidade insuficiente do vestígio, limitações metodológicas, resultados conflitantes ou ausência de elementos discriminantes. Nessas situações, atribuir conclusão definitiva sem fundamentação compromete a confiabilidade do laudo e pode prejudicar o processo. A Lei nº 12.030/2009 assegura autonomia técnica, científica e funcional, enquanto o CPP exige descrição do exame e respostas aos quesitos. A resposta pode declarar impossibilidade de conclusão, explicando seus motivos e, quando pertinente, a necessidade de exames complementares. O art. 181 prevê mecanismos de esclarecimento, complementação e eventual novo exame. O fato de uma autoridade formular questão não autoriza substituir avaliação científica por escolha intuitiva ou favorecimento de uma versão. A distinção entre compatibilidade, suporte relativo e identificação conclusiva deve respeitar o método utilizado. O item é falso porque confunde dever de responder com dever de afirmar certeza e transforma a perícia em atividade orientada a resultado incriminador, incompatível com sua finalidade institucional. Uma conclusão de insuficiência pode orientar diligências adicionais, não devendo ser reinterpretada como confirmação de inocência ou culpa quando o método apenas não discriminou as hipóteses.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado; Brasil — Lei nº 12.030/2009, perícias oficiais de natureza criminal; MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-025",
+   "assunto": "Balística – distância do tiro",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A estimativa de distância de disparo pode ser estabelecida universalmente a partir do diâmetro de uma lesão isolada, sem considerar outras manifestações, características dos materiais ou limitações do exame.",
+   "gabarito": "E",
+   "comentario": "A estimativa pericial de distância relativa em eventos envolvendo disparos depende da avaliação integrada dos achados e das condições específicas do caso. A aparência e as dimensões de uma lesão podem variar conforme propriedades dos tecidos, características do evento, presença de materiais intermediários e outros fatores. Assim, o diâmetro isolado de uma lesão não constitui escala universal e confiável de distância. Elementos adicionais podem ser avaliados por especialistas mediante metodologias validadas e, quando cabível, comparações tecnicamente justificadas, sempre dentro da competência profissional. A interpretação deve distinguir constatações diretamente observadas de inferências sobre circunstâncias do evento. Em determinados casos, o exame permite apenas delimitar possibilidades ou concluir que os dados são insuficientes, sem determinação quantitativa precisa. O laudo deve evitar atribuir certeza ou exatidão não sustentadas pelo conjunto de evidências. A discussão médico-legal da lesão e a análise balística podem ser complementares, mas a dinâmica completa do fato não resulta de um parâmetro único. A assertiva é falsa porque transforma uma medida morfológica isolada em indicador determinístico e universal, ignorando fatores de variabilidade e incerteza. A formulação do quesito deve admitir resposta limitada ou inconclusiva quando a natureza dos achados não sustentar estimativa mais definida; precisão declarada não substitui validação metodológica.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024; MJSP/Senasp — POPs Perícia Criminal 2024, volume 7: Medicina Legal e Odontologia Forense; MJSP/Senasp — POPs Perícia Criminal 2024, volume 3: Balística Forense"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-022",
+   "assunto": "Balística – calibre real e nominal",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "O calibre nominal empregado na designação comercial ou convencional de uma arma ou munição não corresponde necessariamente à medida física exata do calibre real.",
+   "gabarito": "C",
+   "comentario": "O calibre real designa uma dimensão física relacionada às características internas do cano, cuja aferição depende do tipo de sistema e da convenção metrológica adotada. Em armamentos com raiamento, é preciso indicar o critério dimensional utilizado, pois medidas tomadas em referências geométricas diferentes podem não coincidir. Calibre nominal é a designação convencional que identifica determinado padrão, podendo decorrer de tradição comercial, histórica ou técnica. Portanto, sua representação numérica não deve ser automaticamente interpretada como medida física exata de qualquer componente. A análise pericial considera marcações, dimensões, características de fabricação e documentação técnica pertinentes, respeitando a competência do examinador e os procedimentos apropriados. Também é importante distinguir identificação de uma classe de objetos da associação de um vestígio a uma fonte específica. A simples coincidência de designação nominal não permite concluir que dois objetos possuem origem individual comum ou que todas as suas características sejam iguais. A assertiva está correta porque distingue nomenclatura convencional de mensuração física, evitando extrapolação frequente em questões introdutórias de balística. Em laudo, a clareza quanto à convenção empregada favorece interpretação e verificabilidade. A informação classificatória de calibre, embora útil para comparar categorias, possui poder discriminante limitado quando compartilhada por diversos objetos, não devendo ser confundida com identificação individual conclusiva.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024; MJSP/Senasp — POPs Perícia Criminal 2024, volume 3: Balística Forense"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-030",
+   "assunto": "Bancos de perfis genéticos e balísticos",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "A coincidência gerada por banco de perfis genéticos ou balísticos constitui informação investigativa que deve ser tecnicamente confirmada e interpretada no contexto, não equivalendo automaticamente à demonstração de responsabilidade penal.",
+   "gabarito": "C",
+   "comentario": "A Rede Integrada de Bancos de Perfis Genéticos (RIBPG) permite integrar perfis conforme critérios de admissibilidade e realizar confrontos que subsidiam apuração criminal e identificação de pessoas desaparecidas. O Sistema Nacional de Análise Balística (SINAB), instituído pelo Decreto nº 10.711/2021, integra laboratórios e registros balísticos para auxiliar comparações de elementos materiais de interesse criminal. Esses sistemas ampliam a capacidade de localizar possíveis relações entre amostras, locais ou ocorrências, mas o significado de uma coincidência depende da qualidade dos dados, do método, dos procedimentos de confirmação e das hipóteses avaliadas. Um vínculo técnico entre objetos ou perfis não esclarece automaticamente como ocorreu o evento, quando o material foi depositado ou qual pessoa realizou determinada conduta. Além disso, utilização e compartilhamento de dados devem respeitar limites legais, finalidades autorizadas e requisitos de segurança e qualidade. O resultado pode produzir pista investigativa relevante ou integrar conjunto de evidências, sem substituir os demais elementos de autoria e materialidade. O item está correto por diferenciar coincidência técnica, interpretação científica e juízo jurídico de responsabilidade. O registro da coincidência, a validação técnica e o encaminhamento investigativo são atividades distintas; sua documentação oferece condições para revisão e análise contextual das informações obtidas.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: MJSP — Rede Integrada de Bancos de Perfis Genéticos, institucional; MJSP — Sistema Nacional de Análise Balística (SINAB)"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-026",
+   "assunto": "Laudo – estrutura e objetivos",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Um laudo pericial tecnicamente adequado deve distinguir, de maneira compreensível, o objeto examinado, os procedimentos empregados, os achados e as conclusões fundamentadas, além de responder aos quesitos pertinentes.",
+   "gabarito": "C",
+   "comentario": "O art. 160 do CPP prevê descrição minuciosa do material examinado e resposta aos quesitos formulados. Na prática técnico-científica, o laudo deve permitir que os destinatários compreendam quais objetos foram recebidos ou examinados, quais métodos foram empregados, quais resultados foram obtidos e como se chegou às conclusões. A separação entre observação e interpretação favorece transparência, crítica técnica e contraditório. A estrutura pode variar conforme área pericial, protocolo ou complexidade, mas a exposição deve preservar elementos essenciais de identificação, contextualização metodológica e fundamentação. Quesitos que ultrapassem a competência do examinador ou não possam ser respondidos com os elementos disponíveis devem receber resposta tecnicamente justificada, em vez de conclusão especulativa. A autonomia científica não dispensa clareza, responsabilidade e documentação. O objetivo não é produzir decisão judicial substitutiva, mas oferecer subsídios especializados à autoridade e aos sujeitos processuais. Informar limitações relevantes não enfraquece necessariamente o laudo: permite definir seu alcance adequado. A assertiva é correta porque descreve atributos coerentes com a legislação e os princípios de comunicação científica aplicáveis à perícia oficial. Quando houver tabelas, fotografias e anexos, sua relação com o texto e os itens examinados deve estar clara, permitindo verificar a fundamentação e localizar as informações correspondentes.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado; Brasil — Lei nº 12.030/2009, perícias oficiais de natureza criminal; MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-009",
+   "assunto": "Fotografia pericial – integridade e escala",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "É tecnicamente aceitável substituir definitivamente os arquivos fotográficos originais por versões editadas, desde que o perito considere a aparência final mais clara e não informe as modificações realizadas.",
+   "gabarito": "E",
+   "comentario": "A fotografia pericial documenta condições observadas em determinado momento e pode ser submetida a controle técnico e contraditório. A preservação dos arquivos originais e da documentação associada é fundamental para possibilitar verificação e distinguir registro primário de tratamento posterior. Ajustes de visualização podem ser admitidos em contextos apropriados quando não introduzem ou suprimem informação relevante e são realizados de maneira documentada e tecnicamente justificável. O problema da situação proposta é a substituição definitiva do original, acompanhada da ausência de transparência sobre as alterações. Uma imagem visualmente mais clara não é necessariamente mais fiel; alterações de contraste, cor, recorte ou processamento podem modificar a percepção de características. Metadados, registros de transferência e controles de integridade podem contribuir para a rastreabilidade, sem substituir a avaliação do conteúdo. A fotografia deve integrar o conjunto de documentação do exame e ser compreendida dentro de suas limitações. Em perícia, a possibilidade de auditoria é parte da confiabilidade do resultado. A assertiva contraria esse princípio ao tratar a finalidade estética ou visual como justificativa suficiente para eliminar o registro original. Em fotografias de detalhe, escalas métricas podem auxiliar na avaliação dimensional, desde que perspectiva e plano de referência sejam adequados. Preservar os registros originais também permite verificar essas condições.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024; NIST — Crime Scene Investigation Guide, 2020; Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-007",
+   "assunto": "Vestígios morfológicos",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Impressões e marcas que reproduzem aspectos da forma ou do padrão de contato de determinada superfície podem constituir vestígios morfológicos, cuja análise depende da qualidade e da extensão das características disponíveis.",
+   "gabarito": "C",
+   "comentario": "Vestígios morfológicos fornecem informação a partir de forma, configuração, relevo ou padrão, como ocorre em determinadas impressões, marcas e registros de contato. Sua análise pode considerar características de classe, compartilhadas por um grupo de fontes, e características mais discriminantes, observadas conforme a técnica e as condições de registro. A distinção entre características de classe e individuais não implica que qualquer marca parcial permita atribuição exclusiva a uma fonte. Deformações, desgaste, substrato e qualidade de reprodução podem limitar a comparação. A documentação adequada do vestígio é especialmente importante quando ele é frágil ou temporário, pois o exame pode depender de fotografias, registros tridimensionais ou outros meios tecnicamente adequados. É necessário diferenciar a constatação de compatibilidade da demonstração de identidade, conforme as limitações do método utilizado. Quando a qualidade do vestígio é insuficiente, uma conclusão inconclusiva pode ser cientificamente apropriada. O item está correto porque relaciona a natureza morfológica à análise de padrões e condiciona a interpretação à quantidade e qualidade das características, evitando a presunção de identificação automática. Uma impressão incompleta pode preservar características suficientes para conclusão limitada de compatibilidade, mas não necessariamente elementos bastantes para uma associação individual conforme os critérios do método.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024; NIST — Crime Scene Investigation Guide, 2020"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-020",
+   "assunto": "Traumatologia – agentes físicos e físico-químicos",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A avaliação médico-legal de lesões provocadas por agentes físicos ou químicos deve considerar o mecanismo de ação e os achados clínicos e morfológicos, pois alterações externamente semelhantes podem decorrer de causas diferentes.",
+   "gabarito": "C",
+   "comentario": "A traumatologia forense estuda alterações produzidas por agentes lesivos e seus efeitos no organismo, abrangendo mecanismos mecânicos, físicos, químicos e outros, conforme a classificação doutrinária utilizada. A aparência de uma lesão pode fornecer informações valiosas, mas diferentes mecanismos podem produzir manifestações parcialmente semelhantes. Lesões térmicas, elétricas ou químicas, por exemplo, podem apresentar padrões variáveis segundo as circunstâncias e os tecidos afetados. O exame deve evitar identificação etiológica categórica fundamentada apenas em aspecto superficial inespecífico. Dados clínicos, distribuição anatômica, evolução, exames complementares, documentação do local e natureza do agente potencialmente envolvido contribuem para interpretação. A extensão externa também não corresponde necessariamente à gravidade interna do comprometimento. Quando não existem elementos suficientes para determinar a causa específica, o perito pode descrever compatibilidades e limitações, sem extrapolar. A linguagem médico-legal deve distinguir a descrição objetiva da interpretação do mecanismo e da conclusão jurídica sobre a lesão. O item está correto porque reconhece a possibilidade de sobreposição morfológica e a necessidade de avaliação integrada em vez de presumir uma relação única entre aparência e agente etiológico. A descrição precisa dos achados, antes de atribuir-lhes mecanismo, permite que outro especialista avalie se a inferência etiológica apresentada está sustentada pelas características efetivamente registradas.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: MJSP/Senasp — POPs Perícia Criminal 2024, volume 7: Medicina Legal e Odontologia Forense; StatPearls — Blunt Force Trauma, NCBI Bookshelf"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-002",
+   "assunto": "Perícia criminal e civil",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A perícia civil destina-se necessariamente a comprovar delitos, enquanto a perícia criminal é utilizada exclusivamente para solucionar controvérsias contratuais entre particulares.",
+   "gabarito": "E",
+   "comentario": "As designações foram invertidas. A perícia criminal destina-se a esclarecer aspectos técnico-científicos relevantes para a apuração de infrações e o processo penal, como materialidade, características de vestígios e circunstâncias passíveis de exame especializado. A perícia civil pode solucionar questões técnicas em litígios de natureza não penal, a exemplo de disputas patrimoniais, responsabilidade civil, avaliação de danos e controvérsias que exijam conhecimento especializado. Ambas compartilham exigências de objetividade, metodologia justificável, imparcialidade e exposição transparente dos achados, mas estão submetidas a regimes legais e procedimentais próprios. Um mesmo domínio científico pode ser empregado em processos de diferentes naturezas: um exame de autenticidade documental, por exemplo, pode interessar tanto a investigação criminal quanto a litígio civil. A distinção não decorre exclusivamente do instrumento empregado nem da formação do examinador, mas da finalidade jurídica e do contexto de atuação. A perícia oficial de natureza criminal é disciplinada pela Lei nº 12.030/2009 e pelo CPP, sem abranger toda modalidade de perícia judicial. O item é falso por trocar as finalidades dos dois campos. A existência de interesse jurídico não transforma toda avaliação técnica em perícia criminal; o objeto e o regime procedimental da demanda delimitam o tipo de atuação profissional.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado; Brasil — Lei nº 12.030/2009, perícias oficiais de natureza criminal; MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-001",
+   "assunto": "Ciências Forenses e Criminalística",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A Criminalística mobiliza conhecimentos e técnicas de diversas ciências para examinar vestígios materiais de interesse da investigação, sem se confundir integralmente com o conjunto mais amplo das Ciências Forenses.",
+   "gabarito": "C",
+   "comentario": "Ciências Forenses abrangem a aplicação de conhecimentos científicos a questões de interesse jurídico, incluindo, entre outras áreas, genética, toxicologia, medicina, odontologia, química, computação e antropologia forenses. A Criminalística concentra-se tradicionalmente na identificação, preservação, exame e interpretação de vestígios materiais relacionados à investigação de fatos, utilizando recursos científicos e tecnológicos de diferentes especialidades. A perícia é a atividade especializada destinada a esclarecer questões que demandam conhecimento técnico ou científico, não sendo restrita aos processos criminais. A Medicina Legal possui interfaces importantes com a Criminalística, sobretudo nos casos que envolvem lesões, morte, identificação humana e vestígios biológicos, embora possua campo profissional próprio. Essas delimitações podem variar conforme tradição doutrinária e organização institucional; não se deve tratá-las como compartimentos sem qualquer interseção. O aspecto central é que o método científico possibilita formular conclusões verificáveis a partir de elementos materiais, reconhecendo incertezas e limites. Criminalística não substitui toda atividade investigativa nem determina, isoladamente, responsabilidade jurídica. O item descreve adequadamente sua inserção em um campo científico-forense mais abrangente. A documentoscopia, a papiloscopia e a informática forense ilustram especialidades que podem compartilhar métodos de análise de evidência sem se reduzirem a uma única ciência de origem.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024; Brasil — Lei nº 12.030/2009, perícias oficiais de natureza criminal"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-016",
+   "assunto": "Tanatologia – rigidez cadavérica",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A rigidez cadavérica está associada à depleção de ATP e à persistência de interações entre proteínas contráteis musculares após a morte, sendo sua evolução influenciada por fatores ambientais e individuais.",
+   "gabarito": "C",
+   "comentario": "Após a morte, a interrupção do metabolismo aeróbico e o esgotamento progressivo de ATP alteram os mecanismos de contração e relaxamento muscular. As interações entre actina e miosina tornam-se persistentes, promovendo endurecimento muscular conhecido como rigor mortis. Com o avanço das alterações autolíticas e putrefativas, ocorre degradação de estruturas musculares e desenvolvimento de flacidez secundária. A velocidade de início, progressão e resolução da rigidez varia conforme temperatura, estado metabólico prévio, massa muscular e outras condições. Por esse motivo, embora existam descrições clássicas de progressão, não se deve tratar a rigidez como relógio universal que permita estabelecer hora exata da morte. Ela deve ser avaliada em conjunto com temperatura corporal, livores, alterações ambientais, dados de identificação e demais achados. A distinção entre flacidez primária, rigidez e flacidez secundária é tradicional em tanatologia, mas a avaliação concreta exige cautela. A assertiva identifica corretamente o mecanismo bioquímico essencial e reconhece a influência das condições do caso, evitando atribuir à alteração precisão cronológica que ela não possui. O desaparecimento da rigidez também deve ser relacionado à evolução cadavérica e às condições observadas; a sua ausência não estabelece, por si só, morte muito recente.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: StatPearls — Postmortem Changes, NCBI Bookshelf; MJSP/Senasp — POPs Perícia Criminal 2024, volume 7: Medicina Legal e Odontologia Forense"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-019",
+   "assunto": "Traumatologia – instrumentos contundentes",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "Lesões contusas não podem apresentar ruptura da pele, pois todo ferimento aberto é necessariamente produzido pela ação de instrumento cortante.",
+   "gabarito": "E",
+   "comentario": "A ação contundente pode produzir diferentes lesões, desde escoriações e equimoses até lacerações e fraturas. A ruptura cutânea não é exclusiva de instrumentos cortantes. Feridas contusas podem apresentar margens irregulares, tecidos lesados e outras características associadas à deformação e ao rompimento por ação mecânica, embora a aparência dependa das condições do impacto e da região corporal. Lesões incisas, por outro lado, decorrem predominantemente da ação de gume, apresentando configuração própria que precisa ser analisada em contexto. Instrumentos mistos podem gerar lesões com características combinadas. O exame médico-legal descreve forma, dimensões, localização e demais atributos relevantes, podendo confrontá-los com exames complementares e informações circunstanciais. A classificação morfológica fornece subsídios sobre mecanismos compatíveis, mas raramente autoriza identificar de forma exclusiva um objeto específico sem outros elementos. A existência de ferimento aberto, isoladamente, não permite concluir pelo emprego de instrumento cortante. A proposição é falsa porque utiliza a integridade da pele como critério absoluto e ignora lesões abertas produzidas por ação contundente. A contusão também pode acometer estruturas internas sem manifestação cutânea correspondente, reforçando a necessidade de avaliar a profundidade e repercussão das lesões conforme os elementos periciais disponíveis.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: StatPearls — Blunt Force Trauma, NCBI Bookshelf; MJSP/Senasp — POPs Perícia Criminal 2024, volume 7: Medicina Legal e Odontologia Forense"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-024",
+   "assunto": "Balística – resíduos",
+   "tema": "Dificuldade elevada",
+   "tipo": "ce",
+   "enunciado": "O resultado positivo de exame de resíduos associados a disparo não estabelece, isoladamente e de maneira inequívoca, que a pessoa examinada tenha efetuado o disparo.",
+   "gabarito": "C",
+   "comentario": "A análise de resíduos associados a disparo pode produzir evidência relevante para avaliar determinadas hipóteses sobre exposição a materiais relacionados ao evento. Contudo, a interpretação exige considerar alternativas: a presença de partículas ou compostos pode decorrer de contato com superfícies contaminadas ou exposição próxima, além da deposição diretamente associada à ação examinada. O significado depende das características analíticas dos resíduos, da qualidade da amostra, da cadeia de custódia, dos controles e do contexto. Resultado negativo também não implica exclusão categórica de envolvimento, pois detectabilidade e persistência variam conforme circunstâncias e limitações metodológicas. A análise deve distinguir a identificação de resíduos da atribuição de uma atividade específica a determinada pessoa. Um achado compatível com exposição não resolve automaticamente questões de autoria, intenção ou responsabilidade jurídica. O guia técnico de investigação de local de crime disponibilizado pelo NIST destaca expressamente a impossibilidade de determinar, pelo exame isolado, como ocorreu a deposição das partículas. Por isso, a conclusão pericial deve refletir o peso e o alcance do achado. A assertiva está correta ao rejeitar a inferência categórica de autoria. O exame de resíduos deve ser integrado às demais evidências independentes, pois a identificação analítica de partículas e a reconstrução de uma conduta humana constituem perguntas científicas diferentes.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: NIST — Crime Scene Investigation Guide, 2020; MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024; MJSP/Senasp — POPs Perícia Criminal 2024, volume 3: Balística Forense"
+  },
+  {
+   "id": "QDM-PCTO26-CRIM-010",
+   "assunto": "Locais de crime – delimitação",
+   "tema": "Dificuldade moderada",
+   "tipo": "ce",
+   "enunciado": "A delimitação do local de crime deve considerar não apenas o ponto central do fato investigado, mas também áreas relacionadas em que possam existir vestígios relevantes, conforme a avaliação técnica.",
+   "gabarito": "C",
+   "comentario": "O local de crime deve ser compreendido como espaço relacionado ao evento investigado que possa conter informações ou vestígios de interesse pericial. A tradição criminalística distingue áreas imediatas, mediatas e relacionadas, embora a nomenclatura e delimitação possam variar conforme protocolos. A extensão do local não coincide necessariamente com limites físicos de uma sala, imóvel ou via. Características do evento, distribuição dos elementos materiais e informações disponíveis influenciam a definição das áreas pertinentes. O isolamento deve proteger o cenário e reduzir alterações não justificadas, de modo compatível com segurança, socorro às vítimas e demais necessidades legítimas. A documentação deve relacionar os vestígios a suas posições e contextos, evitando análise desconectada. Um perímetro inicialmente estabelecido pode exigir revisão à medida que surgem novos dados, sem que isso represente, por si só, falha de planejamento. A atuação deve respeitar atribuições legais e condições operacionais. A assertiva está correta ao afastar definição restritiva baseada exclusivamente no ponto central do acontecimento e reconhecer o potencial informativo de áreas conexas ao fato. A diferenciação entre áreas funciona como instrumento de organização do levantamento, não como limite rígido que impeça investigar tecnicamente informações relevantes fora da área inicialmente isolada.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026). Referências: MJSP/Senasp — Procedimentos Operacionais Padrão (POPs), coleção Perícia Criminal, 2024; Brasil — Decreto-Lei nº 3.689/1941, Código de Processo Penal, texto compilado"
+  },
+  {
+   "id": "QDM-PCTO26-G121",
+   "assunto": "Conceito e Autonomia da Criminalística",
+   "tema": "Conceito e Autonomia da Criminalística",
+   "tipo": "ce",
+   "enunciado": "A Criminalística constitui uma ciência autônoma que se utiliza de métodos e técnicas próprios das ciências naturais para o estudo dos vestígios materiais extrínsecos relacionados à infração penal, visando à materialização da prova pericial e ao esclarecimento da dinâmica delitiva.",
+   "gabarito": "C",
+   "comentario": "A Criminalística é conceituada pela doutrina especializada (como Eraldo Rabello e Domingos Tocchetto) como uma disciplina autônoma, integrada ao conjunto das ciências forenses, cujo objetivo é o reconhecimento, a coleta, a análise e a interpretação dos vestígios materiais extrínsecos ligados a um fato presumivelmente delituoso, a fim de auxiliar a Administração da Justiça na determinação da materialidade, da dinâmica e da autoria do evento. Embora seja ciência autônoma com princípios e metodologia próprios, possui caráter nitidamente multidisciplinar, valendo-se de conhecimentos da física, química, biologia, engenharia, informática e medicina. É fundamental distingui-la da Medicina Legal: enquanto a Criminalística dedica-se primordialmente aos vestígios materiais extrínsecos (externos ao corpo humano, como armas, projéteis, marcas de arrombamento, manchas no solo e documentos), a Medicina Legal ocupa-se dos vestígios intrínsecos, estudando o corpo humano vivo ou morto em suas relações com o Direito.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G122",
+   "assunto": "Princípio da Troca de Edmond Locard",
+   "tema": "Princípio da Troca de Edmond Locard",
+   "tipo": "ce",
+   "enunciado": "Pelo princípio da observação ou da troca, formulado por Edmond Locard, todo contato entre dois corpos ou entre o agente e a cena do crime deixa uma marca, ocorrendo transferência mútua de vestígios materiais.",
+   "gabarito": "C",
+   "comentario": "O princípio da observação — mundialmente conhecido como Princípio da Troca de Edmond Locard — é o pilar fundamental da Criminalística moderna. Segundo Locard, 'todo contato deixa uma marca', ou seja, sempre que o autor de um delito entra em contato com a vítima ou com o ambiente do crime, ocorre uma transferência recíproca e inevitável de elementos materiais: o agente deixa vestígios seus no local (como impressões digitais, fios de cabelo, fibras de roupa, DNA ou pegadas) e leva consigo vestígios do local ou da vítima (como poeira, terra, sangue ou fragmentos de vidro). Esse postulado fundamenta a busca incessante por microvestígios e orienta a preservação rigorosa do local de crime para evitar a perda desses elementos sutis ou a introdução de vestígios contaminantes por terceiros.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G123",
+   "assunto": "Princípio da Documentação e Princípio da Descrição",
+   "tema": "Princípio da Documentação e Princípio da Descrição",
+   "tipo": "ce",
+   "enunciado": "Pelo princípio da análise na Criminalística, o perito criminal deve registrar, por meio de fotografias, croquis e anotações minuciosas, todas as características do vestígio encontrado antes mesmo de sua coleta, assegurando a reprodutibilidade visual da cena.",
+   "gabarito": "E",
+   "comentario": "Os princípios clássicos da Criminalística possuem definições e funções específicas que não devem ser confundidas. O procedimento descrito no enunciado — registrar por fotografias, croquis e descrições escritas detalhadas as características e a posição original do vestígio antes de sua remoção — refere-se aos princípios da DOCUMENTAÇÃO e da DESCRIÇÃO (que correspondem à etapa de fixação na cadeia de custódia), e não ao princípio da análise. O princípio da análise estabelece que a análise pericial deve sempre seguir o método científico, formulando hipóteses e realizando exames objetivos que permitam chegar a conclusões tecnicamente fundamentadas e reproduzíveis. Já o princípio da interpretação (ou individualidade) dispõe que dois objetos podem ser indistinguíveis, mas nunca absolutamente idênticos, exigindo que o perito interprete os resultados distinguindo características de classe e individuais.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G124",
+   "assunto": "Distinção entre Vestígio, Evidência e Indício",
+   "tema": "Distinção entre Vestígio, Evidência e Indício",
+   "tipo": "ce",
+   "enunciado": "Na terminologia da Criminalística e do Código de Processo Penal, vestígio é todo objeto ou material bruto encontrado no local; evidência é o vestígio que, após analisado e interpretado tecnicamente pela perícia, revela relação com o fato investigado; e indício representa a circunstância conhecida e provada que, por indução, permite concluir a existência de outra circunstância.",
+   "gabarito": "C",
+   "comentario": "Vestígio, evidência e indício formam uma escala progressiva de valoração técnico-jurídica e não são sinônimos. Conforme o art. 158-A, § 3º, do CPP, vestígio é todo objeto ou material bruto, visível ou latente, constatado ou recolhido, que se relaciona à infração penal — em sentido amplo criminalístico, é tudo aquilo encontrado no local que potencialmente se relacione ao evento. Quando esse vestígio é submetido aos exames periciais e passa pelo crivo científico, confirmando-se sua pertinência técnica ao fato investigado, transforma-se em evidência (conceito eminentemente técnico-pericial). Por fim, quando a evidência é incorporada ao processo penal como circunstância conhecida e provada capaz de autorizar, por raciocínio lógico-indutivo, a conclusão sobre outro fato (como a autoria), configura-se o indício, nos termos do art. 239 do CPP.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G125",
+   "assunto": "Classificação dos Vestígios",
+   "tema": "Verdadeiro, Ilusório e Forjado",
+   "tipo": "ce",
+   "enunciado": "Um projétil de arma de fogo encontrado em área de conflito urbano próximo a um cadáver, mas oriundo de um tiroteio ocorrido semanas antes e sem qualquer vínculo com a morte investigada, classifica-se na Criminalística como vestígio forjado.",
+   "gabarito": "E",
+   "comentario": "Quanto à sua autenticidade e relação real com o fato investigado, a doutrina criminalística classifica os vestígios em três categorias: verdadeiro, ilusório e forjado. O vestígio verdadeiro é aquele efetivamente produzido durante a dinâmica do evento criminoso investigado e a ele diretamente ligado. O vestígio ILUSÓRIO é o elemento material encontrado na cena do crime que NÃO tem relação com a infração investigada, embora à primeira vista possa parecer ligado a ela — podendo decorrer de eventos anteriores ou posteriores acidentais, como um estojo de disparo antigo em área de conflito ou a pegada de um curioso que invadiu o local. Já o vestígio FORJADO é aquele produzido ou inserido intencionalmente na cena do crime com o propósito doloso de fraudar a perícia e desviar o rumo da investigação (como plantar uma arma na mão da vítima para simular suicídio). Logo, o projétil de evento anterior sem dolo de fraude é vestígio ilusório.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G126",
+   "assunto": "Microvestígios",
+   "tema": "Natureza Física, Química e Biológica",
+   "tipo": "ce",
+   "enunciado": "Os microvestígios são sempre de natureza biológica, compreendendo exclusivamente fragmentos de DNA, células epiteliais e fluidos corporais que exigem técnicas microscópicas para sua coleta e análise.",
+   "gabarito": "E",
+   "comentario": "Os microvestígios (ou vestígios microscópicos) são definidos pela sua diminuta dimensão física — frequentemente invisíveis a olho nu ou perceptíveis apenas com auxílio de instrumentos ópticos — e não por uma única natureza material. Eles podem apresentar natureza BIOLÓGICA (células epiteliais, perfis de DNA, sangue em quantidade ínfima, sêmen, pelos), natureza FÍSICA (fibras têxteis, fragmentos microscópicos de vidro, partículas de tinta automotiva, grãos de solo ou pólen, limalhas metálicas) ou natureza QUÍMICA (resíduos de disparo de arma de fogo — GSR, vestígios de explosivos, traços de substâncias entorpecentes ou acelerantes de incêndio). A afirmação restritiva de que seriam 'sempre de natureza biológica' é falsa e contraria a prática pericial multidisciplinar.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G127",
+   "assunto": "Vestígios Determinantes vs. Indeterminantes e Valor Probatório",
+   "tema": "Vestígios Determinantes vs. Indeterminantes e Valor Probatório",
+   "tipo": "ce",
+   "enunciado": "Os vestígios determinantes, que estabelecem nexo causal direto com a infração, e os vestígios indeterminantes, que apenas sugerem possível relação com o evento investigado, possuem exatamente o mesmo valor probatório no processo penal.",
+   "gabarito": "E",
+   "comentario": "Embora a doutrina classifique os vestígios quanto à sua relação com o fato em determinantes (aqueles que permitem estabelecer nexo causal direto e inequívoco com o delito ou com a autoria, como uma impressão digital coincidente ou um projétil compatível com a arma apreendida) e indeterminantes (aqueles que apenas apontam possibilidades genéricas ou circunstanciais sem individualização conclusiva), eles NÃO possuem o mesmo valor probatório. A força probatória de um vestígio varia de acordo com sua qualidade, quantidade, grau de individualização científica e significância no contexto do crime. Vestígios determinantes têm elevada força convictiva, enquanto vestígios indeterminantes servem apenas como elementos acessórios ou orientadores da linha investigativa, não bastando isoladamente para comprovar autoria ou dinâmica.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G128",
+   "assunto": "Local de Morte Violenta",
+   "tema": "Causa Jurídica da Morte",
+   "tipo": "ce",
+   "enunciado": "Na análise criminalística de um local de morte violenta, a constatação da violência na causa médica do óbito permite ao perito presumir desde logo a ocorrência de homicídio, cabendo à investigação apenas identificar o autor do delito.",
+   "gabarito": "E",
+   "comentario": "Na Criminalística e na Medicina Legal, a expressão 'local de morte violenta' NÃO é sinônimo de homicídio. A morte violenta opõe-se à morte natural (decorrente de patologias ou envelhecimento) e abrange três possíveis causas jurídicas distintas: o HOMICÍDIO (morte provocada por terceiro), o SUICÍDIO (morte autoinfligida pela própria vítima) e o ACIDENTE (morte decorrente de evento fortuito, como queda acidental, afogamento ou acidente de trânsito). Portanto, ao se deparar com um local de morte violenta, o perito criminal deve manter absoluta imparcialidade e investigar os vestígios para reconstruir a dinâmica do evento e fornecer elementos técnicos que permitam distinguir entre homicídio, suicídio ou acidente — jamais presumindo aprioristicamente a ocorrência de crime doloso contra a vida.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G129",
+   "assunto": "Classificação dos Locais de Crime",
+   "tema": "Disposição dos Vestígios",
+   "tipo": "ce",
+   "enunciado": "Quanto à disposição dos vestígios, o local imediato é aquele onde ocorreu o fato principal e onde em regra se concentra a maior quantidade de vestígios; o local mediato compreende as áreas adjacentes com ligação geográfica; e o local relacionado refere-se a ambientes geograficamente desconectados do ponto principal, mas que contêm vestígios vinculados ao mesmo delito.",
+   "gabarito": "C",
+   "comentario": "A classificação dos locais de crime quanto à disposição (ou área de abrangência) dos vestígios é uma das mais cobradas pela banca Cebraspe. Divide-se em três zonas: 1) Local IMEDIATO: é o epicentro do evento, onde ocorreu o fato principal e se concentra a maior parte dos vestígios (por exemplo, o cômodo onde o cadáver foi encontrado); 2) Local MEDIATO: são as áreas adjacentes ou circunvizinhas que mantêm continuidade geográfica com o local imediato e podem conter vestígios da aproximação ou fuga do autor (como corredores, quintal, via pública em frente ao imóvel); e 3) Local RELACIONADO: é qualquer outro local sem contiguidade geográfica com a cena principal, mas que guarda vínculo material com o crime (como um veículo utilizado na fuga abandonado a quilômetros de distância, ou um galpão onde a vítima foi mantida em cárcere antes da desova). O item descreve os três conceitos com precisão.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G130",
+   "assunto": "Classificação dos Locais de Crime",
+   "tema": "Preservação (Idôneo, Inidôneo e Semipreservado)",
+   "tipo": "ce",
+   "enunciado": "Quanto à preservação, os locais de crime classificam-se em preservados (ou idôneos), quando mantêm suas características originais intactas, e não preservados (ou inidôneos), quando sofrem alterações após o fato; parte da doutrina admite ainda a categoria de locais semipreservados, nos quais alterações parciais não comprometem integralmente o exame pericial.",
+   "gabarito": "C",
+   "comentario": "Quanto ao estado de preservação dos vestígios até a chegada da equipe pericial, a regra clássica divide os locais de crime em: local PRESERVADO (também chamado de idôneo ou não violado), no qual as condições originais deixadas após a prática do fato permaneceram intactas; e local NÃO PRESERVADO (inidôneo ou violado), no qual houve alteração, subtração, destruição ou adição de vestígios por ação humana ou fatores ambientais. Contudo, na prática pericial, raramente um local encontra-se 100% intacto (muitas vezes há intervenção inicial de socorristas ou familiares). Por essa razão, parcela da doutrina criminalística reconhece a classificação intermediária de local SEMIPRESERVADO (ou parcialmente idôneo), quando ocorrem alterações pontuais que não inviabilizam a análise dos vestígios principais. Vale frisar que, mesmo diante de um local inidôneo, o perito não pode se recusar a realizar a perícia, devendo executar o exame e consignar no laudo os prejuízos decorrentes da violação.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G131",
+   "assunto": "Classificação dos Locais de Crime",
+   "tema": "Primário e Secundário",
+   "tipo": "ce",
+   "enunciado": "O local de crime primário é sempre aquele onde ocorreu o óbito da vítima, independentemente de onde tenha ocorrido a agressão inicial, enquanto o local secundário corresponde apenas ao trajeto de fuga do autor.",
+   "gabarito": "E",
+   "comentario": "Na classificação voltada à dinâmica investigativa dos eventos criminosos, denomina-se local PRIMÁRIO aquele onde se iniciou a ação criminosa principal ou onde ocorreu o fato nuclear do delito (por exemplo, o local onde a vítima foi alvejada por disparos de arma de fogo ou sequestrada), e não necessariamente o local do óbito — pois a vítima pode ser socorrida e falecer horas depois em um hospital, ou ter seu corpo transportado pelo agressor para outro ponto (local de desova). Já o local SECUNDÁRIO abrange os demais ambientes subsequentes vinculados ao desdobramento do crime onde também haja vestígios relevantes (como o veículo usado no transporte, o local da desova do cadáver ou o cativeiro intermediário), não se restringindo apenas ao trajeto de fuga. Portanto, a definição apresentada no item está invertida e restritiva.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G132",
+   "assunto": "Isolamento e Preservação de Local de Crime (Art. 6º do CPP)",
+   "tema": "Isolamento e Preservação de Local de Crime (Art. 6º do CPP)",
+   "tipo": "ce",
+   "enunciado": "Nos termos do Código de Processo Penal, logo que tiver conhecimento da prática da infração penal, a autoridade policial deverá dirigir-se ao local, providenciando para que não se alterem o estado e conservação das coisas até a chegada dos peritos criminais.",
+   "gabarito": "C",
+   "comentario": "O art. 6º, inciso I, do Código de Processo Penal impõe expressamente à autoridade policial (delegado de polícia) o dever de, logo que tiver conhecimento da prática da infração penal, dirigir-se ao local, providenciando para que não se alterem o estado e conservação das coisas, até a chegada dos peritos criminais. Complementarmente, o art. 169 do CPP determina que, para o efeito de exame do local onde houver sido praticada a infração, a autoridade providenciará imediatamente para que não se altere o estado das coisas até a chegada dos peritos, que deverão instruir seus laudos com fotografias, desenhos ou esquemas elucidativos. Na prática operacional, a preservação inicial costuma ser iniciada pelos primeiros policiais que chegam à cena (como a Polícia Militar ou agentes de campo), isolando o perímetro com fita zebrada e restringindo o acesso de curiosos e até de outros agentes não essenciais.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G133",
+   "assunto": "Cadeia de Custódia",
+   "tema": "Etapas Sequenciais (Art. 158-B do CPP)",
+   "tipo": "ce",
+   "enunciado": "A cadeia de custódia prevista no Código de Processo Penal compreende dez etapas, iniciando-se com o reconhecimento do vestígio no local e encerrando-se com o seu descarte após autorização judicial ou término do prazo legal.",
+   "gabarito": "C",
+   "comentario": "O art. 158-B do Código de Processo Penal (introduzido pela Lei nº 13.964/2019) enumera detalhadamente as dez etapas que compõem o rastreamento completo do vestígio na cadeia de custódia: I — reconhecimento (distinguir um elemento como de potencial interesse para a prova); II — isolamento (evitar que se altere o estado das coisas); III — fixação (descrição detalhada em laudo e registro fotográfico/croqui); IV — coleta (recolhimento adequado do vestígio); V — acondicionamento (embalagem individualizada com lacre numerado); VI — transporte (transferência segura mantendo a integridade); VII — recebimento (ato formal de transferência de posse com conferência); VIII — processamento (exame pericial em si); IX — armazenamento (guarda em condições adequadas na central de custódia); e X — descarte (procedimento referente à liberação ou destruição do vestígio, respeitando a legislação pertinente e eventual autorização judicial).",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G134",
+   "assunto": "Acondicionamento de Vestígios Biológicos",
+   "tema": "Acondicionamento de Vestígios Biológicos",
+   "tipo": "ce",
+   "enunciado": "Todos os vestígios biológicos coletados em local de crime devem ser acondicionados obrigatoriamente em recipientes plásticos herméticos e mantidos sob refrigeração imediata, independentemente de estarem secos ou úmidos.",
+   "gabarito": "E",
+   "comentario": "O acondicionamento inadequado de vestígios biológicos é uma das principais causas de degradação de DNA por proliferação de fungos e bactérias. Materiais biológicos ÚMIDOS (como roupas ensanguentadas ou swabs úmidos) NÃO devem ser lacrados imediatamente em sacos plásticos herméticos enquanto estiverem molhados, pois a retenção de umidade em ambiente fechado acelera a decomposição bacteriana e destrói o material genético; devem ser secos à sombra em temperatura ambiente (quando possível) ou acondicionados provisoriamente em embalagens de papel/papelão respiráveis até secagem e posterior armazenamento refrigerado ou congelado, conforme o protocolo específico. Já vestígios biológicos secos em suporte sólido podem ser acondicionados em envelopes de papel pardo devidamente lacrados, dispensando refrigeração imediata em temperatura ambiente controlada. Logo, a regra absoluta 'sempre em recipientes herméticos e refrigerados' é tecnicamente incorreta.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G135",
+   "assunto": "Perícia Percipiendi vs. Perícia Deducendi",
+   "tema": "Perícia Percipiendi vs. Perícia Deducendi",
+   "tipo": "ce",
+   "enunciado": "Denomina-se perícia percipiendi aquela realizada diretamente sobre fatos pretéritos já documentados nos autos, emitindo o perito um parecer técnico para contestar ou esclarecer um laudo anterior, ao passo que a perícia deducendi é o exame direto sobre o local ou objeto do crime.",
+   "gabarito": "E",
+   "comentario": "Os conceitos estão exatamente invertidos no enunciado. Na doutrina processual e criminalística, a perícia PERCIPIENDI (de percipere = perceber, observar diretamente) é aquela em que o perito examina diretamente a pessoa, a coisa, o cadáver ou o local do crime, descrevendo tecnicamente os fatos e vestígios observados no momento do exame (é a perícia originária comum, na qual o perito capta os vestígios pelos sentidos e instrumentos técnicos). Por outro lado, a perícia DEDUCENDI (ou criticandi) incide sobre fatos pretéritos ou sobre documentos e laudos já produzidos anteriormente nos autos — não havendo contato direto com a cena intacta —, oportunidade em que o perito ou assistente técnico interpreta, analisa ou critica as conclusões técnicas de um exame já realizado.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G136",
+   "assunto": "Laudo Pericial vs. Auto Pericial",
+   "tema": "Laudo Pericial vs. Auto Pericial",
+   "tipo": "ce",
+   "enunciado": "Na prática criminalística e processual penal, tanto o laudo pericial quanto o auto pericial constituem espécies de relatório pericial, distinguindo-se porque o laudo é redigido diretamente pelos próprios peritos, enquanto o auto é ditado pelo perito a um escrivão que o reduz a termo.",
+   "gabarito": "C",
+   "comentario": "De acordo com a doutrina médico-legal e criminalística clássica (como Hélio Gomes e França), o relatório pericial é o documento técnico que materializa o exame pericial (visum et repertum — o que foi visto e referido), compondo-se tradicionalmente de sete partes: preâmbulo, quesitos, histórico (ou comemorativo), descrição, discussão, conclusão e resposta aos quesitos. Esse relatório assume duas denominações formais conforme o modo de lavratura: chama-se LAUDO pericial quando é redigido, digitado e assinado diretamente pelos próprios peritos após a realização dos exames (regra absoluta na perícia oficial moderna); e chama-se AUTO pericial quando o exame é realizado e as declarações técnicas do perito são ditadas diretamente a um escrivão (ou escrevente), que as reduz a termo no ato da diligência.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G137",
+   "assunto": "Exame Perinecroscópico",
+   "tema": "Exame Perinecroscópico",
+   "tipo": "ce",
+   "enunciado": "O exame perinecroscópico compreende o estudo técnico e sistemático do local onde o cadáver foi encontrado e de suas imediações, abrangendo a análise da posição do corpo, das vestes, dos vestígios circundantes e das condições ambientais, sendo etapa essencial para estabelecer as circunstâncias da morte.",
+   "gabarito": "C",
+   "comentario": "O exame perinecroscópico (do grego peri = ao redor, nekros = cadáver, skopein = observar) é o levantamento técnico-pericial realizado pelo perito criminal no local de morte violenta ou suspeita, voltado ao ambiente ao redor do corpo e às relações espaciais entre o cadáver e a cena. Nele são examinados e documentados a posição exata do cadáver, eventuais sinais de luta ou arrastamento, o estado das vestes, a distribuição e morfologia de manchas de sangue (hematologia forense), a presença de armas, projéteis ou substâncias tóxicas nas proximidades, além das condições de iluminação, temperatura e acessos do ambiente. Diferencia-se do exame necroscópico (realizado pelo médico-legista no Instituto Médico Legal), mas ambos se complementam de forma indispensável para esclarecer a dinâmica e a causa jurídica do óbito.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G138",
+   "assunto": "Tanatologia Forense",
+   "tema": "Fenômenos Abióticos Imediatos e Consecutivos",
+   "tipo": "ce",
+   "enunciado": "A rigidez cadavérica (rigor mortis) e as manchas de hipóstase (livores cadavéricos) classificam-se como fenômenos abióticos imediatos, pois surgem instantaneamente no momento exato da parada cardiorrespiratória.",
+   "gabarito": "E",
+   "comentario": "Na Tanatologia Forense, os fenômenos cadavéricos dividem-se em abióticos (que indicam a ausência de vida) e transformativos (destrutivos ou conservadores). Os fenômenos abióticos subdividem-se em imediatos e consecutivos (ou mediatos). Os fenômenos abióticos IMEDIATOS surgem logo após a morte, indicando apenas a cessação das funções vitais (sinais de probabilidade da morte): perda da consciência, perda da sensibilidade, abolição da motilidade e tônus muscular (relaxamento inicial dos esfíncteres), parada da respiração e parada da circulação. Já a rigidez cadavérica (rigor mortis), os livores cadavéricos (manchas de hipóstase), o resfriamento do corpo (algor mortis) e a desidratação cadavérica são fenômenos abióticos CONSECUTIVOS, pois se instalam progressivamente ao longo das primeiras horas após o óbito (em regra, os livores iniciam por volta de 2 a 3 horas e a rigidez segue a marcha crânio-caudal de Nysten).",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G139",
+   "assunto": "Tanatologia Forense",
+   "tema": "Rigidez Cadavérica (Lei de Nysten)",
+   "tipo": "ce",
+   "enunciado": "De acordo com a marcha clássica da rigidez cadavérica descrita pela Lei de Nysten, o enrijecimento muscular instala-se, em regra, no sentido crânio-caudal, iniciando-se pela musculatura da face, mandíbula e nuca, progredindo para o tronco e membros superiores e alcançando por último os membros inferiores.",
+   "gabarito": "C",
+   "comentario": "A rigidez cadavérica (rigor mortis) resulta de alterações bioquímicas post mortem nas fibras musculares, notadamente o esgotamento do ATP (adenosina trifosfato) e a acidificação do meio muscular, impedindo o desacoplamento das pontes de actina e miosina. Segundo a regra clássica conhecida como Lei de Nysten-Sommer, a rigidez instala-se de forma descendente (sentido crânio-caudal): inicia-se geralmente entre 1 e 2 horas após a morte nos pequenos músculos da face, pálpebras, mandíbula e nuca; entre 3 e 4 horas atinge os membros superiores; por volta de 6 horas acomete o tronco/tórax; e entre 6 e 8 horas completa-se nos membros inferiores, atingindo seu ápice generalizado por volta de 8 a 12 horas e desaparecendo na mesma ordem inversa com o início da putrefação (por volta de 24 a 36 horas).",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G140",
+   "assunto": "Tanatologia Forense",
+   "tema": "Livores Cadavéricos e Movimentação do Corpo",
+   "tipo": "ce",
+   "enunciado": "Em local de morte violenta, a simples presença de livores cadavéricos em regiões do corpo que não estão em contato com o solo indica necessariamente que houve movimentação dolosa do cadáver após a morte, comprovando que o local onde o corpo foi encontrado não é o local do óbito.",
+   "gabarito": "E",
+   "comentario": "Os livores cadavéricos (livor mortis ou manchas de hipóstase) formam-se pelo acúmulo passivo do sangue nas partes mais baixas (declives) do cadáver por ação da gravidade após a parada circulatória, poupando as áreas submetidas à pressão direta contra o solo ou por vestes apertadas. A presença de livores em regiões não apoiadas no solo no momento da perícia NÃO indica necessariamente movimentação dolosa do cadáver nem prova por si só que aquele não é o local do óbito: pode decorrer de fatores como compressão localizada por roupas ou objetos antes da fixação, ou até de alteração de posição do corpo durante tentativas de reanimação por socorristas dentro das primeiras horas. Além disso, os livores só se FIXAM definitivamente após cerca de 12 horas do óbito; antes desse prazo, se o corpo mudar de posição, os livores migram para as novas áreas declives; somente a coexistência de livores fixados incompatíveis com a posição final demonstra mudança de decúbito após a fixação.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G141",
+   "assunto": "Agentes Vulnerantes",
+   "tema": "Instrumento Passivo Contundente",
+   "tipo": "ce",
+   "enunciado": "Quando uma vítima cai do alto de um edifício e sofre lesões graves ou morte ao se chocar contra a calçada, o solo atua na dinâmica do evento como um agente vulnerante ativo perfurocontundente.",
+   "gabarito": "E",
+   "comentario": "Na traumatologia forense aplicada à Criminalística, os agentes vulnerantes mecânicos são classificados conforme o modo de ação (cortante, perfurante, contundente, cortocontundente, perfurocortante, perfurocontundente) e quanto à dinâmica do movimento em ATIVOS ou PASSIVOS. O agente vulnerante é ATIVO quando é ele quem se desloca ao encontro do corpo da vítima (como um bastão desferido contra a cabeça ou um projétil disparado contra o tórax). É PASSIVO quando o agente permanece estático e o corpo da vítima é que se projeta contra ele (como na queda ou precipitação contra o solo ou contra um muro). Ademais, o solo ou calçada é uma superfície plana e romba, atuando por pressão/choque sem gume ou ponta, caracterizando ação CONTUNDENTE (e não perfurocontundente, típica de projéteis de arma de fogo). Logo, na precipitação, o solo é agente vulnerante PASSIVO CONTUNDENTE.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G142",
+   "assunto": "Balística Forense",
+   "tema": "Banco Nacional de Perfis Balísticos",
+   "tipo": "ce",
+   "enunciado": "O Banco Nacional de Perfis Balísticos tem por finalidade cadastrar armas de fogo e armazenar características de classe e individualizadoras de projéteis e estojos relacionados a crimes, permitindo vincular diferentes ocorrências criminosas a uma mesma arma, ainda que esta não tenha sido apreendida.",
+   "gabarito": "C",
+   "comentario": "Previsto na Lei nº 10.826/2003 (Estatuto do Desarmamento, com alterações da Lei nº 13.964/2019 — Pacote Anticrime, art. 34-A) e regulamentado por decreto federal, o Banco Nacional de Perfis Balísticos (BNPB) integra o Sistema Nacional de Análise Balística. Sua finalidade é cadastrar armas de fogo e armazenar registros digitais das características macroscópicas e microscópicas (estrias de raiamento nos projéteis e marcas de percussor, extrator, ejetor e culatra nos estojos) de elementos de munição deflagrados em locais de crime. Por meio da microcomparação balística automatizada, mesmo que a arma de fogo nunca tenha sido apreendida pela polícia, é possível cruzar perfis balísticos de diferentes cenas de crime ocorridas em datas e locais distintos e comprovar cientificamente que os disparos partiram da mesma arma de fogo, auxiliando na elucidação de homicídios em série e atuação de organizações criminosas.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G143",
+   "assunto": "Balística Forense",
+   "tema": "Orifício de Entrada vs. Orifício de Saída",
+   "tipo": "ce",
+   "enunciado": "Em disparos de arma de fogo com projétil único, o orifício de entrada apresenta, em regra, bordas invertidas (voltadas para dentro), menor dimensão relativa quando comparado ao de saída e presença eventual de orlas de enxugo e escoriação, enquanto o orifício de saída tende a apresentar bordas evertidas e ausência de zona de tatuagem.",
+   "gabarito": "C",
+   "comentario": "A distinção entre ferimentos de entrada e de saída produzidos por projéteis de arma de fogo (instrumentos perfurocontundentes) é clássica na Balística Terminal e Medicina Legal. No orifício de ENTRADA, o projétil penetra os tecidos empurrando-os para o interior, gerando bordas invertidas (voltadas para dentro), formato geralmente regular ou ovalado, diâmetro frequentemente menor ou compatível com o calibre do projétil, além das chamadas orlas (orla de escoriação e orla de enxugo — presentes independentemente da distância do tiro) e, nos tiros a curta distância ou à queima-roupa, das zonas de contorno (zona de tatuagem, zona de esfumaçamento e zona de chamuscamento). Já no orifício de SAÍDA, o projétil rompe os tecidos de dentro para fora, produzindo bordas evertidas (voltadas para fora), formato mais irregular e rasgado, geralmente de maior dimensão que o de entrada, e sem orlas de enxugo ou zonas de tatuagem/esfumaçamento.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G144",
+   "assunto": "Papiloscopia",
+   "tema": "Impressões Digitais Latentes vs. Visíveis",
+   "tipo": "ce",
+   "enunciado": "As impressões digitais latentes encontradas em locais de crime são aquelas perfeitamente visíveis a olho nu, formadas pelo contato de dedos sujos de sangue, graxa ou tinta com uma superfície lisa.",
+   "gabarito": "E",
+   "comentario": "Na Papiloscopia Forense, as impressões papilares encontradas em locais de crime classificam-se em três tipos quanto à sua perceptibilidade visual: 1) Impressões VISÍVEIS (ou entintadas): são aquelas percebidas diretamente a olho nu sem necessidade de reagentes, pois os dedos estavam impregnados por substâncias corantes ou viscosas como sangue, graxa, tinta ou poeira; 2) Impressões MOLDADAS (ou plásticas): são formadas pela pressão dos dedos sobre superfícies maleáveis e deformáveis, como massa de vidraceiro, cera, sabão ou argila, deixando um relevo tridimensional visível; e 3) Impressões LATENTES: são aquelas INVISÍVEIS (ou pouco visíveis) a olho nu, formadas pelo depósito natural de suor e secreções sebáceas das cristas papilares sobre suportes como vidro, papel ou metal, exigindo o emprego de técnicas físicas (pós reveladores), químicas (ninidrina, cianoacrilato) ou luminosas (fontes de luz forense) para sua revelação e coleta.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G145",
+   "assunto": "Documentoscopia",
+   "tema": "Exame Grafotécnico e Perícia de Autenticidade",
+   "tipo": "ce",
+   "enunciado": "Na Documentoscopia Forense, a grafoscopia tem por objeto verificar a autenticidade ou a autoria de lançamentos manuscritos por meio da análise comparativa dos hábitos gráficos do punho escritor, considerando-se que a escrita humana possui caráter individualizador.",
+   "gabarito": "C",
+   "comentario": "A Documentoscopia é o ramo da Criminalística dedicado ao exame de documentos questionados com a finalidade de verificar sua autenticidade, integridade e eventuais alterações (rasuras, lavagens químicas, acréscimos, supressões ou contrafações). Dentro dela, a Grafoscopia (ou Grafotécnica) concentra-se especificamente no estudo dos lançamentos manuscritos (assinaturas, rubricas e textos) para determinar se partiram de determinado punho escritor. Funda-se nas leis do grafismo (como as leis de Solange Pellat), segundo as quais o gesto gráfico é fruto de automatismos neurofisiológicos individuais adquiridos ao longo do tempo, de modo que ninguém consegue disfarçar completamente todos os seus hábitos gráficos nem imitar com perfeição absoluta os hábitos gráficos de outra pessoa. Para o exame, confrontam-se peças questionadas com padrões gráficos autênticos e contemporâneos.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G146",
+   "assunto": "Genética Forense",
+   "tema": "Coleta de Vestígios para Análise de DNA",
+   "tipo": "ce",
+   "enunciado": "Na coleta de vestígios biológicos para exame de DNA forense, o perito deve evitar o contato direto com o material sem o uso de luvas descartáveis e máscara, devendo trocar de luvas entre a coleta de diferentes vestígios para prevenir a contaminação cruzada.",
+   "gabarito": "C",
+   "comentario": "A sensibilidade das técnicas atuais de Genética Forense — especialmente a reação em cadeia da polimerase (PCR) utilizada para amplificação de marcadores STR de DNA — permite obter perfis genéticos a partir de quantidades minúsculas de material biológico (poucas células). Por essa razão, o risco de contaminação é extremamente elevado tanto pela transferência de DNA do próprio operador (fala, espirro, células epiteliais das mãos) quanto pela contaminação cruzada entre diferentes vestígios da cena. Os protocolos operacionais padrão exigem uso obrigatório de Equipamentos de Proteção Individual (luvas descartáveis, máscara facial, gorro e macacão), substituição frequente de luvas e uso de pinças ou instrumentos estéreis/descartáveis individualizados para cada vestígio coletado, garantindo a confiabilidade da prova genética.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G147",
+   "assunto": "Central de Custódia (Art. 158-E do CPP)",
+   "tema": "Central de Custódia (Art. 158-E do CPP)",
+   "tipo": "ce",
+   "enunciado": "Todos os institutos de criminalística deverão ter uma central de custódia destinada à guarda e controle dos vestígios, sendo exigido protocolo específico que registre todos os acessos, movimentações e retiradas do material armazenado.",
+   "gabarito": "C",
+   "comentario": "O art. 158-E do Código de Processo Penal (incluído pelo Pacote Anticrime) determina que todos os Institutos de Criminalística deverão ter uma central de custódia destinada à guarda e controle dos vestígios, e sua gestão deve ser vinculada diretamente ao órgão central de perícia oficial de natureza criminal. Os parágrafos do mesmo dispositivo estabelecem exigências rigorosas de rastreabilidade: toda central de custódia deve possuir os serviços de protocolo, com local para conferência, recepção, devolução de materiais e documentos, possibilitando a seleção, a classificação e a distribuição de materiais; além disso, todas as pessoas que tiverem acesso ao vestígio armazenado deverão ser identificadas, registrando-se a data e a hora do acesso, e o § 3º exige que o vestígio seja mantido em condições adequadas até a determinação judicial de descarte.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G148",
+   "assunto": "Hematologia Forense",
+   "tema": "Manchas de Sangue e Morfologia",
+   "tipo": "ce",
+   "enunciado": "A análise morfológica dos padrões de manchas de sangue (bloodstain pattern analysis) em um local de crime permite ao perito estimar apenas se o sangue é humano ou animal, não fornecendo informações sobre a altura da queda, o ângulo de impacto ou a dinâmica da agressão.",
+   "gabarito": "E",
+   "comentario": "A afirmação está incorreta porque confunde os testes laboratoriais de orientação/certeza e determinação de espécie (que verificam se a mancha é sangue e se é de origem humana) com a análise morfológica dos padrões de manchas de sangue (BPA — Bloodstain Pattern Analysis), realizada diretamente no local de crime. Por meio da geometria e morfologia das gotas e manchas de sangue (formato circular vs. alongado/elíptico, presença de espículas, direção das caudas de projeção, manchas por escorrimento, transferência ou aspiração), o perito criminal aplica princípios da física e trigonometria para calcular o ângulo de impacto da gota na superfície, estimar a área de convergência e o ponto de origem tridimensional do sangramento, inferir a altura aproximada de gotejamento, identificar a posição da vítima (em pé, caída ou em movimento) e reconstruir toda a dinâmica da agressão.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G149",
+   "assunto": "Local de Crime",
+   "tema": "Classificação Quanto ao Ambiente",
+   "tipo": "ce",
+   "enunciado": "Quanto ao ambiente, os locais de crime classificam-se em internos (situados no interior de edificações ou recintos fechados), externos (situados em áreas abertas ou vias públicas) e mistos (quando os vestígios abrangem simultaneamente ambientes fechados e áreas abertas contíguas).",
+   "gabarito": "C",
+   "comentario": "A classificação dos locais de crime quanto à natureza do ambiente físico divide-se em internos, externos e mistos. Locais INTERNOS são aqueles situados dentro de construções, residências, estabelecimentos comerciais, galpões ou quaisquer recintos fechados e cobertos, onde os vestígios ficam relativamente protegidos das intempéries climáticas (chuva, vento, sol intenso). Locais EXTERNOS são aqueles localizados a céu aberto, como ruas, rodovias, matas, terrenos baldios ou praias, exigindo maior urgência no isolamento e na coleta devido à rápida degradação dos vestígios por fatores naturais. Já os locais MISTOS ocorrem quando a dinâmica delitiva e seus vestígios estendem-se simultaneamente por áreas internas e externas (por exemplo, um homicídio iniciado na sala de uma residência e concluído no quintal ou na calçada em frente ao imóvel).",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  },
+  {
+   "id": "QDM-PCTO26-G150",
+   "assunto": "Princípios da Criminalística",
+   "tema": "Perícia em Veículos e Adulteração de Sinais",
+   "tipo": "ce",
+   "enunciado": "Na perícia criminal de identificação veicular, a constatação de adulteração ou supressão na numeração gravada do chassi (VIN) inviabiliza definitivamente qualquer tentativa técnica de recuperação dos caracteres originais pelo perito.",
+   "gabarito": "E",
+   "comentario": "Quando um criminoso suprime ou adultera a numeração identificadora do veículo (VIN — Número de Identificação Veicular, popularmente chamado de chassi) ou a numeração do motor por meio de lixamento, esmerilhamento ou remarcação, a perícia criminal dispõe de métodos físico-químicos altamente eficazes para revelar os caracteres originais. O principal procedimento é o exame metalográfico (ou ataque químico-metalográfico), que se baseia no fato de que a estampagem original por punção provoca uma deformação plástica permanente na estrutura cristalina subsuperficial do metal, abaixo da camada visível. Mesmo após o desgaste superficial da gravação original, a aplicação controlada de reagentes químicos específicos (como o reagente de Fry ou soluções ácidas/cúpricas adequadas à liga metálica) corrói diferencialmente as zonas tensionadas e não tensionadas do metal, fazendo reaparecer a numeração primitiva e permitindo identificar a origem ilícita do veículo.",
+   "fonte": "Questão autoral QdM (estilo Cebraspe, edital PC-TO 2026)."
+  }
+ ]
+}
