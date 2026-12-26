@@ -987,6 +987,8 @@ function pedRevHtml(id) {
 }
 let QSEQ = 0;
 function incluirItem(si, q, imgs) {
+  // Evita duplicar quando o carregamento roda duas vezes (eventos de login simultâneos).
+  if (IDX[q.id]) return;
   const sp = DATA.specs[si];
   let a = sp.assuntos.find(x => x.nome === q.assunto);
   if (!a) sp.assuntos.push(a = { nome: q.assunto || 'Geral', itens: [] });
